@@ -1,0 +1,24 @@
+=== half_cheetah, the twenty-third registration's commands: the recommended configuration (o1 .. o16)
+MISSING half_cheetah/o1
+MISSING half_cheetah/o2
+MISSING half_cheetah/o4
+MISSING half_cheetah/o8
+MISSING half_cheetah/o16
+MISSING half_cheetah/o1
+MISSING half_cheetah/o2
+MISSING half_cheetah/o4
+MISSING half_cheetah/o8
+MISSING half_cheetah/o16
+an input is missing
+=== ant, the twenty-third registration's commands: the recommended configuration (o1 .. o16)
+MISSING ant/o1
+MISSING ant/o2
+MISSING ant/o4
+MISSING ant/o8
+MISSING ant/o16
+MISSING ant/o1
+MISSING ant/o2
+MISSING ant/o4
+MISSING ant/o8
+MISSING ant/o16
+an input is missing

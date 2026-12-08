@@ -1,0 +1,13 @@
+rig line or wall-clock only: ./runs/order/ant/o1.out
+rig line or wall-clock only: ./runs/order/ant/o16.out
+rig line or wall-clock only: ./runs/order/ant/o2.out
+rig line or wall-clock only: ./runs/order/ant/o4.out
+rig line or wall-clock only: ./runs/order/ant/o8.out
+rig line or wall-clock only: ./runs/order/half_cheetah/o1.out
+rig line or wall-clock only: ./runs/order/half_cheetah/o16.out
+rig line or wall-clock only: ./runs/order/half_cheetah/o2.out
+rig line or wall-clock only: ./runs/order/half_cheetah/o4.out
+rig line or wall-clock only: ./runs/order/half_cheetah/o8.out
+rig line or wall-clock only: ./runs/order/stats_ant.txt
+rig line or wall-clock only: ./runs/order/stats_half_cheetah.txt
+DIFFERS: ./times.txt

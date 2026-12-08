@@ -1,0 +1,10 @@
+    81.20%  libmochi_physics.so 
+    13.85%  libc.so.6           
+     3.84%  libstdc++.so.6.0.33 
+     0.71%  [kernel.kallsyms]   
+     0.22%  libm.so.6           
+     0.08%  [vdso]              
+     0.05%  ld-linux-x86-64.so.2
+     0.04%  sdx_player32        
+
+

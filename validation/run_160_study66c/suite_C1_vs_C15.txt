@@ -1,0 +1,4 @@
+  lost: mochi_physics_test/FrictionVariations/MochiRigidMovingStaticContact.ContactAssembly/ViscousExplicit
+  lost: mochi_physics_test/FrictionVariations/MochiRigidStaticContact.ContactAssembly/Viscous
+  lost: mochi_physics_test/FrictionVariations/MochiRigidStaticContact.ContactAssembly/ViscousExplicit
+LOST 3 GAINED 0 COMPLETE yes

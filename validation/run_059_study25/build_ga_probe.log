@@ -1,0 +1,2840 @@
+  Functions: 1416
+  fn os_sys_read: 196608 instructions
+  fn os_sys_write: 196608 instructions
+  fn os_sys_open: 196608 instructions
+  fn os_sys_close: 196608 instructions
+  fn os_sys_getpid: 196608 instructions
+  fn os_sys_access: 196608 instructions
+  fn os_sys_gettimeofday: 196608 instructions
+  fn os_sys_mmap: 196608 instructions
+  fn os_sys_munmap: 196608 instructions
+  fn os_sys_mprotect: 196608 instructions
+  fn os_sys_lseek: 196608 instructions
+  fn os_sys_kill: 196608 instructions
+  fn os_sys_socketpair: 196608 instructions
+  fn os_sys_dup2: 196608 instructions
+  fn os_sys_pipe2: 196608 instructions
+  fn os_sys_symlink: 196608 instructions
+  fn os_sys_symlinkat: 196608 instructions
+  fn os_sys_lchown: 196608 instructions
+  fn os_sys_fchownat: 196608 instructions
+  fn os_sys_chdir: 196608 instructions
+  fn os_sys_umask: 196608 instructions
+  fn os_sys_rt_sigaction: 196608 instructions
+  fn os_sys_getdirents: 196608 instructions
+  fn os_dirent_reclen_off: 196608 instructions
+  fn os_dirent_type_off: 196608 instructions
+  fn os_dirent_name_off: 196608 instructions
+  fn os_sys_getppid: 196608 instructions
+  fn os_sys_poll: 196608 instructions
+  fn os_sys_ppoll: 196608 instructions
+  fn os_sys_setpriority: 196608 instructions
+  fn os_sys_getpriority: 196608 instructions
+  fn os_sys_sysctl: 196608 instructions
+  fn os_sys_sysctlbyname: 196608 instructions
+  fn os_sys_sched_setscheduler: 196608 instructions
+  fn os_sys_sched_getscheduler: 196608 instructions
+  fn os_platform: 196608 instructions
+  fn os_sched_policy_bg: 196608 instructions
+  fn os_sched_policy_normal: 196608 instructions
+  fn os_sys_getrlimit: 196608 instructions
+  fn os_sys_getuid: 196608 instructions
+  fn os_sys_fcntl: 196608 instructions
+  fn os_sys_flock: 196608 instructions
+  fn os_sys_geteuid: 196608 instructions
+  fn os_sys_getgid: 196608 instructions
+  fn os_sys_getegid: 196608 instructions
+  fn os_sys_setuid: 196608 instructions
+  fn os_sys_setgid: 196608 instructions
+  fn os_sys_setgroups: 196608 instructions
+  fn os_sys_wait4: 196608 instructions
+  fn os_rlimit_nproc: 196608 instructions
+  fn os_rlimit_nofile: 196608 instructions
+  fn os_sys_setrlimit: 196608 instructions
+  fn os_sys_unlink: 196608 instructions
+  fn os_sys_rmdir: 196608 instructions
+  fn os_sys_rename: 196608 instructions
+  fn os_sys_fsync: 196608 instructions
+  fn os_sys_sigprocmask: 196608 instructions
+  fn os_sys_sigpending: 196608 instructions
+  fn os_sys_setitimer: 196608 instructions
+  fn os_sig_block_how: 196608 instructions
+  fn os_sig_unblock_how: 196608 instructions
+  fn os_sys_mkdir: 196608 instructions
+  fn os_sys_madvise: 196608 instructions
+  fn os_sys_msync: 196608 instructions
+  fn os_sys_ftruncate: 196608 instructions
+  fn os_sys_ioctl: 196608 instructions
+  fn os_flag_o_rdonly: 196608 instructions
+  fn os_flag_o_rdwr: 196608 instructions
+  fn os_flag_o_rdwr_tty: 196608 instructions
+  fn os_flag_o_wronly_create: 196608 instructions
+  fn os_flag_o_rdwr_create: 196608 instructions
+  fn os_flag_o_append_create: 196608 instructions
+  fn os_flag_file_mode_644: 196608 instructions
+  fn os_flag_f_ok: 196608 instructions
+  fn os_prot_none: 196608 instructions
+  fn os_prot_read: 196608 instructions
+  fn os_prot_write: 196608 instructions
+  fn os_prot_exec: 196608 instructions
+  fn os_prot_rw: 196608 instructions
+  fn os_prot_rx: 196608 instructions
+  fn os_prot_rwx: 196608 instructions
+  fn os_map_private: 196608 instructions
+  fn os_map_anon: 196608 instructions
+  fn os_map_shared: 196608 instructions
+  fn os_map_priv_anon: 196608 instructions
+  fn os_seek_set: 196608 instructions
+  fn os_seek_end: 196608 instructions
+  fn os_tv_sec_off: 196608 instructions
+  fn os_tv_usec_off: 196608 instructions
+  fn os_sys_getrusage: 196608 instructions
+  fn os_sys_openat: 196608 instructions
+  fn os_sys_renameat: 196608 instructions
+  fn os_sys_faccessat: 196608 instructions
+  fn os_sys_unlinkat: 196608 instructions
+  fn os_sys_mkdirat: 196608 instructions
+  fn os_sys_fchmodat: 196608 instructions
+  fn os_at_fdcwd: 196608 instructions
+  fn os_sys_statfs: 196608 instructions
+  fn os_statfs_bsize_off: 196608 instructions
+  fn os_statfs_blocks_off: 196608 instructions
+  fn os_statfs_bavail_off: 196608 instructions
+  fn os_sys_fstat: 196608 instructions
+  fn os_stat_size: 196608 instructions
+  fn os_stat_mode_off: 196608 instructions
+  fn os_stat_mode_bytes: 196608 instructions
+  fn os_stat_uid_off: 196608 instructions
+  fn os_stat_dev_off: 196608 instructions
+  fn os_stat_dev_bytes: 196608 instructions
+  fn os_stat_ino_off: 196608 instructions
+  fn os_stat_nlink_off: 196608 instructions
+  fn os_stat_nlink_bytes: 196608 instructions
+  fn os_sys_lstat: 196608 instructions
+  fn os_sys_fstatat: 196608 instructions
+  fn os_at_symlink_nofollow: 196608 instructions
+  fn os_sys_fchmod: 196608 instructions
+  fn os_flag_o_nofollow: 196608 instructions
+  fn os_flag_o_wronly_create_excl: 196608 instructions
+  fn os_rt_supported: 196608 instructions
+  fn os_sys_clock_gettime: 196608 instructions
+  fn os_sys_clock_nanosleep: 196608 instructions
+  fn os_sys_sched_setaffinity: 196608 instructions
+  fn os_sys_sched_get_priority_max: 196608 instructions
+  fn os_sys_mlockall: 196608 instructions
+  fn os_sys_select: 196608 instructions
+  fn os_clock_monotonic: 196608 instructions
+  fn os_timer_abstime: 196608 instructions
+  fn os_sched_policy_fifo: 196608 instructions
+  fn os_mcl_current_future: 196608 instructions
+  fn os_ts_sec_off: 196608 instructions
+  fn os_ts_nsec_off: 196608 instructions
+  fn os_cpuset_bytes: 196608 instructions
+  fn os_sys_memfd_create: 196608 instructions
+  fn os_sys_execveat: 196608 instructions
+  fn os_sys_readlinkat: 196608 instructions
+  fn os_sys_shm_open: 196608 instructions
+  fn os_sys_shm_unlink: 196608 instructions
+  fn os_flag_o_rdwr_creat: 196608 instructions
+  fn os_have_legacy_open: 917504 instructions
+  fn os_file_open_read: 5373952 instructions
+  fn os_file_open_write_mode: 5701632 instructions
+  fn os_file_open_write: 5898240 instructions
+  fn os_file_open_rdwr_create: 5701632 instructions
+  fn os_file_open_rdwr_creat: 5701632 instructions
+  fn os_shm_open_sys: 2359296 instructions
+  fn os_shm_unlink_sys: 1966080 instructions
+  fn os_file_open_append: 5898240 instructions
+  fn os_file_open_append_mode: 5701632 instructions
+  fn os_file_open_rdwr: 5373952 instructions
+  fn os_file_open_rdwr_tty: 5373952 instructions
+  fn os_poll1: 2162688 instructions
+  fn os_poll1_sys: 3211264 instructions
+  fn os_poll1_sys_b: 983040 instructions
+  fn os_polln_sys_b: 13369344 instructions
+  fn os_pollfd_set: 5767168 instructions
+  fn os_pollfd_revents: 983040 instructions
+  fn os_pollfd_off: 3997696 instructions
+  fn os_poll1_b: 6291456 instructions
+  fn os_ioctl_int: 2490368 instructions
+  fn os_ioctl_ptr: 2359296 instructions
+  fn os_file_read: 2359296 instructions
+  fn os_file_write: 2359296 instructions
+  fn os_file_close: 2097152 instructions
+  fn os_unlink: 4521984 instructions
+  fn os_memfd_create: 3080192 instructions
+  fn os_execveat_fd: 3407872 instructions
+  fn os_readlink: 3407872 instructions
+  fn os_rmdir: 4521984 instructions
+  fn os_rename: 4390912 instructions
+  fn os_fsync: 3080192 instructions
+  fn os_ftruncate: 2293760 instructions
+  fn os_getpid: 1900544 instructions
+  fn os_getppid: 1900544 instructions
+  fn os_fork: 3145728 instructions
+  fn os_sigterm_set: 2228224 instructions
+  fn os_sigterm_mask: 3670016 instructions
+  fn os_sigterm_block: 1114112 instructions
+  fn os_sigterm_unblock: 1114112 instructions
+  fn os_sigterm_pending: 6225920 instructions
+  fn os_sig_disposition: 5701632 instructions
+  fn os_sigterm_release: 2031616 instructions
+  fn os_alarm_secs: 7077888 instructions
+  fn os_getuid: 1900544 instructions
+  fn os_wait_nohang: 10158080 instructions
+  fn os_getrlimit_cur: 8650752 instructions
+  fn os_setrlimit_cur: 10485760 instructions
+  fn os_fits_pos_i32: 2818048 instructions
+  fn os_kill: 3211264 instructions
+  fn os_nice_lowest: 196608 instructions
+  fn os_priority_low: 2293760 instructions
+  fn os_socketpair: 3342336 instructions
+  fn os_dup2: 3407872 instructions
+  fn os_pipe: 3080192 instructions
+  fn os_pipe_fd: 786432 instructions
+  fn os_symlink: 4915200 instructions
+  fn os_chdir: 2949120 instructions
+  fn os_umask: 3080192 instructions
+  fn os_lchown: 6160384 instructions
+  fn os_pid_alive: 1310720 instructions
+  fn os_wait_child: 2097152 instructions
+  fn os_file_create_excl_mode: 5701632 instructions
+  fn os_file_open_read_nofollow: 5570560 instructions
+  fn os_file_open_append_nofollow_mode: 5767168 instructions
+  fn os_fstat_mode_uid: 12517376 instructions
+  fn os_u32_norm: 2097152 instructions
+  fn os_fstat_owner: 12451840 instructions
+  fn os_set_cloexec: 4128768 instructions
+  fn os_flock_ex_nb: 3997696 instructions
+  fn os_flock_ex: 3997696 instructions
+  fn os_flock_un: 3997696 instructions
+  fn os_setgroups_none: 2621440 instructions
+  fn os_setgid: 2752512 instructions
+  fn os_setuid: 2752512 instructions
+  fn os_geteuid: 2621440 instructions
+  fn os_getgid: 2621440 instructions
+  fn os_getegid: 2621440 instructions
+  fn os_drop_to: 28573696 instructions
+  fn os_fstat_raw: 3932160 instructions
+  fn os_lstat_raw: 7274496 instructions
+  fn os_path_is_regular: 6750208 instructions
+  fn os_fd_is_path: 16777216 instructions
+  fn os_fchmod: 4063232 instructions
+  fn os_mkdir: 4653056 instructions
+  fn os_chmod: 2293760 instructions
+  fn os_dir_open: 5505024 instructions
+  fn os_getdirents: 2424832 instructions
+  fn os_dt_reg: 196608 instructions
+  fn os_dt_dir: 196608 instructions
+  fn os_file_access_read: 4653056 instructions
+  fn os_file_access: 4653056 instructions
+  fn os_file_size: 17629184 instructions
+  fn os_file_read_all: 24969216 instructions
+  fn os_file_read_head: 23068672 instructions
+  fn os_write_all: 8388608 instructions
+  fn os_file_write_all: 10354688 instructions
+  fn os_file_lseek: 2490368 instructions
+  fn os_file_copy_chunk: 196608 instructions
+  fn os_file_copy: 42336256 instructions
+  fn os_mmap_rw_anon: 3211264 instructions
+  fn os_mmap_shared_anon: 3342336 instructions
+  fn os_mmap_ro_file: 3342336 instructions
+  fn os_mmap_dev: 3538944 instructions
+  fn os_mmap_exec: 3211264 instructions
+  fn os_mprotect: 2359296 instructions
+  fn os_munmap: 2162688 instructions
+  fn os_kernel_u32: 3080192 instructions
+  fn os_clock_tv: 1966080 instructions
+  fn os_clock_us: 5046272 instructions
+  fn os_clock_ms: 4980736 instructions
+  fn cstr_nop: 196608 instructions
+  fn cstr_len: 2424832 instructions
+  fn cstr_dup: 3145728 instructions
+  fn cstr_cmp: 5046272 instructions
+  fn cstr_cmp_range: 6750208 instructions
+  fn cstr_sort: 4128768 instructions
+  fn cstr_merge: 9568256 instructions
+  fn cstr_sorted_index: 5505024 instructions
+  fn num_lib_marker: 196608 instructions
+  fn num_lim_max: 2621440 instructions
+  fn num_mul_fits: 4259840 instructions
+  fn num_add_fits: 2162688 instructions
+  fn num_isqrt: 4390912 instructions
+  fn num_step10: 917504 instructions
+  fn num_uint_upto: 10682368 instructions
+  fn num_run_cap: 1179648 instructions
+  fn num_cap_max: 1048576 instructions
+  fn num_uint_run: 7798784 instructions
+  fn num_run12: 4128768 instructions
+  fn num_run_long: 9568256 instructions
+  fn num_uint_upto_cs: 11075584 instructions
+  fn num_uint_cs: 3342336 instructions
+  fn num_dec_upto: 9568256 instructions
+  fn num_sci_parts: 19070976 instructions
+  fn num_dec_parts: 11993088 instructions
+  fn num_int_cs: 8388608 instructions
+  fn num_digits_end: 4259840 instructions
+  fn num_digits_start: 4325376 instructions
+  fn num_decimal_end: 4259840 instructions
+  fn num_uint_lead: 3014656 instructions
+  fn num_uint_lead_cs: 3014656 instructions
+  fn num_ndigits: 4915200 instructions
+  fn num_hundredth: 983040 instructions
+  fn num_put_uint: 11272192 instructions
+  fn num_put_int: 2752512 instructions
+  fn num_put_uint_w: 3276800 instructions
+  fn num_uint_dup: 1835008 instructions
+  fn num_frac_cmp: 12648448 instructions
+  fn buf_new: 1835008 instructions
+  fn buf_ptr: 327680 instructions
+  fn buf_len: 327680 instructions
+  fn buf_cap: 327680 instructions
+  fn buf_set_len: 458752 instructions
+  fn buf_copy_bytes: 1572864 instructions
+  fn buf_copy: 3407872 instructions
+  fn buf_copy_few: 2162688 instructions
+  fn buf_copy_near: 3670016 instructions
+  fn buf_copy_words: 4849664 instructions
+  fn buf_grow: 4915200 instructions
+  fn buf_push_u8: 1835008 instructions
+  fn buf_push_u16: 1179648 instructions
+  fn buf_push_u24: 1638400 instructions
+  fn buf_push_u32: 2490368 instructions
+  fn buf_push_u16le: 1179648 instructions
+  fn buf_push_u32le: 2097152 instructions
+  fn buf_push_u64le: 1114112 instructions
+  fn buf_push_zeros: 2490368 instructions
+  fn buf_pad_to: 1638400 instructions
+  fn buf_push_uint: 2490368 instructions
+  fn buf_push_sp_int: 4915200 instructions
+  fn buf_push_int: 1703936 instructions
+  fn buf_push_uint_w: 1966080 instructions
+  fn buf_drop_front: 4521984 instructions
+  fn buf_detach: 589824 instructions
+  fn buf_push_cstr: 851968 instructions
+  fn buf_push_dv: 1245184 instructions
+  fn buf_push_bytes: 3014656 instructions
+  fn buf_reserve_u16: 983040 instructions
+  fn buf_backfill_u16: 2031616 instructions
+  fn buf_reserve_u24: 1245184 instructions
+  fn buf_backfill_u24: 2818048 instructions
+  fn buf_free: 655360 instructions
+  fn list_nop: 196608 instructions
+  fn list_new: 1966080 instructions
+  fn list_data: 327680 instructions
+  fn list_len: 327680 instructions
+  fn list_get: 655360 instructions
+  fn list_set: 786432 instructions
+  fn list_room: 4915200 instructions
+  fn list_push: 2031616 instructions
+  fn list_extend: 1703936 instructions
+  fn list_pop: 851968 instructions
+  fn list_free: 589824 instructions
+  fn list_free_items: 2031616 instructions
+  fn list_clear: 393216 instructions
+  fn words_zeroed: 983040 instructions
+  fn words_fill: 4063232 instructions
+  fn words_lower: 2555904 instructions
+  fn words_seek: 8323072 instructions
+  fn words_csort: 6946816 instructions
+  fn dirlist_nop: 196608 instructions
+  fn dir_chunk_bytes: 196608 instructions
+  fn dir_list: 14417920 instructions
+  fn dir_list_fd: 7340032 instructions
+  fn dir_chunk: 12058624 instructions
+  fn dir_dot: 5308416 instructions
+  fn dir_n: 458752 instructions
+  fn dir_name: 851968 instructions
+  fn dir_type: 851968 instructions
+  fn dir_list_free: 786432 instructions
+  fn string_nop: 196608 instructions
+  fn print_cstr: 2621440 instructions
+  fn print_dvec: 786432 instructions
+  fn print_int_pos: 1441792 instructions
+  fn print_int: 1376256 instructions
+  fn print_nl: 327680 instructions
+  fn print_label_int: 655360 instructions
+  fn print_hex_byte: 2949120 instructions
+  fn print_hex: 1703936 instructions
+  fn print_cstr_opt: 1048576 instructions
+  fn flux_one: 196608 instructions
+  fn flux_half: 196608 instructions
+  fn flux_quarter: 196608 instructions
+  fn flux_three_quarters: 196608 instructions
+  fn flux_and: 1835008 instructions
+  fn flux_and_below: 655360 instructions
+  fn flux_add: 1835008 instructions
+  fn flux_sub: 1835008 instructions
+  fn flux_gate: 2097152 instructions
+  fn flux_clamp: 1507328 instructions
+  fn flux_from_ratio: 5570560 instructions
+  fn flux_frac: 3145728 instructions
+  fn flux_headroom: 1703936 instructions
+  fn flux_decay: 3801088 instructions
+  fn flux_approach_one: 4194304 instructions
+  fn flux_approach_zero: 3997696 instructions
+  fn flux_dominance: 1507328 instructions
+  fn flux_put_decimal: 9306112 instructions
+  fn flux_print_decimal: 2686976 instructions
+  fn ef_rng_next: 1703936 instructions
+  fn ef_rng_fold: 983040 instructions
+  fn ef_rng: 1966080 instructions
+  fn ef_sample_next: 7012352 instructions
+  fn ef_generate: 11272192 instructions
+  fn ef_forbidden_count: 3670016 instructions
+  fn str_eq_nop: 196608 instructions
+  fn str_eq: 6029312 instructions
+  fn str_eq_lit: 1114112 instructions
+  fn str_eq_range: 6946816 instructions
+  fn pow2: 1507328 instructions
+  fn byte_xor: 458752 instructions
+  fn bytes_eq: 3997696 instructions
+  fn bytes_ones: 851968 instructions
+  fn bytes_ones_32: 327680 instructions
+  fn bytes_zero: 786432 instructions
+  fn bytes_first: 917504 instructions
+  fn bytes_find: 2097152 instructions
+  fn bytes_find_few: 2490368 instructions
+  fn bytes_find_words: 10223616 instructions
+  fn bytes_count: 5701632 instructions
+  fn bytes_count_words: 6160384 instructions
+  fn bytes_find_n: 8912896 instructions
+  fn bytes_zalloc: 1966080 instructions
+  fn ascii_nop: 196608 instructions
+  fn ascii_lc: 1310720 instructions
+  fn ascii_lc_n: 1310720 instructions
+  fn ascii_lc_few: 3538944 instructions
+  fn ascii_lc_words: 7864320 instructions
+  fn ascii_lc_word: 1310720 instructions
+  fn ascii_lc_z: 3342336 instructions
+  fn ascii_begins_ci: 7602176 instructions
+  fn ascii_find_ci: 7798784 instructions
+  fn ascii_same_ci: 5177344 instructions
+  fn ascii_find_byte: 10223616 instructions
+  fn ascii_find_letter: 8257536 instructions
+  fn ascii_is_upper: 1114112 instructions
+  fn ascii_is_lower: 1114112 instructions
+  fn ascii_is_alpha: 2097152 instructions
+  fn ascii_is_digit: 1114112 instructions
+  fn ascii_alpha_end: 5308416 instructions
+  fn pconst: 983040 instructions
+  fn pparam: 983040 instructions
+  fn padd: 1310720 instructions
+  fn pmul: 1310720 instructions
+  fn psub: 1310720 instructions
+  fn pidiv: 1310720 instructions
+  fn pmod: 1310720 instructions
+  fn plt: 1310720 instructions
+  fn pgt: 1310720 instructions
+  fn peq: 1310720 instructions
+  fn pif: 1638400 instructions
+  fn precur1: 983040 instructions
+  fn precur2: 1310720 instructions
+  fn pcamquery: 917504 instructions
+  fn pcamcount: 917504 instructions
+  fn pingest: 983040 instructions
+  fn porchaudit: 917504 instructions
+  fn pcall: 2555904 instructions
+  fn ppromptnum: 983040 instructions
+  fn ppromptnumcount: 917504 instructions
+  fn n_numbers_in_prompt: 7536640 instructions
+  fn nth_number_in_prompt: 11206656 instructions
+  fn charge: 1441792 instructions
+  fn depth_ok: 1048576 instructions
+  fn eval_node: 61865984 instructions
+  fn prog_sig_mix: 1703936 instructions
+  fn prog_signature: 31653888 instructions
+  fn PROBE_BUDGET: 196608 instructions
+  fn eval4: 4521984 instructions
+  fn pcodec_nop: 196608 instructions
+  fn prog_size: 23527424 instructions
+  fn prog_clone: 43843584 instructions
+  fn prog_valid: 31457280 instructions
+  fn pser_write_i64: 5111808 instructions
+  fn pser_read_i64: 7405568 instructions
+  fn prog_serialize_into: 38600704 instructions
+  fn prog_serialized_max: 720896 instructions
+  fn prog_deserialize_from: 56754176 instructions
+  fn prog_free: 22937600 instructions
+  fn ltk_lib_marker: 196608 instructions
+  fn ac_skip_sp: 3342336 instructions
+  fn ac_skip_nsp: 5046272 instructions
+  fn ac_at_end: 2883584 instructions
+  fn ac_nth: 6029312 instructions
+  fn ac_dup_range: 3342336 instructions
+  fn ac_token: 2621440 instructions
+  fn ac_rest: 7602176 instructions
+  fn mrt_nop: 196608 instructions
+  fn MAX_ENTRIES: 196608 instructions
+  fn KEY_BYTES: 196608 instructions
+  fn VAL_BYTES: 196608 instructions
+  fn mr_new: 1703936 instructions
+  fn mr_count: 327680 instructions
+  fn mr_capacity: 327680 instructions
+  fn mr_keys: 327680 instructions
+  fn mr_values: 327680 instructions
+  fn mr_free: 786432 instructions
+  fn mr_key_slot: 786432 instructions
+  fn mr_value_slot: 786432 instructions
+  fn pers_cstr_len: 458752 instructions
+  fn PSYS_OPEN: 196608 instructions
+  fn PSYS_CLOSE: 196608 instructions
+  fn PSYS_READ: 196608 instructions
+  fn PSYS_WRITE: 196608 instructions
+  fn PSYS_ACCESS: 196608 instructions
+  fn PSYS_UNLINK: 196608 instructions
+  fn PSYS_RENAME: 196608 instructions
+  fn PSYS_MKDIR: 196608 instructions
+  fn P_O_CREATE: 196608 instructions
+  fn P_O_RDONLY: 196608 instructions
+  fn P_M_0644: 196608 instructions
+  fn P_M_0700: 196608 instructions
+  fn P_F_OK: 196608 instructions
+  fn p_open_write: 5898240 instructions
+  fn p_open_read: 5505024 instructions
+  fn p_close: 2097152 instructions
+  fn p_write: 2359296 instructions
+  fn p_read: 2359296 instructions
+  fn p_exists: 5505024 instructions
+  fn p_unlink: 4718592 instructions
+  fn p_rename: 4653056 instructions
+  fn p_mkdir: 4915200 instructions
+  fn p_read_full: 13041664 instructions
+  fn p_write_full: 851968 instructions
+  fn pers_str_dup_with_suffix: 4390912 instructions
+  fn pers_str_dup: 1048576 instructions
+  fn pers_writer_new: 983040 instructions
+  fn pers_writer_new_secret: 983040 instructions
+  fn P_M_0600: 196608 instructions
+  fn pw_wipe: 1703936 instructions
+  fn pers_writer_new_m: 23527424 instructions
+  fn pw_ensure: 6356992 instructions
+  fn pw_u8: 1572864 instructions
+  fn pw_u32: 3080192 instructions
+  fn pw_i64: 3932160 instructions
+  fn pw_bytes: 2883584 instructions
+  fn pw_cstr: 1179648 instructions
+  fn pw_prog: 3473408 instructions
+  fn pw_section_marker: 524288 instructions
+  fn pw_bytes_written: 327680 instructions
+  fn pw_sections: 327680 instructions
+  fn pers_writer_finish: 2686976 instructions
+  fn pers_writer_finish_raw: 30932992 instructions
+  fn pers_writer_abort: 5701632 instructions
+  fn pers_reader_new: 44761088 instructions
+  fn pr_version: 327680 instructions
+  fn pr_remaining: 458752 instructions
+  fn pr_u8: 1114112 instructions
+  fn pr_u32: 3276800 instructions
+  fn pr_i64: 2883584 instructions
+  fn pr_bytes: 4849664 instructions
+  fn pr_cstr: 5046272 instructions
+  fn pr_prog: 5701632 instructions
+  fn pers_reader_close: 983040 instructions
+  fn pers_str_concat: 3604480 instructions
+  fn pers_install_root_from_argv: 6750208 instructions
+  fn pers_moments_dir: 1900544 instructions
+  fn pers_ensure_dirs: 8454144 instructions
+  fn pers_join: 3604480 instructions
+  fn pers_join_actor: 5308416 instructions
+  fn sa_entry_bytes: 196608 instructions
+  fn sa_default_capacity: 196608 instructions
+  fn sa_sig_bytes: 196608 instructions
+  fn sa_entry_subject_id: 327680 instructions
+  fn sa_entry_parent_id: 327680 instructions
+  fn sa_entry_signature: 327680 instructions
+  fn sa_entry_attempts: 327680 instructions
+  fn sa_entry_successes: 327680 instructions
+  fn sa_entry_last_step: 327680 instructions
+  fn sa_entry_mean_conf: 327680 instructions
+  fn sa_entry_mean_compute: 327680 instructions
+  fn sa_entry_recent10_attempts: 327680 instructions
+  fn sa_entry_recent10_successes: 327680 instructions
+  fn sa_entry_recent50_attempts: 327680 instructions
+  fn sa_entry_recent50_successes: 327680 instructions
+  fn sa_entry_trend_sign: 327680 instructions
+  fn sa_cam_count: 327680 instructions
+  fn sa_cam_capacity: 327680 instructions
+  fn sa_cam_get: 655360 instructions
+  fn self_audit_cam_new: 2621440 instructions
+  fn self_audit_cam_free: 7602176 instructions
+  fn sa_cstr_dup: 458752 instructions
+  fn sa_sig_dup: 2031616 instructions
+  fn sa_sig_eq: 2621440 instructions
+  fn self_audit_find: 5898240 instructions
+  fn sa_insert_new: 10747904 instructions
+  fn self_audit_observe: 19398656 instructions
+  fn self_audit_capability: 3407872 instructions
+  fn self_audit_pathways_exhausted: 4784128 instructions
+  fn self_audit_serialize_into: 12255232 instructions
+  fn self_audit_deserialize_into: 10289152 instructions
+  fn self_audit_magic: 589824 instructions
+  fn self_audit_version: 196608 instructions
+  fn self_audit_save: 15335424 instructions
+  fn self_audit_load: 12124160 instructions
+  fn il_entry_bytes: 196608 instructions
+  fn il_default_capacity: 196608 instructions
+  fn il_entry_uri: 327680 instructions
+  fn il_entry_domain: 327680 instructions
+  fn il_entry_bytes_in: 327680 instructions
+  fn il_entry_chunks: 327680 instructions
+  fn il_entry_offset: 327680 instructions
+  fn il_entry_last_step: 327680 instructions
+  fn il_entry_signal_mean: 327680 instructions
+  fn il_entry_weight: 327680 instructions
+  fn il_entry_hash_lo: 327680 instructions
+  fn il_entry_hash_hi: 327680 instructions
+  fn il_entry_n_obs: 327680 instructions
+  fn il_cam_count: 327680 instructions
+  fn il_cam_capacity: 327680 instructions
+  fn il_cam_get: 655360 instructions
+  fn ingest_log_new: 2621440 instructions
+  fn ingest_log_free: 6488064 instructions
+  fn il_cstr_dup: 458752 instructions
+  fn ingest_log_find: 4325376 instructions
+  fn ingest_log_remove: 9240576 instructions
+  fn il_insert_new: 9699328 instructions
+  fn ingest_log_observe: 8978432 instructions
+  fn ingest_log_decay: 5046272 instructions
+  fn ingest_log_resume_offset: 1835008 instructions
+  fn ingest_log_serialize_into: 5177344 instructions
+  fn ingest_log_deserialize_into: 5177344 instructions
+  fn exp_taylor: 1966080 instructions
+  fn exp_pos: 1572864 instructions
+  fn exp: 3080192 instructions
+  fn sigmoid: 2359296 instructions
+  fn catalog_new: 2293760 instructions
+  fn catalog_count: 327680 instructions
+  fn catalog_capacity: 327680 instructions
+  fn catalog_kernel_kind: 327680 instructions
+  fn catalog_widen_state: 327680 instructions
+  fn catalog_set_kernel_kind: 458752 instructions
+  fn catalog_set_widen_state: 458752 instructions
+  fn cam_make_entry: 2097152 instructions
+  fn cam_entry_name: 327680 instructions
+  fn cam_entry_n_probes: 327680 instructions
+  fn cam_entry_xs: 327680 instructions
+  fn cam_entry_ys: 327680 instructions
+  fn cam_entry_prog: 327680 instructions
+  fn cam_entry_weight: 327680 instructions
+  fn cam_entry_set_weight: 655360 instructions
+  fn cam_entry_init_weight: 524288 instructions
+  fn cam_entry_weight_deriv: 327680 instructions
+  fn cam_entry_restore_deriv: 458752 instructions
+  fn cam_entry_last_obs: 327680 instructions
+  fn cam_entry_set_last_obs: 458752 instructions
+  fn catalog_add: 5439488 instructions
+  fn catalog_get: 7798784 instructions
+  fn cat_in_old: 2424832 instructions
+  fn catalog_free: 11403264 instructions
+  fn cat_copy_step: 8912896 instructions
+  fn catalog_set: 6422528 instructions
+  fn catalog_remove_at: 4521984 instructions
+  fn CAT_KEY_CSTR: 196608 instructions
+  fn CAT_KEY_TOKEN: 196608 instructions
+  fn cidx_pow2: 1507328 instructions
+  fn cidx_hash_bytes: 5832704 instructions
+  fn cidx_token_eq: 3866624 instructions
+  fn catalog_index: 327680 instructions
+  fn catalog_has_index: 1048576 instructions
+  fn cidx_M: 327680 instructions
+  fn cidx_slots: 327680 instructions
+  fn cidx_keymode: 327680 instructions
+  fn cidx_filled: 327680 instructions
+  fn cidx_blk_slots: 196608 instructions
+  fn cidx_nblocks: 655360 instructions
+  fn cidx_alloc_dir: 3145728 instructions
+  fn cidx_blk_bytes: 1638400 instructions
+  fn cidx_free_dir: 5373952 instructions
+  fn cidx_slot_get: 3407872 instructions
+  fn cidx_slot_set: 3604480 instructions
+  fn cidx_entry_hash: 2293760 instructions
+  fn cidx_tag: 458752 instructions
+  fn cidx_slot_of: 327680 instructions
+  fn cidx_tag_of: 393216 instructions
+  fn cidx_raw_put: 5111808 instructions
+  fn cidx_old: 327680 instructions
+  fn cidx_old_M: 327680 instructions
+  fn cidx_migrate: 10420224 instructions
+  fn cidx_rehash: 2621440 instructions
+  fn catalog_index_insert_slot: 6946816 instructions
+  fn catalog_index_enable: 5373952 instructions
+  fn catalog_index_rebuild: 5832704 instructions
+  fn catalog_lookup_token: 14417920 instructions
+  fn cidx_probe_token: 11010048 instructions
+  fn cidx_probe_best: 15400960 instructions
+  fn cidx_best_slot: 6946816 instructions
+  fn cidx_safe_entry: 2686976 instructions
+  fn catalog_lookup_best_cstr: 10092544 instructions
+  fn catalog_lookup_slot_cstr: 9764864 instructions
+  fn abs_i64: 983040 instructions
+  fn probe_affinity: 13828096 instructions
+  fn probe_match_count: 4063232 instructions
+  fn catalog_retrieve: 21495808 instructions
+  fn catalog_query: 4980736 instructions
+  fn catalog_query_score: 7274496 instructions
+  fn catalog_observe_outcome: 9109504 instructions
+  fn make_array: 589824 instructions
+  fn seed_cascade_square: 4390912 instructions
+  fn seed_cascade_fibonacci: 4653056 instructions
+  fn seed_cascade_factorial: 4653056 instructions
+  fn seed_cascade_sumn: 4653056 instructions
+  fn cstr_eq_ci: 10158080 instructions
+  fn lr_make_entry: 1703936 instructions
+  fn lr_entry_sig: 327680 instructions
+  fn lr_entry_kind: 327680 instructions
+  fn lr_entry_consumer: 327680 instructions
+  fn lr_entry_priority: 327680 instructions
+  fn lr_entry_weight: 327680 instructions
+  fn lr_entry_set_weight: 458752 instructions
+  fn lreg_new: 1245184 instructions
+  fn lreg_capacity: 327680 instructions
+  fn lreg_count: 327680 instructions
+  fn lreg_entries: 327680 instructions
+  fn lreg_clear: 393216 instructions
+  fn lreg_get: 786432 instructions
+  fn lreg_add: 8388608 instructions
+  fn anima_new_blank: 4784128 instructions
+  fn anima_new: 983040 instructions
+  fn anima_cam: 327680 instructions
+  fn anima_registry: 327680 instructions
+  fn anima_bpe: 327680 instructions
+  fn anima_set_bpe: 458752 instructions
+  fn anima_n_obs: 327680 instructions
+  fn anima_self_audit: 327680 instructions
+  fn anima_mr: 327680 instructions
+  fn anima_set_mr: 458752 instructions
+  fn anima_iter_count: 327680 instructions
+  fn anima_set_iter_count: 458752 instructions
+  fn anima_ingest_log: 327680 instructions
+  fn anima_set_ingest_log: 458752 instructions
+  fn anima_ext_shadows: 327680 instructions
+  fn anima_set_ext_shadows: 458752 instructions
+  fn anima_orch_cam: 327680 instructions
+  fn anima_set_orch_cam: 458752 instructions
+  fn anima_lang_aff: 327680 instructions
+  fn anima_set_lang_aff: 458752 instructions
+  fn anima_identity: 327680 instructions
+  fn anima_set_identity: 458752 instructions
+  fn anima_trust_cam: 327680 instructions
+  fn anima_set_trust_cam: 458752 instructions
+  fn anima_language_facts: 327680 instructions
+  fn anima_set_language_facts: 458752 instructions
+  fn anima_math_vocab: 327680 instructions
+  fn anima_set_math_vocab: 458752 instructions
+  fn anima_value_kind: 327680 instructions
+  fn anima_set_value_kind: 458752 instructions
+  fn anima_dialogue_tape: 327680 instructions
+  fn anima_set_dialogue_tape: 458752 instructions
+  fn anima_open_questions_cam: 327680 instructions
+  fn anima_set_open_questions_cam: 458752 instructions
+  fn anima_intent_cam: 327680 instructions
+  fn anima_set_intent_cam: 458752 instructions
+  fn anima_pos_cam: 327680 instructions
+  fn anima_set_pos_cam: 458752 instructions
+  fn anima_sem_cam: 327680 instructions
+  fn anima_set_sem_cam: 458752 instructions
+  fn anima_dep_cam: 327680 instructions
+  fn anima_set_dep_cam: 458752 instructions
+  fn anima_neg_cam: 327680 instructions
+  fn anima_set_neg_cam: 458752 instructions
+  fn LEARNING_RATE_LO: 196608 instructions
+  fn LOGIT_SCALE: 196608 instructions
+  fn anima_offer_cascade: 10158080 instructions
+  fn anima_append_cascade_ensemble: 2162688 instructions
+  fn print_fixed: 5308416 instructions
+  fn print_label_anima: 1376256 instructions
+  fn print_label_obs: 2097152 instructions
+  fn print_label_belief: 2686976 instructions
+  fn print_label_top_consumers: 3342336 instructions
+  fn print_label_top_cascades: 3145728 instructions
+  fn print_consumer_row: 3538944 instructions
+  fn find_kth_top: 4849664 instructions
+  fn dump_top_consumers: 7208960 instructions
+  fn dump_top_cascades: 3801088 instructions
+  fn CL_SYS_OPEN: 196608 instructions
+  fn CL_SYS_CLOSE: 196608 instructions
+  fn CL_SYS_READ: 196608 instructions
+  fn CL_SYS_LSEEK: 196608 instructions
+  fn CL_O_RDONLY: 196608 instructions
+  fn CL_SEEK_SET: 196608 instructions
+  fn CL_DEFAULT_CHUNK: 196608 instructions
+  fn cl_open_read: 2228224 instructions
+  fn cl_close: 2097152 instructions
+  fn cl_read: 2359296 instructions
+  fn cl_lseek: 2424832 instructions
+  fn cl_rd_u32le: 2686976 instructions
+  fn cl_asf_field_ok: 3932160 instructions
+  fn cl_asf_setup: 53215232 instructions
+  fn cl_asf_byte: 4063232 instructions
+  fn cl_asf_u32: 6422528 instructions
+  fn cl_asf_next_record: 17956864 instructions
+  fn cl_handle: 1835008 instructions
+  fn cl_term: 6946816 instructions
+  fn cl_run: 10354688 instructions
+  fn cl_eol8: 7602176 instructions
+  fn cl_eol: 9306112 instructions
+  fn cl_form: 10223616 instructions
+  fn cl_token: 18743296 instructions
+  fn cl_token_any: 28573696 instructions
+  fn cl_took: 1376256 instructions
+  fn corpus_open: 22544384 instructions
+  fn corpus_open_mem: 1310720 instructions
+  fn corpus_close: 6815744 instructions
+  fn corpus_byte_offset: 327680 instructions
+  fn corpus_records_emitted: 327680 instructions
+  fn corpus_errors: 327680 instructions
+  fn corpus_eof: 327680 instructions
+  fn corpus_seek_to: 5898240 instructions
+  fn corpus_refill: 7340032 instructions
+  fn corpus_next_record: 21954560 instructions
+  fn corpus_progress: 917504 instructions
+  fn cl_print_nl: 327680 instructions
+  fn cl_print_record: 2752512 instructions
+  fn est_nop: 196608 instructions
+  fn est_ln_scale: 196608 instructions
+  fn est_log256: 4456448 instructions
+  fn est_log256_last: 2424832 instructions
+  fn est_xlnx: 3473408 instructions
+  fn est_mm_bias: 2555904 instructions
+  fn est_H_millermadow: 2097152 instructions
+  fn est_shrink_lambda: 6225920 instructions
+  fn est_shrink_p2: 2359296 instructions
+  fn est_shrink_dev: 3473408 instructions
+  fn est_shrink_close: 3604480 instructions
+  fn est_shrink_lambda_nz: 7405568 instructions
+  fn est_evidence_confidence: 983040 instructions
+  fn est_evidence_confidence_nz: 1310720 instructions
+  fn cm_fdiv: 3538944 instructions
+  fn cm_flog256p: 3473408 instructions
+  fn cm_xlnxp: 3670016 instructions
+  fn cm_elnp: 3801088 instructions
+  fn cm_degree_delta: 2686976 instructions
+  fn cm_model_delta: 3735552 instructions
+  fn cm_flog256: 589824 instructions
+  fn cm_xlnx: 589824 instructions
+  fn cm_eln: 786432 instructions
+  fn cm_sigu: 4456448 instructions
+  fn cm_uf: 2752512 instructions
+  fn cm_merge: 58785792 instructions
+  fn cm_root: 655360 instructions
+  fn crn_nop: 196608 instructions
+  fn crn_bound: 196608 instructions
+  fn crn_n: 327680 instructions
+  fn crn_lo: 327680 instructions
+  fn crn_ro: 327680 instructions
+  fn crn_rec: 327680 instructions
+  fn crn_records: 327680 instructions
+  fn crn_free: 983040 instructions
+  fn crn_graph: 2424832 instructions
+  fn crn_new: 1638400 instructions
+  fn crn_new_len: 3932160 instructions
+  fn crn_add: 2293760 instructions
+  fn crn_flush: 9830400 instructions
+  fn crn_grow: 1638400 instructions
+  fn crn_left_out: 13631488 instructions
+  fn crn_next: 5636096 instructions
+  fn crn_merge: 8257536 instructions
+  fn crn_merge_row: 19791872 instructions
+  fn crn_at: 3211264 instructions
+  fn crn_copy: 7864320 instructions
+  fn crn_done: 14090240 instructions
+  fn crn_transpose_row: 4849664 instructions
+  fn crn_members: 6356992 instructions
+  fn crn_walk_new: 3407872 instructions
+  fn crn_walk_free: 1703936 instructions
+  fn crn_gather: 6815744 instructions
+  fn crn_gather_block: 4784128 instructions
+  fn crn_contract: 3735552 instructions
+  fn crn_contract_side: 4587520 instructions
+  fn crn_put: 4128768 instructions
+  fn cpo_nop: 196608 instructions
+  fn cpo_all_pairs: 196608 instructions
+  fn cpo_all: 2228224 instructions
+  fn cpo_hashes: 196608 instructions
+  fn cpo_bands: 196608 instructions
+  fn cpo_buckets: 196608 instructions
+  fn cpo_radix: 196608 instructions
+  fn cpo_chain: 196608 instructions
+  fn cpo_prime: 196608 instructions
+  fn cpo_bins: 196608 instructions
+  fn cpo_slots: 196608 instructions
+  fn cpo_off: 458752 instructions
+  fn cpo_idx: 458752 instructions
+  fn cpo_lsh_bound: 196608 instructions
+  fn cpo_arr: 1179648 instructions
+  fn cpo_new: 15269888 instructions
+  fn cpo_free: 6291456 instructions
+  fn cpo_owned: 5701632 instructions
+  fn cpo_layer: 3407872 instructions
+  fn cpo_tags: 7536640 instructions
+  fn cpo_sig_node: 13565952 instructions
+  fn cpo_signatures: 1900544 instructions
+  fn cpo_spread: 4915200 instructions
+  fn cpo_shared: 5832704 instructions
+  fn cpo_score: 6094848 instructions
+  fn cpo_push: 3145728 instructions
+  fn cpo_groups: 4718592 instructions
+  fn cpo_pairs_of: 8781824 instructions
+  fn cpo_pairs_all: 1507328 instructions
+  fn cpo_lsh_arrays: 5308416 instructions
+  fn cpo_mh_tag: 14483456 instructions
+  fn cpo_mh_tag_w: 4259840 instructions
+  fn cpo_mh_node: 6553600 instructions
+  fn cpo_band_prev: 13369344 instructions
+  fn cpo_same_bucket: 3145728 instructions
+  fn cpo_lsh_lists: 3538944 instructions
+  fn cpo_lsh_skip: 9175040 instructions
+  fn cpo_lsh_list: 11993088 instructions
+  fn cpo_pairs_lsh: 5636096 instructions
+  fn cpo_lsh_cut: 9240576 instructions
+  fn cpo_band_new: 1966080 instructions
+  fn cpo_lsh_entries: 7143424 instructions
+  fn cpo_lsh_stamp: 3014656 instructions
+  fn cpo_lsh_drop: 15007744 instructions
+  fn cpo_lsh_kept: 4718592 instructions
+  fn cpo_order: 6553600 instructions
+  fn cpo_mass: 2949120 instructions
+  fn cpo_members: 13565952 instructions
+  fn cpo_nb_add: 6750208 instructions
+  fn cpo_neighbours: 4390912 instructions
+  fn cpo_blocks: 4849664 instructions
+  fn cpo_emit: 13959168 instructions
+  fn cpo_compact: 7012352 instructions
+  fn cpo_live: 3407872 instructions
+  fn cpo_move: 2883584 instructions
+  fn cpo_read: 6029312 instructions
+  fn cpo_cross: 8192000 instructions
+  fn cpo_delta: 11862016 instructions
+  fn cpo_relabel: 3407872 instructions
+  fn cpo_join_blocks: 8716288 instructions
+  fn cpo_join: 2162688 instructions
+  fn cpo_join_scored: 4063232 instructions
+  fn cpo_join_rest_all: 1638400 instructions
+  fn cpo_join_skip: 5373952 instructions
+  fn cpo_join_list: 7143424 instructions
+  fn cpo_join_band: 2752512 instructions
+  fn cpo_join_rest_lsh: 3670016 instructions
+  fn cpo_settle: 8060928 instructions
+  fn cpo_round: 786432 instructions
+  fn cpo_round_by: 3473408 instructions
+  fn wnm_nop: 196608 instructions
+  fn wnm_new: 2883584 instructions
+  fn wnm_free: 983040 instructions
+  fn wnm_count: 458752 instructions
+  fn wnm_bytes: 1245184 instructions
+  fn wnm_word: 1245184 instructions
+  fn wnm_node: 2555904 instructions
+  fn wnm_keep: 1966080 instructions
+  fn wnm_differ: 6815744 instructions
+  fn wnm_walk: 11075584 instructions
+  fn wnm_find: 786432 instructions
+  fn wnm_name: 1245184 instructions
+  fn wnm_name_in: 5767168 instructions
+  fn wnm_split: 9568256 instructions
+  fn cwr_nop: 196608 instructions
+  fn cwr_counters: 196608 instructions
+  fn cwr_tokens: 327680 instructions
+  fn cwr_kept: 327680 instructions
+  fn cwr_ids: 589824 instructions
+  fn cwr_kept_id: 1245184 instructions
+  fn cwr_kept_word: 2621440 instructions
+  fn cwr_kept_count: 1966080 instructions
+  fn cwr_read: 9502720 instructions
+  fn cwr_file_bytes: 12255232 instructions
+  fn cwr_free: 2424832 instructions
+  fn cwr_pass: 4194304 instructions
+  fn cwr_rec: 10420224 instructions
+  fn cwr_token: 9764864 instructions
+  fn cwr_counter: 6160384 instructions
+  fn cwr_down: 6553600 instructions
+  fn cwr_held: 2031616 instructions
+  fn cwr_cut: 6881280 instructions
+  fn cwr_cut_token: 5701632 instructions
+  fn cwr_cut_down: 7208960 instructions
+  fn cwr_again: 2883584 instructions
+  fn cwr_break: 2228224 instructions
+  fn cwr_block: 196608 instructions
+  fn cwr_put: 7077888 instructions
+  fn cwr_bigrams: 5373952 instructions
+  fn cwr_block_bigrams: 8585216 instructions
+  fn sth_nop: 196608 instructions
+  fn str_hash: 3407872 instructions
+  fn ci_nop: 196608 instructions
+  fn CXSUBS: 196608 instructions
+  fn TOPN: 196608 instructions
+  fn cx_field: 8716288 instructions
+  fn cx_bucket: 8650752 instructions
+  fn cx_addpos: 8519680 instructions
+  fn cx_majpos: 4259840 instructions
+  fn cx_lc: 589824 instructions
+  fn cx_isreg: 4653056 instructions
+  fn ci_uf: 1507328 instructions
+  fn uf_union: 2097152 instructions
+  fn ci_fdiv: 655360 instructions
+  fn flog256: 589824 instructions
+  fn xlnx: 589824 instructions
+  fn eln: 786432 instructions
+  fn mdl_row: 6094848 instructions
+  fn mdl_sigma: 12845056 instructions
+  fn ci_read_rec: 917504 instructions
+  fn cx_next_token: 1966080 instructions
+  fn cx_token_slow: 1376256 instructions
+  fn cx_token_room: 5046272 instructions
+  fn cx_token_of: 8912896 instructions
+  fn ci_place_n: 196608 instructions
+  fn ci_place: 3014656 instructions
+  fn ci_places: 6422528 instructions
+  fn ci_pick_order: 17432576 instructions
+  fn sig_total: 1966080 instructions
+  fn sig_consensus: 23658496 instructions
+  fn sig_consensus_of: 1048576 instructions
+  fn sig_share_sum: 3276800 instructions
+  fn ci_induce: 1376256 instructions
+  fn ci_src_open: 1572864 instructions
+  fn ci_induce_n: 1245184 instructions
+  fn ci_induce_mem: 1310720 instructions
+  fn ci_induce_src: 65536000 instructions
+  fn ci_handle: 1507328 instructions
+  fn ci_same_partition: 18415616 instructions
+  fn ci_word_index: 983040 instructions
+  fn ci_induce_conv_at: 19333120 instructions
+  fn ci_nw: 327680 instructions
+  fn ci_wbest: 327680 instructions
+  fn ci_wconf: 327680 instructions
+  fn ci_word_at: 1441792 instructions
+  fn ci_cat_at: 720896 instructions
+  fn ci_conf_at: 720896 instructions
+  fn ci_category: 2424832 instructions
+  fn ci_conf: 327680 instructions
+  fn ci_total_distinct: 327680 instructions
+  fn ci_tokens: 327680 instructions
+  fn ci_sigma: 327680 instructions
+  fn ci_category_conf: 2424832 instructions
+  fn ci_ncats: 3080192 instructions
+  fn ci_build_state_sigs: 786432 instructions
+  fn ci_build_state_sigs_n: 17760256 instructions
+  fn ci_save_state_sigs: 33292288 instructions
+  fn ci_wr_int: 851968 instructions
+  fn ci_save_line: 9895936 instructions
+  fn ci_rows_tag: 589824 instructions
+  fn ci_rows_head: 6881280 instructions
+  fn ci_rows_read: 12845056 instructions
+  fn ci_save_mem: 11796480 instructions
+  fn ci_save: 16580608 instructions
+  fn ci_load: 917504 instructions
+  fn ci_count_rows: 10551296 instructions
+  fn ci_load_all: 2162688 instructions
+  fn ci_load_mem: 983040 instructions
+  fn ci_load_src: 38928384 instructions
+  fn ci_free: 1900544 instructions
+  fn se_nop: 196608 instructions
+  fn se_ntop: 327680 instructions
+  fn se_maxrow: 327680 instructions
+  fn se_tokarr: 327680 instructions
+  fn se_cntarr: 327680 instructions
+  fn se_lenarr: 327680 instructions
+  fn se_len: 720896 instructions
+  fn se_build_from_dense: 12058624 instructions
+  fn se_argmax: 7929856 instructions
+  fn se_confidence: 11468800 instructions
+  fn se_step: 4390912 instructions
+  fn se_topk: 13893632 instructions
+  fn se_free: 1179648 instructions
+  fn spacc_aidx: 327680 instructions
+  fn spacc_atok: 327680 instructions
+  fn spacc_acnt: 327680 instructions
+  fn spacc_slots: 327680 instructions
+  fn spacc_new: 3932160 instructions
+  fn spacc_key: 2097152 instructions
+  fn spacc_add: 7995392 instructions
+  fn se_build_from_accum: 17235968 instructions
+  fn spacc_free: 1179648 instructions
+  fn ug_nop: 196608 instructions
+  fn UG_SEQ: 196608 instructions
+  fn UG_SIG: 196608 instructions
+  fn UG_MEM: 196608 instructions
+  fn ug_mem_line: 4521984 instructions
+  fn ug_stream_vocab: 196608 instructions
+  fn ug_forward: 4784128 instructions
+  fn ug_state: 786432 instructions
+  fn ug_category: 655360 instructions
+  fn ug_ncats: 458752 instructions
+  fn ug_reverse: 2424832 instructions
+  fn ug_reverse_step: 1376256 instructions
+  fn scan_nop: 196608 instructions
+  fn scan_at: 3145728 instructions
+  fn scan_find: 1310720 instructions
+  fn scan_find_cstr: 1638400 instructions
+  fn scan_has: 2555904 instructions
+  fn scan_has_n: 2293760 instructions
+  fn scan_starts: 1900544 instructions
+  fn scan_find_from: 1441792 instructions
+  fn scan_find_last: 4194304 instructions
+  fn scan_byte_end: 3538944 instructions
+  fn scan_line_end: 3801088 instructions
+  fn scan_field: 8126464 instructions
+  fn scan_is_ws: 2883584 instructions
+  fn scan_skip_ws_at: 6160384 instructions
+  fn scan_trim_slice: 8454144 instructions
+  fn scan_u16le: 1376256 instructions
+  fn scan_s16le: 851968 instructions
+  fn scan_s16le_words: 2228224 instructions
+  fn scan_u32le: 2686976 instructions
+  fn scan_u32be: 2686976 instructions
+  fn scan_new: 983040 instructions
+  fn scan_free: 393216 instructions
+  fn scan_buf: 327680 instructions
+  fn scan_len: 327680 instructions
+  fn scan_pos: 327680 instructions
+  fn scan_set_pos: 458752 instructions
+  fn scan_advance: 524288 instructions
+  fn scan_at_end: 1048576 instructions
+  fn scan_peek_at: 1638400 instructions
+  fn scan_peek: 589824 instructions
+  fn scan_skip_ws: 851968 instructions
+  fn ns_marker: 196608 instructions
+  fn ns_VOCAB: 196608 instructions
+  fn ns_OFF: 196608 instructions
+  fn ns_change: 1835008 instructions
+  fn ns_form: 2555904 instructions
+  fn ns_m_hh: 327680 instructions
+  fn ns_m_nc: 327680 instructions
+  fn ns_m_V: 327680 instructions
+  fn ns_m_B: 327680 instructions
+  fn ns_machine_free: 1310720 instructions
+  fn ns_read_ints: 3211264 instructions
+  fn ns_ints_from_text: 14876672 instructions
+  fn ns_pcm_to_samples: 1900544 instructions
+  fn ns_iq_to_magnitude: 5111808 instructions
+  fn ns_read_iq: 3211264 instructions
+  fn ns_build_corpus: 5308416 instructions
+  fn ns_build_machine: 13959168 instructions
+  fn ns_project: 3932160 instructions
+  fn ns_induce: 4718592 instructions
+  fn ns_vec_signchar: 1572864 instructions
+  fn ns_vec_token: 5505024 instructions
+  fn ns_vec_build_corpus: 5046272 instructions
+  fn ns_vec_build_machine: 14286848 instructions
+  fn ns_vec_project: 4194304 instructions
+  fn ns_vec_pcm_to_vals: 3473408 instructions
+  fn bn_alloc: 2949120 instructions
+  fn bn_sign: 327680 instructions
+  fn bn_nlimbs: 327680 instructions
+  fn bn_limb: 720896 instructions
+  fn bn_set_limb: 851968 instructions
+  fn bn_free: 393216 instructions
+  fn bn_is_zero: 1114112 instructions
+  fn bn_is_odd: 1835008 instructions
+  fn bn_norm: 4128768 instructions
+  fn bn_zero_into: 524288 instructions
+  fn bn_set_i64_into: 2293760 instructions
+  fn bn_set_digit_into: 851968 instructions
+  fn bn_from_i64: 786432 instructions
+  fn bn_copy_into: 2424832 instructions
+  fn bn_copy: 1638400 instructions
+  fn bn_neg: 1769472 instructions
+  fn bn_cmp_mag: 7208960 instructions
+  fn bn_cmp: 10878976 instructions
+  fn bn_add_mag_into: 7929856 instructions
+  fn bn_add_mag: 2162688 instructions
+  fn bn_sub_mag_into: 5439488 instructions
+  fn bn_sub_mag: 1048576 instructions
+  fn bn_add_signed_into: 7405568 instructions
+  fn bn_add_into: 983040 instructions
+  fn bn_sub_into: 1966080 instructions
+  fn bn_add: 2097152 instructions
+  fn bn_sub: 2097152 instructions
+  fn bn_mul_into: 7798784 instructions
+  fn bn_mul_row: 4718592 instructions
+  fn bn_mul: 3604480 instructions
+  fn bn_det2_into: 2162688 instructions
+  fn bn_work_new: 2097152 instructions
+  fn bn_work_slab: 720896 instructions
+  fn bn_work_cap: 327680 instructions
+  fn bn_work_free: 1703936 instructions
+  fn bn_nlz: 458752 instructions
+  fn bn_divlu_half: 6815744 instructions
+  fn bn_divlu_q: 655360 instructions
+  fn bn_short_divmod_raw: 6815744 instructions
+  fn bn_short_divmod_into: 1114112 instructions
+  fn bn_div_step: 15532032 instructions
+  fn bn_mul_sub: 7667712 instructions
+  fn bn_add_back: 4521984 instructions
+  fn bn_shl_digits: 6946816 instructions
+  fn bn_divmod_into: 18022400 instructions
+  fn bn_shr_rem: 5046272 instructions
+  fn bn_isqrt_into: 17760256 instructions
+  fn bn_gcd: 8060928 instructions
+  fn bn_times_10k: 1900544 instructions
+  fn bn_to_i64: 2359296 instructions
+  fn bn_wint: 917504 instructions
+  fn bn_dec_blocks: 3604480 instructions
+  fn bn_to_dec: 10747904 instructions
+  fn bn_dec_cap: 720896 instructions
+  fn bn_dec_digits: 5505024 instructions
+  fn bn_nlimbs_10k: 720896 instructions
+  fn bn_mul_small_add: 4390912 instructions
+  fn bn_from_dec: 10289152 instructions
+  fn wln_nop: 196608 instructions
+  fn wln_q62: 393216 instructions
+  fn wln_mulq: 720896 instructions
+  fn wln_div128: 655360 instructions
+  fn wln_muldiv: 983040 instructions
+  fn wln_consts: 6422528 instructions
+  fn wln_lnm64: 4784128 instructions
+  fn wln_pow2_into: 3932160 instructions
+  fn wln_limb: 1441792 instructions
+  fn wln_ln2_128: 11468800 instructions
+  fn wln_ln_raw: 5439488 instructions
+  fn wln_wadd: 1441792 instructions
+  fn wln_wsub: 1441792 instructions
+  fn wln_wmul: 1245184 instructions
+  fn wln_wlt: 1507328 instructions
+  fn wln_exp_terms: 196608 instructions
+  fn wln_series_terms: 2031616 instructions
+  fn wln_setup_steps: 720896 instructions
+  fn wln_expneg: 14155776 instructions
+  fn wln_expneg_q48: 2818048 instructions
+  fn wln_mode: 1310720 instructions
+  fn wln_uniform62: 2228224 instructions
+  fn wln_pi_bits: 196608 instructions
+  fn wln_bpow2: 786432 instructions
+  fn wln_bdiv: 2949120 instructions
+  fn wln_bmul_small: 1114112 instructions
+  fn wln_bseries: 10878976 instructions
+  fn wln_atan_inv: 3473408 instructions
+  fn wln_pi_bn: 2818048 instructions
+  fn wln_ln2_bn: 6356992 instructions
+  fn wln_ln2pi_bn: 9240576 instructions
+  fn wln_bn_bits: 6291456 instructions
+  fn wln_bn_half_wide: 1441792 instructions
+  fn wln_wzero: 524288 instructions
+  fn wln_wcopy: 655360 instructions
+  fn wln_whalf: 1048576 instructions
+  fn wln_wadd_int: 720896 instructions
+  fn wln_wdiv_int: 1769472 instructions
+  fn wln_wfrac: 1572864 instructions
+  fn wln_wmulf: 1572864 instructions
+  fn wln_kd: 6225920 instructions
+  fn wln_delta_ser: 3801088 instructions
+  fn wln_delta_table: 10747904 instructions
+  fn wln_btab_new: 5767168 instructions
+  fn wln_btab_free: 2424832 instructions
+  fn wln_btab_kc: 327680 instructions
+  fn wln_btab_kd: 327680 instructions
+  fn wln_delta: 1835008 instructions
+  fn wln_lnhalf: 1966080 instructions
+  fn wln_dev: 22478848 instructions
+  fn wln_tail0: 8126464 instructions
+  fn wln_tailn: 4456448 instructions
+  fn wln_mode_prob2: 20512768 instructions
+  fn wln_step2: 3801088 instructions
+  fn wln_step2_down: 2621440 instructions
+  fn wln_step2_up: 2621440 instructions
+  fn wln_walk2: 14155776 instructions
+  fn wln_binom2: 3866624 instructions
+  fn csc_nop: 196608 instructions
+  fn csc_l3_new: 786432 instructions
+  fn csc_l3_free: 589824 instructions
+  fn csc_l3_set: 655360 instructions
+  fn csc_l3_zero: 720896 instructions
+  fn csc_l3_add: 1310720 instructions
+  fn csc_l3_addl: 983040 instructions
+  fn csc_l3_mul_small: 1310720 instructions
+  fn csc_l3_copy: 851968 instructions
+  fn csc_l3_cmp: 786432 instructions
+  fn csc_sift: 7208960 instructions
+  fn csc_sort: 3670016 instructions
+  fn csc_haar: 8257536 instructions
+  fn csc_count_le: 2555904 instructions
+  fn csc_cvm_num: 4718592 instructions
+  fn csc_thr_new: 1114112 instructions
+  fn csc_thr_free: 786432 instructions
+  fn csc_thr_from_cells: 4390912 instructions
+  fn csc_boot_threshold: 9699328 instructions
+  fn csc_l3_sift: 10158080 instructions
+  fn csc_l3_sort: 3670016 instructions
+  fn csc_exceeds: 5701632 instructions
+  fn csc_cmp_thr: 5963776 instructions
+  fn csc_heldout_gamma: 14352384 instructions
+  fn csc_exceeds_flux: 2162688 instructions
+  fn csc_lib_window: 196608 instructions
+  fn csc_lib_step: 196608 instructions
+  fn csc_lib_pfa_num: 196608 instructions
+  fn csc_lib_pfa_den: 196608 instructions
+  fn csc_lib_nboot: 196608 instructions
+  fn csc_series_exceed: 16842752 instructions
+  fn csc_heldout_threshold: 11665408 instructions
+  fn csc_heldout_enough: 1441792 instructions
+  fn csc_series_exceed_heldout: 21757952 instructions
+  fn csc_heldout_min: 851968 instructions
+  fn csc_watch_new: 15728640 instructions
+  fn csc_watch_push: 9764864 instructions
+  fn csc_watch_strict: 327680 instructions
+  fn csc_watch_reset: 655360 instructions
+  fn csc_watch_gamma: 327680 instructions
+  fn csc_watch_nref: 327680 instructions
+  fn csc_watch_window: 327680 instructions
+  fn csc_watch_free: 1376256 instructions
+  fn csc_ref_exceeds: 4653056 instructions
+  fn csc_reason_top: 4259840 instructions
+  fn csc_ref_reasons: 12845056 instructions
+  fn csc_larger: 3866624 instructions
+  fn csc_put_dec: 851968 instructions
+  fn csc_put_bn: 3866624 instructions
+  fn csc_thr_text: 8847360 instructions
+  fn csc_scan_nl: 2424832 instructions
+  fn csc_uint: 1769472 instructions
+  fn csc_thr_parse: 18808832 instructions
+  fn csc_flux_grad: 3997696 instructions
+  fn csc_wq32: 1179648 instructions
+  fn csc_lnq32: 2686976 instructions
+  fn csc_rdiv: 9109504 instructions
+  fn csc_bn_addmul: 3538944 instructions
+  fn csc_bn_cov: 3276800 instructions
+  fn csc_flux_ols: 27918336 instructions
+  fn csc_flux_fit: 14090240 instructions
+  fn vor_nop: 196608 instructions
+  fn vor_need: 917504 instructions
+  fn VO_N: 196608 instructions
+  fn VO_RAW: 196608 instructions
+  fn VO_CTR: 196608 instructions
+  fn VO_F: 196608 instructions
+  fn VO_H: 196608 instructions
+  fn VO_FROM: 196608 instructions
+  fn VO_EDF: 196608 instructions
+  fn VO_THR: 196608 instructions
+  fn VO_NRL: 196608 instructions
+  fn VO_REFM: 196608 instructions
+  fn VO_NRC: 196608 instructions
+  fn VO_NS: 196608 instructions
+  fn vor_abs: 983040 instructions
+  fn vor_copy: 2293760 instructions
+  fn vor_is_counter: 5242880 instructions
+  fn vor_flows: 4980736 instructions
+  fn vor_wmax: 4784128 instructions
+  fn vor_alloc: 2883584 instructions
+  fn vor_ok: 2031616 instructions
+  fn vor_derive: 13697024 instructions
+  fn vor_new: 8781824 instructions
+  fn vor_free: 6684672 instructions
+  fn vor_n: 524288 instructions
+  fn vor_counter: 524288 instructions
+  fn vor_refs: 1048576 instructions
+  fn vor_post_flows: 3670016 instructions
+  fn vor_window: 14417920 instructions
+  fn vor_newest: 2031616 instructions
+  fn vor_put_int: 851968 instructions
+  fn vor_seal_text: 10223616 instructions
+  fn vor_int: 3735552 instructions
+  fn vor_parse_rows: 7208960 instructions
+  fn vor_from_seal: 14745600 instructions
+  fn rxg_nop: 196608 instructions
+  fn rxg_residual: 2162688 instructions
+  fn rxg_need: 917504 instructions
+  fn rxg_declare: 3473408 instructions
+  fn rxg_ok: 2097152 instructions
+  fn rxg_free: 393216 instructions
+  fn rxg_wsum: 2031616 instructions
+  fn rxg_read: 9830400 instructions
+  fn rxg_windows: 327680 instructions
+  fn rxg_level: 327680 instructions
+  fn rxg_change: 327680 instructions
+  fn rxg_either: 327680 instructions
+  fn rxg_size_sum: 327680 instructions
+  fn rxg_size_readings: 393216 instructions
+  fn rxg_magnitude: 327680 instructions
+  fn gw_nop: 196608 instructions
+  fn gw_g: 262144 instructions
+  fn gw_mu: 262144 instructions
+  fn gw_mass: 196608 instructions
+  fn gw_gain: 196608 instructions
+  fn gw_steps: 196608 instructions
+  fn gw_sat: 196608 instructions
+  fn gw_abs: 983040 instructions
+  fn gw_sign: 983040 instructions
+  fn gw_cap: 720896 instructions
+  fn gw_npeak: 196608 instructions
+  fn gw_peak: 4390912 instructions
+  fn gw_nrate: 983040 instructions
+  fn gw_rate: 8716288 instructions
+  fn gw_neps: 1114112 instructions
+  fn gw_push: 4390912 instructions
+  fn gw_step: 7208960 instructions
+  fn gw_round16: 3276800 instructions
+  fn gw_put16: 2752512 instructions
+  fn gw_episode: 13041664 instructions
+  fn gw_below_capacity: 8912896 instructions
+  fn gw_noise: 1638400 instructions
+  fn gw_clip16: 1507328 instructions
+  fn gw_episode_noisy: 17432576 instructions
+  fn gw_step_creep: 4521984 instructions
+  fn gw_episode_dosed: 20054016 instructions
+  fn gp_nop: 196608 instructions
+  fn gp_abs: 983040 instructions
+  fn gp_max: 917504 instructions
+  fn gp_put: 2621440 instructions
+  fn gp_path: 7602176 instructions
+  fn gp_ends: 4980736 instructions
+  fn gp_is: 1900544 instructions
+  fn gp_blank: 2228224 instructions
+  fn gp_skip: 5505024 instructions
+  fn gp_tok_end: 6422528 instructions
+  fn gp_eol: 3342336 instructions
+  fn gp_tok_val: 3145728 instructions
+  fn gp_row: 13959168 instructions
+  fn gp_count: 5963776 instructions
+  fn gp_fill: 2686976 instructions
+  fn gp_table: 24248320 instructions
+  fn gp_tfree: 1441792 instructions
+  fn gp_kind_same: 2228224 instructions
+  fn gp_same_shape: 4456448 instructions
+  fn gp_wanted: 3866624 instructions
+  fn gp_seg_end: 3407872 instructions
+  fn gp_seg: 3211264 instructions
+  fn gp_rel: 3145728 instructions
+  fn gp_list_family: 8126464 instructions
+  fn gp_list_all: 6619136 instructions
+  fn gp_plays: 11599872 instructions
+  fn gp_one: 25165824 instructions
+  fn gp_fill_ab: 13565952 instructions
+  fn gp_resid: 17170432 instructions
+  fn gp_add: 2031616 instructions
+  fn gp_set_play: 2162688 instructions
+  fn gp_tab: 655360 instructions
+  fn gp_quarters: 2818048 instructions
+  fn gp_quarter: 2621440 instructions
+  fn gp_res_line: 2621440 instructions
+  fn gp_role: 1441792 instructions
+  fn gp_in_normal: 1572864 instructions
+  fn gp_in_test: 1572864 instructions
+  fn gp_copy_seg: 3604480 instructions
+  fn gp_normal_copy: 13041664 instructions
+  fn gp_column: 61603840 instructions
+  fn gp_first_of_kind: 5963776 instructions
+  fn gp_kind: 4456448 instructions
+  fn simplex_main: 19005440 instructions
+  fn os_sys_read: 1900544 encoded bytes
+  fn os_sys_write: 1900544 encoded bytes
+  fn os_sys_open: 1900544 encoded bytes
+  fn os_sys_close: 1900544 encoded bytes
+  fn os_sys_getpid: 1900544 encoded bytes
+  fn os_sys_access: 1900544 encoded bytes
+  fn os_sys_gettimeofday: 1900544 encoded bytes
+  fn os_sys_mmap: 1900544 encoded bytes
+  fn os_sys_munmap: 1900544 encoded bytes
+  fn os_sys_mprotect: 1900544 encoded bytes
+  fn os_sys_lseek: 1900544 encoded bytes
+  fn os_sys_kill: 1900544 encoded bytes
+  fn os_sys_socketpair: 1900544 encoded bytes
+  fn os_sys_dup2: 1900544 encoded bytes
+  fn os_sys_pipe2: 1900544 encoded bytes
+  fn os_sys_symlink: 1900544 encoded bytes
+  fn os_sys_symlinkat: 1900544 encoded bytes
+  fn os_sys_lchown: 1900544 encoded bytes
+  fn os_sys_fchownat: 1900544 encoded bytes
+  fn os_sys_chdir: 1900544 encoded bytes
+  fn os_sys_umask: 1900544 encoded bytes
+  fn os_sys_rt_sigaction: 1900544 encoded bytes
+  fn os_sys_getdirents: 1900544 encoded bytes
+  fn os_dirent_reclen_off: 1900544 encoded bytes
+  fn os_dirent_type_off: 1900544 encoded bytes
+  fn os_dirent_name_off: 1900544 encoded bytes
+  fn os_sys_getppid: 1900544 encoded bytes
+  fn os_sys_poll: 1900544 encoded bytes
+  fn os_sys_ppoll: 1900544 encoded bytes
+  fn os_sys_setpriority: 1900544 encoded bytes
+  fn os_sys_getpriority: 1900544 encoded bytes
+  fn os_sys_sysctl: 1900544 encoded bytes
+  fn os_sys_sysctlbyname: 1900544 encoded bytes
+  fn os_sys_sched_setscheduler: 1900544 encoded bytes
+  fn os_sys_sched_getscheduler: 1900544 encoded bytes
+  fn os_platform: 1900544 encoded bytes
+  fn os_sched_policy_bg: 1900544 encoded bytes
+  fn os_sched_policy_normal: 1900544 encoded bytes
+  fn os_sys_getrlimit: 1900544 encoded bytes
+  fn os_sys_getuid: 1900544 encoded bytes
+  fn os_sys_fcntl: 1900544 encoded bytes
+  fn os_sys_flock: 1900544 encoded bytes
+  fn os_sys_geteuid: 1900544 encoded bytes
+  fn os_sys_getgid: 1900544 encoded bytes
+  fn os_sys_getegid: 1900544 encoded bytes
+  fn os_sys_setuid: 1900544 encoded bytes
+  fn os_sys_setgid: 1900544 encoded bytes
+  fn os_sys_setgroups: 1900544 encoded bytes
+  fn os_sys_wait4: 1900544 encoded bytes
+  fn os_rlimit_nproc: 1900544 encoded bytes
+  fn os_rlimit_nofile: 1900544 encoded bytes
+  fn os_sys_setrlimit: 1900544 encoded bytes
+  fn os_sys_unlink: 1900544 encoded bytes
+  fn os_sys_rmdir: 1900544 encoded bytes
+  fn os_sys_rename: 1900544 encoded bytes
+  fn os_sys_fsync: 1900544 encoded bytes
+  fn os_sys_sigprocmask: 1900544 encoded bytes
+  fn os_sys_sigpending: 1900544 encoded bytes
+  fn os_sys_setitimer: 1900544 encoded bytes
+  fn os_sig_block_how: 1900544 encoded bytes
+  fn os_sig_unblock_how: 1900544 encoded bytes
+  fn os_sys_mkdir: 1900544 encoded bytes
+  fn os_sys_madvise: 1900544 encoded bytes
+  fn os_sys_msync: 1900544 encoded bytes
+  fn os_sys_ftruncate: 1900544 encoded bytes
+  fn os_sys_ioctl: 1900544 encoded bytes
+  fn os_flag_o_rdonly: 1900544 encoded bytes
+  fn os_flag_o_rdwr: 1900544 encoded bytes
+  fn os_flag_o_rdwr_tty: 1900544 encoded bytes
+  fn os_flag_o_wronly_create: 1900544 encoded bytes
+  fn os_flag_o_rdwr_create: 1900544 encoded bytes
+  fn os_flag_o_append_create: 1900544 encoded bytes
+  fn os_flag_file_mode_644: 1900544 encoded bytes
+  fn os_flag_f_ok: 1900544 encoded bytes
+  fn os_prot_none: 1900544 encoded bytes
+  fn os_prot_read: 1900544 encoded bytes
+  fn os_prot_write: 1900544 encoded bytes
+  fn os_prot_exec: 1900544 encoded bytes
+  fn os_prot_rw: 1900544 encoded bytes
+  fn os_prot_rx: 1900544 encoded bytes
+  fn os_prot_rwx: 1900544 encoded bytes
+  fn os_map_private: 1900544 encoded bytes
+  fn os_map_anon: 1900544 encoded bytes
+  fn os_map_shared: 1900544 encoded bytes
+  fn os_map_priv_anon: 1900544 encoded bytes
+  fn os_seek_set: 1900544 encoded bytes
+  fn os_seek_end: 1900544 encoded bytes
+  fn os_tv_sec_off: 1900544 encoded bytes
+  fn os_tv_usec_off: 1900544 encoded bytes
+  fn os_sys_getrusage: 1900544 encoded bytes
+  fn os_sys_openat: 1900544 encoded bytes
+  fn os_sys_renameat: 1900544 encoded bytes
+  fn os_sys_faccessat: 1900544 encoded bytes
+  fn os_sys_unlinkat: 1900544 encoded bytes
+  fn os_sys_mkdirat: 1900544 encoded bytes
+  fn os_sys_fchmodat: 1900544 encoded bytes
+  fn os_at_fdcwd: 1900544 encoded bytes
+  fn os_sys_statfs: 1900544 encoded bytes
+  fn os_statfs_bsize_off: 1900544 encoded bytes
+  fn os_statfs_blocks_off: 1900544 encoded bytes
+  fn os_statfs_bavail_off: 1900544 encoded bytes
+  fn os_sys_fstat: 1900544 encoded bytes
+  fn os_stat_size: 1900544 encoded bytes
+  fn os_stat_mode_off: 1900544 encoded bytes
+  fn os_stat_mode_bytes: 1900544 encoded bytes
+  fn os_stat_uid_off: 1900544 encoded bytes
+  fn os_stat_dev_off: 1900544 encoded bytes
+  fn os_stat_dev_bytes: 1900544 encoded bytes
+  fn os_stat_ino_off: 1900544 encoded bytes
+  fn os_stat_nlink_off: 1900544 encoded bytes
+  fn os_stat_nlink_bytes: 1900544 encoded bytes
+  fn os_sys_lstat: 1900544 encoded bytes
+  fn os_sys_fstatat: 1900544 encoded bytes
+  fn os_at_symlink_nofollow: 1900544 encoded bytes
+  fn os_sys_fchmod: 1900544 encoded bytes
+  fn os_flag_o_nofollow: 1900544 encoded bytes
+  fn os_flag_o_wronly_create_excl: 1900544 encoded bytes
+  fn os_rt_supported: 1900544 encoded bytes
+  fn os_sys_clock_gettime: 1900544 encoded bytes
+  fn os_sys_clock_nanosleep: 1900544 encoded bytes
+  fn os_sys_sched_setaffinity: 1900544 encoded bytes
+  fn os_sys_sched_get_priority_max: 1900544 encoded bytes
+  fn os_sys_mlockall: 1900544 encoded bytes
+  fn os_sys_select: 1900544 encoded bytes
+  fn os_clock_monotonic: 1900544 encoded bytes
+  fn os_timer_abstime: 1900544 encoded bytes
+  fn os_sched_policy_fifo: 1900544 encoded bytes
+  fn os_mcl_current_future: 1900544 encoded bytes
+  fn os_ts_sec_off: 1900544 encoded bytes
+  fn os_ts_nsec_off: 1900544 encoded bytes
+  fn os_cpuset_bytes: 1900544 encoded bytes
+  fn os_sys_memfd_create: 1900544 encoded bytes
+  fn os_sys_execveat: 1900544 encoded bytes
+  fn os_sys_readlinkat: 1900544 encoded bytes
+  fn os_sys_shm_open: 1900544 encoded bytes
+  fn os_sys_shm_unlink: 1900544 encoded bytes
+  fn os_flag_o_rdwr_creat: 1900544 encoded bytes
+  fn os_have_legacy_open: 5177344 encoded bytes
+  fn os_file_open_read: 27983872 encoded bytes
+  fn os_file_open_write_mode: 28770304 encoded bytes
+  fn os_file_open_write: 29294592 encoded bytes
+  fn os_file_open_rdwr_create: 28770304 encoded bytes
+  fn os_file_open_rdwr_creat: 28770304 encoded bytes
+  fn os_shm_open_sys: 12910592 encoded bytes
+  fn os_shm_unlink_sys: 11862016 encoded bytes
+  fn os_file_open_append: 29294592 encoded bytes
+  fn os_file_open_append_mode: 28770304 encoded bytes
+  fn os_file_open_rdwr: 27983872 encoded bytes
+  fn os_file_open_rdwr_tty: 27983872 encoded bytes
+  fn os_poll1: 9830400 encoded bytes
+  fn os_poll1_sys: 15073280 encoded bytes
+  fn os_poll1_sys_b: 5832704 encoded bytes
+  fn os_polln_sys_b: 92667904 encoded bytes
+  fn os_pollfd_set: 39911424 encoded bytes
+  fn os_pollfd_revents: 6291456 encoded bytes
+  fn os_pollfd_off: 24707072 encoded bytes
+  fn os_poll1_b: 37093376 encoded bytes
+  fn os_ioctl_int: 13565952 encoded bytes
+  fn os_ioctl_ptr: 12910592 encoded bytes
+  fn os_file_read: 12910592 encoded bytes
+  fn os_file_write: 12910592 encoded bytes
+  fn os_file_close: 12517376 encoded bytes
+  fn os_unlink: 24051712 encoded bytes
+  fn os_memfd_create: 18677760 encoded bytes
+  fn os_execveat_fd: 18939904 encoded bytes
+  fn os_readlink: 19333120 encoded bytes
+  fn os_rmdir: 24051712 encoded bytes
+  fn os_rename: 22740992 encoded bytes
+  fn os_fsync: 18677760 encoded bytes
+  fn os_ftruncate: 13041664 encoded bytes
+  fn os_getpid: 11993088 encoded bytes
+  fn os_getppid: 11993088 encoded bytes
+  fn os_fork: 14680064 encoded bytes
+  fn os_sigterm_set: 12189696 encoded bytes
+  fn os_sigterm_mask: 20054016 encoded bytes
+  fn os_sigterm_block: 6160384 encoded bytes
+  fn os_sigterm_unblock: 6160384 encoded bytes
+  fn os_sigterm_pending: 35061760 encoded bytes
+  fn os_sig_disposition: 29884416 encoded bytes
+  fn os_sigterm_release: 10878976 encoded bytes
+  fn os_alarm_secs: 41222144 encoded bytes
+  fn os_getuid: 11993088 encoded bytes
+  fn os_wait_nohang: 57016320 encoded bytes
+  fn os_getrlimit_cur: 42532864 encoded bytes
+  fn os_setrlimit_cur: 59179008 encoded bytes
+  fn os_fits_pos_i32: 12779520 encoded bytes
+  fn os_kill: 18546688 encoded bytes
+  fn os_nice_lowest: 1900544 encoded bytes
+  fn os_priority_low: 13959168 encoded bytes
+  fn os_socketpair: 19988480 encoded bytes
+  fn os_dup2: 19857408 encoded bytes
+  fn os_pipe: 18677760 encoded bytes
+  fn os_pipe_fd: 4849664 encoded bytes
+  fn os_symlink: 25100288 encoded bytes
+  fn os_chdir: 18022400 encoded bytes
+  fn os_umask: 18677760 encoded bytes
+  fn os_lchown: 29949952 encoded bytes
+  fn os_pid_alive: 7143424 encoded bytes
+  fn os_wait_child: 11927552 encoded bytes
+  fn os_file_create_excl_mode: 28770304 encoded bytes
+  fn os_file_open_read_nofollow: 28573696 encoded bytes
+  fn os_file_open_append_nofollow_mode: 28966912 encoded bytes
+  fn os_fstat_mode_uid: 70451200 encoded bytes
+  fn os_u32_norm: 9699328 encoded bytes
+  fn os_fstat_owner: 72024064 encoded bytes
+  fn os_set_cloexec: 23265280 encoded bytes
+  fn os_flock_ex_nb: 22609920 encoded bytes
+  fn os_flock_ex: 22609920 encoded bytes
+  fn os_flock_un: 22609920 encoded bytes
+  fn os_setgroups_none: 15269888 encoded bytes
+  fn os_setgid: 15597568 encoded bytes
+  fn os_setuid: 15597568 encoded bytes
+  fn os_geteuid: 15269888 encoded bytes
+  fn os_getgid: 15269888 encoded bytes
+  fn os_getegid: 15269888 encoded bytes
+  fn os_drop_to: 160956416 encoded bytes
+  fn os_fstat_raw: 21823488 encoded bytes
+  fn os_lstat_raw: 39649280 encoded bytes
+  fn os_path_is_regular: 38010880 encoded bytes
+  fn os_fd_is_path: 83361792 encoded bytes
+  fn os_fchmod: 22478848 encoded bytes
+  fn os_mkdir: 23920640 encoded bytes
+  fn os_chmod: 13041664 encoded bytes
+  fn os_dir_open: 28180480 encoded bytes
+  fn os_getdirents: 12779520 encoded bytes
+  fn os_dt_reg: 1900544 encoded bytes
+  fn os_dt_dir: 1900544 encoded bytes
+  fn os_file_access_read: 24707072 encoded bytes
+  fn os_file_access: 24707072 encoded bytes
+  fn os_file_size: 96468992 encoded bytes
+  fn os_file_read_all: 134086656 encoded bytes
+  fn os_file_read_head: 125435904 encoded bytes
+  fn os_write_all: 43122688 encoded bytes
+  fn os_file_write_all: 54591488 encoded bytes
+  fn os_file_lseek: 13565952 encoded bytes
+  fn os_file_copy_chunk: 1900544 encoded bytes
+  fn os_file_copy: 226033664 encoded bytes
+  fn os_mmap_rw_anon: 16908288 encoded bytes
+  fn os_mmap_shared_anon: 17956864 encoded bytes
+  fn os_mmap_ro_file: 17039360 encoded bytes
+  fn os_mmap_dev: 17563648 encoded bytes
+  fn os_mmap_exec: 16908288 encoded bytes
+  fn os_mprotect: 12910592 encoded bytes
+  fn os_munmap: 12386304 encoded bytes
+  fn os_kernel_u32: 17825792 encoded bytes
+  fn os_clock_tv: 11862016 encoded bytes
+  fn os_clock_us: 28049408 encoded bytes
+  fn os_clock_ms: 26935296 encoded bytes
+  fn cstr_nop: 1900544 encoded bytes
+  fn cstr_len: 11272192 encoded bytes
+  fn cstr_dup: 15794176 encoded bytes
+  fn cstr_cmp: 24510464 encoded bytes
+  fn cstr_cmp_range: 33947648 encoded bytes
+  fn cstr_sort: 19202048 encoded bytes
+  fn cstr_merge: 46006272 encoded bytes
+  fn cstr_sorted_index: 27525120 encoded bytes
+  fn num_lib_marker: 1900544 encoded bytes
+  fn num_lim_max: 14483456 encoded bytes
+  fn num_mul_fits: 19267584 encoded bytes
+  fn num_add_fits: 9568256 encoded bytes
+  fn num_isqrt: 25493504 encoded bytes
+  fn num_step10: 4521984 encoded bytes
+  fn num_uint_upto: 51445760 encoded bytes
+  fn num_run_cap: 5505024 encoded bytes
+  fn num_cap_max: 4063232 encoded bytes
+  fn num_uint_run: 39714816 encoded bytes
+  fn num_run12: 18546688 encoded bytes
+  fn num_run_long: 45023232 encoded bytes
+  fn num_uint_upto_cs: 53542912 encoded bytes
+  fn num_uint_cs: 18350080 encoded bytes
+  fn num_dec_upto: 48889856 encoded bytes
+  fn num_sci_parts: 95420416 encoded bytes
+  fn num_dec_parts: 63373312 encoded bytes
+  fn num_int_cs: 39976960 encoded bytes
+  fn num_digits_end: 20250624 encoded bytes
+  fn num_digits_start: 20381696 encoded bytes
+  fn num_decimal_end: 19595264 encoded bytes
+  fn num_uint_lead: 17235968 encoded bytes
+  fn num_uint_lead_cs: 17235968 encoded bytes
+  fn num_ndigits: 24248320 encoded bytes
+  fn num_hundredth: 6881280 encoded bytes
+  fn num_put_uint: 65208320 encoded bytes
+  fn num_put_int: 13697024 encoded bytes
+  fn num_put_uint_w: 19136512 encoded bytes
+  fn num_uint_dup: 10027008 encoded bytes
+  fn num_frac_cmp: 62717952 encoded bytes
+  fn buf_new: 8912896 encoded bytes
+  fn buf_ptr: 1966080 encoded bytes
+  fn buf_len: 2031616 encoded bytes
+  fn buf_cap: 2031616 encoded bytes
+  fn buf_set_len: 3342336 encoded bytes
+  fn buf_copy_bytes: 8912896 encoded bytes
+  fn buf_copy: 18874368 encoded bytes
+  fn buf_copy_few: 11075584 encoded bytes
+  fn buf_copy_near: 19202048 encoded bytes
+  fn buf_copy_words: 22609920 encoded bytes
+  fn buf_grow: 25231360 encoded bytes
+  fn buf_push_u8: 11206656 encoded bytes
+  fn buf_push_u16: 11337728 encoded bytes
+  fn buf_push_u24: 16384000 encoded bytes
+  fn buf_push_u32: 27918336 encoded bytes
+  fn buf_push_u16le: 11337728 encoded bytes
+  fn buf_push_u32le: 21430272 encoded bytes
+  fn buf_push_u64le: 9306112 encoded bytes
+  fn buf_push_zeros: 12189696 encoded bytes
+  fn buf_pad_to: 9175040 encoded bytes
+  fn buf_push_uint: 12189696 encoded bytes
+  fn buf_push_sp_int: 22675456 encoded bytes
+  fn buf_push_int: 9633792 encoded bytes
+  fn buf_push_uint_w: 8454144 encoded bytes
+  fn buf_drop_front: 21102592 encoded bytes
+  fn buf_detach: 3080192 encoded bytes
+  fn buf_push_cstr: 5177344 encoded bytes
+  fn buf_push_dv: 6422528 encoded bytes
+  fn buf_push_bytes: 13893632 encoded bytes
+  fn buf_reserve_u16: 5636096 encoded bytes
+  fn buf_backfill_u16: 15269888 encoded bytes
+  fn buf_reserve_u24: 7012352 encoded bytes
+  fn buf_backfill_u24: 22544384 encoded bytes
+  fn buf_free: 4063232 encoded bytes
+  fn list_nop: 1900544 encoded bytes
+  fn list_new: 10027008 encoded bytes
+  fn list_data: 1966080 encoded bytes
+  fn list_len: 2031616 encoded bytes
+  fn list_get: 3866624 encoded bytes
+  fn list_set: 5111808 encoded bytes
+  fn list_room: 24182784 encoded bytes
+  fn list_push: 11599872 encoded bytes
+  fn list_extend: 8650752 encoded bytes
+  fn list_pop: 4587520 encoded bytes
+  fn list_free: 4063232 encoded bytes
+  fn list_free_items: 10485760 encoded bytes
+  fn list_clear: 3145728 encoded bytes
+  fn words_zeroed: 5963776 encoded bytes
+  fn words_fill: 18677760 encoded bytes
+  fn words_lower: 11993088 encoded bytes
+  fn words_seek: 37421056 encoded bytes
+  fn words_csort: 30015488 encoded bytes
+  fn dirlist_nop: 1900544 encoded bytes
+  fn dir_chunk_bytes: 1900544 encoded bytes
+  fn dir_list: 78446592 encoded bytes
+  fn dir_list_fd: 36503552 encoded bytes
+  fn dir_chunk: 63373312 encoded bytes
+  fn dir_dot: 28508160 encoded bytes
+  fn dir_n: 2228224 encoded bytes
+  fn dir_name: 4063232 encoded bytes
+  fn dir_type: 4128768 encoded bytes
+  fn dir_list_free: 4915200 encoded bytes
+  fn string_nop: 1900544 encoded bytes
+  fn print_cstr: 13828096 encoded bytes
+  fn print_dvec: 4259840 encoded bytes
+  fn print_int_pos: 11403264 encoded bytes
+  fn print_int: 8257536 encoded bytes
+  fn print_nl: 3145728 encoded bytes
+  fn print_label_int: 4325376 encoded bytes
+  fn print_hex_byte: 18874368 encoded bytes
+  fn print_hex: 9568256 encoded bytes
+  fn print_cstr_opt: 5898240 encoded bytes
+  fn flux_one: 1900544 encoded bytes
+  fn flux_half: 1900544 encoded bytes
+  fn flux_quarter: 1900544 encoded bytes
+  fn flux_three_quarters: 1900544 encoded bytes
+  fn flux_and: 13172736 encoded bytes
+  fn flux_and_below: 7864320 encoded bytes
+  fn flux_add: 8192000 encoded bytes
+  fn flux_sub: 8192000 encoded bytes
+  fn flux_gate: 13565952 encoded bytes
+  fn flux_clamp: 6815744 encoded bytes
+  fn flux_from_ratio: 30539776 encoded bytes
+  fn flux_frac: 17891328 encoded bytes
+  fn flux_headroom: 9502720 encoded bytes
+  fn flux_decay: 20250624 encoded bytes
+  fn flux_approach_one: 21626880 encoded bytes
+  fn flux_approach_zero: 20840448 encoded bytes
+  fn flux_dominance: 6946816 encoded bytes
+  fn flux_put_decimal: 51773440 encoded bytes
+  fn flux_print_decimal: 13762560 encoded bytes
+  fn ef_rng_next: 9568256 encoded bytes
+  fn ef_rng_fold: 4784128 encoded bytes
+  fn ef_rng: 9961472 encoded bytes
+  fn ef_sample_next: 35258368 encoded bytes
+  fn ef_generate: 61931520 encoded bytes
+  fn ef_forbidden_count: 20119552 encoded bytes
+  fn str_eq_nop: 1900544 encoded bytes
+  fn str_eq: 28508160 encoded bytes
+  fn str_eq_lit: 4980736 encoded bytes
+  fn str_eq_range: 32112640 encoded bytes
+  fn pow2: 8060928 encoded bytes
+  fn byte_xor: 2949120 encoded bytes
+  fn bytes_eq: 19791872 encoded bytes
+  fn bytes_ones: 5570560 encoded bytes
+  fn bytes_ones_32: 2424832 encoded bytes
+  fn bytes_zero: 4915200 encoded bytes
+  fn bytes_first: 6160384 encoded bytes
+  fn bytes_find: 9371648 encoded bytes
+  fn bytes_find_few: 11337728 encoded bytes
+  fn bytes_find_words: 48431104 encoded bytes
+  fn bytes_count: 28114944 encoded bytes
+  fn bytes_count_words: 32047104 encoded bytes
+  fn bytes_find_n: 41418752 encoded bytes
+  fn bytes_zalloc: 9830400 encoded bytes
+  fn ascii_nop: 1900544 encoded bytes
+  fn ascii_lc: 10223616 encoded bytes
+  fn ascii_lc_n: 6946816 encoded bytes
+  fn ascii_lc_few: 15597568 encoded bytes
+  fn ascii_lc_words: 38273024 encoded bytes
+  fn ascii_lc_word: 8323072 encoded bytes
+  fn ascii_lc_z: 20578304 encoded bytes
+  fn ascii_begins_ci: 44171264 encoded bytes
+  fn ascii_find_ci: 41549824 encoded bytes
+  fn ascii_same_ci: 32243712 encoded bytes
+  fn ascii_find_byte: 53477376 encoded bytes
+  fn ascii_find_letter: 43778048 encoded bytes
+  fn ascii_is_upper: 8716288 encoded bytes
+  fn ascii_is_lower: 8716288 encoded bytes
+  fn ascii_is_alpha: 16056320 encoded bytes
+  fn ascii_is_digit: 8716288 encoded bytes
+  fn ascii_alpha_end: 30998528 encoded bytes
+  fn pconst: 6619136 encoded bytes
+  fn pparam: 6619136 encoded bytes
+  fn padd: 8585216 encoded bytes
+  fn pmul: 8585216 encoded bytes
+  fn psub: 8585216 encoded bytes
+  fn pidiv: 8585216 encoded bytes
+  fn pmod: 8585216 encoded bytes
+  fn plt: 8585216 encoded bytes
+  fn pgt: 8585216 encoded bytes
+  fn peq: 8585216 encoded bytes
+  fn pif: 10551296 encoded bytes
+  fn precur1: 6619136 encoded bytes
+  fn precur2: 8585216 encoded bytes
+  fn pcamquery: 6750208 encoded bytes
+  fn pcamcount: 6750208 encoded bytes
+  fn pingest: 6619136 encoded bytes
+  fn porchaudit: 6750208 encoded bytes
+  fn pcall: 15204352 encoded bytes
+  fn ppromptnum: 6619136 encoded bytes
+  fn ppromptnumcount: 6750208 encoded bytes
+  fn n_numbers_in_prompt: 36634624 encoded bytes
+  fn nth_number_in_prompt: 52101120 encoded bytes
+  fn charge: 7471104 encoded bytes
+  fn depth_ok: 4915200 encoded bytes
+  fn eval_node: 258408448 encoded bytes
+  fn prog_sig_mix: 14286848 encoded bytes
+  fn prog_signature: 126746624 encoded bytes
+  fn PROBE_BUDGET: 1900544 encoded bytes
+  fn eval4: 24248320 encoded bytes
+  fn pcodec_nop: 1900544 encoded bytes
+  fn prog_size: 99680256 encoded bytes
+  fn prog_clone: 209190912 encoded bytes
+  fn prog_valid: 122093568 encoded bytes
+  fn pser_write_i64: 27459584 encoded bytes
+  fn pser_read_i64: 42598400 encoded bytes
+  fn prog_serialize_into: 174915584 encoded bytes
+  fn prog_serialized_max: 4915200 encoded bytes
+  fn prog_deserialize_from: 295043072 encoded bytes
+  fn prog_free: 86114304 encoded bytes
+  fn ltk_lib_marker: 1900544 encoded bytes
+  fn ac_skip_sp: 15990784 encoded bytes
+  fn ac_skip_nsp: 23920640 encoded bytes
+  fn ac_at_end: 12779520 encoded bytes
+  fn ac_nth: 27328512 encoded bytes
+  fn ac_dup_range: 17170432 encoded bytes
+  fn ac_token: 12255232 encoded bytes
+  fn ac_rest: 35127296 encoded bytes
+  fn mrt_nop: 1900544 encoded bytes
+  fn MAX_ENTRIES: 1900544 encoded bytes
+  fn KEY_BYTES: 1900544 encoded bytes
+  fn VAL_BYTES: 1900544 encoded bytes
+  fn mr_new: 11010048 encoded bytes
+  fn mr_count: 1966080 encoded bytes
+  fn mr_capacity: 2031616 encoded bytes
+  fn mr_keys: 2031616 encoded bytes
+  fn mr_values: 2031616 encoded bytes
+  fn mr_free: 4980736 encoded bytes
+  fn mr_key_slot: 5505024 encoded bytes
+  fn mr_value_slot: 5505024 encoded bytes
+  fn pers_cstr_len: 2752512 encoded bytes
+  fn PSYS_OPEN: 1900544 encoded bytes
+  fn PSYS_CLOSE: 1900544 encoded bytes
+  fn PSYS_READ: 1900544 encoded bytes
+  fn PSYS_WRITE: 1900544 encoded bytes
+  fn PSYS_ACCESS: 1900544 encoded bytes
+  fn PSYS_UNLINK: 1900544 encoded bytes
+  fn PSYS_RENAME: 1900544 encoded bytes
+  fn PSYS_MKDIR: 1900544 encoded bytes
+  fn P_O_CREATE: 1900544 encoded bytes
+  fn P_O_RDONLY: 1900544 encoded bytes
+  fn P_M_0644: 1900544 encoded bytes
+  fn P_M_0700: 1900544 encoded bytes
+  fn P_F_OK: 1900544 encoded bytes
+  fn p_open_write: 29294592 encoded bytes
+  fn p_open_read: 28180480 encoded bytes
+  fn p_close: 12517376 encoded bytes
+  fn p_write: 12910592 encoded bytes
+  fn p_read: 12910592 encoded bytes
+  fn p_exists: 28180480 encoded bytes
+  fn p_unlink: 24707072 encoded bytes
+  fn p_rename: 23134208 encoded bytes
+  fn p_mkdir: 24903680 encoded bytes
+  fn p_read_full: 68419584 encoded bytes
+  fn p_write_full: 4718592 encoded bytes
+  fn pers_str_dup_with_suffix: 21692416 encoded bytes
+  fn pers_str_dup: 5046272 encoded bytes
+  fn pers_writer_new: 5832704 encoded bytes
+  fn pers_writer_new_secret: 5832704 encoded bytes
+  fn P_M_0600: 1900544 encoded bytes
+  fn pw_wipe: 9240576 encoded bytes
+  fn pers_writer_new_m: 119013376 encoded bytes
+  fn pw_ensure: 33554432 encoded bytes
+  fn pw_u8: 10878976 encoded bytes
+  fn pw_u32: 18677760 encoded bytes
+  fn pw_i64: 19660800 encoded bytes
+  fn pw_bytes: 14352384 encoded bytes
+  fn pw_cstr: 5898240 encoded bytes
+  fn pw_prog: 17956864 encoded bytes
+  fn pw_section_marker: 3801088 encoded bytes
+  fn pw_bytes_written: 2031616 encoded bytes
+  fn pw_sections: 2031616 encoded bytes
+  fn pers_writer_finish: 12320768 encoded bytes
+  fn pers_writer_finish_raw: 167444480 encoded bytes
+  fn pers_writer_abort: 29229056 encoded bytes
+  fn pers_reader_new: 243073024 encoded bytes
+  fn pr_version: 2031616 encoded bytes
+  fn pr_remaining: 2686976 encoded bytes
+  fn pr_u8: 5111808 encoded bytes
+  fn pr_u32: 18415616 encoded bytes
+  fn pr_i64: 13565952 encoded bytes
+  fn pr_bytes: 24903680 encoded bytes
+  fn pr_cstr: 25362432 encoded bytes
+  fn pr_prog: 27262976 encoded bytes
+  fn pers_reader_close: 5767168 encoded bytes
+  fn pers_str_concat: 17825792 encoded bytes
+  fn pers_install_root_from_argv: 31522816 encoded bytes
+  fn pers_moments_dir: 7995392 encoded bytes
+  fn pers_ensure_dirs: 33882112 encoded bytes
+  fn pers_join: 14221312 encoded bytes
+  fn pers_join_actor: 21037056 encoded bytes
+  fn sa_entry_bytes: 1900544 encoded bytes
+  fn sa_default_capacity: 1900544 encoded bytes
+  fn sa_sig_bytes: 1900544 encoded bytes
+  fn sa_entry_subject_id: 1966080 encoded bytes
+  fn sa_entry_parent_id: 2031616 encoded bytes
+  fn sa_entry_signature: 2031616 encoded bytes
+  fn sa_entry_attempts: 2031616 encoded bytes
+  fn sa_entry_successes: 2031616 encoded bytes
+  fn sa_entry_last_step: 2031616 encoded bytes
+  fn sa_entry_mean_conf: 2031616 encoded bytes
+  fn sa_entry_mean_compute: 2031616 encoded bytes
+  fn sa_entry_recent10_attempts: 2031616 encoded bytes
+  fn sa_entry_recent10_successes: 2031616 encoded bytes
+  fn sa_entry_recent50_attempts: 2031616 encoded bytes
+  fn sa_entry_recent50_successes: 2031616 encoded bytes
+  fn sa_entry_trend_sign: 2031616 encoded bytes
+  fn sa_cam_count: 2031616 encoded bytes
+  fn sa_cam_capacity: 1966080 encoded bytes
+  fn sa_cam_get: 3932160 encoded bytes
+  fn self_audit_cam_new: 14090240 encoded bytes
+  fn self_audit_cam_free: 34930688 encoded bytes
+  fn sa_cstr_dup: 2752512 encoded bytes
+  fn sa_sig_dup: 10944512 encoded bytes
+  fn sa_sig_eq: 13828096 encoded bytes
+  fn self_audit_find: 27459584 encoded bytes
+  fn sa_insert_new: 57409536 encoded bytes
+  fn self_audit_observe: 99483648 encoded bytes
+  fn self_audit_capability: 16121856 encoded bytes
+  fn self_audit_pathways_exhausted: 25690112 encoded bytes
+  fn self_audit_serialize_into: 51838976 encoded bytes
+  fn self_audit_deserialize_into: 45613056 encoded bytes
+  fn self_audit_magic: 3407872 encoded bytes
+  fn self_audit_version: 1900544 encoded bytes
+  fn self_audit_save: 65863680 encoded bytes
+  fn self_audit_load: 53870592 encoded bytes
+  fn il_entry_bytes: 1900544 encoded bytes
+  fn il_default_capacity: 1900544 encoded bytes
+  fn il_entry_uri: 1966080 encoded bytes
+  fn il_entry_domain: 2031616 encoded bytes
+  fn il_entry_bytes_in: 2031616 encoded bytes
+  fn il_entry_chunks: 2031616 encoded bytes
+  fn il_entry_offset: 2031616 encoded bytes
+  fn il_entry_last_step: 2031616 encoded bytes
+  fn il_entry_signal_mean: 2031616 encoded bytes
+  fn il_entry_weight: 2031616 encoded bytes
+  fn il_entry_hash_lo: 2031616 encoded bytes
+  fn il_entry_hash_hi: 2031616 encoded bytes
+  fn il_entry_n_obs: 2031616 encoded bytes
+  fn il_cam_count: 2031616 encoded bytes
+  fn il_cam_capacity: 1966080 encoded bytes
+  fn il_cam_get: 3932160 encoded bytes
+  fn ingest_log_new: 14090240 encoded bytes
+  fn ingest_log_free: 31260672 encoded bytes
+  fn il_cstr_dup: 2752512 encoded bytes
+  fn ingest_log_find: 20381696 encoded bytes
+  fn ingest_log_remove: 46923776 encoded bytes
+  fn il_insert_new: 48037888 encoded bytes
+  fn ingest_log_observe: 45481984 encoded bytes
+  fn ingest_log_decay: 24117248 encoded bytes
+  fn ingest_log_resume_offset: 9175040 encoded bytes
+  fn ingest_log_serialize_into: 24379392 encoded bytes
+  fn ingest_log_deserialize_into: 24510464 encoded bytes
+  fn exp_taylor: 11862016 encoded bytes
+  fn exp_pos: 9699328 encoded bytes
+  fn exp: 16777216 encoded bytes
+  fn sigmoid: 13762560 encoded bytes
+  fn catalog_new: 14548992 encoded bytes
+  fn catalog_count: 1966080 encoded bytes
+  fn catalog_capacity: 2031616 encoded bytes
+  fn catalog_kernel_kind: 2031616 encoded bytes
+  fn catalog_widen_state: 2031616 encoded bytes
+  fn catalog_set_kernel_kind: 3342336 encoded bytes
+  fn catalog_set_widen_state: 3342336 encoded bytes
+  fn cam_make_entry: 11534336 encoded bytes
+  fn cam_entry_name: 1966080 encoded bytes
+  fn cam_entry_n_probes: 2031616 encoded bytes
+  fn cam_entry_xs: 2031616 encoded bytes
+  fn cam_entry_ys: 2031616 encoded bytes
+  fn cam_entry_prog: 2031616 encoded bytes
+  fn cam_entry_weight: 2031616 encoded bytes
+  fn cam_entry_set_weight: 4390912 encoded bytes
+  fn cam_entry_init_weight: 3670016 encoded bytes
+  fn cam_entry_weight_deriv: 2031616 encoded bytes
+  fn cam_entry_restore_deriv: 3342336 encoded bytes
+  fn cam_entry_last_obs: 2031616 encoded bytes
+  fn cam_entry_set_last_obs: 3342336 encoded bytes
+  fn catalog_add: 27590656 encoded bytes
+  fn catalog_get: 34865152 encoded bytes
+  fn cat_in_old: 10551296 encoded bytes
+  fn catalog_free: 57737216 encoded bytes
+  fn cat_copy_step: 47513600 encoded bytes
+  fn catalog_set: 30539776 encoded bytes
+  fn catalog_remove_at: 24313856 encoded bytes
+  fn CAT_KEY_CSTR: 1900544 encoded bytes
+  fn CAT_KEY_TOKEN: 1900544 encoded bytes
+  fn cidx_pow2: 8060928 encoded bytes
+  fn cidx_hash_bytes: 29097984 encoded bytes
+  fn cidx_token_eq: 19791872 encoded bytes
+  fn catalog_index: 2031616 encoded bytes
+  fn catalog_has_index: 5308416 encoded bytes
+  fn cidx_M: 1966080 encoded bytes
+  fn cidx_slots: 2031616 encoded bytes
+  fn cidx_keymode: 2031616 encoded bytes
+  fn cidx_filled: 2031616 encoded bytes
+  fn cidx_blk_slots: 1900544 encoded bytes
+  fn cidx_nblocks: 4784128 encoded bytes
+  fn cidx_alloc_dir: 15859712 encoded bytes
+  fn cidx_blk_bytes: 8847360 encoded bytes
+  fn cidx_free_dir: 30212096 encoded bytes
+  fn cidx_slot_get: 20643840 encoded bytes
+  fn cidx_slot_set: 21430272 encoded bytes
+  fn cidx_entry_hash: 10092544 encoded bytes
+  fn cidx_tag: 3538944 encoded bytes
+  fn cidx_slot_of: 2621440 encoded bytes
+  fn cidx_tag_of: 2686976 encoded bytes
+  fn cidx_raw_put: 27328512 encoded bytes
+  fn cidx_old: 2031616 encoded bytes
+  fn cidx_old_M: 2031616 encoded bytes
+  fn cidx_migrate: 51773440 encoded bytes
+  fn cidx_rehash: 12517376 encoded bytes
+  fn catalog_index_insert_slot: 34668544 encoded bytes
+  fn catalog_index_enable: 26476544 encoded bytes
+  fn catalog_index_rebuild: 27459584 encoded bytes
+  fn catalog_lookup_token: 63635456 encoded bytes
+  fn cidx_probe_token: 54198272 encoded bytes
+  fn cidx_probe_best: 69140480 encoded bytes
+  fn cidx_best_slot: 31784960 encoded bytes
+  fn cidx_safe_entry: 13893632 encoded bytes
+  fn catalog_lookup_best_cstr: 45809664 encoded bytes
+  fn catalog_lookup_slot_cstr: 44433408 encoded bytes
+  fn abs_i64: 4784128 encoded bytes
+  fn probe_affinity: 64159744 encoded bytes
+  fn probe_match_count: 22675456 encoded bytes
+  fn catalog_retrieve: 107085824 encoded bytes
+  fn catalog_query: 24641536 encoded bytes
+  fn catalog_query_score: 36831232 encoded bytes
+  fn catalog_observe_outcome: 45678592 encoded bytes
+  fn make_array: 3866624 encoded bytes
+  fn seed_cascade_square: 25559040 encoded bytes
+  fn seed_cascade_fibonacci: 27394048 encoded bytes
+  fn seed_cascade_factorial: 27394048 encoded bytes
+  fn seed_cascade_sumn: 27394048 encoded bytes
+  fn cstr_eq_ci: 53280768 encoded bytes
+  fn lr_make_entry: 8781824 encoded bytes
+  fn lr_entry_sig: 1966080 encoded bytes
+  fn lr_entry_kind: 2031616 encoded bytes
+  fn lr_entry_consumer: 2031616 encoded bytes
+  fn lr_entry_priority: 2031616 encoded bytes
+  fn lr_entry_weight: 2031616 encoded bytes
+  fn lr_entry_set_weight: 3342336 encoded bytes
+  fn lreg_new: 7208960 encoded bytes
+  fn lreg_capacity: 1966080 encoded bytes
+  fn lreg_count: 2031616 encoded bytes
+  fn lreg_entries: 2031616 encoded bytes
+  fn lreg_clear: 3145728 encoded bytes
+  fn lreg_get: 3932160 encoded bytes
+  fn lreg_add: 40697856 encoded bytes
+  fn anima_new_blank: 34537472 encoded bytes
+  fn anima_new: 4718592 encoded bytes
+  fn anima_cam: 2031616 encoded bytes
+  fn anima_registry: 2031616 encoded bytes
+  fn anima_bpe: 2031616 encoded bytes
+  fn anima_set_bpe: 3342336 encoded bytes
+  fn anima_n_obs: 2031616 encoded bytes
+  fn anima_self_audit: 2031616 encoded bytes
+  fn anima_mr: 2031616 encoded bytes
+  fn anima_set_mr: 3342336 encoded bytes
+  fn anima_iter_count: 2031616 encoded bytes
+  fn anima_set_iter_count: 3342336 encoded bytes
+  fn anima_ingest_log: 2031616 encoded bytes
+  fn anima_set_ingest_log: 3342336 encoded bytes
+  fn anima_ext_shadows: 2031616 encoded bytes
+  fn anima_set_ext_shadows: 3342336 encoded bytes
+  fn anima_orch_cam: 2031616 encoded bytes
+  fn anima_set_orch_cam: 3342336 encoded bytes
+  fn anima_lang_aff: 2031616 encoded bytes
+  fn anima_set_lang_aff: 3342336 encoded bytes
+  fn anima_identity: 2228224 encoded bytes
+  fn anima_set_identity: 3538944 encoded bytes
+  fn anima_trust_cam: 2228224 encoded bytes
+  fn anima_set_trust_cam: 3538944 encoded bytes
+  fn anima_language_facts: 2228224 encoded bytes
+  fn anima_set_language_facts: 3538944 encoded bytes
+  fn anima_math_vocab: 2228224 encoded bytes
+  fn anima_set_math_vocab: 3538944 encoded bytes
+  fn anima_value_kind: 2228224 encoded bytes
+  fn anima_set_value_kind: 3538944 encoded bytes
+  fn anima_dialogue_tape: 2228224 encoded bytes
+  fn anima_set_dialogue_tape: 3538944 encoded bytes
+  fn anima_open_questions_cam: 2228224 encoded bytes
+  fn anima_set_open_questions_cam: 3538944 encoded bytes
+  fn anima_intent_cam: 2228224 encoded bytes
+  fn anima_set_intent_cam: 3538944 encoded bytes
+  fn anima_pos_cam: 2228224 encoded bytes
+  fn anima_set_pos_cam: 3538944 encoded bytes
+  fn anima_sem_cam: 2228224 encoded bytes
+  fn anima_set_sem_cam: 3538944 encoded bytes
+  fn anima_dep_cam: 2228224 encoded bytes
+  fn anima_set_dep_cam: 3538944 encoded bytes
+  fn anima_neg_cam: 2228224 encoded bytes
+  fn anima_set_neg_cam: 3538944 encoded bytes
+  fn LEARNING_RATE_LO: 1900544 encoded bytes
+  fn LOGIT_SCALE: 1900544 encoded bytes
+  fn anima_offer_cascade: 43122688 encoded bytes
+  fn anima_append_cascade_ensemble: 11010048 encoded bytes
+  fn print_fixed: 28246016 encoded bytes
+  fn print_label_anima: 9371648 encoded bytes
+  fn print_label_obs: 13762560 encoded bytes
+  fn print_label_belief: 17301504 encoded bytes
+  fn print_label_top_consumers: 21168128 encoded bytes
+  fn print_label_top_cascades: 19988480 encoded bytes
+  fn print_consumer_row: 21561344 encoded bytes
+  fn find_kth_top: 22151168 encoded bytes
+  fn dump_top_consumers: 32899072 encoded bytes
+  fn dump_top_cascades: 17694720 encoded bytes
+  fn CL_SYS_OPEN: 1900544 encoded bytes
+  fn CL_SYS_CLOSE: 1900544 encoded bytes
+  fn CL_SYS_READ: 1900544 encoded bytes
+  fn CL_SYS_LSEEK: 1900544 encoded bytes
+  fn CL_O_RDONLY: 1900544 encoded bytes
+  fn CL_SEEK_SET: 1900544 encoded bytes
+  fn CL_DEFAULT_CHUNK: 1900544 encoded bytes
+  fn cl_open_read: 13172736 encoded bytes
+  fn cl_close: 12517376 encoded bytes
+  fn cl_read: 12910592 encoded bytes
+  fn cl_lseek: 13697024 encoded bytes
+  fn cl_rd_u32le: 16515072 encoded bytes
+  fn cl_asf_field_ok: 20905984 encoded bytes
+  fn cl_asf_setup: 294649856 encoded bytes
+  fn cl_asf_byte: 18087936 encoded bytes
+  fn cl_asf_u32: 35389440 encoded bytes
+  fn cl_asf_next_record: 93257728 encoded bytes
+  fn cl_handle: 10223616 encoded bytes
+  fn cl_term: 38797312 encoded bytes
+  fn cl_run: 47185920 encoded bytes
+  fn cl_eol8: 35651584 encoded bytes
+  fn cl_eol: 45219840 encoded bytes
+  fn cl_form: 51052544 encoded bytes
+  fn cl_token: 93126656 encoded bytes
+  fn cl_token_any: 145817600 encoded bytes
+  fn cl_took: 9371648 encoded bytes
+  fn corpus_open: 111738880 encoded bytes
+  fn corpus_open_mem: 7733248 encoded bytes
+  fn corpus_close: 34144256 encoded bytes
+  fn corpus_byte_offset: 2031616 encoded bytes
+  fn corpus_records_emitted: 2031616 encoded bytes
+  fn corpus_errors: 2031616 encoded bytes
+  fn corpus_eof: 2031616 encoded bytes
+  fn corpus_seek_to: 34275328 encoded bytes
+  fn corpus_refill: 41943040 encoded bytes
+  fn corpus_next_record: 111476736 encoded bytes
+  fn corpus_progress: 5308416 encoded bytes
+  fn cl_print_nl: 3145728 encoded bytes
+  fn cl_print_record: 14352384 encoded bytes
+  fn est_nop: 1900544 encoded bytes
+  fn est_ln_scale: 1900544 encoded bytes
+  fn est_log256: 31129600 encoded bytes
+  fn est_log256_last: 16646144 encoded bytes
+  fn est_xlnx: 16449536 encoded bytes
+  fn est_mm_bias: 16973824 encoded bytes
+  fn est_H_millermadow: 12779520 encoded bytes
+  fn est_shrink_lambda: 33488896 encoded bytes
+  fn est_shrink_p2: 16580608 encoded bytes
+  fn est_shrink_dev: 20971520 encoded bytes
+  fn est_shrink_close: 22413312 encoded bytes
+  fn est_shrink_lambda_nz: 40501248 encoded bytes
+  fn est_evidence_confidence: 6029312 encoded bytes
+  fn est_evidence_confidence_nz: 7274496 encoded bytes
+  fn cm_fdiv: 20119552 encoded bytes
+  fn cm_flog256p: 18219008 encoded bytes
+  fn cm_xlnxp: 17563648 encoded bytes
+  fn cm_elnp: 18481152 encoded bytes
+  fn cm_degree_delta: 11796480 encoded bytes
+  fn cm_model_delta: 24051712 encoded bytes
+  fn cm_flog256: 3866624 encoded bytes
+  fn cm_xlnx: 3866624 encoded bytes
+  fn cm_eln: 4849664 encoded bytes
+  fn cm_sigu: 22282240 encoded bytes
+  fn cm_uf: 12779520 encoded bytes
+  fn cm_merge: 323092480 encoded bytes
+  fn cm_root: 3735552 encoded bytes
+  fn crn_nop: 1900544 encoded bytes
+  fn crn_bound: 1900544 encoded bytes
+  fn crn_n: 1966080 encoded bytes
+  fn crn_lo: 2031616 encoded bytes
+  fn crn_ro: 2031616 encoded bytes
+  fn crn_rec: 2031616 encoded bytes
+  fn crn_records: 2031616 encoded bytes
+  fn crn_free: 5832704 encoded bytes
+  fn crn_graph: 14614528 encoded bytes
+  fn crn_new: 8585216 encoded bytes
+  fn crn_new_len: 20447232 encoded bytes
+  fn crn_add: 12386304 encoded bytes
+  fn crn_flush: 46333952 encoded bytes
+  fn crn_grow: 9895936 encoded bytes
+  fn crn_left_out: 62717952 encoded bytes
+  fn crn_next: 26345472 encoded bytes
+  fn crn_merge: 43909120 encoded bytes
+  fn crn_merge_row: 95617024 encoded bytes
+  fn crn_at: 16908288 encoded bytes
+  fn crn_copy: 38141952 encoded bytes
+  fn crn_done: 69664768 encoded bytes
+  fn crn_transpose_row: 25690112 encoded bytes
+  fn crn_members: 33619968 encoded bytes
+  fn crn_walk_new: 17301504 encoded bytes
+  fn crn_walk_free: 10092544 encoded bytes
+  fn crn_gather: 33357824 encoded bytes
+  fn crn_gather_block: 25165824 encoded bytes
+  fn crn_contract: 14942208 encoded bytes
+  fn crn_contract_side: 23724032 encoded bytes
+  fn crn_put: 21692416 encoded bytes
+  fn cpo_nop: 1900544 encoded bytes
+  fn cpo_all_pairs: 1900544 encoded bytes
+  fn cpo_all: 14221312 encoded bytes
+  fn cpo_hashes: 1900544 encoded bytes
+  fn cpo_bands: 1900544 encoded bytes
+  fn cpo_buckets: 1900544 encoded bytes
+  fn cpo_radix: 1900544 encoded bytes
+  fn cpo_chain: 1900544 encoded bytes
+  fn cpo_prime: 1900544 encoded bytes
+  fn cpo_bins: 1900544 encoded bytes
+  fn cpo_slots: 1900544 encoded bytes
+  fn cpo_off: 2883584 encoded bytes
+  fn cpo_idx: 2883584 encoded bytes
+  fn cpo_lsh_bound: 1900544 encoded bytes
+  fn cpo_arr: 7995392 encoded bytes
+  fn cpo_new: 71368704 encoded bytes
+  fn cpo_free: 33357824 encoded bytes
+  fn cpo_owned: 28639232 encoded bytes
+  fn cpo_layer: 15532032 encoded bytes
+  fn cpo_tags: 38666240 encoded bytes
+  fn cpo_sig_node: 64684032 encoded bytes
+  fn cpo_signatures: 9568256 encoded bytes
+  fn cpo_spread: 24117248 encoded bytes
+  fn cpo_shared: 29032448 encoded bytes
+  fn cpo_score: 31260672 encoded bytes
+  fn cpo_push: 15794176 encoded bytes
+  fn cpo_groups: 23920640 encoded bytes
+  fn cpo_pairs_of: 43319296 encoded bytes
+  fn cpo_pairs_all: 7864320 encoded bytes
+  fn cpo_lsh_arrays: 33816576 encoded bytes
+  fn cpo_mh_tag: 59768832 encoded bytes
+  fn cpo_mh_tag_w: 23330816 encoded bytes
+  fn cpo_mh_node: 34013184 encoded bytes
+  fn cpo_band_prev: 74121216 encoded bytes
+  fn cpo_same_bucket: 15859712 encoded bytes
+  fn cpo_lsh_lists: 17498112 encoded bytes
+  fn cpo_lsh_skip: 41091072 encoded bytes
+  fn cpo_lsh_list: 61014016 encoded bytes
+  fn cpo_pairs_lsh: 27525120 encoded bytes
+  fn cpo_lsh_cut: 48693248 encoded bytes
+  fn cpo_band_new: 10354688 encoded bytes
+  fn cpo_lsh_entries: 37879808 encoded bytes
+  fn cpo_lsh_stamp: 14811136 encoded bytes
+  fn cpo_lsh_drop: 73662464 encoded bytes
+  fn cpo_lsh_kept: 26411008 encoded bytes
+  fn cpo_order: 30801920 encoded bytes
+  fn cpo_mass: 16121856 encoded bytes
+  fn cpo_members: 69664768 encoded bytes
+  fn cpo_nb_add: 34406400 encoded bytes
+  fn cpo_neighbours: 19726336 encoded bytes
+  fn cpo_blocks: 26804224 encoded bytes
+  fn cpo_emit: 79101952 encoded bytes
+  fn cpo_compact: 35717120 encoded bytes
+  fn cpo_live: 18612224 encoded bytes
+  fn cpo_move: 15597568 encoded bytes
+  fn cpo_read: 32571392 encoded bytes
+  fn cpo_cross: 40763392 encoded bytes
+  fn cpo_delta: 62455808 encoded bytes
+  fn cpo_relabel: 17170432 encoded bytes
+  fn cpo_join_blocks: 45613056 encoded bytes
+  fn cpo_join: 10223616 encoded bytes
+  fn cpo_join_scored: 20512768 encoded bytes
+  fn cpo_join_rest_all: 8978432 encoded bytes
+  fn cpo_join_skip: 24444928 encoded bytes
+  fn cpo_join_list: 34930688 encoded bytes
+  fn cpo_join_band: 14548992 encoded bytes
+  fn cpo_join_rest_lsh: 19333120 encoded bytes
+  fn cpo_settle: 39518208 encoded bytes
+  fn cpo_round: 4194304 encoded bytes
+  fn cpo_round_by: 15925248 encoded bytes
+  fn wnm_nop: 1900544 encoded bytes
+  fn wnm_new: 15466496 encoded bytes
+  fn wnm_free: 5767168 encoded bytes
+  fn wnm_count: 2293760 encoded bytes
+  fn wnm_bytes: 6291456 encoded bytes
+  fn wnm_word: 5701632 encoded bytes
+  fn wnm_node: 14548992 encoded bytes
+  fn wnm_keep: 8781824 encoded bytes
+  fn wnm_differ: 30146560 encoded bytes
+  fn wnm_walk: 53018624 encoded bytes
+  fn wnm_find: 4849664 encoded bytes
+  fn wnm_name: 6094848 encoded bytes
+  fn wnm_name_in: 27394048 encoded bytes
+  fn wnm_split: 45416448 encoded bytes
+  fn cwr_nop: 1900544 encoded bytes
+  fn cwr_counters: 1900544 encoded bytes
+  fn cwr_tokens: 2031616 encoded bytes
+  fn cwr_kept: 2031616 encoded bytes
+  fn cwr_ids: 2490368 encoded bytes
+  fn cwr_kept_id: 6225920 encoded bytes
+  fn cwr_kept_word: 10027008 encoded bytes
+  fn cwr_kept_count: 9175040 encoded bytes
+  fn cwr_read: 44040192 encoded bytes
+  fn cwr_file_bytes: 66519040 encoded bytes
+  fn cwr_free: 12582912 encoded bytes
+  fn cwr_pass: 20185088 encoded bytes
+  fn cwr_rec: 46727168 encoded bytes
+  fn cwr_token: 48168960 encoded bytes
+  fn cwr_counter: 32964608 encoded bytes
+  fn cwr_down: 35258368 encoded bytes
+  fn cwr_held: 10289152 encoded bytes
+  fn cwr_cut: 34603008 encoded bytes
+  fn cwr_cut_token: 29687808 encoded bytes
+  fn cwr_cut_down: 35586048 encoded bytes
+  fn cwr_again: 15007744 encoded bytes
+  fn cwr_break: 12976128 encoded bytes
+  fn cwr_block: 1900544 encoded bytes
+  fn cwr_put: 42598400 encoded bytes
+  fn cwr_bigrams: 25690112 encoded bytes
+  fn cwr_block_bigrams: 47185920 encoded bytes
+  fn sth_nop: 1900544 encoded bytes
+  fn str_hash: 19660800 encoded bytes
+  fn ci_nop: 1900544 encoded bytes
+  fn CXSUBS: 1900544 encoded bytes
+  fn TOPN: 1900544 encoded bytes
+  fn cx_field: 44302336 encoded bytes
+  fn cx_bucket: 46006272 encoded bytes
+  fn cx_addpos: 45613056 encoded bytes
+  fn cx_majpos: 20840448 encoded bytes
+  fn cx_lc: 3997696 encoded bytes
+  fn cx_isreg: 23461888 encoded bytes
+  fn ci_uf: 7274496 encoded bytes
+  fn uf_union: 9830400 encoded bytes
+  fn ci_fdiv: 3735552 encoded bytes
+  fn flog256: 3866624 encoded bytes
+  fn xlnx: 3866624 encoded bytes
+  fn eln: 4849664 encoded bytes
+  fn mdl_row: 32702464 encoded bytes
+  fn mdl_sigma: 68681728 encoded bytes
+  fn ci_read_rec: 5963776 encoded bytes
+  fn cx_next_token: 8585216 encoded bytes
+  fn cx_token_slow: 7143424 encoded bytes
+  fn cx_token_room: 26476544 encoded bytes
+  fn cx_token_of: 44564480 encoded bytes
+  fn ci_place_n: 1900544 encoded bytes
+  fn ci_place: 16777216 encoded bytes
+  fn ci_places: 30867456 encoded bytes
+  fn ci_pick_order: 92930048 encoded bytes
+  fn sig_total: 10354688 encoded bytes
+  fn sig_consensus: 121700352 encoded bytes
+  fn sig_consensus_of: 5046272 encoded bytes
+  fn sig_share_sum: 17694720 encoded bytes
+  fn ci_induce: 7405568 encoded bytes
+  fn ci_src_open: 7208960 encoded bytes
+  fn ci_induce_n: 7274496 encoded bytes
+  fn ci_induce_mem: 7143424 encoded bytes
+  fn ci_induce_src: 331350016 encoded bytes
+  fn ci_handle: 7798784 encoded bytes
+  fn ci_same_partition: 88539136 encoded bytes
+  fn ci_word_index: 5177344 encoded bytes
+  fn ci_induce_conv_at: 102367232 encoded bytes
+  fn ci_nw: 1966080 encoded bytes
+  fn ci_wbest: 2031616 encoded bytes
+  fn ci_wconf: 2031616 encoded bytes
+  fn ci_word_at: 5898240 encoded bytes
+  fn ci_cat_at: 3932160 encoded bytes
+  fn ci_conf_at: 3932160 encoded bytes
+  fn ci_category: 12255232 encoded bytes
+  fn ci_conf: 2031616 encoded bytes
+  fn ci_total_distinct: 2031616 encoded bytes
+  fn ci_tokens: 2031616 encoded bytes
+  fn ci_sigma: 2031616 encoded bytes
+  fn ci_category_conf: 12255232 encoded bytes
+  fn ci_ncats: 15073280 encoded bytes
+  fn ci_build_state_sigs: 4849664 encoded bytes
+  fn ci_build_state_sigs_n: 94699520 encoded bytes
+  fn ci_save_state_sigs: 178913280 encoded bytes
+  fn ci_wr_int: 4718592 encoded bytes
+  fn ci_save_line: 48627712 encoded bytes
+  fn ci_rows_tag: 3407872 encoded bytes
+  fn ci_rows_head: 32702464 encoded bytes
+  fn ci_rows_read: 57147392 encoded bytes
+  fn ci_save_mem: 54198272 encoded bytes
+  fn ci_save: 85590016 encoded bytes
+  fn ci_load: 5963776 encoded bytes
+  fn ci_count_rows: 47644672 encoded bytes
+  fn ci_load_all: 10682368 encoded bytes
+  fn ci_load_mem: 5832704 encoded bytes
+  fn ci_load_src: 180355072 encoded bytes
+  fn ci_free: 10813440 encoded bytes
+  fn se_nop: 1900544 encoded bytes
+  fn se_ntop: 1966080 encoded bytes
+  fn se_maxrow: 2031616 encoded bytes
+  fn se_tokarr: 2031616 encoded bytes
+  fn se_cntarr: 2031616 encoded bytes
+  fn se_lenarr: 2031616 encoded bytes
+  fn se_len: 3932160 encoded bytes
+  fn se_build_from_dense: 64225280 encoded bytes
+  fn se_argmax: 34799616 encoded bytes
+  fn se_confidence: 58851328 encoded bytes
+  fn se_step: 24182784 encoded bytes
+  fn se_topk: 67502080 encoded bytes
+  fn se_free: 5832704 encoded bytes
+  fn spacc_aidx: 2031616 encoded bytes
+  fn spacc_atok: 2031616 encoded bytes
+  fn spacc_acnt: 2031616 encoded bytes
+  fn spacc_slots: 1966080 encoded bytes
+  fn spacc_new: 20971520 encoded bytes
+  fn spacc_key: 13434880 encoded bytes
+  fn spacc_add: 39256064 encoded bytes
+  fn se_build_from_accum: 87687168 encoded bytes
+  fn spacc_free: 5832704 encoded bytes
+  fn ug_nop: 1900544 encoded bytes
+  fn UG_SEQ: 1900544 encoded bytes
+  fn UG_SIG: 1900544 encoded bytes
+  fn UG_MEM: 1900544 encoded bytes
+  fn ug_mem_line: 23134208 encoded bytes
+  fn ug_stream_vocab: 1900544 encoded bytes
+  fn ug_forward: 19922944 encoded bytes
+  fn ug_state: 3735552 encoded bytes
+  fn ug_category: 3735552 encoded bytes
+  fn ug_ncats: 2752512 encoded bytes
+  fn ug_reverse: 11337728 encoded bytes
+  fn ug_reverse_step: 6946816 encoded bytes
+  fn scan_nop: 1900544 encoded bytes
+  fn scan_at: 15728640 encoded bytes
+  fn scan_find: 7143424 encoded bytes
+  fn scan_find_cstr: 7340032 encoded bytes
+  fn scan_has: 11010048 encoded bytes
+  fn scan_has_n: 10813440 encoded bytes
+  fn scan_starts: 8716288 encoded bytes
+  fn scan_find_from: 7208960 encoded bytes
+  fn scan_find_last: 20316160 encoded bytes
+  fn scan_byte_end: 13434880 encoded bytes
+  fn scan_line_end: 13369344 encoded bytes
+  fn scan_field: 33947648 encoded bytes
+  fn scan_is_ws: 12713984 encoded bytes
+  fn scan_skip_ws_at: 28180480 encoded bytes
+  fn scan_trim_slice: 38928384 encoded bytes
+  fn scan_u16le: 8257536 encoded bytes
+  fn scan_s16le: 5636096 encoded bytes
+  fn scan_s16le_words: 11993088 encoded bytes
+  fn scan_u32le: 16515072 encoded bytes
+  fn scan_u32be: 16515072 encoded bytes
+  fn scan_new: 5832704 encoded bytes
+  fn scan_free: 3014656 encoded bytes
+  fn scan_buf: 1966080 encoded bytes
+  fn scan_len: 2031616 encoded bytes
+  fn scan_pos: 2031616 encoded bytes
+  fn scan_set_pos: 3342336 encoded bytes
+  fn scan_advance: 3801088 encoded bytes
+  fn scan_at_end: 4915200 encoded bytes
+  fn scan_peek_at: 7405568 encoded bytes
+  fn scan_peek: 3866624 encoded bytes
+  fn scan_skip_ws: 5636096 encoded bytes
+  fn ns_marker: 1900544 encoded bytes
+  fn ns_VOCAB: 1900544 encoded bytes
+  fn ns_OFF: 1900544 encoded bytes
+  fn ns_change: 8912896 encoded bytes
+  fn ns_form: 13500416 encoded bytes
+  fn ns_m_hh: 1966080 encoded bytes
+  fn ns_m_nc: 2031616 encoded bytes
+  fn ns_m_V: 2031616 encoded bytes
+  fn ns_m_B: 2031616 encoded bytes
+  fn ns_machine_free: 7864320 encoded bytes
+  fn ns_read_ints: 14942208 encoded bytes
+  fn ns_ints_from_text: 69337088 encoded bytes
+  fn ns_pcm_to_samples: 11599872 encoded bytes
+  fn ns_iq_to_magnitude: 29884416 encoded bytes
+  fn ns_read_iq: 14942208 encoded bytes
+  fn ns_build_corpus: 26869760 encoded bytes
+  fn ns_build_machine: 69009408 encoded bytes
+  fn ns_project: 18481152 encoded bytes
+  fn ns_induce: 24051712 encoded bytes
+  fn ns_vec_signchar: 7471104 encoded bytes
+  fn ns_vec_token: 30146560 encoded bytes
+  fn ns_vec_build_corpus: 25493504 encoded bytes
+  fn ns_vec_build_machine: 70516736 encoded bytes
+  fn ns_vec_project: 20250624 encoded bytes
+  fn ns_vec_pcm_to_vals: 21168128 encoded bytes
+  fn bn_alloc: 15269888 encoded bytes
+  fn bn_sign: 1966080 encoded bytes
+  fn bn_nlimbs: 2031616 encoded bytes
+  fn bn_limb: 4653056 encoded bytes
+  fn bn_set_limb: 5898240 encoded bytes
+  fn bn_free: 3014656 encoded bytes
+  fn bn_is_zero: 5308416 encoded bytes
+  fn bn_is_odd: 8454144 encoded bytes
+  fn bn_norm: 20316160 encoded bytes
+  fn bn_zero_into: 3997696 encoded bytes
+  fn bn_set_i64_into: 12451840 encoded bytes
+  fn bn_set_digit_into: 5767168 encoded bytes
+  fn bn_from_i64: 4390912 encoded bytes
+  fn bn_copy_into: 12451840 encoded bytes
+  fn bn_copy: 6881280 encoded bytes
+  fn bn_neg: 8192000 encoded bytes
+  fn bn_cmp_mag: 35192832 encoded bytes
+  fn bn_cmp: 48234496 encoded bytes
+  fn bn_add_mag_into: 35586048 encoded bytes
+  fn bn_add_mag: 8060928 encoded bytes
+  fn bn_sub_mag_into: 25165824 encoded bytes
+  fn bn_sub_mag: 5046272 encoded bytes
+  fn bn_add_signed_into: 30670848 encoded bytes
+  fn bn_add_into: 5636096 encoded bytes
+  fn bn_sub_into: 9568256 encoded bytes
+  fn bn_add: 8060928 encoded bytes
+  fn bn_sub: 8060928 encoded bytes
+  fn bn_mul_into: 37617664 encoded bytes
+  fn bn_mul_row: 25231360 encoded bytes
+  fn bn_mul: 17104896 encoded bytes
+  fn bn_det2_into: 9895936 encoded bytes
+  fn bn_work_new: 11075584 encoded bytes
+  fn bn_work_slab: 4653056 encoded bytes
+  fn bn_work_cap: 1966080 encoded bytes
+  fn bn_work_free: 10092544 encoded bytes
+  fn bn_nlz: 2752512 encoded bytes
+  fn bn_divlu_half: 33619968 encoded bytes
+  fn bn_divlu_q: 4784128 encoded bytes
+  fn bn_short_divmod_raw: 35061760 encoded bytes
+  fn bn_short_divmod_into: 6029312 encoded bytes
+  fn bn_div_step: 73924608 encoded bytes
+  fn bn_mul_sub: 40370176 encoded bytes
+  fn bn_add_back: 25100288 encoded bytes
+  fn bn_shl_digits: 43057152 encoded bytes
+  fn bn_divmod_into: 85065728 encoded bytes
+  fn bn_shr_rem: 27459584 encoded bytes
+  fn bn_isqrt_into: 92340224 encoded bytes
+  fn bn_gcd: 32243712 encoded bytes
+  fn bn_times_10k: 8716288 encoded bytes
+  fn bn_to_i64: 8978432 encoded bytes
+  fn bn_wint: 5111808 encoded bytes
+  fn bn_dec_blocks: 17301504 encoded bytes
+  fn bn_to_dec: 56229888 encoded bytes
+  fn bn_dec_cap: 4849664 encoded bytes
+  fn bn_dec_digits: 30408704 encoded bytes
+  fn bn_nlimbs_10k: 5898240 encoded bytes
+  fn bn_mul_small_add: 22937600 encoded bytes
+  fn bn_from_dec: 51249152 encoded bytes
+  fn wln_nop: 1900544 encoded bytes
+  fn wln_q62: 3014656 encoded bytes
+  fn wln_mulq: 5111808 encoded bytes
+  fn wln_div128: 4784128 encoded bytes
+  fn wln_muldiv: 5832704 encoded bytes
+  fn wln_consts: 38010880 encoded bytes
+  fn wln_lnm64: 23855104 encoded bytes
+  fn wln_pow2_into: 22937600 encoded bytes
+  fn wln_limb: 6946816 encoded bytes
+  fn wln_ln2_128: 51970048 encoded bytes
+  fn wln_ln_raw: 29556736 encoded bytes
+  fn wln_wadd: 7274496 encoded bytes
+  fn wln_wsub: 7208960 encoded bytes
+  fn wln_wmul: 6946816 encoded bytes
+  fn wln_wlt: 6619136 encoded bytes
+  fn wln_exp_terms: 1900544 encoded bytes
+  fn wln_series_terms: 11075584 encoded bytes
+  fn wln_setup_steps: 5898240 encoded bytes
+  fn wln_expneg: 67174400 encoded bytes
+  fn wln_expneg_q48: 15728640 encoded bytes
+  fn wln_mode: 8912896 encoded bytes
+  fn wln_uniform62: 13631488 encoded bytes
+  fn wln_pi_bits: 1900544 encoded bytes
+  fn wln_bpow2: 4390912 encoded bytes
+  fn wln_bdiv: 13565952 encoded bytes
+  fn wln_bmul_small: 4980736 encoded bytes
+  fn wln_bseries: 50659328 encoded bytes
+  fn wln_atan_inv: 15466496 encoded bytes
+  fn wln_pi_bn: 12648448 encoded bytes
+  fn wln_ln2_bn: 29687808 encoded bytes
+  fn wln_ln2pi_bn: 38797312 encoded bytes
+  fn wln_bn_bits: 31064064 encoded bytes
+  fn wln_bn_half_wide: 8716288 encoded bytes
+  fn wln_wzero: 3997696 encoded bytes
+  fn wln_wcopy: 4063232 encoded bytes
+  fn wln_whalf: 5832704 encoded bytes
+  fn wln_wadd_int: 4587520 encoded bytes
+  fn wln_wdiv_int: 8847360 encoded bytes
+  fn wln_wfrac: 8912896 encoded bytes
+  fn wln_wmulf: 7929856 encoded bytes
+  fn wln_kd: 29687808 encoded bytes
+  fn wln_delta_ser: 28966912 encoded bytes
+  fn wln_delta_table: 49610752 encoded bytes
+  fn wln_btab_new: 25559040 encoded bytes
+  fn wln_btab_free: 13631488 encoded bytes
+  fn wln_btab_kc: 1966080 encoded bytes
+  fn wln_btab_kd: 2031616 encoded bytes
+  fn wln_delta: 9895936 encoded bytes
+  fn wln_lnhalf: 9109504 encoded bytes
+  fn wln_dev: 105906176 encoded bytes
+  fn wln_tail0: 38338560 encoded bytes
+  fn wln_tailn: 21626880 encoded bytes
+  fn wln_mode_prob2: 89915392 encoded bytes
+  fn wln_step2: 19857408 encoded bytes
+  fn wln_step2_down: 13893632 encoded bytes
+  fn wln_step2_up: 13893632 encoded bytes
+  fn wln_walk2: 67436544 encoded bytes
+  fn wln_binom2: 19267584 encoded bytes
+  fn csc_nop: 1900544 encoded bytes
+  fn csc_l3_new: 4784128 encoded bytes
+  fn csc_l3_free: 4063232 encoded bytes
+  fn csc_l3_set: 4587520 encoded bytes
+  fn csc_l3_zero: 4849664 encoded bytes
+  fn csc_l3_add: 6684672 encoded bytes
+  fn csc_l3_addl: 5636096 encoded bytes
+  fn csc_l3_mul_small: 6684672 encoded bytes
+  fn csc_l3_copy: 4915200 encoded bytes
+  fn csc_l3_cmp: 4194304 encoded bytes
+  fn csc_sift: 35127296 encoded bytes
+  fn csc_sort: 20381696 encoded bytes
+  fn csc_haar: 44630016 encoded bytes
+  fn csc_count_le: 13697024 encoded bytes
+  fn csc_cvm_num: 29360128 encoded bytes
+  fn csc_thr_new: 6488064 encoded bytes
+  fn csc_thr_free: 4915200 encoded bytes
+  fn csc_thr_from_cells: 25231360 encoded bytes
+  fn csc_boot_threshold: 49807360 encoded bytes
+  fn csc_l3_sift: 51314688 encoded bytes
+  fn csc_l3_sort: 20381696 encoded bytes
+  fn csc_exceeds: 23986176 encoded bytes
+  fn csc_cmp_thr: 24051712 encoded bytes
+  fn csc_heldout_gamma: 76152832 encoded bytes
+  fn csc_exceeds_flux: 9764864 encoded bytes
+  fn csc_lib_window: 1900544 encoded bytes
+  fn csc_lib_step: 1900544 encoded bytes
+  fn csc_lib_pfa_num: 1900544 encoded bytes
+  fn csc_lib_pfa_den: 1900544 encoded bytes
+  fn csc_lib_nboot: 1900544 encoded bytes
+  fn csc_series_exceed: 86507520 encoded bytes
+  fn csc_heldout_threshold: 58589184 encoded bytes
+  fn csc_heldout_enough: 8781824 encoded bytes
+  fn csc_series_exceed_heldout: 113115136 encoded bytes
+  fn csc_heldout_min: 7340032 encoded bytes
+  fn csc_watch_new: 80740352 encoded bytes
+  fn csc_watch_push: 47120384 encoded bytes
+  fn csc_watch_strict: 2031616 encoded bytes
+  fn csc_watch_reset: 4980736 encoded bytes
+  fn csc_watch_gamma: 2031616 encoded bytes
+  fn csc_watch_nref: 2031616 encoded bytes
+  fn csc_watch_window: 2031616 encoded bytes
+  fn csc_watch_free: 7471104 encoded bytes
+  fn csc_ref_exceeds: 28114944 encoded bytes
+  fn csc_reason_top: 20512768 encoded bytes
+  fn csc_ref_reasons: 64946176 encoded bytes
+  fn csc_larger: 19070976 encoded bytes
+  fn csc_put_dec: 4718592 encoded bytes
+  fn csc_put_bn: 19464192 encoded bytes
+  fn csc_thr_text: 47185920 encoded bytes
+  fn csc_scan_nl: 11272192 encoded bytes
+  fn csc_uint: 8323072 encoded bytes
+  fn csc_thr_parse: 95354880 encoded bytes
+  fn csc_flux_grad: 24248320 encoded bytes
+  fn csc_wq32: 6750208 encoded bytes
+  fn csc_lnq32: 11599872 encoded bytes
+  fn csc_rdiv: 38600704 encoded bytes
+  fn csc_bn_addmul: 16318464 encoded bytes
+  fn csc_bn_cov: 15138816 encoded bytes
+  fn csc_flux_ols: 138805248 encoded bytes
+  fn csc_flux_fit: 70582272 encoded bytes
+  fn vor_nop: 1900544 encoded bytes
+  fn vor_need: 8323072 encoded bytes
+  fn VO_N: 1900544 encoded bytes
+  fn VO_RAW: 1900544 encoded bytes
+  fn VO_CTR: 1900544 encoded bytes
+  fn VO_F: 1900544 encoded bytes
+  fn VO_H: 1900544 encoded bytes
+  fn VO_FROM: 1900544 encoded bytes
+  fn VO_EDF: 1900544 encoded bytes
+  fn VO_THR: 1900544 encoded bytes
+  fn VO_NRL: 1900544 encoded bytes
+  fn VO_REFM: 1900544 encoded bytes
+  fn VO_NRC: 1900544 encoded bytes
+  fn VO_NS: 1900544 encoded bytes
+  fn vor_abs: 4784128 encoded bytes
+  fn vor_copy: 12582912 encoded bytes
+  fn vor_is_counter: 25755648 encoded bytes
+  fn vor_flows: 25559040 encoded bytes
+  fn vor_wmax: 21954560 encoded bytes
+  fn vor_alloc: 16384000 encoded bytes
+  fn vor_ok: 13369344 encoded bytes
+  fn vor_derive: 73138176 encoded bytes
+  fn vor_new: 49610752 encoded bytes
+  fn vor_free: 37748736 encoded bytes
+  fn vor_n: 3473408 encoded bytes
+  fn vor_counter: 3473408 encoded bytes
+  fn vor_refs: 6881280 encoded bytes
+  fn vor_post_flows: 19660800 encoded bytes
+  fn vor_window: 73990144 encoded bytes
+  fn vor_newest: 9240576 encoded bytes
+  fn vor_put_int: 4718592 encoded bytes
+  fn vor_seal_text: 51380224 encoded bytes
+  fn vor_int: 16580608 encoded bytes
+  fn vor_parse_rows: 37093376 encoded bytes
+  fn vor_from_seal: 80478208 encoded bytes
+  fn rxg_nop: 1900544 encoded bytes
+  fn rxg_residual: 11796480 encoded bytes
+  fn rxg_need: 8323072 encoded bytes
+  fn rxg_declare: 17694720 encoded bytes
+  fn rxg_ok: 13369344 encoded bytes
+  fn rxg_free: 3014656 encoded bytes
+  fn rxg_wsum: 10747904 encoded bytes
+  fn rxg_read: 46399488 encoded bytes
+  fn rxg_windows: 1966080 encoded bytes
+  fn rxg_level: 2031616 encoded bytes
+  fn rxg_change: 2031616 encoded bytes
+  fn rxg_either: 2031616 encoded bytes
+  fn rxg_size_sum: 2031616 encoded bytes
+  fn rxg_size_readings: 3407872 encoded bytes
+  fn rxg_magnitude: 2031616 encoded bytes
+  fn gw_nop: 1900544 encoded bytes
+  fn gw_g: 3342336 encoded bytes
+  fn gw_mu: 3342336 encoded bytes
+  fn gw_mass: 1900544 encoded bytes
+  fn gw_gain: 1900544 encoded bytes
+  fn gw_steps: 1900544 encoded bytes
+  fn gw_sat: 1900544 encoded bytes
+  fn gw_abs: 4784128 encoded bytes
+  fn gw_sign: 5046272 encoded bytes
+  fn gw_cap: 9109504 encoded bytes
+  fn gw_npeak: 1900544 encoded bytes
+  fn gw_peak: 26542080 encoded bytes
+  fn gw_nrate: 5046272 encoded bytes
+  fn gw_rate: 46268416 encoded bytes
+  fn gw_neps: 6422528 encoded bytes
+  fn gw_push: 27394048 encoded bytes
+  fn gw_step: 41484288 encoded bytes
+  fn gw_round16: 21692416 encoded bytes
+  fn gw_put16: 18219008 encoded bytes
+  fn gw_episode: 74252288 encoded bytes
+  fn gw_below_capacity: 50921472 encoded bytes
+  fn gw_noise: 10092544 encoded bytes
+  fn gw_clip16: 6815744 encoded bytes
+  fn gw_episode_noisy: 98304000 encoded bytes
+  fn gw_step_creep: 22806528 encoded bytes
+  fn gw_episode_dosed: 114491392 encoded bytes
+  fn gp_nop: 1900544 encoded bytes
+  fn gp_abs: 4784128 encoded bytes
+  fn gp_max: 3866624 encoded bytes
+  fn gp_put: 13500416 encoded bytes
+  fn gp_path: 35454976 encoded bytes
+  fn gp_ends: 23068672 encoded bytes
+  fn gp_is: 8716288 encoded bytes
+  fn gp_blank: 10092544 encoded bytes
+  fn gp_skip: 25231360 encoded bytes
+  fn gp_tok_end: 29425664 encoded bytes
+  fn gp_eol: 15990784 encoded bytes
+  fn gp_tok_val: 14155776 encoded bytes
+  fn gp_row: 64880640 encoded bytes
+  fn gp_count: 29949952 encoded bytes
+  fn gp_fill: 12845056 encoded bytes
+  fn gp_table: 118292480 encoded bytes
+  fn gp_tfree: 7864320 encoded bytes
+  fn gp_kind_same: 10682368 encoded bytes
+  fn gp_same_shape: 18808832 encoded bytes
+  fn gp_wanted: 17104896 encoded bytes
+  fn gp_seg_end: 16318464 encoded bytes
+  fn gp_seg: 16711680 encoded bytes
+  fn gp_rel: 16646144 encoded bytes
+  fn gp_list_family: 37748736 encoded bytes
+  fn gp_list_all: 32636928 encoded bytes
+  fn gp_plays: 59965440 encoded bytes
+  fn gp_one: 111411200 encoded bytes
+  fn gp_fill_ab: 69271552 encoded bytes
+  fn gp_resid: 88670208 encoded bytes
+  fn gp_add: 11010048 encoded bytes
+  fn gp_set_play: 11272192 encoded bytes
+  fn gp_tab: 3932160 encoded bytes
+  fn gp_quarters: 14417920 encoded bytes
+  fn gp_quarter: 17563648 encoded bytes
+  fn gp_res_line: 11862016 encoded bytes
+  fn gp_role: 10485760 encoded bytes
+  fn gp_in_normal: 7471104 encoded bytes
+  fn gp_in_test: 7471104 encoded bytes
+  fn gp_copy_seg: 18481152 encoded bytes
+  fn gp_normal_copy: 64487424 encoded bytes
+  fn gp_column: 307888128 encoded bytes
+  fn gp_first_of_kind: 28311552 encoded bytes
+  fn gp_kind: 21692416 encoded bytes
+  fn simplex_main: 92078080 encoded bytes
+  Strings: 3997696 literals, 23116709888 bytes of string data
+  Code size: 433656 bytes
+  Text section total: 786389 bytes (code + strings)
+Compilation successful.
+Built: validate/robotics/gap_ab/ga_probe (x86_64)
+changed: validate/robotics/gap_ab/ga_probe.sx gp_plays
+code_registry: 1 files, 1 schemas; modules read 41, changed 1; functions added 0, changed 1, removed 0; unreadable files 0, unreadable partitions 0

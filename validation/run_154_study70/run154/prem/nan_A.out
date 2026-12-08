@@ -1,0 +1,263 @@
+S6LIN body rigid dofs 6 linsolve cg psdmode never psdstrat default dt 0.01 steps 20
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/krylov/pcg.h(196): [Mochi] [WARNING] Matrix does not seem to be SPD at iteration 1. A-dot product: 0.000000e+00.
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 1 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+STEP 0 status 2 iters 4 res nan reason 3 finite 0 q nan
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+STEP 1 status 2 iters 4 res nan reason 3 finite 0 q nan
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+STEP 2 status 2 iters 4 res nan reason 3 finite 0 q nan
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+STEP 3 status 2 iters 4 res nan reason 3 finite 0 q nan
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+STEP 4 status 2 iters 4 res nan reason 3 finite 0 q nan
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+STEP 5 status 2 iters 4 res nan reason 3 finite 0 q nan
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+STEP 6 status 2 iters 4 res nan reason 3 finite 0 q nan
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+STEP 7 status 2 iters 4 res nan reason 3 finite 0 q nan
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+STEP 8 status 2 iters 4 res nan reason 3 finite 0 q nan
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+STEP 9 status 2 iters 4 res nan reason 3 finite 0 q nan
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+STEP 10 status 2 iters 4 res nan reason 3 finite 0 q nan
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+STEP 11 status 2 iters 4 res nan reason 3 finite 0 q nan
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+STEP 12 status 2 iters 4 res nan reason 3 finite 0 q nan
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+STEP 13 status 2 iters 4 res nan reason 3 finite 0 q nan
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+STEP 14 status 2 iters 4 res nan reason 3 finite 0 q nan
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+STEP 15 status 2 iters 4 res nan reason 3 finite 0 q nan
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+STEP 16 status 2 iters 4 res nan reason 3 finite 0 q nan
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+STEP 17 status 2 iters 4 res nan reason 3 finite 0 q nan
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+STEP 18 status 2 iters 4 res nan reason 3 finite 0 q nan
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 0 iterations: |r|=-nan, |r|/|r0|=-nan
+
+STEP 19 status 2 iters 4 res nan reason 3 finite 0 q nan
+STATS steps none 0 converged 0 stopped 20 diverged 0 nonfinite none 0 converged 0 stopped 20 diverged 0 first_nonfinite 0

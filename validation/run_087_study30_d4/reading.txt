@@ -1,0 +1,24 @@
+radius 8000000 nm: rest L 489359 A 489359 B 8489435; B - A 8000076
+radius 27000000 nm: rest L 489416 A 489416 B 27489435; B - A 27000019
+RULE R_D4_L_rests_below_a_tenth_of_its_radius : HELD
+RULE K_D4_B_minus_A_within_1_in_20_of_the_radius : HELD
+RULE S_D4_B_rigid_cube_on_the_plane_as_A : HELD
+I D4_A_as_L plays 2 differ 0 : HELD
+I P15_A_as_run059_L s1 plays 78 differ 0 : HELD
+I P15_A_as_run059_L s2 plays 56 differ 0 : HELD
+I P15_A_as_run059_L items plays 8 differ 0 : HELD
+I P15_A_as_run059_L arm_stock plays 9 differ 0 : HELD
+I P15_A_as_run059_L arm_final plays 9 differ 0 : HELD
+I P15_A_as_run059_L chain_off plays 6 differ 0 : HELD
+I P15_A_as_run059_L chain_final plays 6 differ 0 : HELD
+I P15_A_as_run059_L chain_tight plays 3 differ 0 : HELD
+I P15_A_as_run059_L joints_stock plays 5 differ 0 : HELD
+I P15_A_as_run059_L joints_final plays 18 differ 0 : HELD
+I P15_A_as_run059_L limits_final plays 10 differ 0 : HELD
+I P15_A_as_run059_L cloud_stock plays 7 differ 0 : HELD
+I P15_A_as_run059_L cloud_final plays 7 differ 0 : HELD
+I P15_A_as_run059_L deform_stock plays 24 differ 0 : HELD
+I P15_A_as_run059_L deform_final plays 12 differ 0 : HELD
+I P15_A_as_run059_L grip_stock plays 4 differ 0 : HELD
+I P15_A_as_run059_L grip_final plays 4 differ 0 : HELD
+DECISION D4 : VALIDATED (R, K, S, I held; G reported, not ruled)

@@ -1,0 +1,13 @@
+formula at T = 0.001 N: 0.005755652 m, textbook 0.005755912 m, relative 0.000045
+RULE F62_formula_gives_the_textbook_at_no_pull : HELD
+A pulled: stretch 1.145161, sag 0.002360000 m; answer with EI lambda 0.002616985 (off by 0.098199), with EI lambda^3 0.002345174 (off by 0.006322)
+B pulled: stretch 1.145161, sag 0.002619000 m; answer with EI lambda 0.002616985 (off by 0.000770), with EI lambda^3 0.002345174 (off by 0.116761)
+RULE R62_A_is_the_lambda_cubed_answer_and_not_the_lambda_one : HELD
+RULE K62_B_is_the_lambda_answer_within_1_in_100 : HELD
+plain rod: sag A 0.005760000 m, B 0.005760000 m, textbook 0.005755912 m
+RULE S62a_B_plain_within_1_in_1000_of_A_and_the_textbook : HELD
+S62b Meta's tests, D1 against D1 and D6: LOST 0 GAINED 0 COMPLETE yes
+RULE S62b_no_test_lost_with_D6 : HELD
+S62c rules held on run 142's B:      109, not held with D6 added: 0
+RULE S62c_nothing_held_on_142B_lost : HELD
+READ 2026-12-08T03:31:25Z

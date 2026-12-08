@@ -1,0 +1,34 @@
+cant1 n32 textbook 3182552 B1_node0_registered 2987019 B1_node0_only 536128432 B2_node0_only 2147040 B1_across 3181315 B2_across 3181315
+cant1 n64 textbook 3182552 B1_node0_registered 3084164 B1_node0_only 535978719 B2_node0_only 2216683 B1_across 3182530 B2_across 3182530
+cant1 n128 textbook 3182552 B1_node0_registered 3133295 B1_node0_only 535941142 B2_node0_only -63808373 B1_across 3182831 B2_across 3182831
+cant2 n32 textbook 1622154 B1_node0_registered 1522354 B1_node0_only 398641191 B2_node0_only 623865 B1_across 1621408 B2_across 1621408
+cant2 n64 textbook 1622154 B1_node0_registered 1571950 B1_node0_only 398580260 B2_node0_only -662758 B1_across 1622026 B2_across 1622026
+cant2 n128 textbook 1622154 B1_node0_registered 1596993 B1_node0_only 398564984 B2_node0_only 67199330 B1_across 1622178 B2_across 1622178
+cant3 n32 textbook 1783259 B1_node0_registered 1673699 B1_node0_only 426187830 B2_node0_only -39636 B1_across 1782497 B2_across 1782497
+cant3 n64 textbook 1783259 B1_node0_registered 1728128 B1_node0_only 426215145 B2_node0_only 1441905 B1_across 1783176 B2_across 1783176
+cant3 n128 textbook 1783259 B1_node0_registered 1755665 B1_node0_only 426221846 B2_node0_only 2504220 B1_across 1783344 B2_across 1783344
+RULE R_D2_B1_node0_at_64_at_most_0.99_textbook : HELD
+RULE K_D2_B2_node0_only_within_1_in_1000_at_64_128_and_1_in_200_at_32 : FAILED
+RULE S_D2_B2_across_within_1_in_10000_of_B1 : HELD
+S D2_B2_deform_stock_shell_soft_as_A plays 20 differ 0 : HELD
+S D2_B2_deform_final_shell_soft_as_A plays 12 differ 0 : HELD
+I P27_A_as_run059_L s1 plays 78 differ 0 : HELD
+I P27_A_as_run059_L s2 plays 56 differ 0 : HELD
+I P27_A_as_run059_L items plays 8 differ 0 : HELD
+I P27_A_as_run059_L arm_stock plays 9 differ 0 : HELD
+I P27_A_as_run059_L arm_final plays 9 differ 0 : HELD
+I P27_A_as_run059_L chain_off plays 6 differ 0 : HELD
+I P27_A_as_run059_L chain_final plays 6 differ 0 : HELD
+I P27_A_as_run059_L chain_tight plays 3 differ 0 : HELD
+I P27_A_as_run059_L joints_stock plays 5 differ 0 : HELD
+I P27_A_as_run059_L joints_final plays 18 differ 0 : HELD
+I P27_A_as_run059_L limits_final plays 10 differ 0 : HELD
+I P27_A_as_run059_L cloud_stock plays 7 differ 0 : HELD
+I P27_A_as_run059_L cloud_final plays 7 differ 0 : HELD
+I P27_A_as_run059_L deform_stock plays 24 differ 0 : HELD
+I P27_A_as_run059_L deform_final plays 12 differ 0 : HELD
+I P27_A_as_run059_L grip_stock plays 4 differ 0 : HELD
+I P27_A_as_run059_L grip_final plays 4 differ 0 : HELD
+Convergence with D2's term at node 0 only (B2): cant1 n32 converged 400 of 400 (most iterations 124); cant2 n64 396 converged, 4 stopped (200 iterations); cant1 n128 8 converged, 392 diverged. Across the wall (the term on held nodes only) every play converges in at most 3 iterations.
+Consistency trace (trace_consistency.diff, a trace-only branch: SuperDex's own finite-difference check of residual against dresidual): at the rest state the term's Hessian agrees with finite differences (node 1, 5.8477812617e6 against 5.8477812668e6), so the code is consistent; the formulation is not.
+DECISION D2 : NOT VALIDATED (K failed: with the node-0-only clamp the sags are 0.68 to 0.70 of the textbook where the solve converges, and the solve diverges at 128 elements; R held again, B1 short by (1 - 1/N)^2; S held, the clamp across the wall within 1 in 10,000 of B1, the deform part's shell and soft plays and P27's 17 parts unchanged). The ghost-edge term with the half-element Voronoi length is the wrong model of the clamped end; the clamp across the wall (clampmid=1) is already exact, so a user's remedy is that convention, and a correct end term needs the discrete-elastic-rods clamped-edge derivation.

@@ -1,0 +1,7 @@
+  lost: mochi_core_test/ContactPenalties.Friction_DegenerateNormalsKeepFullStrength
+  lost: mochi_physics_test/FrictionVariations/MochiArticulatedArticulatedContact.ContactAssembly/CoulombExplicit
+  lost: mochi_physics_test/FrictionVariations/MochiArticulatedArticulatedContact.ContactAssembly/Viscous
+  lost: mochi_physics_test/FrictionVariations/MochiArticulatedArticulatedContact.ContactAssembly/ViscousExplicit
+  lost: mochi_physics_test/FrictionVariations/MochiRigidSoftContact.ContactAssembly/CoulombExplicit
+  lost: mochi_physics_test/FrictionVariations/MochiRigidSoftContact.ContactAssembly/ViscousExplicit
+LOST 6 GAINED 0 COMPLETE yes

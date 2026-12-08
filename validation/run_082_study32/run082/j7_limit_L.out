@@ -1,0 +1,1 @@
+STATS joint dt 0.01 mass 2.056 radius 0.0407 arm 0.371 angle0 0.05 gravity 0 dofs 1 steps 150 converged 150 stopped 0 diverged 0 most_iterations 10 real_bits 64 extra lo=0 hi=3 limitk=1868 coulomb=2.44 torque=-5.91 torqueoff=0.5

@@ -1,0 +1,1 @@
+STATS chain dt 0.01 mass1 1 mass2 1 radius 0.05 arm1 0.2 len1 0.4 arm2 0.2 gravity 1 dofs 2 steps 200 converged 200 stopped 0 diverged 0 most_iterations 4 real_bits 64 extra arms_by=order

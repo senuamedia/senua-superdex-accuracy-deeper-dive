@@ -1,0 +1,521 @@
+first suite, final | CONFIG rig settings: ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+first suite, final | CONFIG SUPERDEX_STICK_DISTANCE=unset
+first suite, final | CONFIG SUPERDEX_STICK_DAMPING=1
+first suite, final | CONFIG SUPERDEX_FRICTION_FULL_NORMAL=0
+first suite, final | CONFIG SUPERDEX_DAMPING_UNILATERAL=1
+first suite, final | free 1/1 against 1/2 | GAP base_ns 10000000 dt_ns 10000000 against dt_ns 5000000 instants 100 summed_height_difference_um 1237250 largest_um 24500 summed_speed_difference_mm_s 0
+first suite, final | free 1/2 against 1/4 | GAP base_ns 10000000 dt_ns 5000000 against dt_ns 2500000 instants 100 summed_height_difference_um 618600 largest_um 12250 summed_speed_difference_mm_s 0
+first suite, final | free 1/4 against 1/8 | GAP base_ns 10000000 dt_ns 2500000 against dt_ns 1250000 instants 100 summed_height_difference_um 309300 largest_um 6125 summed_speed_difference_mm_s 0
+first suite, final | free 1/8 against 1/16 | GAP base_ns 10000000 dt_ns 1250000 against dt_ns 625000 instants 100 summed_height_difference_um 154650 largest_um 3062 summed_speed_difference_mm_s 0
+first suite, final | free 1/16 against 1/32 | GAP base_ns 10000000 dt_ns 625000 against dt_ns 312500 instants 100 summed_height_difference_um 77321 largest_um 1531 summed_speed_difference_mm_s 0
+first suite, final | free 1/32 against 1/64 | GAP base_ns 10000000 dt_ns 312500 against dt_ns 156250 instants 100 summed_height_difference_um 38667 largest_um 766 summed_speed_difference_mm_s 0
+first suite, final | slide 1/1 | CREEP dt_ns 10000000 steps 25 mean_speed_ums 1838225 friction_over_normal_per_10000 4140 friction_limit_per_10000 4140
+first suite, final | slide 1/16 | CREEP dt_ns 625000 steps 400 mean_speed_ums 1857140 friction_over_normal_per_10000 4139 friction_limit_per_10000 4140
+first suite, final | rest 1/1 | REST dt_ns 10000000 mean_ground_force_mN 7987 weight_mN 7987
+first suite, final | rest 1/16 | REST dt_ns 625000 mean_ground_force_mN 7986 weight_mN 7987
+first suite, final | drop 1/1 | BOUNCE dt_ns 10000000 speed_in_ums 1176000 steps_to_turn 3 rebound_nm -294443 drop_nm 83000000 rebound_per_10000 0
+first suite, final | drop 1/2 | BOUNCE dt_ns 5000000 speed_in_ums 1225000 steps_to_turn 3 rebound_nm -226869 drop_nm 83000000 rebound_per_10000 0
+first suite, final | drop 1/4 | BOUNCE dt_ns 2500000 speed_in_ums 1249500 steps_to_turn 3 rebound_nm -77675 drop_nm 83000000 rebound_per_10000 0
+first suite, final | drop 1/8 | BOUNCE dt_ns 1250000 speed_in_ums 1261750 steps_to_turn 4 rebound_nm 147187 drop_nm 83000000 rebound_per_10000 17
+first suite, final | drop 1/16 | BOUNCE dt_ns 625000 speed_in_ums 1261750 steps_to_turn 7 rebound_nm 412752 drop_nm 83000000 rebound_per_10000 49
+first suite, final | drop 1/32 | BOUNCE dt_ns 312500 speed_in_ums 1264812 steps_to_turn 12 rebound_nm 649946 drop_nm 83000000 rebound_per_10000 78
+first suite, final | drop 1/64 | BOUNCE dt_ns 156250 speed_in_ums 1267875 steps_to_turn 21 rebound_nm 817035 drop_nm 83000000 rebound_per_10000 98
+first suite, final | oblique 1/1 | IMPACT dt_ns 10000000 steps 3 horizontal_lost_ums 624121 vertical_given_ums 1507517 ratio_per_10000 4139 friction_per_10000 4140 still_sliding_ums 2335879
+first suite, final | oblique 1/2 | IMPACT dt_ns 5000000 steps 3 horizontal_lost_ums 592841 vertical_given_ums 1431968 ratio_per_10000 4139 friction_per_10000 4140 still_sliding_ums 2367159
+first suite, final | oblique 1/4 | IMPACT dt_ns 2500000 steps 3 horizontal_lost_ums 569465 vertical_given_ums 1375514 ratio_per_10000 4139 friction_per_10000 4140 still_sliding_ums 2390535
+first suite, final | oblique 1/8 | IMPACT dt_ns 1250000 steps 4 horizontal_lost_ums 569595 vertical_given_ums 1375833 ratio_per_10000 4139 friction_per_10000 4140 still_sliding_ums 2390405
+first suite, final | oblique 1/16 | IMPACT dt_ns 625000 steps 7 horizontal_lost_ums 562519 vertical_given_ums 1358740 ratio_per_10000 4139 friction_per_10000 4140 still_sliding_ums 2397481
+first suite, final | oblique 1/32 | IMPACT dt_ns 312500 steps 12 horizontal_lost_ums 553482 vertical_given_ums 1336912 ratio_per_10000 4139 friction_per_10000 4140 still_sliding_ums 2406518
+first suite, final | oblique 1/64 | IMPACT dt_ns 156250 steps 21 horizontal_lost_ums 546159 vertical_given_ums 1319224 ratio_per_10000 4139 friction_per_10000 4140 still_sliding_ums 2413841
+first suite, final | settle 1/1 | SETTLE dt_ns 10000000 steps 10 horizontal_lost_ums 892669 vertical_given_ums 2156160 ratio_per_10000 4139 friction_per_10000 4140 still_sliding_ums 2067331
+first suite, final | settle 1/2 | SETTLE dt_ns 5000000 steps 20 horizontal_lost_ums 912827 vertical_given_ums 2204829 ratio_per_10000 4140 friction_per_10000 4140 still_sliding_ums 2047173
+first suite, final | settle 1/4 | SETTLE dt_ns 2500000 steps 40 horizontal_lost_ums 923312 vertical_given_ums 2230201 ratio_per_10000 4139 friction_per_10000 4140 still_sliding_ums 2036688
+first suite, final | settle 1/8 | SETTLE dt_ns 1250000 steps 80 horizontal_lost_ums 927951 vertical_given_ums 2241420 ratio_per_10000 4139 friction_per_10000 4140 still_sliding_ums 2032049
+first suite, final | settle 1/16 | SETTLE dt_ns 625000 steps 160 horizontal_lost_ums 927363 vertical_given_ums 2239975 ratio_per_10000 4139 friction_per_10000 4140 still_sliding_ums 2032637
+first suite, final | settle 1/32 | SETTLE dt_ns 312500 steps 320 horizontal_lost_ums 929436 vertical_given_ums 2244990 ratio_per_10000 4140 friction_per_10000 4140 still_sliding_ums 2030564
+first suite, final | settle 1/64 | SETTLE dt_ns 156250 steps 640 horizontal_lost_ums 932458 vertical_given_ums 2252301 ratio_per_10000 4139 friction_per_10000 4140 still_sliding_ums 2027542
+first suite, final | hold 1/1 | CREEP dt_ns 10000000 steps 100 mean_speed_ums 0 friction_over_normal_per_10000 2813 friction_limit_per_10000 4690
+first suite, final | hold 1/16 | CREEP dt_ns 625000 steps 1600 mean_speed_ums 0 friction_over_normal_per_10000 2814 friction_limit_per_10000 4690
+first suite, final | slip 1/1 | SLIP dt_ns 10000000 mean_speed_ums 923500 predicted_ums 920000 push_mN 4495 friction_limit_mN 3745
+first suite, final | slip 1/16 | SLIP dt_ns 625000 mean_speed_ums 926900 predicted_ums 920000 push_mN 4495 friction_limit_mN 3745
+first suite, final | chain 1/1 against 1/2 | GAP base_ns 10000000 dt_ns 10000000 against dt_ns 5000000 instants 100 summed_height_difference_um 19744 largest_um 2940 summed_speed_difference_mm_s 116
+first suite, final | chain 1/2 against 1/4 | GAP base_ns 10000000 dt_ns 5000000 against dt_ns 2500000 instants 100 summed_height_difference_um 10179 largest_um 1470 summed_speed_difference_mm_s 138
+first suite, final | chain 1/4 against 1/8 | GAP base_ns 10000000 dt_ns 2500000 against dt_ns 1250000 instants 100 summed_height_difference_um 5947 largest_um 735 summed_speed_difference_mm_s 105
+first suite, final | chain 1/8 against 1/16 | GAP base_ns 10000000 dt_ns 1250000 against dt_ns 625000 instants 100 summed_height_difference_um 3751 largest_um 367 summed_speed_difference_mm_s 58
+first suite, final | chain 1/16 against 1/32 | GAP base_ns 10000000 dt_ns 625000 against dt_ns 312500 instants 100 summed_height_difference_um 2561 largest_um 254 summed_speed_difference_mm_s 45
+first suite, final | chain 1/32 against 1/64 | GAP base_ns 10000000 dt_ns 312500 against dt_ns 156250 instants 100 summed_height_difference_um 1639 largest_um 207 summed_speed_difference_mm_s 36
+first suite, final | lift 1/1 | PULL dt_ns 10000000 lowest_ground_force_mN 0 steps_pulling 0
+first suite, final | lift 1/16 | PULL dt_ns 625000 lowest_ground_force_mN 0 steps_pulling 0
+first suite, final | rebound 1/16 | PULL dt_ns 625000 lowest_ground_force_mN 0 steps_pulling 0
+first suite, final | T01 nothing touches the cube: each gap in parts of 10,000 of the one before (right answer 5,000): 5000 5000 5000 5001 5002 : PASS
+first suite, final | T02 steady sliding, friction over normal force per 10,000 (right answer 4140): 4140 4139 : PASS
+first suite, final | T03 at rest, the ground carries the weight: its mean force in mN (allowed 1 in 100; right answer 7987): 7987 7986 : PASS
+first suite, final | T04 the bounce does not depend on the step: rebound per 10,000 of the drop height, step 1 to 1/64: 0 0 0 17 49 78 98 ; spread 98 (allowed 500) : PASS
+first suite, final | T05 Coulomb at impact: friction impulse over normal impulse per 10,000, step 1 to 1/64 (right answer 4140): 4139 4139 4139 4139 4139 4139 4139 ; still sliding 1 : PASS
+first suite, final | T06 held below the friction limit: mean speed in um/s (right answer 0, allowed 10): 0 0 : PASS
+first suite, final | T07 pushed above the friction limit: mean speed in um/s over the second half (right answer 920000, allowed 3 in 100): 923500 926900 : PASS
+first suite, final | T08 the refinement chain falls at every step: 19744 10179 5947 3751 2561 1639 : PASS
+first suite, final | T09 the ground never pulls: lowest ground force in mN, lifted (two steps) and on a fast rebound (right answer 0 or more): 0 0 0 : PASS
+first suite, final | T10 friction over the impact and the 0.1 s after it, per 10,000 of the normal impulse, step 1 to 1/64 (right answer 4140; never more than 1 in 100 above it, and within 1 in 100 at the three finest steps): 4139 4140 4139 4139 4139 4140 4139 : PASS
+first suite, final | SUITE passed 10 of 10
+first suite, nof | CONFIG rig settings: ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+first suite, nof | CONFIG SUPERDEX_STICK_DISTANCE=unset
+first suite, nof | CONFIG SUPERDEX_STICK_DAMPING=1
+first suite, nof | CONFIG SUPERDEX_FRICTION_FULL_NORMAL=0
+first suite, nof | CONFIG SUPERDEX_DAMPING_UNILATERAL=1
+first suite, nof | free 1/1 against 1/2 | GAP base_ns 10000000 dt_ns 10000000 against dt_ns 5000000 instants 100 summed_height_difference_um 1237250 largest_um 24500 summed_speed_difference_mm_s 0
+first suite, nof | free 1/2 against 1/4 | GAP base_ns 10000000 dt_ns 5000000 against dt_ns 2500000 instants 100 summed_height_difference_um 618600 largest_um 12250 summed_speed_difference_mm_s 0
+first suite, nof | free 1/4 against 1/8 | GAP base_ns 10000000 dt_ns 2500000 against dt_ns 1250000 instants 100 summed_height_difference_um 309300 largest_um 6125 summed_speed_difference_mm_s 0
+first suite, nof | free 1/8 against 1/16 | GAP base_ns 10000000 dt_ns 1250000 against dt_ns 625000 instants 100 summed_height_difference_um 154650 largest_um 3062 summed_speed_difference_mm_s 0
+first suite, nof | free 1/16 against 1/32 | GAP base_ns 10000000 dt_ns 625000 against dt_ns 312500 instants 100 summed_height_difference_um 77321 largest_um 1531 summed_speed_difference_mm_s 0
+first suite, nof | free 1/32 against 1/64 | GAP base_ns 10000000 dt_ns 312500 against dt_ns 156250 instants 100 summed_height_difference_um 38667 largest_um 766 summed_speed_difference_mm_s 0
+first suite, nof | slide 1/1 | CREEP dt_ns 10000000 steps 25 mean_speed_ums 1870744 friction_over_normal_per_10000 4140 friction_limit_per_10000 4140
+first suite, nof | slide 1/16 | CREEP dt_ns 625000 steps 400 mean_speed_ums 1862280 friction_over_normal_per_10000 4139 friction_limit_per_10000 4140
+first suite, nof | rest 1/1 | REST dt_ns 10000000 mean_ground_force_mN 7987 weight_mN 7987
+first suite, nof | rest 1/16 | REST dt_ns 625000 mean_ground_force_mN 7986 weight_mN 7987
+first suite, nof | drop 1/1 | BOUNCE dt_ns 10000000 speed_in_ums 1176000 steps_to_turn 3 rebound_nm -294443 drop_nm 83000000 rebound_per_10000 0
+first suite, nof | drop 1/2 | BOUNCE dt_ns 5000000 speed_in_ums 1225000 steps_to_turn 3 rebound_nm -226869 drop_nm 83000000 rebound_per_10000 0
+first suite, nof | drop 1/4 | BOUNCE dt_ns 2500000 speed_in_ums 1249500 steps_to_turn 3 rebound_nm -77675 drop_nm 83000000 rebound_per_10000 0
+first suite, nof | drop 1/8 | BOUNCE dt_ns 1250000 speed_in_ums 1261750 steps_to_turn 4 rebound_nm 147187 drop_nm 83000000 rebound_per_10000 17
+first suite, nof | drop 1/16 | BOUNCE dt_ns 625000 speed_in_ums 1261750 steps_to_turn 7 rebound_nm 412752 drop_nm 83000000 rebound_per_10000 49
+first suite, nof | drop 1/32 | BOUNCE dt_ns 312500 speed_in_ums 1264812 steps_to_turn 12 rebound_nm 649946 drop_nm 83000000 rebound_per_10000 78
+first suite, nof | drop 1/64 | BOUNCE dt_ns 156250 speed_in_ums 1267875 steps_to_turn 21 rebound_nm 817035 drop_nm 83000000 rebound_per_10000 98
+first suite, nof | oblique 1/1 | IMPACT dt_ns 10000000 steps 3 horizontal_lost_ums 543552 vertical_given_ums 1507517 ratio_per_10000 3605 friction_per_10000 4140 still_sliding_ums 2416448
+first suite, nof | oblique 1/2 | IMPACT dt_ns 5000000 steps 3 horizontal_lost_ums 473004 vertical_given_ums 1431968 ratio_per_10000 3303 friction_per_10000 4140 still_sliding_ums 2486996
+first suite, nof | oblique 1/4 | IMPACT dt_ns 2500000 steps 3 horizontal_lost_ums 337083 vertical_given_ums 1375514 ratio_per_10000 2450 friction_per_10000 4140 still_sliding_ums 2622917
+first suite, nof | oblique 1/8 | IMPACT dt_ns 1250000 steps 4 horizontal_lost_ums 319614 vertical_given_ums 1375833 ratio_per_10000 2323 friction_per_10000 4140 still_sliding_ums 2640386
+first suite, nof | oblique 1/16 | IMPACT dt_ns 625000 steps 7 horizontal_lost_ums 255512 vertical_given_ums 1358740 ratio_per_10000 1880 friction_per_10000 4140 still_sliding_ums 2704488
+first suite, nof | oblique 1/32 | IMPACT dt_ns 312500 steps 12 horizontal_lost_ums 213007 vertical_given_ums 1336912 ratio_per_10000 1593 friction_per_10000 4140 still_sliding_ums 2746993
+first suite, nof | oblique 1/64 | IMPACT dt_ns 156250 steps 21 horizontal_lost_ums 190026 vertical_given_ums 1319224 ratio_per_10000 1440 friction_per_10000 4140 still_sliding_ums 2769974
+first suite, nof | settle 1/1 | SETTLE dt_ns 10000000 steps 10 horizontal_lost_ums 913931 vertical_given_ums 2156160 ratio_per_10000 4238 friction_per_10000 4140 still_sliding_ums 2046069
+first suite, nof | settle 1/2 | SETTLE dt_ns 5000000 steps 20 horizontal_lost_ums 1013096 vertical_given_ums 2204829 ratio_per_10000 4594 friction_per_10000 4140 still_sliding_ums 1946904
+first suite, nof | settle 1/4 | SETTLE dt_ns 2500000 steps 40 horizontal_lost_ums 1123552 vertical_given_ums 2230201 ratio_per_10000 5037 friction_per_10000 4140 still_sliding_ums 1836448
+first suite, nof | settle 1/8 | SETTLE dt_ns 1250000 steps 80 horizontal_lost_ums 1180481 vertical_given_ums 2241420 ratio_per_10000 5266 friction_per_10000 4140 still_sliding_ums 1779519
+first suite, nof | settle 1/16 | SETTLE dt_ns 625000 steps 160 horizontal_lost_ums 1099429 vertical_given_ums 2239975 ratio_per_10000 4908 friction_per_10000 4140 still_sliding_ums 1860571
+first suite, nof | settle 1/32 | SETTLE dt_ns 312500 steps 320 horizontal_lost_ums 1027333 vertical_given_ums 2244990 ratio_per_10000 4576 friction_per_10000 4140 still_sliding_ums 1932667
+first suite, nof | settle 1/64 | SETTLE dt_ns 156250 steps 640 horizontal_lost_ums 983232 vertical_given_ums 2252301 ratio_per_10000 4365 friction_per_10000 4140 still_sliding_ums 1976768
+first suite, nof | hold 1/1 | CREEP dt_ns 10000000 steps 100 mean_speed_ums 0 friction_over_normal_per_10000 2813 friction_limit_per_10000 4690
+first suite, nof | hold 1/16 | CREEP dt_ns 625000 steps 1600 mean_speed_ums 0 friction_over_normal_per_10000 2814 friction_limit_per_10000 4690
+first suite, nof | slip 1/1 | SLIP dt_ns 10000000 mean_speed_ums 923500 predicted_ums 920000 push_mN 4495 friction_limit_mN 3745
+first suite, nof | slip 1/16 | SLIP dt_ns 625000 mean_speed_ums 926900 predicted_ums 920000 push_mN 4495 friction_limit_mN 3745
+first suite, nof | chain 1/1 against 1/2 | GAP base_ns 10000000 dt_ns 10000000 against dt_ns 5000000 instants 100 summed_height_difference_um 19744 largest_um 2940 summed_speed_difference_mm_s 1102
+first suite, nof | chain 1/2 against 1/4 | GAP base_ns 10000000 dt_ns 5000000 against dt_ns 2500000 instants 100 summed_height_difference_um 10179 largest_um 1470 summed_speed_difference_mm_s 946
+first suite, nof | chain 1/4 against 1/8 | GAP base_ns 10000000 dt_ns 2500000 against dt_ns 1250000 instants 100 summed_height_difference_um 5947 largest_um 735 summed_speed_difference_mm_s 407
+first suite, nof | chain 1/8 against 1/16 | GAP base_ns 10000000 dt_ns 1250000 against dt_ns 625000 instants 100 summed_height_difference_um 3751 largest_um 367 summed_speed_difference_mm_s 541
+first suite, nof | chain 1/16 against 1/32 | GAP base_ns 10000000 dt_ns 625000 against dt_ns 312500 instants 100 summed_height_difference_um 2561 largest_um 254 summed_speed_difference_mm_s 641
+first suite, nof | chain 1/32 against 1/64 | GAP base_ns 10000000 dt_ns 312500 against dt_ns 156250 instants 100 summed_height_difference_um 1639 largest_um 207 summed_speed_difference_mm_s 502
+first suite, nof | lift 1/1 | PULL dt_ns 10000000 lowest_ground_force_mN 0 steps_pulling 0
+first suite, nof | lift 1/16 | PULL dt_ns 625000 lowest_ground_force_mN 0 steps_pulling 0
+first suite, nof | rebound 1/16 | PULL dt_ns 625000 lowest_ground_force_mN 0 steps_pulling 0
+first suite, nof | T01 nothing touches the cube: each gap in parts of 10,000 of the one before (right answer 5,000): 5000 5000 5000 5001 5002 : PASS
+first suite, nof | T02 steady sliding, friction over normal force per 10,000 (right answer 4140): 4140 4139 : PASS
+first suite, nof | T03 at rest, the ground carries the weight: its mean force in mN (allowed 1 in 100; right answer 7987): 7987 7986 : PASS
+first suite, nof | T04 the bounce does not depend on the step: rebound per 10,000 of the drop height, step 1 to 1/64: 0 0 0 17 49 78 98 ; spread 98 (allowed 500) : PASS
+first suite, nof | T05 Coulomb at impact: friction impulse over normal impulse per 10,000, step 1 to 1/64 (right answer 4140): 3605 3303 2450 2323 1880 1593 1440 ; still sliding 1 : FAIL
+first suite, nof | T06 held below the friction limit: mean speed in um/s (right answer 0, allowed 10): 0 0 : PASS
+first suite, nof | T07 pushed above the friction limit: mean speed in um/s over the second half (right answer 920000, allowed 3 in 100): 923500 926900 : PASS
+first suite, nof | T08 the refinement chain falls at every step: 19744 10179 5947 3751 2561 1639 : PASS
+first suite, nof | T09 the ground never pulls: lowest ground force in mN, lifted (two steps) and on a fast rebound (right answer 0 or more): 0 0 0 : PASS
+first suite, nof | T10 friction over the impact and the 0.1 s after it, per 10,000 of the normal impulse, step 1 to 1/64 (right answer 4140; never more than 1 in 100 above it, and within 1 in 100 at the three finest steps): 4238 4594 5037 5266 4908 4576 4365 : FAIL
+first suite, nof | SUITE passed 8 of 10
+second suite, final, stop 1/1 | STOP dt_ns 10000000 first_stopped_at_step 32 largest_speed_last_third_ums 0 slid_um 174298 came_back_um 100
+second suite, final, stop 1/4 | STOP dt_ns 2500000 first_stopped_at_step 128 largest_speed_last_third_ums 0 slid_um 178482 came_back_um 100
+second suite, final, stop 1/16 | STOP dt_ns 625000 first_stopped_at_step 513 largest_speed_last_third_ums 0 slid_um 179536 came_back_um 100
+second suite, final, stop 1/64 | STOP dt_ns 156250 first_stopped_at_step 2054 largest_speed_last_third_ums 0 slid_um 179799 came_back_um 100
+second suite, final, land 1/1 | STOP dt_ns 10000000 first_stopped_at_step 32 largest_speed_last_third_ums 0 slid_um 199576 came_back_um 100
+second suite, final, land 1/4 | STOP dt_ns 2500000 first_stopped_at_step 128 largest_speed_last_third_ums 0 slid_um 203766 came_back_um 100
+second suite, final, land 1/16 | STOP dt_ns 625000 first_stopped_at_step 513 largest_speed_last_third_ums 0 slid_um 204814 came_back_um 100
+second suite, final, land 1/64 | STOP dt_ns 156250 first_stopped_at_step 2054 largest_speed_last_third_ums 0 slid_um 205074 came_back_um 100
+second suite, final, rest 1/1 | PAIR dt_ns 10000000 momentum_at_release 0 largest_change 0 per_million -1 final_speed_a_ums 0 final_speed_b_ums 0 relative_mean_ums 0 force_up_a_mN 25460 force_up_b_mN 4400
+second suite, final, carry 1/1 | PAIR dt_ns 10000000 momentum_at_release 0 largest_change 103780530 per_million -1 final_speed_a_ums 3425100 final_speed_b_ums 3425100 relative_mean_ums 0 force_up_a_mN 25460 force_up_b_mN 4400
+second suite, final, slip A 1/1 | ACCEL dt_ns 10000000 from_ms 700 to_ms 900 mean_acceleration_mm_s2 7244 final_speed_ums 2897914
+second suite, final, slip B 1/1 | ACCEL dt_ns 10000000 from_ms 700 to_ms 900 mean_acceleration_mm_s2 4567 final_speed_ums 1826824
+second suite, final, side 1/1 | PAIRG dt_ns 10000000 momentum_at_release 60166000 largest_change 945 per_million 15 final_speed_a_ums 204152 final_speed_b_ums 158740 relative_mean_ums -45412 force_up_a_mN 0 force_up_b_mN 0
+second suite, final, top 1/1 | PAIRG dt_ns 10000000 momentum_at_release 44002000 largest_change 2682 per_million 60 final_speed_a_ums 144411 final_speed_b_ums 144411 relative_mean_ums 0 force_up_a_mN 25460 force_up_b_mN 4400
+second suite, final, rest 1/16 | PAIR dt_ns 625000 momentum_at_release 0 largest_change 0 per_million -1 final_speed_a_ums 0 final_speed_b_ums 0 relative_mean_ums 0 force_up_a_mN 25461 force_up_b_mN 4401
+second suite, final, carry 1/16 | PAIR dt_ns 625000 momentum_at_release 0 largest_change 103780530 per_million -1 final_speed_a_ums 3425100 final_speed_b_ums 3425100 relative_mean_ums 0 force_up_a_mN 25460 force_up_b_mN 4400
+second suite, final, slip A 1/16 | ACCEL dt_ns 625000 from_ms 700 to_ms 900 mean_acceleration_mm_s2 7244 final_speed_ums 2898762
+second suite, final, slip B 1/16 | ACCEL dt_ns 625000 from_ms 700 to_ms 900 mean_acceleration_mm_s2 4566 final_speed_ums 1821914
+second suite, final, side 1/16 | PAIRG dt_ns 625000 momentum_at_release 60166000 largest_change 2729 per_million 45 final_speed_a_ums 221448 final_speed_b_ums 58657 relative_mean_ums -162791 force_up_a_mN 0 force_up_b_mN 0
+second suite, final, top 1/16 | PAIRG dt_ns 625000 momentum_at_release 44002000 largest_change 2871 per_million 65 final_speed_a_ums 144411 final_speed_b_ums 144411 relative_mean_ums 0 force_up_a_mN 25460 force_up_b_mN 4400
+second suite, final | SUITE2 T11 1 T12 1 T13 1 T14 1 T15 1 T16 1 T17 1 code 1111111
+second suite, nof, stop 1/1 | STOP dt_ns 10000000 first_stopped_at_step 32 largest_speed_last_third_ums 0 slid_um 183230 came_back_um 99
+second suite, nof, stop 1/4 | STOP dt_ns 2500000 first_stopped_at_step 129 largest_speed_last_third_ums 0 slid_um 181333 came_back_um 100
+second suite, nof, stop 1/16 | STOP dt_ns 625000 first_stopped_at_step 515 largest_speed_last_third_ums 0 slid_um 180962 came_back_um 100
+second suite, nof, stop 1/64 | STOP dt_ns 156250 first_stopped_at_step 2060 largest_speed_last_third_ums 0 slid_um 180917 came_back_um 100
+second suite, nof, land 1/1 | STOP dt_ns 10000000 first_stopped_at_step 31 largest_speed_last_third_ums 0 slid_um 202531 came_back_um 99
+second suite, nof, land 1/4 | STOP dt_ns 2500000 first_stopped_at_step 108 largest_speed_last_third_ums 0 slid_um 176830 came_back_um 100
+second suite, nof, land 1/16 | STOP dt_ns 625000 first_stopped_at_step 455 largest_speed_last_third_ums 0 slid_um 183650 came_back_um 100
+second suite, nof, land 1/64 | STOP dt_ns 156250 first_stopped_at_step 1987 largest_speed_last_third_ums 0 slid_um 199381 came_back_um 100
+second suite, nof, rest 1/1 | PAIR dt_ns 10000000 momentum_at_release 0 largest_change 0 per_million -1 final_speed_a_ums 0 final_speed_b_ums 0 relative_mean_ums 0 force_up_a_mN 25460 force_up_b_mN 4400
+second suite, nof, carry 1/1 | PAIR dt_ns 10000000 momentum_at_release 0 largest_change 103780530 per_million -1 final_speed_a_ums 3425100 final_speed_b_ums 3425100 relative_mean_ums 0 force_up_a_mN 25460 force_up_b_mN 4400
+second suite, nof, slip A 1/1 | ACCEL dt_ns 10000000 from_ms 700 to_ms 900 mean_acceleration_mm_s2 7244 final_speed_ums 2897914
+second suite, nof, slip B 1/1 | ACCEL dt_ns 10000000 from_ms 700 to_ms 900 mean_acceleration_mm_s2 4567 final_speed_ums 1826824
+second suite, nof, side 1/1 | PAIRG dt_ns 10000000 momentum_at_release 60166000 largest_change 945 per_million 15 final_speed_a_ums 204152 final_speed_b_ums 158740 relative_mean_ums -45412 force_up_a_mN 0 force_up_b_mN 0
+second suite, nof, top 1/1 | PAIRG dt_ns 10000000 momentum_at_release 44002000 largest_change 2674 per_million 60 final_speed_a_ums 144411 final_speed_b_ums 144411 relative_mean_ums 0 force_up_a_mN 25460 force_up_b_mN 4400
+second suite, nof, rest 1/16 | PAIR dt_ns 625000 momentum_at_release 0 largest_change 0 per_million -1 final_speed_a_ums 0 final_speed_b_ums 0 relative_mean_ums 0 force_up_a_mN 25461 force_up_b_mN 4401
+second suite, nof, carry 1/16 | PAIR dt_ns 625000 momentum_at_release 0 largest_change 103780530 per_million -1 final_speed_a_ums 3425100 final_speed_b_ums 3425100 relative_mean_ums 0 force_up_a_mN 25460 force_up_b_mN 4400
+second suite, nof, slip A 1/16 | ACCEL dt_ns 625000 from_ms 700 to_ms 900 mean_acceleration_mm_s2 7244 final_speed_ums 2898762
+second suite, nof, slip B 1/16 | ACCEL dt_ns 625000 from_ms 700 to_ms 900 mean_acceleration_mm_s2 4566 final_speed_ums 1821915
+second suite, nof, side 1/16 | PAIRG dt_ns 625000 momentum_at_release 60166000 largest_change 2729 per_million 45 final_speed_a_ums 221448 final_speed_b_ums 58657 relative_mean_ums -162791 force_up_a_mN 0 force_up_b_mN 0
+second suite, nof, top 1/16 | PAIRG dt_ns 625000 momentum_at_release 44002000 largest_change 2871 per_million 65 final_speed_a_ums 144411 final_speed_b_ums 144411 relative_mean_ums 0 force_up_a_mN 25460 force_up_b_mN 4400
+second suite, nof | SUITE2 T11 1 T12 1 T13 1 T14 1 T15 1 T16 1 T17 1 code 1111111
+codes | first suite: recommended 1111111111 ; without patch F 1111011110
+codes | second suite: recommended 1111111 ; without patch F 1111111 (reported)
+solver on the suites | recommended: stopped 0 diverged 0 ; without patch F: stopped 0
+item 1, pa, block 1/1 | ACCEL dt_ns 10000000 from_ms 700 to_ms 900 mean_acceleration_mm_s2 5849 final_speed_ums 2339885
+item 1, pa, light cube 1/1 | ACCEL dt_ns 10000000 from_ms 700 to_ms 900 mean_acceleration_mm_s2 3714 final_speed_ums 1485780
+item 1, pa, block 1/16 | ACCEL dt_ns 625000 from_ms 700 to_ms 900 mean_acceleration_mm_s2 5849 final_speed_ums 2340620
+item 1, pa, light cube 1/16 | ACCEL dt_ns 625000 from_ms 700 to_ms 900 mean_acceleration_mm_s2 3714 final_speed_ums 1480879
+item 1, pb, block 1/1 | ACCEL dt_ns 10000000 from_ms 700 to_ms 900 mean_acceleration_mm_s2 5549 final_speed_ums 2219669
+item 1, pb, light cube 1/1 | ACCEL dt_ns 10000000 from_ms 700 to_ms 900 mean_acceleration_mm_s2 3449 final_speed_ums 1379930
+item 1, pb, block 1/16 | ACCEL dt_ns 625000 from_ms 700 to_ms 900 mean_acceleration_mm_s2 5549 final_speed_ums 2220673
+item 1, pb, light cube 1/16 | ACCEL dt_ns 625000 from_ms 700 to_ms 900 mean_acceleration_mm_s2 3449 final_speed_ums 1375310
+cantilever 1, 32 elements | DEFORM case 3 dt_ns 10000000 steps 400 settle_steps 0 end_com_x_nm 232743007 end_com_y_nm -972596 end_vx_ums 0 end_vy_ums 0 moved_x_nm -3025 moved_y_nm -972596 tip_drop_nm 2470899 tip_swing_nm 0 tip_lowest_drop_nm 3323168 tip_along_x_nm -7201 centre_drop_nm 972596 rest_centre_y_nm -972596 rest_tip_y_nm -2470899 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 4 period_ns 99570000 fall_worst_nm 0 shape_worst_nm 3323195 slow_step -1
+cantilever 1, 64 elements | DEFORM case 3 dt_ns 10000000 steps 400 settle_steps 0 end_com_x_nm 234634659 end_com_y_nm -980937 end_vx_ums 0 end_vy_ums 0 moved_x_nm -3136 moved_y_nm -980937 tip_drop_nm 2471842 tip_swing_nm 0 tip_lowest_drop_nm 3324387 tip_along_x_nm -7290 centre_drop_nm 980937 rest_centre_y_nm -980937 rest_tip_y_nm -2471842 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 4 period_ns 99570000 fall_worst_nm 0 shape_worst_nm 3324415 slow_step -1
+cantilever 1, 128 elements | DEFORM case 3 dt_ns 10000000 steps 400 settle_steps 0 end_com_x_nm 235569355 end_com_y_nm -984953 end_vx_ums 0 end_vy_ums 0 moved_x_nm -3194 moved_y_nm -984953 tip_drop_nm 2472074 tip_swing_nm 0 tip_lowest_drop_nm 3324688 tip_along_x_nm -7336 centre_drop_nm 984953 rest_centre_y_nm -984953 rest_tip_y_nm -2472074 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 4 period_ns 99570000 fall_worst_nm 0 shape_worst_nm 3324716 slow_step -1
+cantilever 2, 32 elements | DEFORM case 3 dt_ns 10000000 steps 400 settle_steps 0 end_com_x_nm 248486611 end_com_y_nm -1362239 end_vx_ums 0 end_vy_ums 0 moved_x_nm -5452 moved_y_nm -1362239 tip_drop_nm 3460797 tip_swing_nm 0 tip_lowest_drop_nm 4842826 tip_along_x_nm -13272 centre_drop_nm 1362239 rest_centre_y_nm -1362239 rest_tip_y_nm -3460797 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 5 period_ns 107290000 fall_worst_nm 0 shape_worst_nm 4842907 slow_step -1
+cantilever 2, 64 elements | DEFORM case 3 dt_ns 10000000 steps 400 settle_steps 0 end_com_x_nm 250506175 end_com_y_nm -1373924 end_vx_ums 0 end_vy_ums 0 moved_x_nm -5636 moved_y_nm -1373924 tip_drop_nm 3462120 tip_swing_nm 0 tip_lowest_drop_nm 4844517 tip_along_x_nm -13417 centre_drop_nm 1373924 rest_centre_y_nm -1373924 rest_tip_y_nm -3462120 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 5 period_ns 107290000 fall_worst_nm 0 shape_worst_nm 4844600 slow_step -1
+cantilever 2, 128 elements | DEFORM case 3 dt_ns 10000000 steps 400 settle_steps 0 end_com_x_nm 251504072 end_com_y_nm -1379550 end_vx_ums 0 end_vy_ums 0 moved_x_nm -5732 moved_y_nm -1379550 tip_drop_nm 3462447 tip_swing_nm 0 tip_lowest_drop_nm 4844937 tip_along_x_nm -13491 centre_drop_nm 1379550 rest_centre_y_nm -1379550 rest_tip_y_nm -3462447 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 5 period_ns 107290000 fall_worst_nm 0 shape_worst_nm 4845020 slow_step -1
+cantilever 3, 32 elements | DEFORM case 3 dt_ns 10000000 steps 400 settle_steps 0 end_com_x_nm 318839894 end_com_y_nm -2668018 end_vx_ums 0 end_vy_ums 0 moved_x_nm -17249 moved_y_nm -2668018 tip_drop_nm 6778101 tip_swing_nm 0 tip_lowest_drop_nm 10165480 tip_along_x_nm -39325 centre_drop_nm 2668018 rest_centre_y_nm -2668018 rest_tip_y_nm -6778101 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 6 period_ns 140660000 fall_worst_nm 0 shape_worst_nm 10165984 slow_step -1
+cantilever 3, 64 elements | DEFORM case 3 dt_ns 10000000 steps 400 settle_steps 0 end_com_x_nm 321430840 end_com_y_nm -2690921 end_vx_ums 0 end_vy_ums 0 moved_x_nm -17979 moved_y_nm -2690921 tip_drop_nm 6780728 tip_swing_nm 0 tip_lowest_drop_nm 10169006 tip_along_x_nm -39931 centre_drop_nm 2690921 rest_centre_y_nm -2690921 rest_tip_y_nm -6780728 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 6 period_ns 140660000 fall_worst_nm 0 shape_worst_nm 10169525 slow_step -1
+cantilever 3, 128 elements | DEFORM case 3 dt_ns 10000000 steps 400 settle_steps 0 end_com_x_nm 322711053 end_com_y_nm -2701948 end_vx_ums 0 end_vy_ums 0 moved_x_nm -18359 moved_y_nm -2701948 tip_drop_nm 6781387 tip_swing_nm 0 tip_lowest_drop_nm 10169903 tip_along_x_nm -40242 centre_drop_nm 2701948 rest_centre_y_nm -2701948 rest_tip_y_nm -6781387 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 6 period_ns 140660000 fall_worst_nm 0 shape_worst_nm 10170431 slow_step -1
+cantilevers | stopped (reported) 5 diverged 0 most_iterations 3
+one arm, stock, released at 1.75 rad/s, 1/1 | FINAL dt_ns 10000000 angle_urad 1724068 speed_urads 1699058
+one arm, stock, released at 1.75 rad/s, 1/4 | FINAL dt_ns 2500000 angle_urad 1743357 speed_urads 1736775
+one arm, stock, released at 1.75 rad/s, 1/16 | FINAL dt_ns 625000 angle_urad 1748329 speed_urads 1746662
+one arm, final, released at 1.75 rad/s, 1/1 | FINAL dt_ns 10000000 angle_urad 1750089 speed_urads 1750088
+one arm, final, released at 1.75 rad/s, 1/4 | FINAL dt_ns 2500000 angle_urad 1750006 speed_urads 1750006
+one arm, final, released at 1.75 rad/s, 1/16 | FINAL dt_ns 625000 angle_urad 1750000 speed_urads 1750000
+one arm, stock, released at 4.21 rad/s, 1/1 | FINAL dt_ns 10000000 angle_urad 3891751 speed_urads 3619760
+one arm, stock, released at 4.21 rad/s, 1/4 | FINAL dt_ns 2500000 angle_urad 4120705 speed_urads 4035256
+one arm, stock, released at 4.21 rad/s, 1/16 | FINAL dt_ns 625000 angle_urad 4186941 speed_urads 4164143
+one arm, final, released at 4.21 rad/s, 1/1 | FINAL dt_ns 10000000 angle_urad -2071996 speed_urads 4211134
+one arm, final, released at 4.21 rad/s, 1/4 | FINAL dt_ns 2500000 angle_urad -2073108 speed_urads 4210076
+one arm, final, released at 4.21 rad/s, 1/16 | FINAL dt_ns 625000 angle_urad -2073180 speed_urads 4210005
+one arm, stock, released at 5.78 rad/s, 1/1 | FINAL dt_ns 10000000 angle_urad 5046021 speed_urads 4479690
+one arm, stock, released at 5.78 rad/s, 1/4 | FINAL dt_ns 2500000 angle_urad 5557028 speed_urads 5350934
+one arm, stock, released at 5.78 rad/s, 1/16 | FINAL dt_ns 625000 angle_urad 5720895 speed_urads 5663011
+one arm, final, released at 5.78 rad/s, 1/1 | FINAL dt_ns 10000000 angle_urad -499963 speed_urads 5783222
+one arm, final, released at 5.78 rad/s, 1/4 | FINAL dt_ns 2500000 angle_urad -502988 speed_urads 5780193
+one arm, final, released at 5.78 rad/s, 1/16 | FINAL dt_ns 625000 angle_urad -503173 speed_urads 5780012
+two arms, off, free, 1/1 | CHAIN dt_ns 10000000 gravity 0 steps 200 kinetic_start_nj 1333220254 kinetic_end_nj 1032570465 kinetic_most_nj 1333220254 kinetic_end_per_million_of_start 774493 energy_drift_ppm_of_most_kinetic -225506 energy_largest_drift_ppm 225506 energy_lost_ppm_of_most_kinetic 225506 momentum_start_u 1170999924 momentum_end_u 1074663280 momentum_drift_ppm -82268 momentum_largest_drift_ppm 82268 angle1_urad 3940798 speed1_urads 1989713 angle2_urad -417304 speed2_urads -300583
+two arms, off, free, 1/4 | CHAIN dt_ns 2500000 gravity 0 steps 800 kinetic_start_nj 1333220254 kinetic_end_nj 1224652698 kinetic_most_nj 1333220254 kinetic_end_per_million_of_start 918567 energy_drift_ppm_of_most_kinetic -81432 energy_largest_drift_ppm 81432 energy_lost_ppm_of_most_kinetic 81432 momentum_start_u 1170999924 momentum_end_u 1142567204 momentum_drift_ppm -24280 momentum_largest_drift_ppm 24280 angle1_urad 4193407 speed1_urads 2436041 angle2_urad -628457 speed2_urads -1445432
+two arms, off, free, 1/16 | CHAIN dt_ns 625000 gravity 0 steps 3200 kinetic_start_nj 1333220254 kinetic_end_nj 1302201699 kinetic_most_nj 1333220254 kinetic_end_per_million_of_start 976734 energy_drift_ppm_of_most_kinetic -23265 energy_largest_drift_ppm 23265 energy_lost_ppm_of_most_kinetic 23265 momentum_start_u 1170999924 momentum_end_u 1163475973 momentum_drift_ppm -6425 momentum_largest_drift_ppm 6425 angle1_urad 4275531 speed1_urads 2626080 angle2_urad -686421 speed2_urads -2040351
+two arms, off, swing, 1/1 | CHAIN dt_ns 10000000 gravity 1 steps 200 kinetic_start_nj 0 kinetic_end_nj 1930759910 kinetic_most_nj 8939228877 kinetic_end_per_million_of_start 999999999 energy_drift_ppm_of_most_kinetic -724374 energy_largest_drift_ppm 724374 energy_lost_ppm_of_most_kinetic 724374 momentum_start_u 0 momentum_end_u -1385111848 momentum_drift_ppm 999999999 momentum_largest_drift_ppm 999999999 angle1_urad -933394 speed1_urads -1714862 angle2_urad 669987 speed2_urads -4148778
+two arms, off, swing, 1/4 | CHAIN dt_ns 2500000 gravity 1 steps 800 kinetic_start_nj 0 kinetic_end_nj 3309321011 kinetic_most_nj 10193924360 kinetic_end_per_million_of_start 999999999 energy_drift_ppm_of_most_kinetic -462422 energy_largest_drift_ppm 462422 energy_lost_ppm_of_most_kinetic 462422 momentum_start_u 0 momentum_end_u -1525640746 momentum_drift_ppm 999999999 momentum_largest_drift_ppm 999999999 angle1_urad -619164 speed1_urads -4824173 angle2_urad -1014829 speed2_urads 8930907
+two arms, off, swing, 1/16 | CHAIN dt_ns 625000 gravity 1 steps 3200 kinetic_start_nj 0 kinetic_end_nj 5543368166 kinetic_most_nj 10684266386 kinetic_end_per_million_of_start 999999999 energy_drift_ppm_of_most_kinetic -169124 energy_largest_drift_ppm 169124 energy_lost_ppm_of_most_kinetic 169124 momentum_start_u 0 momentum_end_u -2362000592 momentum_drift_ppm 999999999 momentum_largest_drift_ppm 999999999 angle1_urad -516906 speed1_urads -4372110 angle2_urad -13448190 speed2_urads -1515178
+two arms, final, free, 1/1 | CHAIN dt_ns 10000000 gravity 0 steps 200 kinetic_start_nj 1333221275 kinetic_end_nj 1333344569 kinetic_most_nj 1334075252 kinetic_end_per_million_of_start 1000092 energy_drift_ppm_of_most_kinetic 92 energy_largest_drift_ppm 640 energy_lost_ppm_of_most_kinetic -92 momentum_start_u 1171000371 momentum_end_u 1171005867 momentum_drift_ppm 4 momentum_largest_drift_ppm 8 angle1_urad -1976749 speed1_urads 2716705 angle2_urad -707817 speed2_urads -2377622
+two arms, final, free, 1/4 | CHAIN dt_ns 2500000 gravity 0 steps 800 kinetic_start_nj 1333221275 kinetic_end_nj 1333234263 kinetic_most_nj 1333264579 kinetic_end_per_million_of_start 1000009 energy_drift_ppm_of_most_kinetic 9 energy_largest_drift_ppm 32 energy_lost_ppm_of_most_kinetic -9 momentum_start_u 1171000371 momentum_end_u 1171001282 momentum_drift_ppm 0 momentum_largest_drift_ppm 4 angle1_urad -1977803 speed1_urads 2704794 angle2_urad -705251 speed2_urads -2312210
+two arms, final, free, 1/16 | CHAIN dt_ns 625000 gravity 0 steps 3200 kinetic_start_nj 1333221275 kinetic_end_nj 1333234529 kinetic_most_nj 1333237118 kinetic_end_per_million_of_start 1000010 energy_drift_ppm_of_most_kinetic 9 energy_largest_drift_ppm 11 energy_lost_ppm_of_most_kinetic -9 momentum_start_u 1171000371 momentum_end_u 1171002080 momentum_drift_ppm 1 momentum_largest_drift_ppm 3 angle1_urad -1977854 speed1_urads 2700938 angle2_urad -705112 speed2_urads -2290750
+two arms, final, swing, 1/1 | CHAIN dt_ns 10000000 gravity 1 steps 200 kinetic_start_nj 0 kinetic_end_nj 5060689764 kinetic_most_nj 10257960585 kinetic_end_per_million_of_start 999999999 energy_drift_ppm_of_most_kinetic -312045 energy_largest_drift_ppm 312045 energy_lost_ppm_of_most_kinetic 312045 momentum_start_u 0 momentum_end_u -1734713525 momentum_drift_ppm 999999999 momentum_largest_drift_ppm 999999999 angle1_urad -1263947 speed1_urads -5377356 angle2_urad 1743207 speed2_urads 6584524
+two arms, final, swing, 1/4 | CHAIN dt_ns 2500000 gravity 1 steps 800 kinetic_start_nj 0 kinetic_end_nj 6303920496 kinetic_most_nj 10719220645 kinetic_end_per_million_of_start 999999999 energy_drift_ppm_of_most_kinetic -85695 energy_largest_drift_ppm 85695 energy_lost_ppm_of_most_kinetic 85695 momentum_start_u 0 momentum_end_u -2187430182 momentum_drift_ppm 999999999 momentum_largest_drift_ppm 999999999 angle1_urad -953905 speed1_urads -6037213 angle2_urad 1433467 speed2_urads 5321371
+two arms, final, swing, 1/16 | CHAIN dt_ns 625000 gravity 1 steps 3200 kinetic_start_nj 0 kinetic_end_nj 9379189599 kinetic_most_nj 10840660754 kinetic_end_per_million_of_start 999999999 energy_drift_ppm_of_most_kinetic -20501 energy_largest_drift_ppm 21017 energy_lost_ppm_of_most_kinetic 20501 momentum_start_u 0 momentum_end_u -1456459283 momentum_drift_ppm 999999999 momentum_largest_drift_ppm 999999999 angle1_urad -1133403 speed1_urads -6035318 angle2_urad -1484146 speed2_urads 19988274
+two arms, solver converged, free, 1/1 | CHAIN dt_ns 10000000 gravity 0 steps 200 kinetic_start_nj 1333221275 kinetic_end_nj 1333324912 kinetic_most_nj 1334067152 kinetic_end_per_million_of_start 1000077 energy_drift_ppm_of_most_kinetic 77 energy_largest_drift_ppm 634 energy_lost_ppm_of_most_kinetic -77 momentum_start_u 1171000371 momentum_end_u 1171000496 momentum_drift_ppm 0 momentum_largest_drift_ppm 6 angle1_urad -1976763 speed1_urads 2716663 angle2_urad -707808 speed2_urads -2377486
+two arms, solver converged, free, 1/4 | CHAIN dt_ns 2500000 gravity 0 steps 800 kinetic_start_nj 1333221275 kinetic_end_nj 1333226578 kinetic_most_nj 1333273668 kinetic_end_per_million_of_start 1000004 energy_drift_ppm_of_most_kinetic 3 energy_largest_drift_ppm 39 energy_lost_ppm_of_most_kinetic -3 momentum_start_u 1171000371 momentum_end_u 1171001018 momentum_drift_ppm 0 momentum_largest_drift_ppm 1 angle1_urad -1977799 speed1_urads 2704734 angle2_urad -705264 speed2_urads -2311921
+two arms, solver converged, free, 1/16 | CHAIN dt_ns 625000 gravity 0 steps 3200 kinetic_start_nj 1333221275 kinetic_end_nj 1333220255 kinetic_most_nj 1333224367 kinetic_end_per_million_of_start 999999 energy_drift_ppm_of_most_kinetic 0 energy_largest_drift_ppm 2 energy_lost_ppm_of_most_kinetic 0 momentum_start_u 1171000371 momentum_end_u 1171000245 momentum_drift_ppm 0 momentum_largest_drift_ppm 1 angle1_urad -1977864 speed1_urads 2700894 angle2_urad -705104 speed2_urads -2290579
+solver | one arm and two arms, recommended configuration: steps stopped 0 diverged 0 ; solver converged: stopped (reported) 0
+arm, stock, free spin 1/1 (reported) | FINAL dt_ns 10000000 angle_urad 3451819 speed_urads 3259245
+arm, final, free spin 1/1 | FINAL dt_ns 10000000 angle_urad -2612389 speed_urads 3670769
+arm, final, driven 1/1 | FINAL dt_ns 10000000 angle_urad 1938138 speed_urads 3838363
+arm, final, free spin 1/4 (reported) | FINAL dt_ns 2500000 angle_urad -2613134 speed_urads 3670051
+arm, final, driven 1/4 (reported) | FINAL dt_ns 2500000 angle_urad 1923521 speed_urads 3837487
+arm, final, free spin 1/16 (reported) | FINAL dt_ns 625000 angle_urad -2613182 speed_urads 3670003
+arm, final, driven 1/16 (reported) | FINAL dt_ns 625000 angle_urad 1919905 speed_urads 3837423
+arm, final, free spin 1/64 (reported) | FINAL dt_ns 156250 angle_urad -2613185 speed_urads 3670000
+arm, final, driven 1/64 (reported) | FINAL dt_ns 156250 angle_urad 1919001 speed_urads 3837406
+arm, final, pendulum 1/1 (reported) | SWING dt_ns 10000000 released_at_urad -1 turn_urad -3022419 swing_per_10000 9620 turn_urad -229187 swing_per_10000 8891 turn_urad -2810785 swing_per_10000 8217 turn_urad -424510 swing_per_10000 7595 turns 4
+arm, final, pendulum 1/4 (reported) | SWING dt_ns 2500000 released_at_urad -1 turn_urad -3110810 swing_per_10000 9901 turn_urad -60952 swing_per_10000 9707 turn_urad -3051114 swing_per_10000 9517 turn_urad -119415 swing_per_10000 9331 turns 4
+arm, final, pendulum 1/16 (reported) | SWING dt_ns 625000 released_at_urad -1 turn_urad -3133840 swing_per_10000 9975 turn_urad -15466 swing_per_10000 9925 turn_urad -3118453 swing_per_10000 9876 turn_urad -30771 swing_per_10000 9828 turns 4
+arm, final, pendulum 1/64 (reported) | SWING dt_ns 156250 released_at_urad -1 turn_urad -3139670 swing_per_10000 9993 turn_urad -3843 swing_per_10000 9981 turn_urad -3135832 swing_per_10000 9969 turn_urad -7676 swing_per_10000 9957 turns 4
+arm, final, hold 1/1 | CREEP dt_ns 10000000 steps 100 mean_speed_ums 0 friction_over_normal_per_10000 -1 friction_limit_per_10000 0
+arm, stock, hold 1/1 | CREEP dt_ns 10000000 steps 100 mean_speed_ums 0 friction_over_normal_per_10000 -1 friction_limit_per_10000 0
+arm, final, hold 1/16 (reported) | CREEP dt_ns 625000 steps 1600 mean_speed_ums 0 friction_over_normal_per_10000 -1 friction_limit_per_10000 0
+arm, stock, hold 1/16 (reported) | CREEP dt_ns 625000 steps 1600 mean_speed_ums 0 friction_over_normal_per_10000 -1 friction_limit_per_10000 0
+arm, final, slip 1/1 | FINAL dt_ns 10000000 angle_urad 1417359 speed_urads 2806841
+arm, final, slip 1/16 | FINAL dt_ns 625000 angle_urad 1415411 speed_urads 2817781
+arm, stock, slip 1/1 (reported) | FINAL dt_ns 10000000 angle_urad 1406389 speed_urads 2753487
+arm, stock, slip 1/16 (reported) | FINAL dt_ns 625000 angle_urad 1414930 speed_urads 2814706
+arm, final, swing of 20 s, 1/1, turns placed between the steps | SWINGQ dt_ns 10000000 released_at_urad -1 turn_urad -3022450 swing_per_10000 9620 turn_urad -229170 swing_per_10000 8891 turn_urad -2810894 swing_per_10000 8217 turn_urad -424489 swing_per_10000 7596 turns 30 least_per_10000 972 most_per_10000 9620 last_per_10000 972
+arm, final, swing of 20 s, 1/16, turns placed between the steps | SWINGQ dt_ns 625000 released_at_urad -1 turn_urad -3133840 swing_per_10000 9975 turn_urad -15466 swing_per_10000 9925 turn_urad -3118454 swing_per_10000 9876 turn_urad -30771 swing_per_10000 9828 turns 27 least_per_10000 8774 most_per_10000 9975 last_per_10000 8774
+swing of 20 s | steps stopped (reported) 0, diverged 0, most iterations of any step 2
+limit, rest 1/1 | FINAL dt_ns 10000000 angle_urad -308631 speed_urads 0
+limit, rest 1/16 | FINAL dt_ns 625000 angle_urad -308631 speed_urads 0
+limit, lift 1/1 | FINAL dt_ns 10000000 angle_urad -163757 speed_urads 2619783
+limit, lift 1/16 | FINAL dt_ns 625000 angle_urad -174753 speed_urads 2636893
+limit, release, damping 1, 1/64 | LEAVE dt_ns 156250 largest_speed_urads 1380068 speed_at_leaving_urads 1380068 final_speed_urads 1380036 final_angle_urad 352662 steps_inside 150 largest_fall_inside_urads 0
+limit, release, damping 1, 1/1 | LEAVE dt_ns 10000000 largest_speed_urads 902834 speed_at_leaving_urads 902834 final_speed_urads 902834 final_angle_urad 120194 steps_inside 2 largest_fall_inside_urads 0
+limit, release, damping 1, 1/16 | LEAVE dt_ns 625000 largest_speed_urads 1345855 speed_at_leaving_urads 1345855 final_speed_urads 1345734 final_angle_urad 336083 steps_inside 37 largest_fall_inside_urads 0
+limit, release, damping 2, 1/64 | LEAVE dt_ns 156250 largest_speed_urads 321572 speed_at_leaving_urads 321572 final_speed_urads 321572 final_angle_urad -169759 steps_inside 508 largest_fall_inside_urads 0
+limit, release, damping 2, 1/1 | LEAVE dt_ns 10000000 largest_speed_urads 272788 speed_at_leaving_urads 272786 final_speed_urads 272773 final_angle_urad -193745 steps_inside 9 largest_fall_inside_urads 2
+limit, release, damping 2, 1/16 | LEAVE dt_ns 625000 largest_speed_urads 317958 speed_at_leaving_urads 317958 final_speed_urads 317957 final_angle_urad -171537 steps_inside 128 largest_fall_inside_urads 0
+rotations | ROTVEC case 0 axis_ppm 424875 -484357 -764774 angle_thousandths 7050 e -4 read_back_ppm_of_angle 424875 -484357 -764774 distance_ppm_of_angle 0 small 0 pass 1
+rotations | ROTVEC case 1 axis_ppm 424875 -484357 -764774 angle_thousandths 9950 e -7 read_back_ppm_of_angle 424875 -484357 -764774 distance_ppm_of_angle 0 small 0 pass 1
+rotations | ROTVEC case 2 axis_ppm 424875 -484357 -764774 angle_thousandths 9820 e -9 read_back_ppm_of_angle 424875 -484357 -764774 distance_ppm_of_angle 0 small 0 pass 1
+rotations | ROTVEC case 3 axis_ppm 424875 -484357 -764774 angle_thousandths 2220 e -9 read_back_ppm_of_angle 424875 -484357 -764774 distance_ppm_of_angle 0 small 0 pass 1
+rotations | ROTVEC case 4 axis_ppm 424875 -484357 -764774 angle_thousandths 1740 e -9 read_back_ppm_of_angle 424875 -484357 -764774 distance_ppm_of_angle 0 small 1 pass 1
+rotations | ROTVEC case 5 axis_ppm 424875 -484357 -764774 angle_thousandths 3580 e -10 read_back_ppm_of_angle 424875 -484357 -764774 distance_ppm_of_angle 0 small 1 pass 1
+rotations | ROTVEC case 6 axis_ppm 424875 -484357 -764774 angle_thousandths 9450 e -12 read_back_ppm_of_angle 424875 -484357 -764774 distance_ppm_of_angle 0 small 1 pass 1
+rotations | ROTVEC case 7 axis_ppm 424875 -484357 -764774 angle_thousandths 1090 e -14 read_back_ppm_of_angle 424875 -484357 -764774 distance_ppm_of_angle 0 small 1 pass 1
+rotations | ROTVEC case 8 axis_ppm 443717 -660164 -606052 angle_thousandths 7050 e -4 read_back_ppm_of_angle 443717 -660164 -606052 distance_ppm_of_angle 0 small 0 pass 1
+rotations | ROTVEC case 9 axis_ppm 443717 -660164 -606052 angle_thousandths 9950 e -7 read_back_ppm_of_angle 443717 -660164 -606052 distance_ppm_of_angle 0 small 0 pass 1
+rotations | ROTVEC case 10 axis_ppm 443717 -660164 -606052 angle_thousandths 9820 e -9 read_back_ppm_of_angle 443717 -660164 -606052 distance_ppm_of_angle 0 small 0 pass 1
+rotations | ROTVEC case 11 axis_ppm 443717 -660164 -606052 angle_thousandths 2220 e -9 read_back_ppm_of_angle 443717 -660164 -606052 distance_ppm_of_angle 0 small 0 pass 1
+rotations | ROTVEC case 12 axis_ppm 443717 -660164 -606052 angle_thousandths 1740 e -9 read_back_ppm_of_angle 443717 -660164 -606052 distance_ppm_of_angle 0 small 1 pass 1
+rotations | ROTVEC case 13 axis_ppm 443717 -660164 -606052 angle_thousandths 3580 e -10 read_back_ppm_of_angle 443717 -660164 -606052 distance_ppm_of_angle 0 small 1 pass 1
+rotations | ROTVEC case 14 axis_ppm 443717 -660164 -606052 angle_thousandths 9450 e -12 read_back_ppm_of_angle 443717 -660164 -606052 distance_ppm_of_angle 0 small 1 pass 1
+rotations | ROTVEC case 15 axis_ppm 443717 -660164 -606052 angle_thousandths 1090 e -14 read_back_ppm_of_angle 443717 -660164 -606052 distance_ppm_of_angle 0 small 1 pass 1
+rotations | ROTVEC case 16 axis_ppm 595621 -727008 -341606 angle_thousandths 7050 e -4 read_back_ppm_of_angle 595621 -727008 -341606 distance_ppm_of_angle 0 small 0 pass 1
+rotations | ROTVEC case 17 axis_ppm 595621 -727008 -341606 angle_thousandths 9950 e -7 read_back_ppm_of_angle 595621 -727008 -341606 distance_ppm_of_angle 0 small 0 pass 1
+rotations | ROTVEC case 18 axis_ppm 595621 -727008 -341606 angle_thousandths 9820 e -9 read_back_ppm_of_angle 595621 -727008 -341606 distance_ppm_of_angle 0 small 0 pass 1
+rotations | ROTVEC case 19 axis_ppm 595621 -727008 -341606 angle_thousandths 2220 e -9 read_back_ppm_of_angle 595621 -727008 -341606 distance_ppm_of_angle 0 small 0 pass 1
+rotations | ROTVEC case 20 axis_ppm 595621 -727008 -341606 angle_thousandths 1740 e -9 read_back_ppm_of_angle 595621 -727008 -341606 distance_ppm_of_angle 0 small 1 pass 1
+rotations | ROTVEC case 21 axis_ppm 595621 -727008 -341606 angle_thousandths 3580 e -10 read_back_ppm_of_angle 595621 -727008 -341606 distance_ppm_of_angle 0 small 1 pass 1
+rotations | ROTVEC case 22 axis_ppm 595621 -727008 -341606 angle_thousandths 9450 e -12 read_back_ppm_of_angle 595621 -727008 -341606 distance_ppm_of_angle 0 small 1 pass 1
+rotations | ROTVEC case 23 axis_ppm 595621 -727008 -341606 angle_thousandths 1090 e -14 read_back_ppm_of_angle 595621 -727008 -341606 distance_ppm_of_angle 0 small 1 pass 1
+rotations | ROTVEC case 24 axis_ppm 607156 -613547 -504898 angle_thousandths 7050 e -4 read_back_ppm_of_angle 607156 -613547 -504898 distance_ppm_of_angle 0 small 0 pass 1
+rotations | ROTVEC case 25 axis_ppm 607156 -613547 -504898 angle_thousandths 9950 e -7 read_back_ppm_of_angle 607156 -613547 -504898 distance_ppm_of_angle 0 small 0 pass 1
+rotations | ROTVEC case 26 axis_ppm 607156 -613547 -504898 angle_thousandths 9820 e -9 read_back_ppm_of_angle 607156 -613547 -504898 distance_ppm_of_angle 0 small 0 pass 1
+rotations | ROTVEC case 27 axis_ppm 607156 -613547 -504898 angle_thousandths 2220 e -9 read_back_ppm_of_angle 607156 -613547 -504898 distance_ppm_of_angle 0 small 0 pass 1
+rotations | ROTVEC case 28 axis_ppm 607156 -613547 -504898 angle_thousandths 1740 e -9 read_back_ppm_of_angle 607156 -613547 -504898 distance_ppm_of_angle 0 small 1 pass 1
+rotations | ROTVEC case 29 axis_ppm 607156 -613547 -504898 angle_thousandths 3580 e -10 read_back_ppm_of_angle 607156 -613547 -504898 distance_ppm_of_angle 0 small 1 pass 1
+rotations | ROTVEC case 30 axis_ppm 607156 -613547 -504898 angle_thousandths 9450 e -12 read_back_ppm_of_angle 607156 -613547 -504898 distance_ppm_of_angle 0 small 1 pass 1
+rotations | ROTVEC case 31 axis_ppm 607156 -613547 -504898 angle_thousandths 1090 e -14 read_back_ppm_of_angle 607156 -613547 -504898 distance_ppm_of_angle 0 small 1 pass 1
+rotations | ROTVEC case 32 axis_ppm 495801 -133485 858116 angle_thousandths 7050 e -4 read_back_ppm_of_angle 495801 -133485 858116 distance_ppm_of_angle 0 small 0 pass 1
+rotations | ROTVEC case 33 axis_ppm 495801 -133485 858116 angle_thousandths 9950 e -7 read_back_ppm_of_angle 495801 -133485 858116 distance_ppm_of_angle 0 small 0 pass 1
+rotations | ROTVEC case 34 axis_ppm 495801 -133485 858116 angle_thousandths 9820 e -9 read_back_ppm_of_angle 495801 -133485 858116 distance_ppm_of_angle 0 small 0 pass 1
+rotations | ROTVEC case 35 axis_ppm 495801 -133485 858116 angle_thousandths 2220 e -9 read_back_ppm_of_angle 495801 -133485 858116 distance_ppm_of_angle 0 small 0 pass 1
+rotations | ROTVEC case 36 axis_ppm 495801 -133485 858116 angle_thousandths 1740 e -9 read_back_ppm_of_angle 495801 -133485 858116 distance_ppm_of_angle 0 small 1 pass 1
+rotations | ROTVEC case 37 axis_ppm 495801 -133485 858116 angle_thousandths 3580 e -10 read_back_ppm_of_angle 495801 -133485 858116 distance_ppm_of_angle 0 small 1 pass 1
+rotations | ROTVEC case 38 axis_ppm 495801 -133485 858116 angle_thousandths 9450 e -12 read_back_ppm_of_angle 495801 -133485 858116 distance_ppm_of_angle 0 small 1 pass 1
+rotations | ROTVEC case 39 axis_ppm 495801 -133485 858116 angle_thousandths 1090 e -14 read_back_ppm_of_angle 495801 -133485 858116 distance_ppm_of_angle 0 small 1 pass 1
+rotations | ROTVEC cases 40 real_bits 64 bound_ppm 1 ; at_or_under_2e-9_rad 20 passed 20 ; larger 20 passed 20 ; largest_distance_ppm 0 ; smallest_failed_distance_ppm -1
+cloud stock, oblique impact 1/1 | IMPACT dt_ns 10000000 steps 3 horizontal_lost_ums 1882069 vertical_given_ums 1331436 ratio_per_10000 14135 friction_per_10000 4120 still_sliding_ums 1237931
+cloud stock, oblique impact 1/4 | IMPACT dt_ns 2500000 steps 4 horizontal_lost_ums 589600 vertical_given_ums 1355830 ratio_per_10000 4348 friction_per_10000 4120 still_sliding_ums 2530400
+cloud stock, the 0.1 s after the impact 1/1 (reported) | SETTLE dt_ns 10000000 steps 10 horizontal_lost_ums 2477179 vertical_given_ums 1961939 ratio_per_10000 12626 friction_per_10000 4120 still_sliding_ums 642821
+cloud stock, slide 1/1 | CREEP dt_ns 10000000 steps 25 mean_speed_ums 10648 friction_over_normal_per_10000 698 friction_limit_per_10000 4120
+cloud stock, rest 1/1 | REST dt_ns 10000000 mean_ground_force_mN 10389 weight_mN 10397
+cloud stock, hold 1/1 | CREEP dt_ns 10000000 steps 100 mean_speed_ums 0 friction_over_normal_per_10000 2401 friction_limit_per_10000 4010
+cloud stock, slip 1/1 | SLIP dt_ns 10000000 mean_speed_ums 375900 predicted_ums 786000 push_mN 5003 friction_limit_mN 4169
+cloud stock, lift 1/1 | PULL dt_ns 10000000 lowest_ground_force_mN 0 steps_pulling 0
+cloud stock | steps 840 stopped 8 diverged 0 most_iterations 200
+cloud final, oblique impact 1/1 | IMPACT dt_ns 10000000 steps 3 horizontal_lost_ums 501898 vertical_given_ums 1195006 ratio_per_10000 4199 friction_per_10000 4120 still_sliding_ums 2618102
+cloud final, oblique impact 1/4 | IMPACT dt_ns 2500000 steps 3 horizontal_lost_ums 461953 vertical_given_ums 1102700 ratio_per_10000 4188 friction_per_10000 4120 still_sliding_ums 2658047
+cloud final, the 0.1 s after the impact 1/1 (reported) | SETTLE dt_ns 10000000 steps 10 horizontal_lost_ums 777380 vertical_given_ums 1862027 ratio_per_10000 4174 friction_per_10000 4120 still_sliding_ums 2342620
+cloud final, slide 1/1 | CREEP dt_ns 10000000 steps 25 mean_speed_ums 0 friction_over_normal_per_10000 0 friction_limit_per_10000 4120
+cloud final, rest 1/1 | REST dt_ns 10000000 mean_ground_force_mN 10397 weight_mN 10397
+cloud final, hold 1/1 | CREEP dt_ns 10000000 steps 100 mean_speed_ums 0 friction_over_normal_per_10000 2405 friction_limit_per_10000 4010
+cloud final, slip 1/1 | SLIP dt_ns 10000000 mean_speed_ums 775600 predicted_ums 786000 push_mN 5003 friction_limit_mN 4169
+cloud final, lift 1/1 | PULL dt_ns 10000000 lowest_ground_force_mN 0 steps_pulling 0
+cloud final | steps 840 stopped 3 diverged 0 most_iterations 35
+deform, stock, rod fall, 0.01 s | DEFORM case 1 dt_ns 10000000 steps 50 settle_steps 0 end_com_x_nm 0 end_com_y_nm -1249500000 end_vx_ums 0 end_vy_ums -4900000 moved_x_nm 0 moved_y_nm -1249500000 tip_drop_nm 1153460000 tip_swing_nm 190120000 tip_lowest_drop_nm 1249500000 tip_along_x_nm 0 centre_drop_nm 1153460000 rest_centre_y_nm -1153460000 rest_tip_y_nm -1153460000 tail_largest_vx_ums 0 tail_largest_vy_ums 4900000 crossings 0 period_ns 0 fall_worst_nm 0 shape_worst_nm 0 slow_step -1
+deform, stock, shell fall, 0.01 s | DEFORM case 4 dt_ns 10000000 steps 50 settle_steps 0 end_com_x_nm 0 end_com_y_nm -1249499974 end_vx_ums 0 end_vy_ums -4900000 moved_x_nm 0 moved_y_nm -1249499974 tip_drop_nm 1153462056 tip_swing_nm 190120108 tip_lowest_drop_nm 1249501971 tip_along_x_nm 0 centre_drop_nm 1153459981 rest_centre_y_nm -1153459981 rest_tip_y_nm -1153462056 tail_largest_vx_ums 0 tail_largest_vy_ums 4900000 crossings 0 period_ns 0 fall_worst_nm 26 shape_worst_nm 2295 slow_step -1
+deform, stock, soft fall, 0.01 s | DEFORM case 9 dt_ns 10000000 steps 50 settle_steps 0 end_com_x_nm 0 end_com_y_nm -1199498456 end_vx_ums 0 end_vy_ums -4899991 moved_x_nm 0 moved_y_nm -1249498456 tip_drop_nm 1153458627 tip_swing_nm 190119665 tip_lowest_drop_nm 1249498456 tip_along_x_nm 0 centre_drop_nm 1153458626 rest_centre_y_nm -1103458626 rest_tip_y_nm -1153458627 tail_largest_vx_ums 0 tail_largest_vy_ums 4899991 crossings 0 period_ns 0 fall_worst_nm 1544 shape_worst_nm 1 slow_step -1
+deform, stock, rod hang, 0.01 s | DEFORM case 2 dt_ns 10000000 steps 200 settle_steps 0 end_com_x_nm 0 end_com_y_nm -219836070 end_vx_ums 0 end_vy_ums 0 moved_x_nm 0 moved_y_nm -336070 tip_drop_nm 504088 tip_swing_nm 0 tip_lowest_drop_nm 585896 tip_along_x_nm 0 centre_drop_nm 336070 rest_centre_y_nm -219836070 rest_tip_y_nm -439504088 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 2 period_ns 61840000 fall_worst_nm 0 shape_worst_nm 585896 slow_step -1
+deform, stock, shell hang, 0.01 s | DEFORM case 5 dt_ns 10000000 steps 200 settle_steps 0 end_com_x_nm -4909 end_com_y_nm -192446567 end_vx_ums 0 end_vy_ums 0 moved_x_nm -4909 moved_y_nm -446567 tip_drop_nm 669700 tip_swing_nm 0 tip_lowest_drop_nm 807690 tip_along_x_nm -16001 centre_drop_nm 446567 rest_centre_y_nm -192446567 rest_tip_y_nm -384669700 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 2 period_ns 64240000 fall_worst_nm 0 shape_worst_nm 812829 slow_step -1
+deform, stock, soft hang, 0.01 s | DEFORM case 10 dt_ns 10000000 steps 200 settle_steps 0 end_com_x_nm 0 end_com_y_nm -172235442 end_vx_ums 0 end_vy_ums 0 moved_x_nm 0 moved_y_nm -235442 tip_drop_nm 353216 tip_swing_nm 0 tip_lowest_drop_nm 397828 tip_along_x_nm -25 centre_drop_nm 235442 rest_centre_y_nm -172235442 rest_tip_y_nm -344353216 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 2 period_ns 54350000 fall_worst_nm 0 shape_worst_nm 398090 slow_step -1
+deform, stock, rod fall, 0.001 s | DEFORM case 1 dt_ns 1000000 steps 500 settle_steps 0 end_com_x_nm 0 end_com_y_nm -1227450000 end_vx_ums 0 end_vy_ums -4900000 moved_x_nm 0 moved_y_nm -1227450000 tip_drop_nm 1111241600 tip_swing_nm 228575200 tip_lowest_drop_nm 1227450000 tip_along_x_nm 0 centre_drop_nm 1111241600 rest_centre_y_nm -1111241600 rest_tip_y_nm -1111241600 tail_largest_vx_ums 0 tail_largest_vy_ums 4900000 crossings 0 period_ns 0 fall_worst_nm 0 shape_worst_nm 0 slow_step -1
+deform, stock, shell fall, 0.001 s | DEFORM case 4 dt_ns 1000000 steps 500 settle_steps 0 end_com_x_nm 0 end_com_y_nm -1227449531 end_vx_ums 0 end_vy_ums -4899999 moved_x_nm 0 moved_y_nm -1227449531 tip_drop_nm 1111235392 tip_swing_nm 228574553 tip_lowest_drop_nm 1227443269 tip_along_x_nm -5 centre_drop_nm 1111241166 rest_centre_y_nm -1111241166 rest_tip_y_nm -1111235392 tail_largest_vx_ums 0 tail_largest_vy_ums 4899999 crossings 0 period_ns 0 fall_worst_nm 469 shape_worst_nm 26572 slow_step -1
+deform, stock, soft fall, 0.001 s | DEFORM case 9 dt_ns 1000000 steps 500 settle_steps 0 end_com_x_nm 0 end_com_y_nm -1177446721 end_vx_ums 0 end_vy_ums -4899992 moved_x_nm 0 moved_y_nm -1227446721 tip_drop_nm 1111238517 tip_swing_nm 228574808 tip_lowest_drop_nm 1227446721 tip_along_x_nm 0 centre_drop_nm 1111238517 rest_centre_y_nm -1061238517 rest_tip_y_nm -1111238517 tail_largest_vx_ums 0 tail_largest_vy_ums 4899992 crossings 0 period_ns 0 fall_worst_nm 3279 shape_worst_nm 8 slow_step -1
+deform, stock, rod hang, 0.001 s | DEFORM case 2 dt_ns 1000000 steps 2000 settle_steps 0 end_com_x_nm 0 end_com_y_nm -219835698 end_vx_ums 0 end_vy_ums 0 moved_x_nm 0 moved_y_nm -335698 tip_drop_nm 503504 tip_swing_nm 0 tip_lowest_drop_nm 911018 tip_along_x_nm 0 centre_drop_nm 335698 rest_centre_y_nm -219835698 rest_tip_y_nm -439503504 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 9 period_ns 40906000 fall_worst_nm 0 shape_worst_nm 911018 slow_step -1
+deform, stock, shell hang, 0.001 s | DEFORM case 5 dt_ns 1000000 steps 2000 settle_steps 0 end_com_x_nm -1079 end_com_y_nm -192446589 end_vx_ums 0 end_vy_ums 0 moved_x_nm -1079 moved_y_nm -446589 tip_drop_nm 670062 tip_swing_nm 0 tip_lowest_drop_nm 1226884 tip_along_x_nm -6489 centre_drop_nm 446589 rest_centre_y_nm -192446589 rest_tip_y_nm -384670062 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 9 period_ns 46913000 fall_worst_nm 0 shape_worst_nm 1233406 slow_step -1
+deform, stock, soft hang, 0.001 s | DEFORM case 10 dt_ns 1000000 steps 2000 settle_steps 0 end_com_x_nm 0 end_com_y_nm -172235128 end_vx_ums 0 end_vy_ums 0 moved_x_nm 0 moved_y_nm -235128 tip_drop_nm 352722 tip_swing_nm 0 tip_lowest_drop_nm 625617 tip_along_x_nm -25 centre_drop_nm 235128 rest_centre_y_nm -172235128 rest_tip_y_nm -344352722 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 9 period_ns 34436000 fall_worst_nm 0 shape_worst_nm 626057 slow_step -1
+deform stock, shell slide, 0.01 s, where it stopped | DEFORMSTOP dt_ns 10000000 stop_step 66 moved_at_stop_nm 63096144 furthest_nm 63164726 end_nm 63064804
+deform stock, shell slide, 0.01 s (reported) | DEFORM case 7 dt_ns 10000000 steps 150 settle_steps 50 end_com_x_nm 63064804 end_com_y_nm 505932 end_vx_ums 0 end_vy_ums 0 moved_x_nm 63064804 moved_y_nm 85 tip_drop_nm 494068 tip_swing_nm 0 tip_lowest_drop_nm 525652 tip_along_x_nm 63064806 centre_drop_nm 494068 rest_centre_y_nm 505932 rest_tip_y_nm 505932 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 2 period_ns 476210000 fall_worst_nm 0 shape_worst_nm 136 slow_step 66
+deform stock, shell hold, 0.01 s | DEFORM case 8 dt_ns 10000000 steps 150 settle_steps 50 end_com_x_nm 46144 end_com_y_nm 512073 end_vx_ums 0 end_vy_ums 0 moved_x_nm 46144 moved_y_nm 6226 tip_drop_nm 487927 tip_swing_nm 0 tip_lowest_drop_nm 525652 tip_along_x_nm 46145 centre_drop_nm 487927 rest_centre_y_nm 512073 rest_tip_y_nm 512073 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 2 period_ns 54490000 fall_worst_nm 0 shape_worst_nm 136 slow_step -1
+deform stock, shell hold, 0.01 s, between the second and the last quarter | DEFORMDRIFT dt_ns 10000000 quarter_steps 25 second_quarter_x_nm 46144 last_quarter_x_nm 46144 drift_nm 0
+deform stock, shell rest, 0.01 s | DEFORM case 6 dt_ns 10000000 steps 100 settle_steps 0 end_com_x_nm 0 end_com_y_nm 505958 end_vx_ums 0 end_vy_ums 0 moved_x_nm 0 moved_y_nm -9494042 tip_drop_nm 9494043 tip_swing_nm 0 tip_lowest_drop_nm 9665439 tip_along_x_nm 0 centre_drop_nm 9494042 rest_centre_y_nm 505958 rest_tip_y_nm 505957 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 2 period_ns 52190000 fall_worst_nm 0 shape_worst_nm 145 slow_step -1
+deform stock, soft slide, 0.01 s, where it stopped | DEFORMSTOP dt_ns 10000000 stop_step 70 moved_at_stop_nm 62293955 furthest_nm 63165773 end_nm 62500303
+deform stock, soft slide, 0.01 s (reported) | DEFORM case 12 dt_ns 10000000 steps 150 settle_steps 50 end_com_x_nm 62500303 end_com_y_nm 50146439 end_vx_ums 0 end_vy_ums 0 moved_x_nm 62500303 moved_y_nm -162 tip_drop_nm 1322213 tip_swing_nm 0 tip_lowest_drop_nm 1484119 tip_along_x_nm 62509369 centre_drop_nm 1353561 rest_centre_y_nm 50146439 rest_tip_y_nm -322213 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 4 period_ns 297580000 fall_worst_nm 0 shape_worst_nm 1181617 slow_step 70
+deform stock, soft hold, 0.01 s | DEFORM case 13 dt_ns 10000000 steps 150 settle_steps 50 end_com_x_nm 422351 end_com_y_nm 50213937 end_vx_ums 0 end_vy_ums 0 moved_x_nm 422351 moved_y_nm 67336 tip_drop_nm 922364 tip_swing_nm 0 tip_lowest_drop_nm 1439557 tip_along_x_nm 63016 centre_drop_nm 1286063 rest_centre_y_nm 50213937 rest_tip_y_nm 77636 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 3 period_ns 109810000 fall_worst_nm 0 shape_worst_nm 755155 slow_step -1
+deform stock, soft hold, 0.01 s, between the second and the last quarter | DEFORMDRIFT dt_ns 10000000 quarter_steps 25 second_quarter_x_nm 423143 last_quarter_x_nm 422351 drift_nm -792
+deform stock, soft rest, 0.01 s | DEFORM case 11 dt_ns 10000000 steps 100 settle_steps 0 end_com_x_nm 0 end_com_y_nm 50146420 end_vx_ums 0 end_vy_ums 0 moved_x_nm 0 moved_y_nm -10353580 tip_drop_nm 10318794 tip_swing_nm 0 tip_lowest_drop_nm 10738174 tip_along_x_nm -317 centre_drop_nm 10353580 rest_centre_y_nm 50146420 rest_tip_y_nm -318794 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 2 period_ns 59450000 fall_worst_nm 0 shape_worst_nm 131179 slow_step -1
+deform stock, shell slide, 0.001 s, where it stopped | DEFORMSTOP dt_ns 1000000 stop_step 662 moved_at_stop_nm 66833674 furthest_nm 66833674 end_nm 66733617
+deform stock, shell slide, 0.001 s (reported) | DEFORM case 7 dt_ns 1000000 steps 1500 settle_steps 500 end_com_x_nm 66733617 end_com_y_nm 505932 end_vx_ums 0 end_vy_ums 0 moved_x_nm 66733617 moved_y_nm 75 tip_drop_nm 494068 tip_swing_nm 0 tip_lowest_drop_nm 644102 tip_along_x_nm 66733617 centre_drop_nm 494068 rest_centre_y_nm 505932 rest_tip_y_nm 505932 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 9 period_ns 60885000 fall_worst_nm 0 shape_worst_nm 1253 slow_step 662
+deform stock, shell hold, 0.001 s | DEFORM case 8 dt_ns 1000000 steps 1500 settle_steps 500 end_com_x_nm 46079 end_com_y_nm 512076 end_vx_ums 0 end_vy_ums 0 moved_x_nm 46079 moved_y_nm 6219 tip_drop_nm 487924 tip_swing_nm 0 tip_lowest_drop_nm 644102 tip_along_x_nm 46079 centre_drop_nm 487924 rest_centre_y_nm 512076 rest_tip_y_nm 512076 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 9 period_ns 71484000 fall_worst_nm 0 shape_worst_nm 1253 slow_step -1
+deform stock, shell hold, 0.001 s, between the second and the last quarter | DEFORMDRIFT dt_ns 1000000 quarter_steps 250 second_quarter_x_nm 46079 last_quarter_x_nm 46079 drift_nm 0
+deform stock, shell rest, 0.001 s | DEFORM case 6 dt_ns 1000000 steps 1000 settle_steps 0 end_com_x_nm 0 end_com_y_nm 505987 end_vx_ums 0 end_vy_ums 0 moved_x_nm 0 moved_y_nm -9494013 tip_drop_nm 9494013 tip_swing_nm 0 tip_lowest_drop_nm 9917088 tip_along_x_nm 0 centre_drop_nm 9494013 rest_centre_y_nm 505987 rest_tip_y_nm 505987 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 9 period_ns 23065000 fall_worst_nm 0 shape_worst_nm 11173 slow_step -1
+deform stock, soft slide, 0.001 s, where it stopped | DEFORMSTOP dt_ns 1000000 stop_step 660 moved_at_stop_nm 66792424 furthest_nm 66798346 end_nm 66249414
+deform stock, soft slide, 0.001 s (reported) | DEFORM case 12 dt_ns 1000000 steps 1500 settle_steps 500 end_com_x_nm 66249414 end_com_y_nm 50148008 end_vx_ums -136 end_vy_ums 37 moved_x_nm 66249414 moved_y_nm 1668 tip_drop_nm 1325916 tip_swing_nm 101368 tip_lowest_drop_nm 1748229 tip_along_x_nm 66215304 centre_drop_nm 1353186 rest_centre_y_nm 50146814 rest_tip_y_nm -325916 tail_largest_vx_ums 5278 tail_largest_vy_ums 461 crossings 9 period_ns 88350000 fall_worst_nm 0 shape_worst_nm 1991654 slow_step 660
+deform stock, soft hold, 0.001 s | DEFORM case 13 dt_ns 1000000 steps 1500 settle_steps 500 end_com_x_nm 530831 end_com_y_nm 50208321 end_vx_ums 2744 end_vy_ums 706 moved_x_nm 530831 moved_y_nm 61981 tip_drop_nm 932147 tip_swing_nm 128373 tip_lowest_drop_nm 1748229 tip_along_x_nm 193539 centre_drop_nm 1287665 rest_centre_y_nm 50212335 rest_tip_y_nm 67853 tail_largest_vx_ums 4096 tail_largest_vy_ums 1200 crossings 9 period_ns 147257000 fall_worst_nm 0 shape_worst_nm 1040494 slow_step -1
+deform stock, soft hold, 0.001 s, between the second and the last quarter | DEFORMDRIFT dt_ns 1000000 quarter_steps 250 second_quarter_x_nm 563974 last_quarter_x_nm 547618 drift_nm -16356
+deform stock, soft rest, 0.001 s | DEFORM case 11 dt_ns 1000000 steps 1000 settle_steps 0 end_com_x_nm 0 end_com_y_nm 50146141 end_vx_ums 0 end_vy_ums 0 moved_x_nm 0 moved_y_nm -10353859 tip_drop_nm 10319041 tip_swing_nm 0 tip_lowest_drop_nm 11206217 tip_along_x_nm -318 centre_drop_nm 10353859 rest_centre_y_nm 50146141 rest_tip_y_nm -319041 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 9 period_ns 42087000 fall_worst_nm 0 shape_worst_nm 445604 slow_step -1
+deform final, shell slide, 0.01 s, where it stopped | DEFORMSTOP dt_ns 10000000 stop_step 66 moved_at_stop_nm 63168208 furthest_nm 63220706 end_nm 63120703
+deform final, shell slide, 0.01 s (reported) | DEFORM case 7 dt_ns 10000000 steps 150 settle_steps 50 end_com_x_nm 63120703 end_com_y_nm 10505932 end_vx_ums 0 end_vy_ums 0 moved_x_nm 63120703 moved_y_nm -8 tip_drop_nm -9505932 tip_swing_nm 0 tip_lowest_drop_nm 0 tip_along_x_nm 63120707 centre_drop_nm -9505932 rest_centre_y_nm 10505932 rest_tip_y_nm 10505932 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 2 period_ns 54470000 fall_worst_nm 0 shape_worst_nm 31 slow_step 66
+deform final, shell hold, 0.01 s | DEFORM case 8 dt_ns 10000000 steps 150 settle_steps 50 end_com_x_nm 46254 end_com_y_nm 10512075 end_vx_ums 0 end_vy_ums 0 moved_x_nm 46254 moved_y_nm 6135 tip_drop_nm -9512075 tip_swing_nm 0 tip_lowest_drop_nm 0 tip_along_x_nm 46254 centre_drop_nm -9512075 rest_centre_y_nm 10512075 rest_tip_y_nm 10512075 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 3 period_ns 216430000 fall_worst_nm 0 shape_worst_nm 31 slow_step -1
+deform final, shell hold, 0.01 s, between the second and the last quarter | DEFORMDRIFT dt_ns 10000000 quarter_steps 25 second_quarter_x_nm 46254 last_quarter_x_nm 46254 drift_nm 0
+deform final, shell rest, 0.01 s | DEFORM case 6 dt_ns 10000000 steps 100 settle_steps 0 end_com_x_nm 0 end_com_y_nm 10505934 end_vx_ums 0 end_vy_ums 0 moved_x_nm 0 moved_y_nm 505934 tip_drop_nm -505933 tip_swing_nm 0 tip_lowest_drop_nm 0 tip_along_x_nm 0 centre_drop_nm -505934 rest_centre_y_nm 10505934 rest_tip_y_nm 10505933 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 2 period_ns 51500000 fall_worst_nm 0 shape_worst_nm 21 slow_step -1
+deform final, soft slide, 0.01 s, where it stopped | DEFORMSTOP dt_ns 10000000 stop_step 70 moved_at_stop_nm 62301772 furthest_nm 63168722 end_nm 62483043
+deform final, soft slide, 0.01 s (reported) | DEFORM case 12 dt_ns 10000000 steps 150 settle_steps 50 end_com_x_nm 62483043 end_com_y_nm 50146439 end_vx_ums 0 end_vy_ums 0 moved_x_nm 62483043 moved_y_nm 39 tip_drop_nm 1322920 tip_swing_nm 0 tip_lowest_drop_nm 1468489 tip_along_x_nm 62492951 centre_drop_nm 1353561 rest_centre_y_nm 50146439 rest_tip_y_nm -322920 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 4 period_ns 294810000 fall_worst_nm 0 shape_worst_nm 1058887 slow_step 70
+deform final, soft hold, 0.01 s | DEFORM case 13 dt_ns 10000000 steps 150 settle_steps 50 end_com_x_nm 423579 end_com_y_nm 50214277 end_vx_ums 0 end_vy_ums 0 moved_x_nm 423579 moved_y_nm 67877 tip_drop_nm 921014 tip_swing_nm 0 tip_lowest_drop_nm 1432650 tip_along_x_nm 63200 centre_drop_nm 1285723 rest_centre_y_nm 50214277 rest_tip_y_nm 78986 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 4 period_ns 112500000 fall_worst_nm 0 shape_worst_nm 723915 slow_step -1
+deform final, soft hold, 0.01 s, between the second and the last quarter | DEFORMDRIFT dt_ns 10000000 quarter_steps 25 second_quarter_x_nm 423853 last_quarter_x_nm 423579 drift_nm -274
+deform final, soft rest, 0.01 s | DEFORM case 11 dt_ns 10000000 steps 100 settle_steps 0 end_com_x_nm 0 end_com_y_nm 50146382 end_vx_ums 0 end_vy_ums 0 moved_x_nm 0 moved_y_nm -10353618 tip_drop_nm 10318828 tip_swing_nm 0 tip_lowest_drop_nm 10736124 tip_along_x_nm -317 centre_drop_nm 10353618 rest_centre_y_nm 50146382 rest_tip_y_nm -318828 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 2 period_ns 62560000 fall_worst_nm 0 shape_worst_nm 130683 slow_step -1
+deform final, shell slide, 0.001 s, where it stopped | DEFORMSTOP dt_ns 1000000 stop_step 662 moved_at_stop_nm 66855190 furthest_nm 66855487 end_nm 66755492
+deform final, shell slide, 0.001 s (reported) | DEFORM case 7 dt_ns 1000000 steps 1500 settle_steps 500 end_com_x_nm 66755492 end_com_y_nm 10505932 end_vx_ums 0 end_vy_ums 0 moved_x_nm 66755492 moved_y_nm -8 tip_drop_nm -9505932 tip_swing_nm 0 tip_lowest_drop_nm 0 tip_along_x_nm 66755492 centre_drop_nm -9505932 rest_centre_y_nm 10505932 rest_tip_y_nm 10505932 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 9 period_ns 57130000 fall_worst_nm 0 shape_worst_nm 27 slow_step 662
+deform final, shell hold, 0.001 s | DEFORM case 8 dt_ns 1000000 steps 1500 settle_steps 500 end_com_x_nm 46270 end_com_y_nm 10512070 end_vx_ums 0 end_vy_ums 0 moved_x_nm 46270 moved_y_nm 6130 tip_drop_nm -9512070 tip_swing_nm 0 tip_lowest_drop_nm 0 tip_along_x_nm 46269 centre_drop_nm -9512070 rest_centre_y_nm 10512070 rest_tip_y_nm 10512070 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 8 period_ns 75994000 fall_worst_nm 0 shape_worst_nm 27 slow_step -1
+deform final, shell hold, 0.001 s, between the second and the last quarter | DEFORMDRIFT dt_ns 1000000 quarter_steps 250 second_quarter_x_nm 46270 last_quarter_x_nm 46270 drift_nm 0
+deform final, shell rest, 0.001 s | DEFORM case 6 dt_ns 1000000 steps 1000 settle_steps 0 end_com_x_nm 0 end_com_y_nm 10505940 end_vx_ums 0 end_vy_ums 0 moved_x_nm 0 moved_y_nm 505940 tip_drop_nm -505940 tip_swing_nm 0 tip_lowest_drop_nm 0 tip_along_x_nm 0 centre_drop_nm -505940 rest_centre_y_nm 10505940 rest_tip_y_nm 10505940 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 8 period_ns 22445000 fall_worst_nm 0 shape_worst_nm 26 slow_step -1
+deform final, soft slide, 0.001 s, where it stopped | DEFORMSTOP dt_ns 1000000 stop_step 661 moved_at_stop_nm 66778239 furthest_nm 66781004 end_nm 66051083
+deform final, soft slide, 0.001 s (reported) | DEFORM case 12 dt_ns 1000000 steps 1500 settle_steps 500 end_com_x_nm 66051083 end_com_y_nm 50146440 end_vx_ums -120 end_vy_ums 0 moved_x_nm 66051083 moved_y_nm 58 tip_drop_nm 1323151 tip_swing_nm 7486 tip_lowest_drop_nm 1677510 tip_along_x_nm 66059610 centre_drop_nm 1353559 rest_centre_y_nm 50146441 rest_tip_y_nm -323151 tail_largest_vx_ums 408 tail_largest_vy_ums 3 crossings 9 period_ns 128782000 fall_worst_nm 0 shape_worst_nm 1730886 slow_step 661
+deform final, soft hold, 0.001 s | DEFORM case 13 dt_ns 1000000 steps 1500 settle_steps 500 end_com_x_nm 450630 end_com_y_nm 50213912 end_vx_ums 235 end_vy_ums 67 moved_x_nm 450630 moved_y_nm 67530 tip_drop_nm 924771 tip_swing_nm 13280 tip_lowest_drop_nm 1677510 tip_along_x_nm 96133 centre_drop_nm 1286074 rest_centre_y_nm 50213926 rest_tip_y_nm 75229 tail_largest_vx_ums 478 tail_largest_vy_ums 137 crossings 9 period_ns 98160000 fall_worst_nm 0 shape_worst_nm 981022 slow_step -1
+deform final, soft hold, 0.001 s, between the second and the last quarter | DEFORMDRIFT dt_ns 1000000 quarter_steps 250 second_quarter_x_nm 454223 last_quarter_x_nm 451039 drift_nm -3184
+deform final, soft rest, 0.001 s | DEFORM case 11 dt_ns 1000000 steps 1000 settle_steps 0 end_com_x_nm 0 end_com_y_nm 50146387 end_vx_ums 0 end_vy_ums 0 moved_x_nm 0 moved_y_nm -10353613 tip_drop_nm 10318823 tip_swing_nm 0 tip_lowest_drop_nm 11098296 tip_along_x_nm -318 centre_drop_nm 10353613 rest_centre_y_nm 50146387 rest_tip_y_nm -318823 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 9 period_ns 37374000 fall_worst_nm 0 shape_worst_nm 422020 slow_step -1
+deform | stock and final: stopped 90 diverged 0
+grip stock, built, 7.5 N | GRIP dt_ns 10000000 steps 200 release_step 50 mass_mg 137000 mu_ppm 490000 grip_uN 7500000 gap_nm 29000000 maxgap_nm 80000000 press_a_before_uN 7500035 press_b_before_uN 7500035 press_a_uN 7500035 press_b_uN 7500035 lift_a_uN 671880 lift_b_uN 671880 lift_all_uN 1343760 slipped_nm -11170 slip_a_nm -11170 slip_b_nm -11170 creep_nms 0 end_speed_ums 0 window_steps 3 accel_ums2 400 most_along_nm 0 most_across_nm 9870 most_roll_urad 1350 most_pitch_urad 0 most_yaw_urad 0
+grip stock, built, 0.99 N (reported) | GRIP dt_ns 10000000 steps 200 release_step 50 mass_mg 137000 mu_ppm 490000 grip_uN 990000 gap_nm 29000000 maxgap_nm 80000000 press_a_before_uN 989974 press_b_before_uN 989974 press_a_uN 0 press_b_uN 0 lift_a_uN 0 lift_b_uN 0 lift_all_uN 0 slipped_nm -9858800292 slip_a_nm -9858800292 slip_b_nm -9858800292 creep_nms -10265531054 end_speed_ums -13842531 window_steps 10 accel_ums2 -2168900 most_along_nm 1540743 most_across_nm 38725517 most_roll_urad 2576862 most_pitch_urad 1081096 most_yaw_urad 755195
+grip stock, fr3, 7.5 N | GRIP dt_ns 10000000 steps 200 release_step 50 mass_mg 137000 mu_ppm 490000 grip_uN 7500000 gap_nm 29000000 maxgap_nm 39832480 press_a_before_uN 7500026 press_b_before_uN 7500026 press_a_uN 7499988 press_b_uN 7499988 lift_a_uN 671253 lift_b_uN 671316 lift_all_uN 1342569 slipped_nm -10535 slip_a_nm -10535 slip_b_nm -10535 creep_nms 0 end_speed_ums 0 window_steps 3 accel_ums2 300 most_along_nm 2 most_across_nm 33 most_roll_urad 8 most_pitch_urad 0 most_yaw_urad 23
+grip stock, fr3, 0.99 N (reported) | GRIP dt_ns 10000000 steps 200 release_step 50 mass_mg 137000 mu_ppm 490000 grip_uN 990000 gap_nm 29000000 maxgap_nm 39832480 press_a_before_uN 989968 press_b_before_uN 989968 press_a_uN 0 press_b_uN 0 lift_a_uN 0 lift_b_uN 0 lift_all_uN 0 slipped_nm -9677244635 slip_a_nm -9677244635 slip_b_nm -9677244635 creep_nms -10134103725 end_speed_ums -13711104 window_steps 10 accel_ums2 -2640300 most_along_nm 3016434 most_across_nm 7168683 most_roll_urad 503775 most_pitch_urad 310852 most_yaw_urad 196805
+grip final, built, 7.5 N | GRIP dt_ns 10000000 steps 200 release_step 50 mass_mg 137000 mu_ppm 490000 grip_uN 7500000 gap_nm 29000000 maxgap_nm 80000000 press_a_before_uN 7500002 press_b_before_uN 7500002 press_a_uN 7500000 press_b_uN 7500000 lift_a_uN 671265 lift_b_uN 671265 lift_all_uN 1342531 slipped_nm -11169 slip_a_nm -11169 slip_b_nm -11169 creep_nms 0 end_speed_ums 0 window_steps 3 accel_ums2 -1700 most_along_nm 0 most_across_nm 9876 most_roll_urad 1382 most_pitch_urad 0 most_yaw_urad 0
+grip final, built, 0.99 N (reported) | GRIP dt_ns 10000000 steps 200 release_step 50 mass_mg 137000 mu_ppm 490000 grip_uN 990000 gap_nm 29000000 maxgap_nm 80000000 press_a_before_uN 989977 press_b_before_uN 989977 press_a_uN 0 press_b_uN 0 lift_a_uN 0 lift_b_uN 0 lift_all_uN 0 slipped_nm -10216850528 slip_a_nm -10216850528 slip_b_nm -10216850528 creep_nms -10520454551 end_speed_ums -14097455 window_steps 10 accel_ums2 -3456200 most_along_nm 3247812 most_across_nm 43013765 most_roll_urad 1207824 most_pitch_urad 20426 most_yaw_urad 27205
+grip final, fr3, 7.5 N | GRIP dt_ns 10000000 steps 200 release_step 50 mass_mg 137000 mu_ppm 490000 grip_uN 7500000 gap_nm 29000000 maxgap_nm 39832480 press_a_before_uN 7499991 press_b_before_uN 7499991 press_a_uN 7500003 press_b_uN 7500003 lift_a_uN 671236 lift_b_uN 671292 lift_all_uN 1342528 slipped_nm -10534 slip_a_nm -10534 slip_b_nm -10534 creep_nms 0 end_speed_ums 0 window_steps 3 accel_ums2 -1600 most_along_nm 2 most_across_nm 1 most_roll_urad 6 most_pitch_urad 0 most_yaw_urad 24
+grip final, fr3, 0.99 N (reported) | GRIP dt_ns 10000000 steps 200 release_step 50 mass_mg 137000 mu_ppm 490000 grip_uN 990000 gap_nm 29000000 maxgap_nm 39832480 press_a_before_uN 989994 press_b_before_uN 989994 press_a_uN 0 press_b_uN 0 lift_a_uN 0 lift_b_uN 0 lift_all_uN 0 slipped_nm -10064168445 slip_a_nm -10064168445 slip_b_nm -10064168445 creep_nms -10411435695 end_speed_ums -13988436 window_steps 10 accel_ums2 -3084700 most_along_nm 37451 most_across_nm 591561 most_roll_urad 66990 most_pitch_urad 7978 most_yaw_urad 159236
+grip | stopped steps of the weak grip (reported): final 0 and 0
+benchmark | half_cheetah stock steps 21600 stopped 1 diverged 0 most_iterations 200 wall_s 29.0
+benchmark | half_cheetah final steps 21600 stopped 12 diverged 0 most_iterations 200 wall_s 39.2
+benchmark | half_cheetah nof steps 21600 stopped 3 diverged 0 most_iterations 200 wall_s 35.0
+benchmark | half_cheetah nog steps 21600 stopped 10 diverged 0 most_iterations 200 wall_s 37.5
+benchmark | ant stock steps 21600 stopped 196 diverged 0 most_iterations 200 wall_s 11.5
+benchmark | ant final steps 21600 stopped 1 diverged 0 most_iterations 200 wall_s 10.7
+benchmark | ant nof steps 21600 stopped 286 diverged 0 most_iterations 200 wall_s 15.1
+benchmark | ant nog steps 21600 stopped 1 diverged 0 most_iterations 200 wall_s 9.9
+benchmark | cart_pole stock steps 21600 stopped 0 diverged 0 most_iterations 8 wall_s 0.6
+benchmark | cart_pole final steps 21600 stopped 0 diverged 0 most_iterations 9 wall_s 0.6
+benchmark | cart_pole nof steps 21600 stopped 0 diverged 0 most_iterations 9 wall_s 0.6
+benchmark | cart_pole nog steps 21600 stopped 0 diverged 0 most_iterations 8 wall_s 0.6
+order | PLAIN half_cheetah O folds_in_order 3
+order | PLAIN ant O folds_in_order 3
+order | half_cheetah 1/1 steps 21600 stopped 12 (at the iteration limit 12, below it 0) diverged 0 most_iterations 200 wall_s 37.1
+order | half_cheetah 1/2 steps 43200 stopped 8 (at the iteration limit 8, below it 0) diverged 0 most_iterations 200 wall_s 44.7
+order | half_cheetah 1/4 steps 86400 stopped 2 (at the iteration limit 2, below it 0) diverged 0 most_iterations 200 wall_s 57.3
+order | half_cheetah 1/8 steps 172800 stopped 1 (at the iteration limit 1, below it 0) diverged 0 most_iterations 200 wall_s 79.9
+order | half_cheetah 1/16 steps 345600 stopped 0 (at the iteration limit 0, below it 0) diverged 0 most_iterations 127 wall_s 121.5
+order | ant 1/1 steps 21600 stopped 1 (at the iteration limit 1, below it 0) diverged 0 most_iterations 200 wall_s 10.5
+order | ant 1/2 steps 43200 stopped 0 (at the iteration limit 0, below it 0) diverged 0 most_iterations 161 wall_s 13.0
+order | ant 1/4 steps 86400 stopped 0 (at the iteration limit 0, below it 0) diverged 0 most_iterations 92 wall_s 17.5
+order | ant 1/8 steps 172800 stopped 0 (at the iteration limit 0, below it 0) diverged 0 most_iterations 99 wall_s 26.2
+order | ant 1/16 steps 345600 stopped 0 (at the iteration limit 0, below it 0) diverged 0 most_iterations 158 wall_s 42.6
+order | the chains: steps stopped (reported) 24, at the iteration limit 24 ; diverged 0
+order | half_cheetah at step 1 against the benchmark's play under the configuration (reported): same
+order | ant at step 1 against the benchmark's play under the configuration (reported): same
+rules | every rule below is judged by sx_contact rule from the numbers above and the registered bounds
+RULE E0_F0_G0_every_play_identical_or_the_linux_play_named eq 0 0 : HELD
+RULE E0_F0_G0_parts_played eq 0 11 : FAILED
+RULE F1_T05_fails_without_patch_f eq 0 0 : HELD
+reported, not a rule (change 4) | F1 without patch F, the shipped step's friction over the impact per 10,000: 3605, 8 tenths of the law 3312
+RULE F2_T05_within_1_in_100_of_the_law all_within 4140 100 4139 4139 4139 4139 4139 4139 4139 : HELD
+RULE F2_T10_passes eq 1 1 : HELD
+RULE F3_K1_first_suite_all_ten eq 1111111111 1111111111 : HELD
+RULE F3_K2_second_suite_all_seven eq 1111111 1111111 : HELD
+RULE F4_K3_no_suite_step_stops eq 0 0 : HELD
+RULE F4_K3_no_suite_step_diverges eq 0 0 : HELD
+RULE F5_half_cheetah_no_step_diverges eq 0 0 : HELD
+RULE F5_half_cheetah_stops_no_more_than_without_patch_f_plus_21 le_plus 12 3 21 : HELD
+RULE F5_ant_no_step_diverges eq 0 0 : HELD
+RULE F5_ant_stops_no_more_than_without_patch_f_plus_21 le_plus 1 286 21 : HELD
+RULE F5_cart_pole_no_step_diverges eq 0 0 : HELD
+RULE F5_cart_pole_stops_no_more_than_without_patch_f_plus_21 le_plus 0 0 21 : HELD
+RULE F6_the_other_eight_tests_read_the_same eq 111111111 111111111 : HELD
+RULE G1_stock_at_the_law_at_1.75 within 1699058 1698749 100 : HELD
+RULE G1_stock_at_the_law_at_4.21 within 3619760 3617391 100 : HELD
+RULE G1_stock_at_the_law_at_5.78 within 4479690 4475154 100 : HELD
+RULE G2_one_arm_keeps_its_speed_1.75 all_in 1748250 1751750 1750088 1750006 1750000 : HELD
+RULE G2_one_arm_keeps_its_speed_4.21 all_in 4205790 4214210 4211134 4210076 4210005 : HELD
+RULE G2_one_arm_keeps_its_speed_5.78 all_in 5774220 5785780 5783222 5780193 5780012 : HELD
+RULE G3_no_switch_loses_energy le 774493 900000 : HELD
+RULE G3_no_switch_loses_momentum le -82268 -30000 : HELD
+RULE G4_momentum_kept_solver_converged all_in -100 100 0 0 0 : HELD
+RULE G4_energy_drift_shipped_step le 634 5000 : HELD
+RULE G4_energy_drift_quarter_step le 39 1000 : HELD
+RULE G4_energy_drift_sixteenth_step le 2 500 : HELD
+RULE G5_energy all_in 990000 1010000 1000092 1000009 1000010 : HELD
+RULE G5_momentum all_in -5000 5000 4 0 1 : HELD
+RULE G6_loss_under_gravity_1/1 share 312045 724374 6 10 : HELD
+RULE G6_loss_under_gravity_1/4 share 85695 462422 6 10 : HELD
+RULE G6_loss_under_gravity_1/16 share 20501 169124 6 10 : HELD
+RULE G6_loss_falls_with_the_step falls 312045 85695 20501 : HELD
+RULE G7_no_step_stops eq 0 0 : HELD
+RULE G7_no_step_diverges eq 0 0 : HELD
+RULE G8_JT1_a_free_arm_keeps_its_speed ge 3670769 3633300 : HELD
+RULE G8_J2_a_driven_arm within 3838363 3837443 100 : HELD
+RULE G8_J3_joint_friction_holds_as_stock near 0 0 10 : HELD
+RULE G8_J4_slip_at_its_right_answer all_within 2806488 100 2806841 2817781 : HELD
+RULE G9_half_cheetah_no_step_diverges eq 0 0 : HELD
+RULE G9_half_cheetah_stops_no_more_than_without_patch_g_plus_21 le_plus 12 10 21 : HELD
+RULE G9_ant_no_step_diverges eq 0 0 : HELD
+RULE G9_ant_stops_no_more_than_without_patch_g_plus_21 le_plus 1 1 21 : HELD
+RULE G9_cart_pole_no_step_diverges eq 0 0 : HELD
+RULE G9_cart_pole_stops_no_more_than_without_patch_g_plus_21 le_plus 0 0 21 : HELD
+RULE J1_a_free_arm_keeps_999_in_1000 ge 3670769 3666330 : HELD
+RULE J5_no_arm_step_stops_or_diverges all_eq 0 0 0 : HELD
+RULE L1_the_limit_at_rest_band all_in -308667 -308595 -308631 -308631 : HELD
+RULE L2_release_speed_damping_1 within 1380068 1391844 50 : HELD
+RULE L2_release_speed_damping_2 within 321572 322850 50 : HELD
+RULE L2_released_at_the_coarser_steps all_ge -304000 120194 336083 -193745 -171537 : HELD
+RULE L2_moving_at_the_end_damping_1 all_ge 139185 902834 1345734 : HELD
+RULE L2_moving_at_the_end_damping_2 all_ge 32285 272773 317957 : HELD
+RULE L3_lifted_off_the_limit all_ge -189043 -163757 -174753 : HELD
+RULE L4_no_limit_step_stops_or_diverges all_eq 0 0 0 : HELD
+RULE R1_every_rotation_vector_right all_eq 20 20 20 : HELD
+RULE P1_stock_friction_at_the_impact_over_the_law ge 14135 4944 : HELD
+RULE P1_stock_slip_short_of_the_law share 375900 786000 8 10 : HELD
+RULE P2_rest_carries_the_weight within 10397 10398 100 : HELD
+RULE P2_lift_never_pulls eq 0 0 : HELD
+RULE P2_hold_does_not_creep in 0 -10 10 : HELD
+RULE P2_slide_friction_within_1_in_100 within 0 4120 100 : FAILED
+RULE P2_slip_reaches_95_in_100 share 786000 775600 100 95 : HELD
+RULE P2_friction_at_the_impact_within_1_in_25 all_within 4120 25 4199 4188 : HELD
+RULE P2_no_step_diverges eq 0 0 : HELD
+RULE P2_no_step_stops_at_the_iteration_limit le 35 199 : HELD
+RULE V1_pair_a_cube all_within 3714 100 3714 3714 : HELD
+RULE V1_pair_a_block all_within 5850 100 5849 5849 : HELD
+RULE V1_pair_b_cube all_within 3450 100 3449 3449 : HELD
+RULE V1_pair_b_block all_within 5549 100 5549 5549 : HELD
+RULE I1d_no_pair_step_stops_or_diverges all_eq 0 0 0 : HELD
+RULE V2_arm_1.75_within_1_in_10000 all_within 1750000 10000 1750088 1750006 1750000 : HELD
+RULE V2_arm_4.21_within_1_in_10000 all_within 4210000 10000 4211134 4210076 4210005 : FAILED
+RULE V2_arm_5.78_within_1_in_10000 all_within 5780000 10000 5783222 5780193 5780012 : FAILED
+RULE V2_free_chain_energy all_within 1000000 1000 1000092 1000009 1000010 : HELD
+RULE V2_free_chain_momentum all_le 100 8 4 3 : HELD
+RULE V4_cantilever_1_64_128_within_1_in_1000 all_within 2472458 1000 2471842 2472074 : HELD
+RULE V4_cantilever_1_32_within_1_in_200 within 2470899 2472458 200 : HELD
+RULE V4_cantilever_2_64_128_within_1_in_1000 all_within 3462635 1000 3462120 3462447 : HELD
+RULE V4_cantilever_2_32_within_1_in_200 within 3460797 3462635 200 : HELD
+RULE V4_cantilever_3_64_128_within_1_in_1000 all_within 6781120 1000 6780728 6781387 : HELD
+RULE V4_cantilever_3_32_within_1_in_200 within 6778101 6781120 200 : HELD
+RULE V9_final_never_gains all_le 10000 9620 9975 : HELD
+RULE V9_no_step_diverges eq 0 0 : HELD
+RULE V9_no_step_stops_at_the_iteration_limit le 2 199 : HELD
+RULE D1_falls_rod_and_strip all_le 1000 0 0 26 469 : HELD
+RULE D1_falls_soft all_le 50000 1544 3279 : HELD
+RULE D2_rod_hangs all_within 503509 200 504088 503504 : HELD
+RULE D2_strip_hangs all_within 670543 200 669700 670062 : HELD
+RULE D2_bar_hangs all_within 353236 200 353216 352722 : HELD
+RULE D4_slides_reach_stock_shipped_step all_within 63166907 100 63164726 63165773 : HELD
+RULE D4_slides_reach_stock_tenth_step all_within 66856907 100 66833674 66798346 : HELD
+RULE D7_rests_stock all_in -10 10 0 0 0 0 0 0 0 0 : HELD
+RULE D4_slides_reach_final_shipped_step all_within 63166907 100 63220706 63168722 : HELD
+RULE D4_slides_reach_final_tenth_step all_within 66856907 100 66855487 66781004 : HELD
+RULE D7_rests_final all_in -10 10 0 0 0 0 0 0 0 0 : HELD
+RULE D5_stock_creeps_as_its_law_says all_within 4627 10 0 0 0 2744 : FAILED
+RULE D6_stock_drifts all_ge 1000000 0 0 -792 -16356 : FAILED
+RULE D6_final_holds_within_the_stick_distance all_in -300000 300000 0 0 -274 -3184 : HELD
+RULE D8_no_step_stops_or_diverges all_eq 0 90 0 : FAILED
+RULE GR1_grip_force_final_built all_within 7500000 100 7500000 7500000 : HELD
+RULE GR2_each_finger_carries_half_final_built all_within 671300 100 671265 671265 : HELD
+RULE GR1_grip_force_final_fr3 all_within 7500000 100 7500003 7500003 : HELD
+RULE GR2_each_finger_carries_half_final_fr3 all_within 671300 100 671236 671292 : HELD
+RULE GR3_stock_lets_it_creep all_le -10000 0 0 : FAILED
+RULE GR4_final_holds all_in -1000 1000 0 0 : HELD
+RULE GR4_final_slips_under_a_tenth_of_a_millimetre all_in -100000 100000 -11169 -10534 : HELD
+RULE GR5_no_final_grip_step_stops_or_diverges all_eq 0 0 0 : HELD
+RULE B1_half_cheetah_final_no_step_diverges eq 0 0 : HELD
+RULE B2_half_cheetah_final_stops_no_more_than_1_in_1000 share 12 21600 1 1000 : HELD
+RULE B1_ant_final_no_step_diverges eq 0 0 : HELD
+RULE B2_ant_final_stops_no_more_than_1_in_1000 share 1 21600 1 1000 : HELD
+RULE B1_cart_pole_final_no_step_diverges eq 0 0 : HELD
+RULE B2_cart_pole_final_stops_no_more_than_1_in_1000 share 0 21600 1 1000 : HELD
+RULE B3_half_cheetah_in_order_3_folds_of_3 eq 3 3 : HELD
+RULE B3_ant_in_order_3_folds_of_3 eq 3 3 : HELD
+RULE B3_no_step_diverges_in_the_chains eq 0 0 : HELD
+STUDY37 rule lines held 110 failed 8 ; patch F's (F1 to F6) held 14 failed 0 ; patch G's (G1 to G9) held 30 failed 0 ; values missing 1 ; measuring complete 1
+missing | <run143+143b>/identity.txt

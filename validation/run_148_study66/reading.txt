@@ -1,0 +1,10 @@
+1/16 L effective coefficient (ndamp 5), compression: 0.143494; whole play: 0.317541 (answer 0.3)
+1/16 A effective coefficient (ndamp 5), compression: 0.143494; whole play: 0.317541 (answer 0.3)
+1/16 B effective coefficient (ndamp 5), compression: 0.246676; whole play: 0.297076 (answer 0.3)
+1/64 L effective coefficient (ndamp 5), compression: 0.118401; whole play: 0.304952 (answer 0.3)
+1/64 A effective coefficient (ndamp 5), compression: 0.118401; whole play: 0.304952 (answer 0.3)
+1/64 B effective coefficient (ndamp 5), compression: 0.284471; whole play: 0.298997 (answer 0.3)
+RULE R66_L_at_1_64_more_than_1_in_100_off : HELD
+RULE K66_B_within_1_in_100_at_1_16_and_1_64 : FAILED
+RULE S66_A_as_L_and_B_as_L_without_damping : HELD
+READ 2026-12-07T00:09:03Z

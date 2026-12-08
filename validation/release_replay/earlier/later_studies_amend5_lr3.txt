@@ -1,0 +1,8 @@
+study run 159 on amend5-lr3: HELD 6 FAILED 40
+    RULE R74a_C_some_FrictionAnchorGradient_test_fails : HELD (18 of 30 FAILED)
+      changed, not registered: mochi_physics_test/Configurations/ArticulatedJointWrenchMatrixTest.FiniteDifferences/LinkSelfContact FAILED OK
+    RULE S74b_G_gains_exactly_the_18_fixed_loses_none_and_changes_no_play : FAILED (19 verdicts changed, 18 registered; LOST 0 GAINED 19 COMPLETE yes; plays: files 13 differ 0)
+    RULE S74 : FAILED
+    reported: G to GT verdict FAILED -> OK mochi_core_test/ContactPenalties.ConsistencyTests
+    reported: G to GT verdict FAILED -> OK mochi_physics_test/FrictionVariations/MochiArticulatedArticulatedContact.ContactAssembly/Coulomb
+study run 161 on amend5-lr3: HELD 5 FAILED 0

@@ -1,0 +1,17 @@
+Note: Google Test filter = ThreadingVariations/FrictionAnchorGradient.SenuaStudy74Probe/0
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ThreadingVariations/FrictionAnchorGradient
+[ RUN      ] ThreadingVariations/FrictionAnchorGradient.SenuaStudy74Probe/0
+SENUA_P fwd scene box push 100 rest 50 theta 1.5000 loss 2.10480325805 maxIters 12 maxRes 5.751e-07 notConverged 0 steps 150 forward_s_per_step 6.903180e-05
+SENUA_P bwd analytic 4.89129756785 bpMaxIters 10 bpMaxRes 4.947e-08 backward_s_per_step 2.746261e-04 solve_s_per_step 2.504772e-04
+SENUA_P fd eps 1e-02 grad 4.89125279736
+SENUA_P fd eps 1e-03 grad 4.89129943747
+SENUA_P fd eps 1e-04 grad 4.8913001093
+SENUA_P fd eps 1e-05 grad 4.89130030417
+[       OK ] ThreadingVariations/FrictionAnchorGradient.SenuaStudy74Probe/0 (129 ms)
+[----------] 1 test from ThreadingVariations/FrictionAnchorGradient (129 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (129 ms total)
+[  PASSED  ] 1 test.

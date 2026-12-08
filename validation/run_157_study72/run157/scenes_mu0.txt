@@ -1,0 +1,2 @@
+shell_plane_mu0 deform case=shell_slide dt=0.001 mu=0.385 v0=0.61 settle=0.3 cpsample=1 secs=1 h0=0.001 mu=0
+shell_sheet_mu0 deform case=shell_slide dt=0.001 mu=0.385 v0=0.61 settle=0.3 cpsample=1 secs=1 floor=cloth floorsize=0.6 clothh=0.01 h0=0.015 mu=0

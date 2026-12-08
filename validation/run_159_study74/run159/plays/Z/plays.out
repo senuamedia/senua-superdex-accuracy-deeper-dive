@@ -1,0 +1,18 @@
+STATS stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 0 of_stopped 0
+STATS contact dt 0.01 h0 0.05 vx0 1 mu 0.4 lock 0 mass 1 radius 0.05 steps 100 converged 100 stopped 0 diverged 0 most_iterations 63 real_bits 64 extra none
+STATS stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 0 of_stopped 0
+STATS contact dt 0.01 h0 0.05 vx0 0 mu 0.5 lock 0 mass 1 radius 0.05 steps 100 converged 100 stopped 0 diverged 0 most_iterations 23 real_bits 64 extra push=3
+STATS stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 0 of_stopped 0
+STATS contact dt 0.01 h0 0.05 vx0 1 mu 0.4 lock 0 mass 1 radius 0.05 steps 100 converged 100 stopped 0 diverged 0 most_iterations 21 real_bits 64 extra ndamp=5 visc=0.1
+STATS stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 0 of_stopped 0
+STATS contact dt 0.005 h0 0.08 vx0 0 mu 0.3 lock 1 mass 1 radius 0.05 steps 120 converged 120 stopped 0 diverged 0 most_iterations 4 real_bits 64 extra none
+STATS stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 0 of_stopped 0
+STATS contact dt 0.01 h0 0.05 vx0 0.5 mu 0.4 lock 1 mass 1 radius 0.05 steps 30 converged 30 stopped 0 diverged 0 most_iterations 38 real_bits 64 extra floor=soft
+STATS stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 0 of_stopped 0
+STATS contact dt 0.01 h0 0.05 vx0 0.5 mu 0.4 lock 1 mass 1 radius 0.05 steps 30 converged 30 stopped 0 diverged 0 most_iterations 40 real_bits 64 extra floor=cloud
+STATS scene cart_pole integ be maxiter -1 sub 1 smooth -1 contact_actors_set 0 episodes 108 readings 21600 dofs 2 solver_steps 21600 converged 21578 stopped 22 diverged 0 unset 0 most_iterations 4 enc_min -4144 enc_max 4144 real_bits 64 worst_residual 582 extra none
+STATS stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 22 of_stopped 22
+STATS scene half_cheetah integ be maxiter -1 sub 1 smooth -1 contact_actors_set 0 episodes 108 readings 21600 dofs 9 solver_steps 21600 converged 3180 stopped 18420 diverged 0 unset 0 most_iterations 4 enc_min -1415 enc_max 1789 real_bits 64 worst_residual 587 extra none
+STATS stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 18420 of_stopped 18420
+STATS scene ant integ be maxiter -1 sub 1 smooth -1 contact_actors_set 0 episodes 108 readings 21600 dofs 14 solver_steps 21600 converged 5550 stopped 16050 diverged 0 unset 0 most_iterations 4 enc_min -1974 enc_max 1947 real_bits 64 worst_residual 2.18e+03 extra none
+STATS stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 16050 of_stopped 16050

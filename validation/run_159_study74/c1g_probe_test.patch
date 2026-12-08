@@ -1,0 +1,191 @@
+--- a/superdex_physics/libraries/mochi/mochi_physics/private/diffsim/test/mochi_differentiable_friction_anchor_gradient_test.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/private/diffsim/test/mochi_differentiable_friction_anchor_gradient_test.cpp
+@@ -25,7 +25,12 @@
+ #include <mochi_core/materials/material_params.h>
+ #include <mochi_core/utils/defer.h>
+ 
++#include <algorithm>
++#include <chrono>
+ #include <cmath>
++#include <cstdio>
++#include <cstdlib>
++#include <string>
+ #include <functional>
+ #include <initializer_list>
+ #include <optional>
+@@ -528,6 +533,175 @@
+           {0.5_r}));
+ }
+ 
++
++// Study 74's probe (the deeper dive, run 159; prints, asserts nothing; never in the release patch). Skipped unless
++// SENUA_P_SCENE is set, so Meta's suites give it the same verdict in every arm. One of this file's scenes, as its test
++// builds it (cube: PushThenRest; box: PushOnDynamicBox; artic: PushArticulatedLink; longlever:
++// TwistArticulatedWithLongLever; force: ContactForceLossAfterRelease), SENUA_P_PUSH push steps (default 100) and
++// SENUA_P_REST rest steps (default 50) at theta SENUA_P_THETA, settled and solved as Run() does. Prints:
++//   SENUA_P fwd ...   the forward rollout: the loss, the largest Newton iteration count and residual, the steps not
++//                     reported converged, and the wall time per step
++//   SENUA_P bwd ...   the gradient by the backward pass (the test's own loop), its solve's largest iteration count and
++//                     residual, the wall time per backward step (PrepareBackPropagate and BackPropagate) and the
++//                     backward solve's own time per step (BackPropagationSceneStats::solveDurationSec)
++//   SENUA_P fd ...    the gradient by central differences of the rollout, theta +- eps, eps 1e-2, 1e-3, 1e-4, 1e-5
++// SENUA_P_BPEPS sets the backward pass's finite-difference step (BackPropagationSolverParams::epsFiniteDiff).
++TEST_P(FrictionAnchorGradient, SenuaStudy74Probe) {
++  char const* sceneEnv = std::getenv("SENUA_P_SCENE");
++  if (sceneEnv == nullptr) {
++    GTEST_SKIP() << "Study 74's probe: set SENUA_P_SCENE";
++  }
++  auto envInt = [](char const* n, int d) {
++    char const* v = std::getenv(n);
++    return v ? std::atoi(v) : d;
++  };
++  auto envReal = [](char const* n, real d) {
++    char const* v = std::getenv(n);
++    return v ? static_cast<real>(std::atof(v)) : d;
++  };
++  std::string const scene = sceneEnv;
++  Rollout rollout;
++  if (scene == "cube" || scene == "force") {
++    test::CreateGroundPlane(_mochiContext, _scene);
++    auto* cube = CreateCube(Real3{});
++    if (scene == "force") {
++      cube->RegisterQuery(QueryType::TotalContactForce, test::ExpectOK{});
++    }
++    MakeDifferentiable();
++    rollout.pushes = {{.actor = cube, .force = FrictionLimit({cube})}};
++    rollout.loss = {scene == "force" ? ContactForceLoss(cube) : ComTransformLoss(cube, 0)};
++  } else if (scene == "box") {
++    test::CreateGroundPlane(_mochiContext, _scene);
++    auto* box = CreateDynamicBox(4_r * kPreslidingDisplacement);
++    auto* cube = CreateCube(Real3{0_r, 1_r, 0_r});
++    MakeDifferentiable();
++    rollout.pushes = {{.actor = box, .force = FrictionLimit({cube, box})}};
++    rollout.loss = {ComTransformLoss(cube, 0)};
++  } else if (scene == "artic" || scene == "longlever") {
++    test::CreateGroundPlane(_mochiContext, _scene);
++    real constexpr kLever = 4_r;
++    auto* articulated = CreateArticulatedCubes(Real3{}, scene == "artic" ? 1.5_r * kCubeSize : kLever);
++    MakeDifferentiable();
++    if (scene == "artic") {
++      rollout.pushes = {{.actor = articulated, .force = FrictionLimit({articulated})}};
++      rollout.loss = {RootPoseLoss(articulated, 0)};
++    } else {
++      rollout.pushes = {
++          {.actor = articulated, .dof = 4, .force = 0.5_r * kLever * FrictionLimit({articulated})}};
++      rollout.loss = {RootPoseLoss(articulated, 4)};
++    }
++  } else {
++    FAIL() << "unknown scene " << scene;
++  }
++  if (std::getenv("SENUA_P_BPEPS") != nullptr) {
++    auto bp = GetBackPropagationSolverParams(_scene, test::ExpectOK{});
++    bp.epsFiniteDiff = envReal("SENUA_P_BPEPS", bp.epsFiniteDiff);
++    SetBackPropagationSolverParams(_scene, bp, test::ExpectOK{});
++  }
++  rollout.pushSteps = envInt("SENUA_P_PUSH", 100);
++  rollout.restSteps = envInt("SENUA_P_REST", 50);
++  real const theta = envReal("SENUA_P_THETA", 0.9_r);
++  using Clock = std::chrono::steady_clock;
++  auto seconds = [](Clock::duration d) { return std::chrono::duration<double>(d).count(); };
++
++  for (int i = 0; i < 50; ++i) {
++    _scene->Step(kDt);
++  }
++  StateHandle const initial = _scene->CaptureState(test::ExpectOK{});
++  MOCHI_DEFER(_scene->ReleaseState(initial));
++
++  int const numSteps = rollout.pushSteps + rollout.restSteps;
++  auto profile = [&](int step) { return step < rollout.pushSteps ? 1_r : 0_r; };
++  auto evalLoss = [&] {
++    real loss = 0_r;
++    for (LossTerm const& term : rollout.loss) {
++      loss += term.eval();
++    }
++    return loss;
++  };
++  int maxIters = 0;
++  double maxRes = 0.0;
++  int notConverged = 0;
++  auto simulate = [&](real th, std::vector<StateHandle>* pre, std::vector<StateHandle>* post) {
++    _scene->RestoreState(initial, /*releaseImmediately*/ false, test::ExpectOK{});
++    for (int i = 0; i < numSteps; ++i) {
++      for (Push const& push : rollout.pushes) {
++        int const dofs[] = {push.dof};
++        real const force[] = {th * push.force * profile(i)};
++        push.actor->SetExternalForcesOnDofs(dofs, force, test::ExpectOK{});
++      }
++      if (pre) {
++        pre->push_back(_scene->CaptureState(test::ExpectOK{}));
++      }
++      _scene->Step(kDt);
++      if (post) {
++        SolverStats const st = _scene->GetSolverStats();
++        maxIters = std::max(maxIters, st.maxNonLinearIters);
++        maxRes = std::max(maxRes, st.residualNorm);
++        notConverged += st.convergenceStatus == ConvergenceStatus::Converged ? 0 : 1;
++        post->push_back(_scene->CaptureState(test::ExpectOK{}));
++      }
++    }
++  };
++
++  std::vector<StateHandle> pre, post;
++  Clock::time_point const forwardStart = Clock::now();
++  simulate(theta, &pre, &post);
++  double const forwardSeconds = seconds(Clock::now() - forwardStart);
++  real const loss = evalLoss();
++  std::printf(
++      "SENUA_P fwd scene %s push %d rest %d theta %.4f loss %.12g maxIters %d maxRes %.3e notConverged %d steps %d "
++      "forward_s_per_step %.6e\n",
++      scene.c_str(), rollout.pushSteps, rollout.restSteps, static_cast<double>(theta), static_cast<double>(loss),
++      maxIters, maxRes, notConverged, numSteps, forwardSeconds / numSteps);
++
++  // The backward pass, as the test's Run() forms it.
++  real grad = 0_r;
++  int bpMaxIters = 0;
++  double bpMaxRes = 0.0;
++  double solveSeconds = 0.0;
++  Clock::time_point const backwardStart = Clock::now();
++  ResetBackPropagation(_scene, test::ExpectOK{});
++  for (int i = numSteps - 1; i >= 0; --i) {
++    PrepareBackPropagate(_scene, post[i], pre[i], test::ExpectOK{});
++    if (i == numSteps - 1) {
++      for (LossTerm const& term : rollout.loss) {
++        term.seedGrad();
++      }
++    }
++    BackPropagate(_scene, test::ExpectOK{});
++    auto const stats = GetBackPropagationSceneStats(_scene, test::ExpectOK{});
++    bpMaxIters = std::max(bpMaxIters, stats.maxOuterIters);
++    bpMaxRes = std::max(bpMaxRes, stats.residualNorm);
++    solveSeconds += stats.solveDurationSec;
++    for (Push const& push : rollout.pushes) {
++      int const dofs[] = {push.dof};
++      real forceGrad[] = {0_r};
++      SetExternalForcesOnDofsBackward(push.actor, dofs, forceGrad, test::ExpectOK{});
++      grad += forceGrad[0] * push.force * profile(i);
++    }
++  }
++  double const backwardSeconds = seconds(Clock::now() - backwardStart);
++  std::printf(
++      "SENUA_P bwd analytic %.12g bpMaxIters %d bpMaxRes %.3e backward_s_per_step %.6e solve_s_per_step %.6e\n",
++      static_cast<double>(grad), bpMaxIters, bpMaxRes, backwardSeconds / numSteps, solveSeconds / numSteps);
++  for (StateHandle const s : pre) {
++    _scene->ReleaseState(s);
++  }
++  for (StateHandle const s : post) {
++    _scene->ReleaseState(s);
++  }
++
++  for (real const eps : {1e-2_r, 1e-3_r, 1e-4_r, 1e-5_r}) {
++    simulate(theta + eps, nullptr, nullptr);
++    real const lossPlus = evalLoss();
++    simulate(theta - eps, nullptr, nullptr);
++    real const lossMinus = evalLoss();
++    std::printf("SENUA_P fd eps %.0e grad %.12g\n", static_cast<double>(eps),
++        static_cast<double>((lossPlus - lossMinus) / (2_r * eps)));
++  }
++}
++
+ INSTANTIATE_TEST_SUITE_P(ThreadingVariations, FrictionAnchorGradient, testing::Values(0, -1));
+ 
+ #endif // MOCHI_USE_DOUBLE_PRECISION

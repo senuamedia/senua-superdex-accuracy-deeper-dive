@@ -1,0 +1,1 @@
+S8 mode 1 restore_error 1 start_y_nm 830500000 before_y_nm 776600000 before_x_nm 105000000 before_vx_ums 1050000 after_y_nm 776600000 after_x_nm 105000000 after_vx_ums 1050000 message ~/work/src-L/superdex_physics/libraries/mochi/mochi_physics/src/mochi_capture.cpp(413): Unable to restore state because the number of entities has changed.

@@ -1,0 +1,4 @@
+tag: 785aa3205b7934f4bf8093fb5928f909453fb330	refs/tags/v1.1.0
+checkout: 785aa3205b7934f4bf8093fb5928f909453fb330, local changes: 0
+03f120a79b7246108ecac42483ab10626bebac45fbc61956bdf19ae02e1ccff2  dd.tgz
+dd8eac42d8d8313a1f87f8ea4a248138d6458e1225826b07b24aac2e4138ec7c  dd/patches/v1.1.0/superdex_evolved.patch

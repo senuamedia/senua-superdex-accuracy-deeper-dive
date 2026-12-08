@@ -1,0 +1,28 @@
+C8 1/1 L creep relative to the moving floor um/s 4084
+C8 1/1 A creep relative to the moving floor um/s 4084
+C8 1/1 B creep relative to the moving floor um/s 0
+C8 1/16 L creep relative to the moving floor um/s 65349
+C8 1/16 A creep relative to the moving floor um/s 65349
+C8 1/16 B creep relative to the moving floor um/s 0
+RULE R_C8_L_creep_relative_to_the_floor_above_1000_um_s_at_1_16 : HELD
+RULE K_C8_B_at_most_10_um_s_both_steps : HELD
+S C8_B_floor_at_rest_as_A plays 2 differ 0 : HELD
+I run090_A_as_L plays 4 differ 0 : HELD
+I P17_A_as_run059_L s1 plays 78 differ 0 : HELD
+I P17_A_as_run059_L s2 plays 56 differ 0 : HELD
+I P17_A_as_run059_L items plays 8 differ 0 : HELD
+I P17_A_as_run059_L arm_stock plays 9 differ 0 : HELD
+I P17_A_as_run059_L arm_final plays 9 differ 0 : HELD
+I P17_A_as_run059_L chain_off plays 6 differ 0 : HELD
+I P17_A_as_run059_L chain_final plays 6 differ 0 : HELD
+I P17_A_as_run059_L chain_tight plays 3 differ 0 : HELD
+I P17_A_as_run059_L joints_stock plays 5 differ 0 : HELD
+I P17_A_as_run059_L joints_final plays 18 differ 0 : HELD
+I P17_A_as_run059_L limits_final plays 10 differ 0 : HELD
+I P17_A_as_run059_L cloud_stock plays 7 differ 0 : HELD
+I P17_A_as_run059_L cloud_final plays 7 differ 0 : HELD
+I P17_A_as_run059_L deform_stock plays 24 differ 0 : HELD
+I P17_A_as_run059_L deform_final plays 12 differ 0 : HELD
+I P17_A_as_run059_L grip_stock plays 4 differ 0 : HELD
+I P17_A_as_run059_L grip_final plays 4 differ 0 : HELD
+DECISION C8 (second form, Study 31 amendment 2) : VALIDATED (R, K, S, I held; G reported, not ruled)

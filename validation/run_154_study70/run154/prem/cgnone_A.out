@@ -1,0 +1,94 @@
+S6LIN body rigid dofs 6 linsolve cg psdmode never psdstrat default dt 0.01 steps 20
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 2 iterations: |r|=9.35560e+14, |r|/|r0|=4.77171e+13
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 2 iterations: |r|=6.61252e+16, |r|/|r0|=1.30430e+17
+
+STEP 0 status 2 iters 4 res 5.047044e-01 reason 3 finite 1 q 3.896897736e+01
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 2 iterations: |r|=7.59754e+14, |r|/|r0|=1.94140e+13
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 2 iterations: |r|=6.92641e+17, |r|/|r0|=1.37237e+18
+
+STEP 1 status 2 iters 4 res 1.367884e+02 reason 3 finite 1 q 2.449055665e+01
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 2 iterations: |r|=2.84713e+18, |r|/|r0|=5.69414e+18
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 2 iterations: |r|=3.63173e+13, |r|/|r0|=2.32532e+11
+
+STEP 2 status 2 iters 4 res 3.631729e+13 reason 3 finite 1 q 8.995594415e+01
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 2 iterations: |r|=8.59596e+18, |r|/|r0|=1.71918e+19
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 3 iterations: |r|=1.28243e+29, |r|/|r0|=2.37706e+26
+
+STEP 3 status 2 iters 4 res 1.282427e+29 reason 3 finite 1 q 5.954010568e+01
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 2 iterations: |r|=9.35560e+14, |r|/|r0|=4.77171e+13
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 2 iterations: |r|=9.35560e+14, |r|/|r0|=4.77171e+13
+
+STEP 4 status 2 iters 4 res 9.345849e+14 reason 3 finite 1 q 7.157533548e+01
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 2 iterations: |r|=9.35560e+14, |r|/|r0|=4.77171e+13
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 2 iterations: |r|=9.35560e+14, |r|/|r0|=4.77171e+13
+
+STEP 5 status 2 iters 4 res 9.345849e+14 reason 3 finite 1 q 7.157533548e+01
+STEP 6 status 2 iters 2 res 2.748779e+13 reason 2 finite 1 q 4.999999998e-03
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 2 iterations: |r|=9.35560e+14, |r|/|r0|=4.77171e+13
+
+STEP 7 status 2 iters 3 res 1.960638e+01 reason 3 finite 1 q 3.883368731e+01
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 2 iterations: |r|=9.35560e+14, |r|/|r0|=4.77171e+13
+
+STEP 8 status 2 iters 3 res 1.960638e+01 reason 3 finite 1 q 3.883368731e+01
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 2 iterations: |r|=9.35560e+14, |r|/|r0|=4.77171e+13
+
+STEP 9 status 2 iters 3 res 1.960638e+01 reason 3 finite 1 q 3.883368731e+01
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 2 iterations: |r|=9.35560e+14, |r|/|r0|=4.77171e+13
+
+STEP 10 status 2 iters 3 res 1.960638e+01 reason 3 finite 1 q 3.883368731e+01
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 2 iterations: |r|=9.35560e+14, |r|/|r0|=4.77171e+13
+
+STEP 11 status 2 iters 3 res 1.960638e+01 reason 3 finite 1 q 3.883368731e+01
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 2 iterations: |r|=9.35560e+14, |r|/|r0|=4.77171e+13
+
+STEP 12 status 2 iters 3 res 1.960638e+01 reason 3 finite 1 q 3.883368731e+01
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 2 iterations: |r|=9.35560e+14, |r|/|r0|=4.77171e+13
+
+STEP 13 status 2 iters 3 res 1.960638e+01 reason 3 finite 1 q 3.883368731e+01
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 2 iterations: |r|=9.35560e+14, |r|/|r0|=4.77171e+13
+
+STEP 14 status 2 iters 3 res 1.960638e+01 reason 3 finite 1 q 3.883368731e+01
+STEP 15 status 2 iters 2 res 1.649267e+14 reason 2 finite 1 q 4.999999998e-03
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 2 iterations: |r|=9.35560e+14, |r|/|r0|=4.77171e+13
+
+STEP 16 status 2 iters 3 res 1.960638e+01 reason 3 finite 1 q 3.883368731e+01
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 2 iterations: |r|=9.35560e+14, |r|/|r0|=4.77171e+13
+
+STEP 17 status 2 iters 3 res 1.960638e+01 reason 3 finite 1 q 3.883368731e+01
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 2 iterations: |r|=9.35560e+14, |r|/|r0|=4.77171e+13
+
+STEP 18 status 2 iters 3 res 1.960638e+01 reason 3 finite 1 q 3.883368731e+01
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 2 iterations: |r|=9.35560e+14, |r|/|r0|=4.77171e+13
+
+STEP 19 status 2 iters 3 res 1.960638e+01 reason 3 finite 1 q 3.883368731e+01
+STATS steps none 0 converged 0 stopped 20 diverged 0 nonfinite none 0 converged 0 stopped 0 diverged 0 first_nonfinite -1

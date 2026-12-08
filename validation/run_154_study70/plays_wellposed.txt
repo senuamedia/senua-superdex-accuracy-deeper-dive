@@ -1,0 +1,66 @@
+# Study 70's well-posed plays (S70): name<TAB>command. Variables set by host.sh: T the rigs, A the SuperDex assets root
+# (benchmarks), SA superdex_physics/assets, AC the record's actions/23, O the output folder. Each play's printed lines
+# go to <O>/<name>.out (wall-clock fields removed); its files to <O>.
+# Meta's three benchmark scenes: shipped settings, the converged setting, and each linear solver forced
+p_cart	$T/sdx_player64 cart_pole $A $AC/cart_pole.txt $O/p_cart
+p_cheetah	$T/sdx_player64 half_cheetah $A $AC/half_cheetah.txt $O/p_cheetah
+p_ant	$T/sdx_player64 ant $A $AC/ant.txt $O/p_ant
+p_cart200	$T/sdx_player64 cart_pole $A $AC/cart_pole.txt $O/p_cart200 maxiter=200
+p_cheetah200	$T/sdx_player64 half_cheetah $A $AC/half_cheetah.txt $O/p_cheetah200 maxiter=200
+p_ant200	$T/sdx_player64 ant $A $AC/ant.txt $O/p_ant200 maxiter=200
+p_cart_cg	$T/sdx_player64 cart_pole $A $AC/cart_pole.txt $O/p_cart_cg linsolve=cg
+p_cheetah_cg	$T/sdx_player64 half_cheetah $A $AC/half_cheetah.txt $O/p_cheetah_cg linsolve=cg
+p_ant_cg	$T/sdx_player64 ant $A $AC/ant.txt $O/p_ant_cg linsolve=cg
+p_cart_lu	$T/sdx_player64 cart_pole $A $AC/cart_pole.txt $O/p_cart_lu linsolve=lu
+p_cheetah_lu	$T/sdx_player64 half_cheetah $A $AC/half_cheetah.txt $O/p_cheetah_lu linsolve=lu
+p_ant_ldlt	$T/sdx_player64 ant $A $AC/ant.txt $O/p_ant_ldlt linsolve=ldlt
+# one cube and the ground
+c_drop	$T/sdx_contact64 $O/c_drop.txt dt=0.01
+c_slide	$T/sdx_contact64 $O/c_slide.txt dt=0.01 mu=0.5 vx0=1
+c_spin	$T/sdx_contact64 $O/c_spin.txt dt=0.01 lock=0 mu=0.5 vx0=1 wz0=3
+c_spin4	$T/sdx_contact64 $O/c_spin4.txt dt=0.01 lock=0 mu=0.5 vx0=1 wz0=3 maxiter=4
+c_tumble	$T/sdx_contact64 $O/c_tumble.txt dt=0.005 lock=0 mu=0.5 vx0=1 wx0=4 h0=0.2
+c_cloud	$T/sdx_contact64 $O/c_cloud.txt dt=0.005 floor=cloud mu=0.3 vx0=0.5
+# deformable bodies (the soft cubes are above 50 dofs, so CG)
+d_softfall	$T/sdx_deform64 $O/d_softfall.txt case=soft_fall dt=0.01
+d_softhang	$T/sdx_deform64 $O/d_softhang.txt case=soft_hang dt=0.005 secs=0.5
+d_softrest	$T/sdx_deform64 $O/d_softrest.txt case=soft_rest dt=0.005 secs=0.5
+d_softrest_ex0	$T/sdx_deform64 $O/d_softrest_ex0.txt case=soft_rest dt=0.005 secs=0.3 explosion=0
+d_softslide	$T/sdx_deform64 $O/d_softslide.txt case=soft_slide dt=0.005 secs=0.8
+d_softsvk	$T/sdx_deform64 $O/d_softsvk.txt case=soft_hang dt=0.005 secs=0.5 mat=svk nu=0.3
+d_shellhang	$T/sdx_deform64 $O/d_shellhang.txt case=shell_hang dt=0.005 secs=0.5
+d_shellrest	$T/sdx_deform64 $O/d_shellrest.txt case=shell_rest dt=0.005 secs=0.5
+d_rodhang	$T/sdx_deform64 $O/d_rodhang.txt case=rod_hang dt=0.005 secs=0.5
+d_rodcant	$T/sdx_deform64 $O/d_rodcant.txt case=rod_cantilever dt=0.005 secs=0.5
+# joints, a pair, a gripper
+j_chain	$T/sdx_chain64 $O/j_chain.txt dt=0.01
+j_chain0	$T/sdx_chain64 $O/j_chain0.txt dt=0.01 gravity=0 omega1=2 omega2=-1
+j_joint	$T/sdx_joint64 $O/j_joint.txt dt=0.01
+x_pairstack	$T/sdx_pair64 $O/x_pairstack dt=0.01 layout=stack
+x_pairside	$T/sdx_pair64 $O/x_pairside dt=0.01 layout=side vxb=1.5 secs=0.5
+g_grip	$T/sdx_grip64 $O/g_grip.txt assets=$SA secs=1
+# the S6 rig, well-posed: every PSD-projection mode, preconditioner and linear solver
+s_soft2	$T/sdx_s6lin64 body=soft n=2 dt=0.01 steps=30
+s_soft1	$T/sdx_s6lin64 body=soft n=1 dt=0.01 steps=30
+s_soft2sq	$T/sdx_s6lin64 body=soft n=2 squash=0.5 dt=0.01 steps=30
+s_soft_never	$T/sdx_s6lin64 body=soft n=2 dt=0.01 steps=30 psdmode=never
+s_soft_retry	$T/sdx_s6lin64 body=soft n=2 dt=0.01 steps=30 psdmode=retry
+s_soft_retryalways	$T/sdx_s6lin64 body=soft n=2 dt=0.01 steps=30 psdmode=retryalways
+s_soft_precnone	$T/sdx_s6lin64 body=soft n=2 dt=0.01 steps=30 prec=none
+s_soft_jacobi	$T/sdx_s6lin64 body=soft n=2 dt=0.01 steps=30 prec=jacobi
+s_soft_bj	$T/sdx_s6lin64 body=soft n=2 dt=0.01 steps=30 prec=blockjacobi
+s_soft_lu	$T/sdx_s6lin64 body=soft n=2 dt=0.01 steps=30 linsolve=lu
+s_soft_ldlt	$T/sdx_s6lin64 body=soft n=2 dt=0.01 steps=30 linsolve=ldlt
+s_soft_gmres	$T/sdx_s6lin64 body=soft n=2 dt=0.01 steps=30 linsolve=gmres
+s_soft_minres	$T/sdx_s6lin64 body=soft n=2 dt=0.01 steps=30 linsolve=minres
+s_soft_sq_never	$T/sdx_s6lin64 body=soft n=2 squash=0.7 dt=0.01 steps=30 psdmode=never
+s_soft_sq_retry	$T/sdx_s6lin64 body=soft n=2 squash=0.7 dt=0.01 steps=30 psdmode=retry
+s_soft3_stiff	$T/sdx_s6lin64 body=soft n=3 young=1e7 dt=0.01 steps=20 maxiter=200
+s_soft3_svk	$T/sdx_s6lin64 body=soft n=3 mat=svk dt=0.01 steps=20 maxiter=200
+s_soft3_lin	$T/sdx_s6lin64 body=soft n=3 mat=lin dt=0.01 steps=20 maxiter=200 prec=none
+s_rigid	$T/sdx_s6lin64 body=rigid torque=0.5,0,0 dt=0.01 steps=30
+s_rigid_cg	$T/sdx_s6lin64 body=rigid torque=0.5,0,0 dt=0.01 steps=30 linsolve=cg
+s_rigid_lu	$T/sdx_s6lin64 body=rigid torque=0.5,0,0 dt=0.01 steps=30 linsolve=lu
+s_rigid_never	$T/sdx_s6lin64 body=rigid torque=0.5,0.2,0 dt=0.01 steps=30 psdmode=never
+s_rigid_cgnone	$T/sdx_s6lin64 body=rigid torque=0.5,0.2,0 dt=0.01 steps=30 linsolve=cg prec=none
+s_rigid_thin	$T/sdx_s6lin64 body=rigid moi=0.001,0.001,0.000001 torque=0.01,0,0.001 dt=0.01 steps=30

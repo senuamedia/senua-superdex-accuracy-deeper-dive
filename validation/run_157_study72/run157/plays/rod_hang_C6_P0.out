@@ -1,0 +1,1 @@
+STATS deform case rod_hang dt 0.005 steps 400 settle_steps 0 nodes 33 elements 32 clamped_dofs 3 mass 0.05 converged 400 stopped 0 diverged 0 most_iterations 2 real_bits 64 extra none

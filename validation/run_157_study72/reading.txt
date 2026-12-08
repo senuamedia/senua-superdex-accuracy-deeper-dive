@@ -1,0 +1,73 @@
+every play of the known-answer scenes (mu 0.385):
+  rod_plane_Z_P              stop_mm 48.895 be_mm 49.006 stop/be 0.99774 final_vx_ums 40 slide_steps 148 T/N 0.38500 T/S 0.38500 P/N 1.00000 S/N 1.00000 imp 1.00000 nx 0.00000 nsum 1.00000
+  rod_plane_Z_P0             stop_mm 48.895 be_mm 49.006 stop/be 0.99774 final_vx_ums 40 slide_steps 148 T/N 0.38500 T/S 0.38500 P/N 1.00000 S/N 1.00000 imp 1.00000 nx 0.00000 nsum 1.00000
+  rod_plane_C6_P             stop_mm 48.895 be_mm 49.006 stop/be 0.99774 final_vx_ums 40 slide_steps 148 T/N 0.38500 T/S 0.38500 P/N 1.00000 S/N 1.00000 imp 1.00000 nx 0.00000 nsum 1.00000
+  rod_plane_C6_P0            stop_mm 48.895 be_mm 49.006 stop/be 0.99774 final_vx_ums 40 slide_steps 148 T/N 0.38500 T/S 0.38500 P/N 1.00000 S/N 1.00000 imp 1.00000 nx 0.00000 nsum 1.00000
+  rod_plane_C1_P             stop_mm 48.895 be_mm 49.006 stop/be 0.99774 final_vx_ums 40 slide_steps 148 T/N 0.38500 T/S 0.38500 P/N 1.00000 S/N 1.00000 imp 1.00000 nx 0.00000 nsum 1.00000
+  rod_plane_C1_P0            stop_mm 48.895 be_mm 49.006 stop/be 0.99774 final_vx_ums 40 slide_steps 148 T/N 0.38500 T/S 0.38500 P/N 1.00000 S/N 1.00000 imp 1.00000 nx 0.00000 nsum 1.00000
+  rod_plane_C1C6_P           stop_mm 48.895 be_mm 49.006 stop/be 0.99774 final_vx_ums 40 slide_steps 148 T/N 0.38500 T/S 0.38500 P/N 1.00000 S/N 1.00000 imp 1.00000 nx 0.00000 nsum 1.00000
+  rod_plane_C1C6_P0          stop_mm 48.895 be_mm 49.006 stop/be 0.99774 final_vx_ums 40 slide_steps 148 T/N 0.38500 T/S 0.38500 P/N 1.00000 S/N 1.00000 imp 1.00000 nx 0.00000 nsum 1.00000
+  rod_groove_Z_P             stop_mm 39.073 be_mm 49.006 stop/be 0.79730 final_vx_ums 0 slide_steps 121 T/N 0.47414 T/S 0.47414 P/N 1.13287 S/N 1.00000 imp 1.22030 nx 0.00025 nsum 1.00365
+  rod_groove_Z_P0            stop_mm 39.073 be_mm 49.006 stop/be 0.79730 final_vx_ums 0 slide_steps 121 T/N 0.47414 T/S 0.47414 P/N 1.13287 S/N 1.00000 imp 1.22030 nx 0.00025 nsum 1.00365
+  rod_groove_C6_P            stop_mm 44.212 be_mm 49.006 stop/be 0.90217 final_vx_ums 0 slide_steps 137 T/N 0.41858 T/S 0.41858 P/N 1.13288 S/N 1.00000 imp 1.07544 nx 0.00020 nsum 1.00365
+  rod_groove_C6_P0           stop_mm 44.212 be_mm 49.006 stop/be 0.90217 final_vx_ums 0 slide_steps 137 T/N 0.41858 T/S 0.41858 P/N 1.13288 S/N 1.00000 imp 1.07544 nx 0.00020 nsum 1.00365
+  rod_groove_C1_P            stop_mm 43.175 be_mm 49.006 stop/be 0.88101 final_vx_ums 0 slide_steps 130 T/N 0.43589 T/S 0.43589 P/N 1.13290 S/N 1.00000 imp 1.13023 nx 0.00022 nsum 1.00366
+  rod_groove_C1_P0           stop_mm 43.175 be_mm 49.006 stop/be 0.88101 final_vx_ums 0 slide_steps 130 T/N 0.43589 T/S 0.43589 P/N 1.13290 S/N 1.00000 imp 1.13023 nx 0.00022 nsum 1.00366
+  rod_groove_C1C6_P          stop_mm 48.952 be_mm 49.006 stop/be 0.99891 final_vx_ums 0 slide_steps 148 T/N 0.38476 T/S 0.38476 P/N 1.13290 S/N 1.00000 imp 0.99732 nx 0.00029 nsum 1.00365
+  rod_groove_C1C6_P0         stop_mm 48.952 be_mm 49.006 stop/be 0.99891 final_vx_ums 0 slide_steps 148 T/N 0.38476 T/S 0.38476 P/N 1.13290 S/N 1.00000 imp 0.99732 nx 0.00029 nsum 1.00365
+  rod_groove_both_Z_P        stop_mm 46.614 be_mm 49.006 stop/be 0.95119 final_vx_ums 0 slide_steps 142 T/N 0.39774 T/S 0.39774 P/N 1.00223 S/N 1.00000 imp 1.04865 nx 0.00007 nsum 1.02929
+  rod_groove_both_Z_P0       stop_mm 46.614 be_mm 49.006 stop/be 0.95119 final_vx_ums 0 slide_steps 142 T/N 0.39774 T/S 0.39774 P/N 1.00223 S/N 1.00000 imp 1.04865 nx 0.00007 nsum 1.02929
+  rod_groove_both_C6_P       stop_mm 46.730 be_mm 49.006 stop/be 0.95357 final_vx_ums 0 slide_steps 142 T/N 0.39676 T/S 0.39676 P/N 1.00223 S/N 1.00000 imp 1.04723 nx 0.00007 nsum 1.02929
+  rod_groove_both_C6_P0      stop_mm 46.730 be_mm 49.006 stop/be 0.95357 final_vx_ums 0 slide_steps 142 T/N 0.39676 T/S 0.39676 P/N 1.00223 S/N 1.00000 imp 1.04723 nx 0.00007 nsum 1.02929
+  rod_groove_both_C1_P       stop_mm 47.921 be_mm 49.006 stop/be 0.97786 final_vx_ums 0 slide_steps 145 T/N 0.38515 T/S 0.38515 P/N 1.00228 S/N 1.00000 imp 1.01759 nx 0.00006 nsum 1.02933
+  rod_groove_both_C1_P0      stop_mm 47.921 be_mm 49.006 stop/be 0.97786 final_vx_ums 0 slide_steps 145 T/N 0.38515 T/S 0.38515 P/N 1.00228 S/N 1.00000 imp 1.01759 nx 0.00006 nsum 1.02933
+  rod_groove_both_C1C6_P     stop_mm 48.028 be_mm 49.006 stop/be 0.98004 final_vx_ums 0 slide_steps 145 T/N 0.38430 T/S 0.38430 P/N 1.00229 S/N 1.00000 imp 1.01657 nx 0.00006 nsum 1.02934
+  rod_groove_both_C1C6_P0    stop_mm 48.028 be_mm 49.006 stop/be 0.98004 final_vx_ums 0 slide_steps 145 T/N 0.38430 T/S 0.38430 P/N 1.00229 S/N 1.00000 imp 1.01657 nx 0.00006 nsum 1.02934
+  rod_groove_dense_Z_P       stop_mm 39.080 be_mm 49.006 stop/be 0.79746 final_vx_ums 0 slide_steps 121 T/N 0.47481 T/S 0.47481 P/N 1.13696 S/N 1.00000 imp 1.22055 nx 0.00000 nsum 1.00004
+  rod_groove_dense_Z_P0      stop_mm 39.080 be_mm 49.006 stop/be 0.79746 final_vx_ums 0 slide_steps 121 T/N 0.47481 T/S 0.47481 P/N 1.13696 S/N 1.00000 imp 1.22055 nx 0.00000 nsum 1.00004
+  rod_groove_dense_C6_P      stop_mm 44.387 be_mm 49.006 stop/be 0.90575 final_vx_ums 0 slide_steps 138 T/N 0.41749 T/S 0.41749 P/N 1.13696 S/N 1.00000 imp 1.07370 nx 0.00000 nsum 1.00004
+  rod_groove_dense_C6_P0     stop_mm 44.387 be_mm 49.006 stop/be 0.90575 final_vx_ums 0 slide_steps 138 T/N 0.41749 T/S 0.41749 P/N 1.13696 S/N 1.00000 imp 1.07370 nx 0.00000 nsum 1.00004
+  rod_groove_dense_C1_P      stop_mm 43.186 be_mm 49.006 stop/be 0.88124 final_vx_ums 0 slide_steps 130 T/N 0.43651 T/S 0.43651 P/N 1.13699 S/N 1.00000 imp 1.13034 nx 0.00000 nsum 1.00004
+  rod_groove_dense_C1_P0     stop_mm 43.186 be_mm 49.006 stop/be 0.88124 final_vx_ums 0 slide_steps 130 T/N 0.43651 T/S 0.43651 P/N 1.13699 S/N 1.00000 imp 1.13034 nx 0.00000 nsum 1.00004
+  rod_groove_dense_C1C6_P    stop_mm 49.146 be_mm 49.006 stop/be 1.00285 final_vx_ums 0 slide_steps 148 T/N 0.38392 T/S 0.38392 P/N 1.13699 S/N 1.00000 imp 0.99254 nx 0.00000 nsum 1.00004
+  rod_groove_dense_C1C6_P0   stop_mm 49.146 be_mm 49.006 stop/be 1.00285 final_vx_ums 0 slide_steps 148 T/N 0.38392 T/S 0.38392 P/N 1.13699 S/N 1.00000 imp 0.99254 nx 0.00000 nsum 1.00004
+  rod_pinch_Z_P              stop_mm 9.914 be_mm 49.006 stop/be 0.20230 final_vx_ums 0 slide_steps 31 T/N 1.83817 T/S 0.41038 P/N 4.49583 S/N 4.47916 imp 4.65320 nx 0.00000 nsum 1.00001
+  rod_pinch_Z_P0             stop_mm 9.914 be_mm 49.006 stop/be 0.20230 final_vx_ums 0 slide_steps 31 T/N 1.83817 T/S 0.41038 P/N 4.49583 S/N 4.47916 imp 4.65320 nx 0.00000 nsum 1.00001
+  rod_pinch_C6_P             stop_mm 9.952 be_mm 49.006 stop/be 0.20307 final_vx_ums 0 slide_steps 31 T/N 1.83177 T/S 0.40896 P/N 4.49577 S/N 4.47910 imp 4.64936 nx 0.00000 nsum 1.00001
+  rod_pinch_C6_P0            stop_mm 45.083 be_mm 49.006 stop/be 0.91995 final_vx_ums 0 slide_steps 139 T/N 0.40954 T/S 0.09228 P/N 4.45469 S/N 4.43818 imp 1.05318 nx 0.00000 nsum 1.00001
+  rod_pinch_C1_P             stop_mm 10.839 be_mm 49.006 stop/be 0.22117 final_vx_ums 0 slide_steps 33 T/N 1.70405 T/S 0.38500 P/N 4.44258 S/N 4.42611 imp 4.35247 nx 0.00000 nsum 1.00001
+  rod_pinch_C1_P0            stop_mm 10.839 be_mm 49.006 stop/be 0.22117 final_vx_ums 0 slide_steps 33 T/N 1.70405 T/S 0.38500 P/N 4.44258 S/N 4.42611 imp 4.35247 nx 0.00000 nsum 1.00001
+  rod_pinch_C1C6_P           stop_mm 10.881 be_mm 49.006 stop/be 0.22203 final_vx_ums 0 slide_steps 33 T/N 1.69773 T/S 0.38357 P/N 4.44258 S/N 4.42611 imp 4.34832 nx 0.00000 nsum 1.00001
+  rod_pinch_C1C6_P0          stop_mm 49.186 be_mm 49.006 stop/be 1.00368 final_vx_ums 0 slide_steps 148 T/N 0.38357 T/S 0.08666 P/N 4.44258 S/N 4.42611 imp 0.99211 nx 0.00000 nsum 1.00001
+  shell_plane_Z_P            stop_mm 48.895 be_mm 49.006 stop/be 0.99773 final_vx_ums 0 slide_steps 148 T/N 0.38500 T/S 0.38500 P/N 1.00000 S/N 1.00000 imp 1.00001 nx 0.00000 nsum 1.00000
+  shell_plane_Z_P0           stop_mm 48.895 be_mm 49.006 stop/be 0.99773 final_vx_ums 0 slide_steps 148 T/N 0.38500 T/S 0.38500 P/N 1.00000 S/N 1.00000 imp 1.00001 nx 0.00000 nsum 1.00000
+  shell_plane_C6_P           stop_mm 48.895 be_mm 49.006 stop/be 0.99773 final_vx_ums 0 slide_steps 148 T/N 0.38500 T/S 0.38500 P/N 1.00000 S/N 1.00000 imp 1.00001 nx 0.00000 nsum 1.00000
+  shell_plane_C6_P0          stop_mm 48.895 be_mm 49.006 stop/be 0.99773 final_vx_ums 0 slide_steps 148 T/N 0.38500 T/S 0.38500 P/N 1.00000 S/N 1.00000 imp 1.00001 nx 0.00000 nsum 1.00000
+  shell_plane_C1_P           stop_mm 48.895 be_mm 49.006 stop/be 0.99774 final_vx_ums 0 slide_steps 148 T/N 0.38500 T/S 0.38500 P/N 1.00000 S/N 1.00000 imp 1.00000 nx 0.00000 nsum 1.00000
+  shell_plane_C1_P0          stop_mm 48.895 be_mm 49.006 stop/be 0.99774 final_vx_ums 0 slide_steps 148 T/N 0.38500 T/S 0.38500 P/N 1.00000 S/N 1.00000 imp 1.00000 nx 0.00000 nsum 1.00000
+  shell_plane_C1C6_P         stop_mm 48.895 be_mm 49.006 stop/be 0.99774 final_vx_ums 0 slide_steps 148 T/N 0.38500 T/S 0.38500 P/N 1.00000 S/N 1.00000 imp 1.00000 nx 0.00000 nsum 1.00000
+  shell_plane_C1C6_P0        stop_mm 48.895 be_mm 49.006 stop/be 0.99774 final_vx_ums 0 slide_steps 148 T/N 0.38500 T/S 0.38500 P/N 1.00000 S/N 1.00000 imp 1.00000 nx 0.00000 nsum 1.00000
+  shell_sheet_Z_P            stop_mm 45.395 be_mm 49.006 stop/be 0.92632 final_vx_ums -118 slide_steps 140 T/N 0.40505 T/S 0.40505 P/N 1.00000 S/N 1.00000 imp 1.05227 nx 0.00793 nsum 1.01473
+  shell_sheet_Z_P0           stop_mm 45.395 be_mm 49.006 stop/be 0.92632 final_vx_ums -118 slide_steps 140 T/N 0.40505 T/S 0.40505 P/N 1.00000 S/N 1.00000 imp 1.05227 nx 0.00793 nsum 1.01473
+  shell_sheet_C6_P           stop_mm 45.395 be_mm 49.006 stop/be 0.92632 final_vx_ums -118 slide_steps 140 T/N 0.40505 T/S 0.40505 P/N 1.00000 S/N 1.00000 imp 1.05227 nx 0.00793 nsum 1.01473
+  shell_sheet_C6_P0          stop_mm 45.395 be_mm 49.006 stop/be 0.92632 final_vx_ums -118 slide_steps 140 T/N 0.40505 T/S 0.40505 P/N 1.00000 S/N 1.00000 imp 1.05227 nx 0.00793 nsum 1.01473
+  shell_sheet_C1_P           stop_mm 47.825 be_mm 49.006 stop/be 0.97591 final_vx_ums 62 slide_steps 144 T/N 0.38500 T/S 0.38500 P/N 1.00000 S/N 1.00000 imp 1.00516 nx 0.01416 nsum 1.01447
+  shell_sheet_C1_P0          stop_mm 47.825 be_mm 49.006 stop/be 0.97591 final_vx_ums 62 slide_steps 144 T/N 0.38500 T/S 0.38500 P/N 1.00000 S/N 1.00000 imp 1.00516 nx 0.01416 nsum 1.01447
+  shell_sheet_C1C6_P         stop_mm 47.825 be_mm 49.006 stop/be 0.97591 final_vx_ums 62 slide_steps 144 T/N 0.38500 T/S 0.38500 P/N 1.00000 S/N 1.00000 imp 1.00516 nx 0.01416 nsum 1.01447
+  shell_sheet_C1C6_P0        stop_mm 47.825 be_mm 49.006 stop/be 0.97591 final_vx_ums 62 slide_steps 144 T/N 0.38500 T/S 0.38500 P/N 1.00000 S/N 1.00000 imp 1.00516 nx 0.01416 nsum 1.01447
+R72: rod_groove C1 P: T/N 0.43589 (mu 0.385, the bound 0.38885), P/N 1.13290
+RULE R72_groove_C1_P_friction_over_the_sample_normal_force_above_mu_by_more_than_1_in_100 : HELD
+K72a: rod_groove C1C6 P: stop 48.952 mm, the answer 49.006 mm, stop/be 0.99891; T/N 0.38476 (mu 0.385)
+RULE K72a_groove_C1C6_P_stop_within_1_in_100_of_backward_Euler_and_T_over_N_within_1_in_100_of_mu : HELD
+K72b: rod_pinch C1C6 P: T/S 0.38357 (mu 0.385), S/N 4.42611, stop 10.881 mm
+RULE K72b_pinch_C1C6_P_T_over_S_within_1_in_100_of_mu : HELD
+S72a C6 off (Z, C1), P against P0 (.txt and .out): plays 38 differ 0
+S72b C6 on (C6, C1C6), every scene but the pinch, P against P0 (.txt and .out): plays 36 differ 0
+S72c Meta's tests on P, C6 against Z: LOST 0 GAINED 0 COMPLETE yes; verdict lists identical (Z: LISTED 4941 GIVEN 4941, 4668 OK)
+RULE S72_C6_off_unchanged_one_layer_plays_unchanged_Meta_verdicts_unchanged : HELD
+reported: the friction-direction gap on P under C1C6: groove 1 - T/(mu N) 0.00062, dense groove 0.00281, pinch 1 - T/(mu S) 0.00371
+reported: the pinch under C1C6: C6's second form (P0) T/S 0.08666, stop 49.186 mm; the third form (P) T/S 0.38357, stop 10.881 mm; C6 off (C1, P) T/S 0.38500, stop 10.839 mm; P and P0 differ
+reported: the shell on the sheet (C1, P): stop 47.825 mm against 48.895 mm on the plane (ratio 0.97812); at the sample T/N 0.38500, P/N 1.00000; the normal forces took 0.01416 of the momentum lost (plane 0.00000); the samples' normal forces over the upward impulse 1.01447 (plane 1.00000); frictionless, the speed lost in 0.2 s: sheet 0.02800, plane 0.00008
+reported: plays 154, with a non-zero exit 0
+DECISION C6 (third form, SUPERDEX_CLOUD_FRICTION_AGGREGATE, with C1) : VALIDATED
+READ 2026-12-07T04:11:16Z

@@ -1,0 +1,33 @@
+J5 L active: NETERMS ndof 1 M 1.08777756 C -64.66 JtF 0 | L none: NETERMS ndof 1 M 0.441177556 C 0 JtF 0 | B active: NETERMS ndof 1 M 0.441177556 C 0 JtF 0 | B none: NETERMS ndof 1 M 0.441177556 C 0 JtF 0
+RULE R_J5_L_active_limit_moves_M_by_more_than_1_in_1000 : HELD
+RULE K_J5_B_M_within_1_in_100000_C_0 : HELD
+RULE S_J5_B_arm_motion_as_A : HELD
+C8 1/1 L creep relative to the moving floor um/s 3368
+C8 1/1 A creep relative to the moving floor um/s 3368
+C8 1/1 B creep relative to the moving floor um/s -550000
+C8 1/16 L creep relative to the moving floor um/s 53871
+C8 1/16 A creep relative to the moving floor um/s 53871
+C8 1/16 B creep relative to the moving floor um/s -550000
+RULE R_C8_L_creep_relative_to_the_floor_above_1000_um_s_at_1_16 : HELD
+RULE K_C8_B_at_most_10_um_s_both_steps : FAILED
+S C8_B_floor_at_rest_as_A plays 2 differ 0 : HELD
+I run086_A_as_L plays 6 differ 0 : HELD
+I P14_A_as_run059_L s1 plays 78 differ 0 : HELD
+I P14_A_as_run059_L s2 plays 56 differ 0 : HELD
+I P14_A_as_run059_L items plays 8 differ 0 : HELD
+I P14_A_as_run059_L arm_stock plays 9 differ 0 : HELD
+I P14_A_as_run059_L arm_final plays 9 differ 0 : HELD
+I P14_A_as_run059_L chain_off plays 6 differ 0 : HELD
+I P14_A_as_run059_L chain_final plays 6 differ 0 : HELD
+I P14_A_as_run059_L chain_tight plays 3 differ 0 : HELD
+I P14_A_as_run059_L joints_stock plays 5 differ 0 : HELD
+I P14_A_as_run059_L joints_final plays 18 differ 0 : HELD
+I P14_A_as_run059_L limits_final plays 10 differ 0 : HELD
+I P14_A_as_run059_L cloud_stock plays 7 differ 0 : HELD
+I P14_A_as_run059_L cloud_final plays 7 differ 0 : HELD
+I P14_A_as_run059_L deform_stock plays 24 differ 0 : HELD
+I P14_A_as_run059_L deform_final plays 12 differ 0 : HELD
+I P14_A_as_run059_L grip_stock plays 4 differ 0 : HELD
+I P14_A_as_run059_L grip_final plays 4 differ 0 : HELD
+DECISION J5 (second attempt, Study 32 amendment 3) : VALIDATED (R, K, S, I held)
+DECISION C8 : NOT VALIDATED (K failed: with the switch the held cube's speed relative to the moving floor is -550,000 um/s at both steps, that is, the cube stands still in the world while the floor slides under it at 0.55 m/s. Keeping the anchors held the cube to points that did not move with the floor: the patch's premise, that a static collider's anchors are points in its own moving frame, does not hold for a static plane given a velocity. A fix must carry the anchors by the collider's own displacement each step.)

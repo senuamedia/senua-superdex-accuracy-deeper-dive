@@ -1,0 +1,1 @@
+STATS contact dt 0.01 h0 10 vx0 1.3 mu 0 lock 1 mass 1.99 radius 0.0327 steps 20 converged 20 stopped 0 diverged 0 most_iterations 1 real_bits 64 extra integ=sdirk22

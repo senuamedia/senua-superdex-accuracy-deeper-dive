@@ -1,0 +1,432 @@
+--- a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/contact/contact_utils.h
++++ b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/contact/contact_utils.h
+@@ -1145,6 +1145,40 @@
+  */
+ inline bool DampingBoundStart() {
+   static bool const kOn = SenuaSwitchOn("SUPERDEX_DAMPING_BOUND_START");
++  return kOn;
++}
++
++/**
++ * @brief C2E (the deeper dive's task C2C; SUPERDEX_DAMPING_CAP_WORK, off unless set): with C2 on, the energy of the
++ * capped damping is the work its force does along the step, so that its gradient is the capped force; under explicit
++ * normals the cap is also taken from the penalty force predicted along the lagged normal, so that the capped force has
++ * that energy on every path.
++ * @details C2's damping force is -min(c fP0 pn / dt, fNow) n, with fP0 the start-of-step penalty force, pn the normal
++ * displacement over the step and fNow the penalty force at the current distance d. As validated, its energy past the
++ * cap was the damping energy continued in a straight line from the cap, whose gradient carries the cap's own derivative
++ * (pn - cap) dfNow/dx: Meta's checks of energy against force fail (MochiRigidStaticContact.ContactAssembly/DampingExplicit
++ * 8.3%, the articulated pair 58%, against 0.2%). The force -fNow n past the cap is a gradient only where the distance
++ * field's gradient is along n (d/dx of fNow n is fNow' n (x) grad d, symmetric only then); elsewhere it has a curl and
++ * no energy has it as its gradient. So:
++ * - The energy is the work integral of the capped force along the normal, E = int_0^pn min(c fP0 s / dt, fCap(s)) ds
++ *   = c fP0 s*^2 / (2 dt) + int_s*^pn fCap, with s* where the two meet; fCap(s) = fP(dBase + gn s), the penalty force
++ *   at a distance moving along the normal at the rate gn. Below the cap it is the damping energy; with gn = 0 it is
++ *   the straight continuation as validated.
++ * - Implicit normals (every damping term is reported as non-potential there): dBase + gn pn = d and gn = grad d . n,
++ *   the current gradient, so C2's cap and force are unchanged and the energy is their work on a flat field along n.
++ * - Explicit normals (n lagged, and dissipation reported as a potential): the cap is fCap(pn) = fP(d0 + gn0 pn), the
++ *   penalty force at the distance predicted along the lagged normal from the stage-start distance d0 with the
++ *   stage-start gradient (gn0 = g0 . n), in place of fNow. Past the cap the force is -fCap(pn) n, a function of pn
++ *   alone, so E is its potential on every path and its derivative k gn0 n (x) n is symmetric (k = -dfP/dd >= 0, the
++ *   penalty stiffness at d0 + gn0 pn). Where the field is flat and its gradient is n (C2's validated case, the plane)
++ *   d0 + gn0 pn = d and the force is C2's.
++ * - Previous state (explicit): -dE/dx0 = c fP0 s* n (the damping part; s* is stationary in E) + I (g0 - gn0 n) with
++ *   I = int_s*^pn k (d0 and pn both move with x0), plus fP0's dependence as the damping energy's; the force's
++ *   derivative with respect to x0 past the cap is k n (x) (g0 - gn0 n). Implicit: the force past the cap, -fNow n,
++ *   does not move with x0 (the stage-start normal is not differentiated).
++ */
++inline bool DampingCapWork() {
++  static bool const kOn = SenuaSwitchOn("SUPERDEX_DAMPING_CAP_WORK");
+   return kOn;
+ }
+ 
+@@ -1243,7 +1277,116 @@
+       FrictionOnStepNormalForce() || FrictionStickDamped() || FrictionOnSdfGradNorm() || CloudFrictionAggregate();
+   return kOn;
+ }
++
++/**
++ * @brief C2E (see DampingCapWork): what the work of the capped damping needs of the penalty: the current distance and
++ * its gradient (with explicit normals the dissipation terms get the stage-start gradient instead), the stage-start
++ * distance and whether the cap is the lagged one (explicit normals with the start-of-step force), and the alignment
++ * gate's weight and factor, so that the penalty force can be evaluated along the step.
++ */
++template <int kBatchSize>
++struct SenuaDampingCapInput {
++  BatchReal<kBatchSize> d;
++  BatchReal3<kBatchSize> gradNow;
++  BatchReal<kBatchSize> alignmentWeight;
++  BatchReal<kBatchSize> alignmentFactor;
++  BatchReal<kBatchSize> dStage; // the stage-start distance d0 (read only when lagged)
++  bool lagged; // the cap fP(d0 + gn0 pn) along the lagged normal (explicit normals, damping on the start-of-step force)
++};
++
++/**
++ * @brief C2E (see DampingCapWork): in the lanes of `capped`, the normal displacement s* in [lo, pn] at which the damping
++ * part slope * s meets the penalty force along the step, fP(d - (pn - s) gn), and the work of that penalty force from s*
++ * to pn; other lanes get pn and 0. `in.d` is the distance at pn and fNow the penalty force there. If outStiffnessWork is
++ * given, it gets in the same lanes I = int_s*^pn k, k = -dfP/dd the penalty stiffness along the step (0 elsewhere).
++ * @details h(s) = slope * s - fP(d - (pn - s) gn) increases for gn >= 0, and h(lo) <= 0 at the cap lo (where slope * lo
++ * is fNow) while h(pn) >= 0 past it, so the root is bracketed: Newton steps kept inside the bracket, bisection when one
++ * leaves it. Since fP = alignmentFactor * penaltyCoeff * f f' with f the PolyReLU of x = threshold - distance, the work
++ * is exactly alignmentFactor * penaltyCoeff * (f(x*)^2 - f(x)^2) / (2 gn) with x* = x + gn (pn - s*), and I is exactly
++ * (fP(s*) - fNow) / gn. Where gn (pn - s*) is below 1e-3 of the PolyReLU width plus |x| those differences cancel, and
++ * Simpson's rule on [s*, pn] is used (its error there is of order 1e-12 of the work; the closed form's rounding about
++ * 1e-13).
++ */
++template <int kBatchSize>
++MOCHI_FORCE_INLINE void ComputeBatchDampingCapWork(
++    BatchReal<kBatchSize>& outCrossing,
++    BatchDouble<kBatchSize>& outWork,
++    BatchReal<kBatchSize> const& capped,
++    BatchReal<kBatchSize> const& pn,
++    BatchReal<kBatchSize> const& lo,
++    BatchReal<kBatchSize> const& slope,
++    BatchReal<kBatchSize> const& gn,
++    BatchReal<kBatchSize> const& fNow,
++    SenuaDampingCapInput<kBatchSize> const& in,
++    ContactParams const& params,
++    ContactEvalConfig const& config,
++    BatchReal<kBatchSize>* outStiffnessWork = nullptr) {
++  using V = BatchReal<kBatchSize>;
++  using Vd = BatchDouble<kBatchSize>;
++  auto const forceAt = [&](V const& s, V& f, V& df) {
++    ComputeBatchContactPenaltyForceNormDForceNorm<kBatchSize>(
++        f, df, in.d - (pn - s) * gn, in.alignmentWeight, in.alignmentFactor, params, config, true);
++  };
++  V a = Select(capped, lo, pn); // h(a) <= 0
++  V b = pn; // h(b) >= 0
++  V s = a;
++  real constexpr kTol = 8_r * std::numeric_limits<real>::epsilon();
++  for (int it = 0; it < 200; ++it) { // bisection alone needs fewer than 64 halvings in double precision
++    V f MOCHI_NO_INIT;
++    V df MOCHI_NO_INIT;
++    forceAt(s, f, df);
++    V const h = slope * s - f;
++    a = Select(h <= V{}, s, a);
++    b = Select(h >= V{}, s, b);
++    V const dh = Select(capped, slope + gn * df, V{1_r}); // > 0 in the capped lanes (slope > 0, gn df >= 0)
++    V const sNewton = s - h / dh;
++    V const inside = (sNewton >= a) && (sNewton <= b);
++    V const sNext = Select(capped, Select(inside, sNewton, V{0.5_r} * (a + b)), s);
++    V const moving = Abs(sNext - s) > V{kTol} * Abs(pn);
++    s = sNext;
++    if (!AnyTrue<kBatchSize>(moving)) {
++      break;
++    }
++  }
++  outCrossing = s;
+ 
++  V const dx = gn * (pn - s); // >= 0: how far the penalty's argument moves over [s*, pn]
++  V const threshold{params.GetPenaltyThresholdDist(config.addPadding)};
++  V const width{params.penaltySmoothingHalfDistance};
++  V const xNow = threshold - in.d;
++  V fx MOCHI_NO_INIT;
++  V dfx MOCHI_NO_INIT;
++  V ddfx MOCHI_NO_INIT;
++  PolyReLU<V>(xNow, width, fx, dfx, ddfx);
++  V fxStar MOCHI_NO_INIT;
++  PolyReLU<V>(xNow + dx, width, fxStar, dfx, ddfx);
++  V const coeff = in.alignmentFactor * V{params.penaltyCoefficient} * in.alignmentWeight;
++  V const gnSafe = Select(gn > V{}, gn, V{1_r});
++  Vd const closed = 0.5 * StaticCast<Vd>(coeff) *
++      (Sqr(StaticCast<Vd>(fxStar)) - Sqr(StaticCast<Vd>(fx))) / StaticCast<Vd>(gnSafe);
++  V fStar MOCHI_NO_INIT;
++  V fMid MOCHI_NO_INIT;
++  V dfStar MOCHI_NO_INIT;
++  V dfMid MOCHI_NO_INIT;
++  forceAt(s, fStar, dfStar);
++  forceAt(V{0.5_r} * (s + pn), fMid, dfMid);
++  Vd const simpson = StaticCast<Vd>(pn - s) * (1.0 / 6.0) *
++      (StaticCast<Vd>(fStar) + 4.0 * StaticCast<Vd>(fMid) + StaticCast<Vd>(fNow));
++  V const useClosed = dx > V{1e-3_r} * (width + Abs(xNow));
++  Vd const wClosed = StaticCast<Vd>(Select(useClosed && capped, V{1_r}, V{}));
++  Vd const wSimpson = StaticCast<Vd>(Select(useClosed, V{}, Select(capped, V{1_r}, V{})));
++  outWork = wClosed * closed + wSimpson * simpson;
++  if (outStiffnessWork) {
++    // I = int_s*^pn k ds: the penalty force's drop over [s*, pn] over gn, or Simpson's rule on k where that cancels
++    V fEnd MOCHI_NO_INIT;
++    V dfEnd MOCHI_NO_INIT;
++    forceAt(pn, fEnd, dfEnd);
++    V const closedI = (fStar - fNow) / gnSafe;
++    V const simpsonI = (pn - s) * V{1_r / 6_r} * (dfStar + V{4_r} * dfMid + dfEnd);
++    *outStiffnessWork = Select(capped, Select(useClosed, closedI, simpsonI), V{});
++  }
++}
++
+ // Add the requested energy, force and force derivative of friction and damping to outResponse. If
+ // outNonPotential is not null, the energy and force of friction and damping are also added to it,
+ // whatever assemEnergy and assemForce. It requires GradTarget::Current and must not overlap the
+@@ -1274,7 +1417,8 @@
+     BatchReal<kBatchSize> const* dFPenaltyNow = nullptr, // kSenua: its derivative
+     BatchReal<kBatchSize> const* frictionScale = nullptr, // kSenua, C6: ContactDetectionResult::senuaFrictionScale
+     BatchReal<kBatchSize> const* heldLoad = nullptr, // kSenua, C1G: ContactDetectionResult::senuaHeldLoad
+-    BatchReal<kBatchSize>* outLoad = nullptr) { // kSenua, C1G: C1's normal force, to record a hold
++    BatchReal<kBatchSize>* outLoad = nullptr, // kSenua, C1G: C1's normal force, to record a hold
++    SenuaDampingCapInput<kBatchSize> const* capInput = nullptr) { // kSenua, C2E: see DampingCapWork
+   static_assert(
+       kCollResponseMaxBatchSize == 8,
+       "Please update batched contact functions if the max batch size changes");
+@@ -1338,6 +1482,20 @@
+   // it keeps its energy and only C1's Coulomb friction is reported (and C5's viscous friction with C1, which takes the
+   // same load).
+   [[maybe_unused]] bool const nonPotentialC1Only = kSenua && config.explicitNormals && C1GradientsOn();
++  // C2E (DampingCapWork): whether the capped damping's energy is its work, the normal displacement up to which the damping
++  // energy is quadratic (pn, or s* past the cap) and the penalty's work from there to pn
++  [[maybe_unused]] bool capWork = false;
++  [[maybe_unused]] V pRelNWork MOCHI_NO_INIT;
++  [[maybe_unused]] Vd energyCapWork MOCHI_NO_INIT;
++  // C2E under explicit normals: whether the cap is the lagged one, gn0 = g0 . n, the predicted distance d0 + gn0 pn, the
++  // penalty force and stiffness there, the lanes past the cap with a load, and I = int_s*^pn of the stiffness
++  [[maybe_unused]] bool capLagged = false;
++  [[maybe_unused]] V capGn MOCHI_NO_INIT;
++  [[maybe_unused]] V capD MOCHI_NO_INIT;
++  [[maybe_unused]] V capF MOCHI_NO_INIT;
++  [[maybe_unused]] V capDF MOCHI_NO_INIT;
++  [[maybe_unused]] V capPast MOCHI_NO_INIT;
++  [[maybe_unused]] V capStiffnessWork MOCHI_NO_INIT;
+   if constexpr (kSenua) {
+     if (config.elastoPlasticFriction && FrictionStickDamped() && params.frictionFalloffVel > 0_r &&
+         dtFactor > 0_r) {
+@@ -1357,12 +1515,65 @@
+       // unless the implicit setting is on), so the bound is scaled by the ratio of the two forces.
+       real const dampLimitBase = dtFactor / params.normalViscousDampingCoefficient;
+       V const hasForce = fPenalty > 0_r;
++      // C2E: with the bound moving with the penalty force (not U2's constant one, whose straight continuation is
++      // already a potential), the energy is the work of the capped force; under explicit normals the cap is the
++      // penalty force predicted along the lagged normal, fP(d0 + gn0 pn), not the current one (see DampingCapWork)
++      capWork = unilateralDamping && DampingCapWork() && !DampingBoundStart() && capInput != nullptr;
++      capLagged = capWork && capInput->lagged;
++      V fCap = *fPenaltyNow;
++      if (capLagged) {
++        capGn = Max(V{0_r}, Dot(sdfGrad, normal)); // sdfGrad is the stage-start gradient g0 here
++        capD = capInput->dStage + capGn * pRelNScalar;
++        ComputeBatchContactPenaltyForceNormDForceNorm<kBatchSize>(
++            capF,
++            capDF,
++            capD,
++            capInput->alignmentWeight,
++            capInput->alignmentFactor,
++            params,
++            config,
++            /*assemDForceNorm*/ true);
++        fCap = capF;
++        capPast = V{}; // set below: the lanes past the cap with a load
++        capStiffnessWork = V{};
++      }
+       V const forceRatio =
+-          Select(hasForce, *fPenaltyNow / Select(hasForce, fPenalty, V{1_r}), V{1_r});
++          Select(hasForce, fCap / Select(hasForce, fPenalty, V{1_r}), V{1_r});
+       V const dampLimit = DampingBoundStart() ? V{dampLimitBase} : dampLimitBase * forceRatio;  // U2
+       dampActive = pRelNScalar < dampLimit;
+       if (unilateralDamping) {
+         pRelNClamp = Select(dampActive, pRelNScalar, dampLimit);
++        // C2E: the crossing s* and the work past it, in the lanes past the cap with a load
++        if (capWork) {
++          pRelNWork = pRelNScalar;
++          energyCapWork = {};
++          V const capped = (pRelNScalar >= dampLimit) && hasForce;
++          if (capLagged) {
++            capPast = capped;
++          }
++          bool const previousForce = kGradTarget == GradTarget::Previous && assemForce;
++          bool const needsWork = assemEnergy || outNonPotential || previousForce;
++          if (needsWork && AnyTrue<kBatchSize>(capped)) {
++            V const gn = capLagged ? capGn : Max(V{0_r}, Dot(capInput->gradNow, normal));
++            SenuaDampingCapInput<kBatchSize> at = *capInput;
++            if (capLagged) {
++              at.d = capD; // the predicted distance at pn
++            }
++            ComputeBatchDampingCapWork<kBatchSize>(
++                pRelNWork,
++                energyCapWork,
++                capped,
++                pRelNScalar,
++                dampLimit,
++                V{params.normalViscousDampingCoefficient / dtFactor} * fPenalty,
++                gn,
++                fCap,
++                at,
++                params,
++                config,
++                capLagged && previousForce ? &capStiffnessWork : nullptr);
++          }
++        }
+       }
+       // The whole normal force over its penalty part, never below zero (both as friction takes them).
+       dampScale = Max(
+@@ -1442,6 +1653,10 @@
+     if (params.normalViscousDampingCoefficient > 0_r) {
+       V const d0 = V{params.normalViscousDampingCoefficient / dtFactor} * fPenalty;
+       dampD = unilateralDamping ? Select(dampActive, d0, V{}) : d0;
++      if (capLagged) {
++        // C2E: past the lagged cap the damping part is fP(d0 + gn0 pn), whose gradient is -k gn0 n
++        dampD = Select(capPast, -capDF * capGn, dampD);
++      }
+     }
+     V scale = V{1_r};
+     if (sdfGradScaled) {
+@@ -1783,7 +1998,11 @@
+     // Output energy
+     if (computeEnergyFactor) {
+       if constexpr (kSenua) {
+-        if (unilateralDamping) {
++        if (capWork) {
++          // C2E: the damping energy up to s* (pn below the cap); the penalty's work past s* is added below, outside
++          // the factor of fPenalty
++          energyFactor += 0.5 * static_cast<double>(normalDampingCoefficient) * Sqr(StaticCast<Vd>(pRelNWork));
++        } else if (unilateralDamping) {
+           // The damping energy, continued in a straight line beyond the bound so that its slope
+           // stays there.
+           Vd const pc = StaticCast<Vd>(pRelNClamp);
+@@ -1807,7 +2026,13 @@
+       if (assemForce) {
+         if constexpr (kSenua) {
+           if constexpr (kGradTarget == GradTarget::Previous) {
+-            outForce += tmp * pRelNDamp;
++            // C2E: minus the derivative of the energy with respect to the previous position, c fP0 s* n / dt past the
++            // cap (s* is stationary in the energy; with the current cap the work past it depends on the previous state
++            // through pn alone), and with the lagged cap I (g0 - gn0 n), as d0 and pn both move with it
++            outForce += capWork ? tmp * (pRelNWork * normal) : tmp * pRelNDamp;
++            if (capLagged) {
++              outForce += capStiffnessWork * (sdfGrad - capGn * normal);
++            }
+           } else {
+             outForce -= tmp * pRelNDamp;
+           }
+@@ -1841,13 +2066,28 @@
+             // derivative is minus the penalty force derivative: the two cancel and the contact has
+             // no normal stiffness there.
+             eigN = Select(dampActive, -tmp, DampingBoundStart() ? V{} : *dFPenaltyNow);  // U2: constant at the bound
++            if (capLagged) {
++              // C2E: past the lagged cap the force is -fP(d0 + gn0 pn) n: its derivative is k gn0 n (x) n, with respect
++              // to the current position and (with the sign flipped below, and the n (x) g0 part added after) to the
++              // previous one
++              eigN = Select(dampActive, -tmp, Select(capPast, capDF * capGn, V{}));
++            } else if constexpr (kGradTarget == GradTarget::Previous) {
++              if (capWork) {
++                // C2E: past the current cap the force is -fNow n, which the previous state does not move (the
++                // stage-start normal is not differentiated): its derivative with respect to the previous position is 0
++                eigN = Select(dampActive, -tmp, V{});
++              }
++            }
+           }
+         }
+ 
+         // dEnergyFactor term needed for GradTarget::Previous
+         if constexpr (kGradTarget == GradTarget::Previous) {
+           if constexpr (kSenua) {
+-            dEnergyFactor += normalDampingCoefficient * pRelNDamp;
++            // C2E: the force's dependence on fP0 is c fP0 pn / dt below the cap and none past it
++            dEnergyFactor += capWork
++                ? normalDampingCoefficient * (Select(dampActive, pRelNScalar, V{}) * normal)
++                : normalDampingCoefficient * pRelNDamp;
+           } else {
+             dEnergyFactor += normalDampingCoefficient * pRelN;
+           }
+@@ -1898,6 +2138,9 @@
+       if (stepNormalFriction) {
+         outEnergy += StaticCast<Vd>(fFriction) * energyFriction;
+       }
++      if (capWork) {
++        outEnergy += energyCapWork; // C2E: the penalty's work past s*
++      }
+     }
+   }
+   if (outNonPotential) {
+@@ -1908,6 +2151,9 @@
+       if (stepNormalFriction) {
+         outNonPotential->energy += StaticCast<Vd>(fFriction) * energyFriction;
+       }
++      if (capWork && !nonPotentialC1Only) {
++        outNonPotential->energy += energyCapWork; // C2E: reported with the rest of the damping energy
++      }
+     }
+   }
+ 
+@@ -1920,6 +2166,13 @@
+     }
+     if (assemDForce) {
+       outDForce += Outer(dFPenalty * dEnergyFactor, sdfGrad);
++      if constexpr (kSenua) {
++        if (capLagged) {
++          // C2E: past the lagged cap the force -fP(d0 + gn0 pn) n also moves with d0 (the n (x) g0 part of
++          // k n (x) (g0 - gn0 n); the -k gn0 n (x) n part is in eigN)
++          outDForce += Outer(Select(capPast, capDF, V{}) * normal, sdfGrad);
++        }
++      }
+     }
+   }
+ }
+@@ -2189,6 +2442,15 @@
+     [[maybe_unused]] V fPenaltyNow MOCHI_NO_INIT;
+     [[maybe_unused]] V dFPenaltyNow MOCHI_NO_INIT;
+     [[maybe_unused]] V frictionScaleV MOCHI_NO_INIT; // C6
++    // C2E: the lagged cap needs the exact stage-start distance (explicit normals) and the start-of-step force
++    bool const capLagged = kSenua && config.explicitNormals && !useImplicitNormalForceForDissipation;
++    [[maybe_unused]] SenuaDampingCapInput<kBatchSize> capInput{
++        d,
++        sdfGrad,
++        alignmentWeight,
++        alignmentFactor,
++        capLagged ? Load<kBatchSize, V>(&distanceStageStart[0]) : V{},
++        capLagged};
+     bool const hasFrictionScale = kSenua && !frictionScale.empty();
+     [[maybe_unused]] V heldLoadV MOCHI_NO_INIT; // C1G
+     [[maybe_unused]] V outLoadV = V{}; // C1G
+@@ -2239,7 +2501,10 @@
+         kSenua ? &dFPenaltyNow : nullptr,
+         hasFrictionScale ? &frictionScaleV : nullptr,
+         hasHeldLoad ? &heldLoadV : nullptr,
+-        (kSenua && !outLoad.empty()) ? &outLoadV : nullptr);
++        (kSenua && !outLoad.empty()) ? &outLoadV : nullptr,
++        // C2E: the current distance and gradient (sdfGrad: not the stage-start one of explicit normals), the
++        // stage-start distance for the lagged cap, and the gate
++        kSenua ? &capInput : nullptr);
+     if constexpr (kSenua) {
+       if (!outLoad.empty()) {
+         Store<kBatchSize>(outLoad.data(), outLoadV);
+--- a/superdex_physics/libraries/mochi/mochi_core/test/contact_utils_test.cpp
++++ b/superdex_physics/libraries/mochi/mochi_core/test/contact_utils_test.cpp
+@@ -184,6 +184,16 @@
+ 
+   [[maybe_unused]] VMatrix3x3r dforceFD[N];
+   Real3 forceFD[N];
++  // superdex-evolved C2 (ContactDampingUnilateral, with normal damping): the damping part is capped at the penalty
++  // force where it would pull, so the force is continuous but its slope jumps where the two meet (C2's cap; with
++  // DampingCapWork, contact_utils.h). A central difference of the force over the test's step measures the derivative
++  // at the point only where it does not straddle that kink: across it, it gives the mean of the two slopes. The test's
++  // step (1e-3 of the range) straddles it at 13 of the 8,026 points of the explicit damping configuration; a step of
++  // 1/100 of it straddles it at none. With C2 on and damping, the force derivative is therefore differenced over that
++  // step, against the same tolerance; the force against the energy (whose slope is continuous) keeps the test's step.
++  // With C2 off the check is as shipped.
++  real const dforceEps =
++      (ContactDampingUnilateral() && params.normalViscousDampingCoefficient > 0_r) ? eps / 100 : eps;
+   for (int i = 0; i < 3; ++i) {
+     auto evalEps = [&](real eps, Real3(&force)[N], double (&energy)[N]) {
+       Real3 newPos = pos;
+@@ -247,10 +257,22 @@
+     Real3 forcem[N] = {};
+     double energym[N] = {};
+     evalEps(-eps, forcem, energym);
++
++    // superdex-evolved C2: the force derivative over the step that does not straddle the cap (see dforceEps)
++    Real3 dforcep[N] = {};
++    Real3 dforcem[N] = {};
++    if (dforceEps != eps) {
++      double energyIgnored[N] = {};
++      evalEps(dforceEps, dforcep, energyIgnored);
++      evalEps(-dforceEps, dforcem, energyIgnored);
++    } else {
++      std::copy(std::begin(forcep), std::end(forcep), std::begin(dforcep));
++      std::copy(std::begin(forcem), std::end(forcem), std::begin(dforcem));
++    }
+ 
+     // Estimate
+     for (int k = 0; k < N; ++k) {
+-      dforceFD[k][i] = ToSimd((forcep[k] - forcem[k]) / (2 * eps));
++      dforceFD[k][i] = ToSimd((dforcep[k] - dforcem[k]) / (2 * dforceEps));
+       forceFD[k][i] = -(energyp[k] - energym[k]) / (2 * eps);
+     }
+   }

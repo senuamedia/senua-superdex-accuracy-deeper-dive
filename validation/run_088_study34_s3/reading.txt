@@ -1,0 +1,9 @@
+cart_pole maxiter 4: steps 21600 stopped 21 diverged 0
+cart_pole maxiter 16: steps 21600 stopped 0 diverged 0
+half_cheetah maxiter 4: steps 21600 stopped 18593 diverged 0
+half_cheetah maxiter 16: steps 21600 stopped 2136 diverged 0
+ant maxiter 4: steps 21600 stopped 16009 diverged 0
+ant maxiter 16: steps 21600 stopped 579 diverged 0
+RULE R_S3_shipped_4_iterations_stop_more_than_1_in_10_of_ant_and_half_cheetah : HELD
+RULE K_S3_16_iterations_stop_at_most_1_in_1000_none_diverge : FAILED
+DECISION S3 (the setting, 16 iterations) : NOT VALIDATED (K failed: at 16 iterations the half_cheetah still stops on 2,136 of 21,600 steps, 9.9%, and the ant on 579, 2.7%, against the bound of 1 in 1,000; none diverged). R held: at the shipped 4 iterations the half_cheetah stops on 18,593 steps (86.1%) and the ant on 16,009 (74.1%); cart_pole on 21 (0.1%). The first record validated 200 iterations (its Study 14); 16 is not enough on these commands. S3's stop reason (its second half) is played on its own patch.

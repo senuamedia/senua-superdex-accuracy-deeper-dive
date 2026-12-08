@@ -1,0 +1,65 @@
+J4 dt 0.01 L: NETERMS ndof 2 M 0.651859948 0.136887199 0.136887199 0.0365211 C 2.84217094e-14 1.42108547e-14 JtF 0 0
+J4 dt 0.01 B: NETERMS ndof 2 M 0.651859948 0.136887199 0.136887199 0.0365211 C -0.0309228727 0.0515149651 JtF 0 0
+J4 dt 0.001 L: NETERMS ndof 2 M 0.651859948 0.136887199 0.136887199 0.0365211 C 2.27373675e-13 5.68434189e-14 JtF 0 0
+J4 dt 0.001 B: NETERMS ndof 2 M 0.651859948 0.136887199 0.136887199 0.0365211 C -0.0309228727 0.0515149652 JtF 0 0
+RULE R_J4_L_C_below_1e-6 : HELD
+RULE K_J4_B_C_within_1_in_100_M_within_1_in_10000 : HELD
+RULE S_J4_B_chain_motion_as_A : HELD
+J5 L active: NETERMS ndof 1 M 0.472060392 C -18.68 JtF 0 | L none: NETERMS ndof 1 M 0.285260392 C 0 JtF 0 | B active: NETERMS ndof 1 M 0.472060392 C -18.68 JtF 0 | B none: NETERMS ndof 1 M 0.285260392 C 0 JtF 0
+RULE R_J5_L_active_limit_moves_M_by_more_than_1_in_1000 : HELD
+RULE K_J5_B_M_within_1_in_100000_C_0 : FAILED
+RULE S_J5_B_arm_motion_as_A : HELD
+J6 3.95 L: J6TRIP set 3.95 from_links -2.33318531 direct 3.95 links 2 | B: J6TRIP set 3.95 from_links 3.95 direct 3.95 links 2
+J6 -3.95 L: J6TRIP set -3.95 from_links 2.33318531 direct -3.95 links 2 | B: J6TRIP set -3.95 from_links -3.95 direct -3.95 links 2
+J6 10.233185 L: J6TRIP set 10.233185 from_links -2.33318561 direct 10.233185 links 2 | B: J6TRIP set 10.233185 from_links 10.233185 direct 10.233185 links 2
+RULE R_J6_L_rebuilt_angle_off_by_whole_turns : HELD
+RULE K_J6_B_rebuilt_within_1e-9 : HELD
+RULE S_J6_B_direct_as_A : HELD
+J7 mean angle urad 1-1.5 s: L -707 B 0
+RULE R_J7_L_more_than_0.5_mrad_past_the_stop : HELD
+RULE K_J7_B_at_most_0.1_mrad_past : HELD
+RULE S_J7_B_no_limit_as_A : HELD
+J10 largest one-step rise of the spin before pi, urad/s: L 2266034 (turned 6.277 rad) B -4112 (turned 4.233 rad)
+RULE R_J10_L_spin_rises_by_more_than_0.1_rad_s : HELD
+RULE K_J10_B_spin_never_rises : HELD
+RULE S_J10_B_undamped_as_A : HELD
+I Study32_plays_A_as_L plays 11 differ 0 : HELD
+I P11_A_as_run059_L s1 plays 78 differ 0 : HELD
+I P11_A_as_run059_L s2 plays 56 differ 0 : HELD
+I P11_A_as_run059_L items plays 8 differ 0 : HELD
+I P11_A_as_run059_L arm_stock plays 9 differ 0 : HELD
+I P11_A_as_run059_L arm_final plays 9 differ 0 : HELD
+I P11_A_as_run059_L chain_off plays 6 differ 0 : HELD
+I P11_A_as_run059_L chain_final plays 6 differ 0 : HELD
+I P11_A_as_run059_L chain_tight plays 3 differ 0 : HELD
+I P11_A_as_run059_L joints_stock plays 5 differ 0 : HELD
+I P11_A_as_run059_L joints_final plays 18 differ 0 : HELD
+I P11_A_as_run059_L limits_final plays 10 differ 0 : HELD
+I P11_A_as_run059_L cloud_stock plays 7 differ 0 : HELD
+I P11_A_as_run059_L cloud_final plays 7 differ 0 : HELD
+I P11_A_as_run059_L deform_stock plays 24 differ 0 : HELD
+I P11_A_as_run059_L deform_final plays 12 differ 0 : HELD
+I P11_A_as_run059_L grip_stock plays 4 differ 0 : HELD
+I P11_A_as_run059_L grip_final plays 4 differ 0 : HELD
+reported Ball_as_A s1 plays 78 differ 0 : HELD
+reported Ball_as_A s2 plays 56 differ 0 : HELD
+reported Ball_as_A items plays 8 differ 0 : HELD
+reported Ball_as_A arm_stock plays 9 differ 0 : HELD
+reported Ball_as_A arm_final plays 9 differ 0 : HELD
+reported Ball_as_A chain_off plays 6 differ 0 : HELD
+reported Ball_as_A chain_final plays 6 differ 0 : HELD
+reported Ball_as_A chain_tight plays 3 differ 0 : HELD
+reported Ball_as_A joints_stock plays 5 differ 0 : HELD
+reported Ball_as_A joints_final plays 18 differ 0 : HELD
+reported Ball_as_A limits_final plays 10 differ 0 : HELD
+reported Ball_as_A cloud_stock plays 7 differ 0 : HELD
+reported Ball_as_A cloud_final plays 7 differ 0 : HELD
+reported Ball_as_A deform_stock plays 24 differ 0 : HELD
+reported Ball_as_A deform_final plays 12 differ 0 : HELD
+reported Ball_as_A grip_stock plays 4 differ 0 : HELD
+reported Ball_as_A grip_final plays 4 differ 0 : HELD
+DECISION J4 : VALIDATED (R, K, S, I held)
+DECISION J5 : NOT VALIDATED (K failed: with the switch, M with an active limit is still 0.472060 = 0.285260 + k dt^2, so the limit was not dropped from the clone; the patch did not act. To trace: whether the joint rig's limit reaches the clone as a constraint GetArticulatedJointLimitConstraints returns)
+DECISION J6 : VALIDATED (R, K, S, I held)
+DECISION J7 : VALIDATED (R, K, S, I held)
+DECISION J10 : VALIDATED (R, K, S, I held)

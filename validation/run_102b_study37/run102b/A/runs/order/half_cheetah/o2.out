@@ -1,0 +1,2 @@
+STATS scene half_cheetah integ be maxiter 200 sub 2 smooth -1 contact_actors_set 9 episodes 108 readings 21600 dofs 9 solver_steps 43200 converged 43200 stopped 0 diverged 0 unset 0 most_iterations 151 enc_min -1443 enc_max 1825 wall_s 41.7 real_bits 64 worst_residual 0.0168 extra ndamp=5 falloff=0.03 newtoneuler=1 abstol=1e-4 reltol=1e-8
+STATS stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 0 of_stopped 0

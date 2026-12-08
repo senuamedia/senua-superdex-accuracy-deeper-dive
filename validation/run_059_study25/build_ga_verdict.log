@@ -1,0 +1,711 @@
+  Functions: 352
+  fn os_sys_read: 196608 instructions
+  fn os_sys_write: 196608 instructions
+  fn os_sys_open: 196608 instructions
+  fn os_sys_close: 196608 instructions
+  fn os_sys_getpid: 196608 instructions
+  fn os_sys_access: 196608 instructions
+  fn os_sys_gettimeofday: 196608 instructions
+  fn os_sys_mmap: 196608 instructions
+  fn os_sys_munmap: 196608 instructions
+  fn os_sys_mprotect: 196608 instructions
+  fn os_sys_lseek: 196608 instructions
+  fn os_sys_kill: 196608 instructions
+  fn os_sys_socketpair: 196608 instructions
+  fn os_sys_dup2: 196608 instructions
+  fn os_sys_pipe2: 196608 instructions
+  fn os_sys_symlink: 196608 instructions
+  fn os_sys_symlinkat: 196608 instructions
+  fn os_sys_lchown: 196608 instructions
+  fn os_sys_fchownat: 196608 instructions
+  fn os_sys_chdir: 196608 instructions
+  fn os_sys_umask: 196608 instructions
+  fn os_sys_rt_sigaction: 196608 instructions
+  fn os_sys_getdirents: 196608 instructions
+  fn os_dirent_reclen_off: 196608 instructions
+  fn os_dirent_type_off: 196608 instructions
+  fn os_dirent_name_off: 196608 instructions
+  fn os_sys_getppid: 196608 instructions
+  fn os_sys_poll: 196608 instructions
+  fn os_sys_ppoll: 196608 instructions
+  fn os_sys_setpriority: 196608 instructions
+  fn os_sys_getpriority: 196608 instructions
+  fn os_sys_sysctl: 196608 instructions
+  fn os_sys_sysctlbyname: 196608 instructions
+  fn os_sys_sched_setscheduler: 196608 instructions
+  fn os_sys_sched_getscheduler: 196608 instructions
+  fn os_platform: 196608 instructions
+  fn os_sched_policy_bg: 196608 instructions
+  fn os_sched_policy_normal: 196608 instructions
+  fn os_sys_getrlimit: 196608 instructions
+  fn os_sys_getuid: 196608 instructions
+  fn os_sys_fcntl: 196608 instructions
+  fn os_sys_flock: 196608 instructions
+  fn os_sys_geteuid: 196608 instructions
+  fn os_sys_getgid: 196608 instructions
+  fn os_sys_getegid: 196608 instructions
+  fn os_sys_setuid: 196608 instructions
+  fn os_sys_setgid: 196608 instructions
+  fn os_sys_setgroups: 196608 instructions
+  fn os_sys_wait4: 196608 instructions
+  fn os_rlimit_nproc: 196608 instructions
+  fn os_rlimit_nofile: 196608 instructions
+  fn os_sys_setrlimit: 196608 instructions
+  fn os_sys_unlink: 196608 instructions
+  fn os_sys_rmdir: 196608 instructions
+  fn os_sys_rename: 196608 instructions
+  fn os_sys_fsync: 196608 instructions
+  fn os_sys_sigprocmask: 196608 instructions
+  fn os_sys_sigpending: 196608 instructions
+  fn os_sys_setitimer: 196608 instructions
+  fn os_sig_block_how: 196608 instructions
+  fn os_sig_unblock_how: 196608 instructions
+  fn os_sys_mkdir: 196608 instructions
+  fn os_sys_madvise: 196608 instructions
+  fn os_sys_msync: 196608 instructions
+  fn os_sys_ftruncate: 196608 instructions
+  fn os_sys_ioctl: 196608 instructions
+  fn os_flag_o_rdonly: 196608 instructions
+  fn os_flag_o_rdwr: 196608 instructions
+  fn os_flag_o_rdwr_tty: 196608 instructions
+  fn os_flag_o_wronly_create: 196608 instructions
+  fn os_flag_o_rdwr_create: 196608 instructions
+  fn os_flag_o_append_create: 196608 instructions
+  fn os_flag_file_mode_644: 196608 instructions
+  fn os_flag_f_ok: 196608 instructions
+  fn os_prot_none: 196608 instructions
+  fn os_prot_read: 196608 instructions
+  fn os_prot_write: 196608 instructions
+  fn os_prot_exec: 196608 instructions
+  fn os_prot_rw: 196608 instructions
+  fn os_prot_rx: 196608 instructions
+  fn os_prot_rwx: 196608 instructions
+  fn os_map_private: 196608 instructions
+  fn os_map_anon: 196608 instructions
+  fn os_map_shared: 196608 instructions
+  fn os_map_priv_anon: 196608 instructions
+  fn os_seek_set: 196608 instructions
+  fn os_seek_end: 196608 instructions
+  fn os_tv_sec_off: 196608 instructions
+  fn os_tv_usec_off: 196608 instructions
+  fn os_sys_getrusage: 196608 instructions
+  fn os_sys_openat: 196608 instructions
+  fn os_sys_renameat: 196608 instructions
+  fn os_sys_faccessat: 196608 instructions
+  fn os_sys_unlinkat: 196608 instructions
+  fn os_sys_mkdirat: 196608 instructions
+  fn os_sys_fchmodat: 196608 instructions
+  fn os_at_fdcwd: 196608 instructions
+  fn os_sys_statfs: 196608 instructions
+  fn os_statfs_bsize_off: 196608 instructions
+  fn os_statfs_blocks_off: 196608 instructions
+  fn os_statfs_bavail_off: 196608 instructions
+  fn os_sys_fstat: 196608 instructions
+  fn os_stat_size: 196608 instructions
+  fn os_stat_mode_off: 196608 instructions
+  fn os_stat_mode_bytes: 196608 instructions
+  fn os_stat_uid_off: 196608 instructions
+  fn os_stat_dev_off: 196608 instructions
+  fn os_stat_dev_bytes: 196608 instructions
+  fn os_stat_ino_off: 196608 instructions
+  fn os_stat_nlink_off: 196608 instructions
+  fn os_stat_nlink_bytes: 196608 instructions
+  fn os_sys_lstat: 196608 instructions
+  fn os_sys_fstatat: 196608 instructions
+  fn os_at_symlink_nofollow: 196608 instructions
+  fn os_sys_fchmod: 196608 instructions
+  fn os_flag_o_nofollow: 196608 instructions
+  fn os_flag_o_wronly_create_excl: 196608 instructions
+  fn os_rt_supported: 196608 instructions
+  fn os_sys_clock_gettime: 196608 instructions
+  fn os_sys_clock_nanosleep: 196608 instructions
+  fn os_sys_sched_setaffinity: 196608 instructions
+  fn os_sys_sched_get_priority_max: 196608 instructions
+  fn os_sys_mlockall: 196608 instructions
+  fn os_sys_select: 196608 instructions
+  fn os_clock_monotonic: 196608 instructions
+  fn os_timer_abstime: 196608 instructions
+  fn os_sched_policy_fifo: 196608 instructions
+  fn os_mcl_current_future: 196608 instructions
+  fn os_ts_sec_off: 196608 instructions
+  fn os_ts_nsec_off: 196608 instructions
+  fn os_cpuset_bytes: 196608 instructions
+  fn os_sys_memfd_create: 196608 instructions
+  fn os_sys_execveat: 196608 instructions
+  fn os_sys_readlinkat: 196608 instructions
+  fn os_sys_shm_open: 196608 instructions
+  fn os_sys_shm_unlink: 196608 instructions
+  fn os_flag_o_rdwr_creat: 196608 instructions
+  fn os_have_legacy_open: 917504 instructions
+  fn os_file_open_read: 5373952 instructions
+  fn os_file_open_write_mode: 5701632 instructions
+  fn os_file_open_write: 5898240 instructions
+  fn os_file_open_rdwr_create: 5701632 instructions
+  fn os_file_open_rdwr_creat: 5701632 instructions
+  fn os_shm_open_sys: 2359296 instructions
+  fn os_shm_unlink_sys: 1966080 instructions
+  fn os_file_open_append: 5898240 instructions
+  fn os_file_open_append_mode: 5701632 instructions
+  fn os_file_open_rdwr: 5373952 instructions
+  fn os_file_open_rdwr_tty: 5373952 instructions
+  fn os_poll1: 2162688 instructions
+  fn os_poll1_sys: 3211264 instructions
+  fn os_poll1_sys_b: 983040 instructions
+  fn os_polln_sys_b: 13369344 instructions
+  fn os_pollfd_set: 5767168 instructions
+  fn os_pollfd_revents: 983040 instructions
+  fn os_pollfd_off: 3997696 instructions
+  fn os_poll1_b: 6291456 instructions
+  fn os_ioctl_int: 2490368 instructions
+  fn os_ioctl_ptr: 2359296 instructions
+  fn os_file_read: 2359296 instructions
+  fn os_file_write: 2359296 instructions
+  fn os_file_close: 2097152 instructions
+  fn os_unlink: 4521984 instructions
+  fn os_memfd_create: 3080192 instructions
+  fn os_execveat_fd: 3407872 instructions
+  fn os_readlink: 3407872 instructions
+  fn os_rmdir: 4521984 instructions
+  fn os_rename: 4390912 instructions
+  fn os_fsync: 3080192 instructions
+  fn os_ftruncate: 2293760 instructions
+  fn os_getpid: 1900544 instructions
+  fn os_getppid: 1900544 instructions
+  fn os_fork: 3145728 instructions
+  fn os_sigterm_set: 2228224 instructions
+  fn os_sigterm_mask: 3670016 instructions
+  fn os_sigterm_block: 1114112 instructions
+  fn os_sigterm_unblock: 1114112 instructions
+  fn os_sigterm_pending: 6225920 instructions
+  fn os_sig_disposition: 5701632 instructions
+  fn os_sigterm_release: 2031616 instructions
+  fn os_alarm_secs: 7077888 instructions
+  fn os_getuid: 1900544 instructions
+  fn os_wait_nohang: 10158080 instructions
+  fn os_getrlimit_cur: 8650752 instructions
+  fn os_setrlimit_cur: 10485760 instructions
+  fn os_fits_pos_i32: 2818048 instructions
+  fn os_kill: 3211264 instructions
+  fn os_nice_lowest: 196608 instructions
+  fn os_priority_low: 2293760 instructions
+  fn os_socketpair: 3342336 instructions
+  fn os_dup2: 3407872 instructions
+  fn os_pipe: 3080192 instructions
+  fn os_pipe_fd: 786432 instructions
+  fn os_symlink: 4915200 instructions
+  fn os_chdir: 2949120 instructions
+  fn os_umask: 3080192 instructions
+  fn os_lchown: 6160384 instructions
+  fn os_pid_alive: 1310720 instructions
+  fn os_wait_child: 2097152 instructions
+  fn os_file_create_excl_mode: 5701632 instructions
+  fn os_file_open_read_nofollow: 5570560 instructions
+  fn os_file_open_append_nofollow_mode: 5767168 instructions
+  fn os_fstat_mode_uid: 12517376 instructions
+  fn os_u32_norm: 2097152 instructions
+  fn os_fstat_owner: 12451840 instructions
+  fn os_set_cloexec: 4128768 instructions
+  fn os_flock_ex_nb: 3997696 instructions
+  fn os_flock_ex: 3997696 instructions
+  fn os_flock_un: 3997696 instructions
+  fn os_setgroups_none: 2621440 instructions
+  fn os_setgid: 2752512 instructions
+  fn os_setuid: 2752512 instructions
+  fn os_geteuid: 2621440 instructions
+  fn os_getgid: 2621440 instructions
+  fn os_getegid: 2621440 instructions
+  fn os_drop_to: 28573696 instructions
+  fn os_fstat_raw: 3932160 instructions
+  fn os_lstat_raw: 7274496 instructions
+  fn os_path_is_regular: 6750208 instructions
+  fn os_fd_is_path: 16777216 instructions
+  fn os_fchmod: 4063232 instructions
+  fn os_mkdir: 4653056 instructions
+  fn os_chmod: 2293760 instructions
+  fn os_dir_open: 5505024 instructions
+  fn os_getdirents: 2424832 instructions
+  fn os_dt_reg: 196608 instructions
+  fn os_dt_dir: 196608 instructions
+  fn os_file_access_read: 4653056 instructions
+  fn os_file_access: 4653056 instructions
+  fn os_file_size: 17629184 instructions
+  fn os_file_read_all: 24969216 instructions
+  fn os_file_read_head: 23068672 instructions
+  fn os_write_all: 8388608 instructions
+  fn os_file_write_all: 10354688 instructions
+  fn os_file_lseek: 2490368 instructions
+  fn os_file_copy_chunk: 196608 instructions
+  fn os_file_copy: 42336256 instructions
+  fn os_mmap_rw_anon: 3211264 instructions
+  fn os_mmap_shared_anon: 3342336 instructions
+  fn os_mmap_ro_file: 3342336 instructions
+  fn os_mmap_dev: 3538944 instructions
+  fn os_mmap_exec: 3211264 instructions
+  fn os_mprotect: 2359296 instructions
+  fn os_munmap: 2162688 instructions
+  fn os_kernel_u32: 3080192 instructions
+  fn os_clock_tv: 1966080 instructions
+  fn os_clock_us: 5046272 instructions
+  fn os_clock_ms: 4980736 instructions
+  fn cstr_nop: 196608 instructions
+  fn cstr_len: 2424832 instructions
+  fn cstr_dup: 3145728 instructions
+  fn cstr_cmp: 5046272 instructions
+  fn cstr_cmp_range: 6750208 instructions
+  fn cstr_sort: 4128768 instructions
+  fn cstr_merge: 9568256 instructions
+  fn cstr_sorted_index: 5505024 instructions
+  fn num_lib_marker: 196608 instructions
+  fn num_lim_max: 2621440 instructions
+  fn num_mul_fits: 4259840 instructions
+  fn num_add_fits: 2162688 instructions
+  fn num_isqrt: 4390912 instructions
+  fn num_step10: 917504 instructions
+  fn num_uint_upto: 10682368 instructions
+  fn num_run_cap: 1179648 instructions
+  fn num_cap_max: 1048576 instructions
+  fn num_uint_run: 7798784 instructions
+  fn num_run12: 4128768 instructions
+  fn num_run_long: 9568256 instructions
+  fn num_uint_upto_cs: 11075584 instructions
+  fn num_uint_cs: 3342336 instructions
+  fn num_dec_upto: 9568256 instructions
+  fn num_sci_parts: 19070976 instructions
+  fn num_dec_parts: 11993088 instructions
+  fn num_int_cs: 8388608 instructions
+  fn num_digits_end: 4259840 instructions
+  fn num_digits_start: 4325376 instructions
+  fn num_decimal_end: 4259840 instructions
+  fn num_uint_lead: 3014656 instructions
+  fn num_uint_lead_cs: 3014656 instructions
+  fn num_ndigits: 4915200 instructions
+  fn num_hundredth: 983040 instructions
+  fn num_put_uint: 11272192 instructions
+  fn num_put_int: 2752512 instructions
+  fn num_put_uint_w: 3276800 instructions
+  fn num_uint_dup: 1835008 instructions
+  fn num_frac_cmp: 12648448 instructions
+  fn list_nop: 196608 instructions
+  fn list_new: 1966080 instructions
+  fn list_data: 327680 instructions
+  fn list_len: 327680 instructions
+  fn list_get: 655360 instructions
+  fn list_set: 786432 instructions
+  fn list_room: 4915200 instructions
+  fn list_push: 2031616 instructions
+  fn list_extend: 1703936 instructions
+  fn list_pop: 851968 instructions
+  fn list_free: 589824 instructions
+  fn list_free_items: 2031616 instructions
+  fn list_clear: 393216 instructions
+  fn words_zeroed: 983040 instructions
+  fn words_fill: 4063232 instructions
+  fn words_lower: 2555904 instructions
+  fn words_seek: 8323072 instructions
+  fn words_csort: 6946816 instructions
+  fn string_nop: 196608 instructions
+  fn print_cstr: 2621440 instructions
+  fn print_dvec: 786432 instructions
+  fn print_int_pos: 1441792 instructions
+  fn print_int: 1376256 instructions
+  fn print_nl: 327680 instructions
+  fn print_label_int: 655360 instructions
+  fn print_hex_byte: 2949120 instructions
+  fn print_hex: 1703936 instructions
+  fn print_cstr_opt: 1048576 instructions
+  fn gv_nop: 196608 instructions
+  fn gv_blank: 2228224 instructions
+  fn gv_skip: 5505024 instructions
+  fn gv_tok_end: 6422528 instructions
+  fn gv_tok_is: 6291456 instructions
+  fn gv_tok_val: 3145728 instructions
+  fn gv_tok_dup: 3211264 instructions
+  fn gv_rec: 983040 instructions
+  fn gv_field: 9830400 instructions
+  fn gv_second: 2424832 instructions
+  fn gv_first_is: 1835008 instructions
+  fn gv_eol: 3342336 instructions
+  fn gv_play: 24641536 instructions
+  fn gv_col: 10289152 instructions
+  fn gv_line: 8257536 instructions
+  fn gv_load: 7929856 instructions
+  fn gv_base: 3014656 instructions
+  fn gv_starts: 3473408 instructions
+  fn gv_seg_end: 3407872 instructions
+  fn gv_has_slash: 2752512 instructions
+  fn gv_named: 7602176 instructions
+  fn gv_over: 1966080 instructions
+  fn gv_held: 1572864 instructions
+  fn gv_verdict: 7077888 instructions
+  fn gv_bound: 10354688 instructions
+  fn gv_usable: 2752512 instructions
+  fn gv_read_rec: 4653056 instructions
+  fn gv_play_flagged: 10420224 instructions
+  fn gv_first_of_name: 4456448 instructions
+  fn gv_detect: 15597568 instructions
+  fn gv_q1_windows: 1245184 instructions
+  fn gv_per_column: 11730944 instructions
+  fn gv_col_sum: 19464192 instructions
+  fn gv_col_part: 16318464 instructions
+  fn gv_mag: 5898240 instructions
+  fn gv_order: 32440320 instructions
+  fn gv_need: 1376256 instructions
+  fn simplex_main: 22478848 instructions
+  fn os_sys_read: 1900544 encoded bytes
+  fn os_sys_write: 1900544 encoded bytes
+  fn os_sys_open: 1900544 encoded bytes
+  fn os_sys_close: 1900544 encoded bytes
+  fn os_sys_getpid: 1900544 encoded bytes
+  fn os_sys_access: 1900544 encoded bytes
+  fn os_sys_gettimeofday: 1900544 encoded bytes
+  fn os_sys_mmap: 1900544 encoded bytes
+  fn os_sys_munmap: 1900544 encoded bytes
+  fn os_sys_mprotect: 1900544 encoded bytes
+  fn os_sys_lseek: 1900544 encoded bytes
+  fn os_sys_kill: 1900544 encoded bytes
+  fn os_sys_socketpair: 1900544 encoded bytes
+  fn os_sys_dup2: 1900544 encoded bytes
+  fn os_sys_pipe2: 1900544 encoded bytes
+  fn os_sys_symlink: 1900544 encoded bytes
+  fn os_sys_symlinkat: 1900544 encoded bytes
+  fn os_sys_lchown: 1900544 encoded bytes
+  fn os_sys_fchownat: 1900544 encoded bytes
+  fn os_sys_chdir: 1900544 encoded bytes
+  fn os_sys_umask: 1900544 encoded bytes
+  fn os_sys_rt_sigaction: 1900544 encoded bytes
+  fn os_sys_getdirents: 1900544 encoded bytes
+  fn os_dirent_reclen_off: 1900544 encoded bytes
+  fn os_dirent_type_off: 1900544 encoded bytes
+  fn os_dirent_name_off: 1900544 encoded bytes
+  fn os_sys_getppid: 1900544 encoded bytes
+  fn os_sys_poll: 1900544 encoded bytes
+  fn os_sys_ppoll: 1900544 encoded bytes
+  fn os_sys_setpriority: 1900544 encoded bytes
+  fn os_sys_getpriority: 1900544 encoded bytes
+  fn os_sys_sysctl: 1900544 encoded bytes
+  fn os_sys_sysctlbyname: 1900544 encoded bytes
+  fn os_sys_sched_setscheduler: 1900544 encoded bytes
+  fn os_sys_sched_getscheduler: 1900544 encoded bytes
+  fn os_platform: 1900544 encoded bytes
+  fn os_sched_policy_bg: 1900544 encoded bytes
+  fn os_sched_policy_normal: 1900544 encoded bytes
+  fn os_sys_getrlimit: 1900544 encoded bytes
+  fn os_sys_getuid: 1900544 encoded bytes
+  fn os_sys_fcntl: 1900544 encoded bytes
+  fn os_sys_flock: 1900544 encoded bytes
+  fn os_sys_geteuid: 1900544 encoded bytes
+  fn os_sys_getgid: 1900544 encoded bytes
+  fn os_sys_getegid: 1900544 encoded bytes
+  fn os_sys_setuid: 1900544 encoded bytes
+  fn os_sys_setgid: 1900544 encoded bytes
+  fn os_sys_setgroups: 1900544 encoded bytes
+  fn os_sys_wait4: 1900544 encoded bytes
+  fn os_rlimit_nproc: 1900544 encoded bytes
+  fn os_rlimit_nofile: 1900544 encoded bytes
+  fn os_sys_setrlimit: 1900544 encoded bytes
+  fn os_sys_unlink: 1900544 encoded bytes
+  fn os_sys_rmdir: 1900544 encoded bytes
+  fn os_sys_rename: 1900544 encoded bytes
+  fn os_sys_fsync: 1900544 encoded bytes
+  fn os_sys_sigprocmask: 1900544 encoded bytes
+  fn os_sys_sigpending: 1900544 encoded bytes
+  fn os_sys_setitimer: 1900544 encoded bytes
+  fn os_sig_block_how: 1900544 encoded bytes
+  fn os_sig_unblock_how: 1900544 encoded bytes
+  fn os_sys_mkdir: 1900544 encoded bytes
+  fn os_sys_madvise: 1900544 encoded bytes
+  fn os_sys_msync: 1900544 encoded bytes
+  fn os_sys_ftruncate: 1900544 encoded bytes
+  fn os_sys_ioctl: 1900544 encoded bytes
+  fn os_flag_o_rdonly: 1900544 encoded bytes
+  fn os_flag_o_rdwr: 1900544 encoded bytes
+  fn os_flag_o_rdwr_tty: 1900544 encoded bytes
+  fn os_flag_o_wronly_create: 1900544 encoded bytes
+  fn os_flag_o_rdwr_create: 1900544 encoded bytes
+  fn os_flag_o_append_create: 1900544 encoded bytes
+  fn os_flag_file_mode_644: 1900544 encoded bytes
+  fn os_flag_f_ok: 1900544 encoded bytes
+  fn os_prot_none: 1900544 encoded bytes
+  fn os_prot_read: 1900544 encoded bytes
+  fn os_prot_write: 1900544 encoded bytes
+  fn os_prot_exec: 1900544 encoded bytes
+  fn os_prot_rw: 1900544 encoded bytes
+  fn os_prot_rx: 1900544 encoded bytes
+  fn os_prot_rwx: 1900544 encoded bytes
+  fn os_map_private: 1900544 encoded bytes
+  fn os_map_anon: 1900544 encoded bytes
+  fn os_map_shared: 1900544 encoded bytes
+  fn os_map_priv_anon: 1900544 encoded bytes
+  fn os_seek_set: 1900544 encoded bytes
+  fn os_seek_end: 1900544 encoded bytes
+  fn os_tv_sec_off: 1900544 encoded bytes
+  fn os_tv_usec_off: 1900544 encoded bytes
+  fn os_sys_getrusage: 1900544 encoded bytes
+  fn os_sys_openat: 1900544 encoded bytes
+  fn os_sys_renameat: 1900544 encoded bytes
+  fn os_sys_faccessat: 1900544 encoded bytes
+  fn os_sys_unlinkat: 1900544 encoded bytes
+  fn os_sys_mkdirat: 1900544 encoded bytes
+  fn os_sys_fchmodat: 1900544 encoded bytes
+  fn os_at_fdcwd: 1900544 encoded bytes
+  fn os_sys_statfs: 1900544 encoded bytes
+  fn os_statfs_bsize_off: 1900544 encoded bytes
+  fn os_statfs_blocks_off: 1900544 encoded bytes
+  fn os_statfs_bavail_off: 1900544 encoded bytes
+  fn os_sys_fstat: 1900544 encoded bytes
+  fn os_stat_size: 1900544 encoded bytes
+  fn os_stat_mode_off: 1900544 encoded bytes
+  fn os_stat_mode_bytes: 1900544 encoded bytes
+  fn os_stat_uid_off: 1900544 encoded bytes
+  fn os_stat_dev_off: 1900544 encoded bytes
+  fn os_stat_dev_bytes: 1900544 encoded bytes
+  fn os_stat_ino_off: 1900544 encoded bytes
+  fn os_stat_nlink_off: 1900544 encoded bytes
+  fn os_stat_nlink_bytes: 1900544 encoded bytes
+  fn os_sys_lstat: 1900544 encoded bytes
+  fn os_sys_fstatat: 1900544 encoded bytes
+  fn os_at_symlink_nofollow: 1900544 encoded bytes
+  fn os_sys_fchmod: 1900544 encoded bytes
+  fn os_flag_o_nofollow: 1900544 encoded bytes
+  fn os_flag_o_wronly_create_excl: 1900544 encoded bytes
+  fn os_rt_supported: 1900544 encoded bytes
+  fn os_sys_clock_gettime: 1900544 encoded bytes
+  fn os_sys_clock_nanosleep: 1900544 encoded bytes
+  fn os_sys_sched_setaffinity: 1900544 encoded bytes
+  fn os_sys_sched_get_priority_max: 1900544 encoded bytes
+  fn os_sys_mlockall: 1900544 encoded bytes
+  fn os_sys_select: 1900544 encoded bytes
+  fn os_clock_monotonic: 1900544 encoded bytes
+  fn os_timer_abstime: 1900544 encoded bytes
+  fn os_sched_policy_fifo: 1900544 encoded bytes
+  fn os_mcl_current_future: 1900544 encoded bytes
+  fn os_ts_sec_off: 1900544 encoded bytes
+  fn os_ts_nsec_off: 1900544 encoded bytes
+  fn os_cpuset_bytes: 1900544 encoded bytes
+  fn os_sys_memfd_create: 1900544 encoded bytes
+  fn os_sys_execveat: 1900544 encoded bytes
+  fn os_sys_readlinkat: 1900544 encoded bytes
+  fn os_sys_shm_open: 1900544 encoded bytes
+  fn os_sys_shm_unlink: 1900544 encoded bytes
+  fn os_flag_o_rdwr_creat: 1900544 encoded bytes
+  fn os_have_legacy_open: 5177344 encoded bytes
+  fn os_file_open_read: 27983872 encoded bytes
+  fn os_file_open_write_mode: 28770304 encoded bytes
+  fn os_file_open_write: 29294592 encoded bytes
+  fn os_file_open_rdwr_create: 28770304 encoded bytes
+  fn os_file_open_rdwr_creat: 28770304 encoded bytes
+  fn os_shm_open_sys: 12910592 encoded bytes
+  fn os_shm_unlink_sys: 11862016 encoded bytes
+  fn os_file_open_append: 29294592 encoded bytes
+  fn os_file_open_append_mode: 28770304 encoded bytes
+  fn os_file_open_rdwr: 27983872 encoded bytes
+  fn os_file_open_rdwr_tty: 27983872 encoded bytes
+  fn os_poll1: 9830400 encoded bytes
+  fn os_poll1_sys: 15073280 encoded bytes
+  fn os_poll1_sys_b: 5832704 encoded bytes
+  fn os_polln_sys_b: 92667904 encoded bytes
+  fn os_pollfd_set: 39911424 encoded bytes
+  fn os_pollfd_revents: 6291456 encoded bytes
+  fn os_pollfd_off: 24707072 encoded bytes
+  fn os_poll1_b: 37093376 encoded bytes
+  fn os_ioctl_int: 13565952 encoded bytes
+  fn os_ioctl_ptr: 12910592 encoded bytes
+  fn os_file_read: 12910592 encoded bytes
+  fn os_file_write: 12910592 encoded bytes
+  fn os_file_close: 12517376 encoded bytes
+  fn os_unlink: 24051712 encoded bytes
+  fn os_memfd_create: 18677760 encoded bytes
+  fn os_execveat_fd: 18939904 encoded bytes
+  fn os_readlink: 19333120 encoded bytes
+  fn os_rmdir: 24051712 encoded bytes
+  fn os_rename: 22740992 encoded bytes
+  fn os_fsync: 18677760 encoded bytes
+  fn os_ftruncate: 13041664 encoded bytes
+  fn os_getpid: 11993088 encoded bytes
+  fn os_getppid: 11993088 encoded bytes
+  fn os_fork: 14680064 encoded bytes
+  fn os_sigterm_set: 12189696 encoded bytes
+  fn os_sigterm_mask: 20054016 encoded bytes
+  fn os_sigterm_block: 6160384 encoded bytes
+  fn os_sigterm_unblock: 6160384 encoded bytes
+  fn os_sigterm_pending: 35061760 encoded bytes
+  fn os_sig_disposition: 29884416 encoded bytes
+  fn os_sigterm_release: 10878976 encoded bytes
+  fn os_alarm_secs: 41222144 encoded bytes
+  fn os_getuid: 11993088 encoded bytes
+  fn os_wait_nohang: 57016320 encoded bytes
+  fn os_getrlimit_cur: 42532864 encoded bytes
+  fn os_setrlimit_cur: 59179008 encoded bytes
+  fn os_fits_pos_i32: 12779520 encoded bytes
+  fn os_kill: 18546688 encoded bytes
+  fn os_nice_lowest: 1900544 encoded bytes
+  fn os_priority_low: 13959168 encoded bytes
+  fn os_socketpair: 19988480 encoded bytes
+  fn os_dup2: 19857408 encoded bytes
+  fn os_pipe: 18677760 encoded bytes
+  fn os_pipe_fd: 4849664 encoded bytes
+  fn os_symlink: 25100288 encoded bytes
+  fn os_chdir: 18022400 encoded bytes
+  fn os_umask: 18677760 encoded bytes
+  fn os_lchown: 29949952 encoded bytes
+  fn os_pid_alive: 7143424 encoded bytes
+  fn os_wait_child: 11927552 encoded bytes
+  fn os_file_create_excl_mode: 28770304 encoded bytes
+  fn os_file_open_read_nofollow: 28573696 encoded bytes
+  fn os_file_open_append_nofollow_mode: 28966912 encoded bytes
+  fn os_fstat_mode_uid: 70451200 encoded bytes
+  fn os_u32_norm: 9699328 encoded bytes
+  fn os_fstat_owner: 72024064 encoded bytes
+  fn os_set_cloexec: 23265280 encoded bytes
+  fn os_flock_ex_nb: 22609920 encoded bytes
+  fn os_flock_ex: 22609920 encoded bytes
+  fn os_flock_un: 22609920 encoded bytes
+  fn os_setgroups_none: 15269888 encoded bytes
+  fn os_setgid: 15597568 encoded bytes
+  fn os_setuid: 15597568 encoded bytes
+  fn os_geteuid: 15269888 encoded bytes
+  fn os_getgid: 15269888 encoded bytes
+  fn os_getegid: 15269888 encoded bytes
+  fn os_drop_to: 160956416 encoded bytes
+  fn os_fstat_raw: 21823488 encoded bytes
+  fn os_lstat_raw: 39649280 encoded bytes
+  fn os_path_is_regular: 38010880 encoded bytes
+  fn os_fd_is_path: 83361792 encoded bytes
+  fn os_fchmod: 22478848 encoded bytes
+  fn os_mkdir: 23920640 encoded bytes
+  fn os_chmod: 13041664 encoded bytes
+  fn os_dir_open: 28180480 encoded bytes
+  fn os_getdirents: 12779520 encoded bytes
+  fn os_dt_reg: 1900544 encoded bytes
+  fn os_dt_dir: 1900544 encoded bytes
+  fn os_file_access_read: 24707072 encoded bytes
+  fn os_file_access: 24707072 encoded bytes
+  fn os_file_size: 96468992 encoded bytes
+  fn os_file_read_all: 134086656 encoded bytes
+  fn os_file_read_head: 125435904 encoded bytes
+  fn os_write_all: 43122688 encoded bytes
+  fn os_file_write_all: 54591488 encoded bytes
+  fn os_file_lseek: 13565952 encoded bytes
+  fn os_file_copy_chunk: 1900544 encoded bytes
+  fn os_file_copy: 226033664 encoded bytes
+  fn os_mmap_rw_anon: 16908288 encoded bytes
+  fn os_mmap_shared_anon: 17956864 encoded bytes
+  fn os_mmap_ro_file: 17039360 encoded bytes
+  fn os_mmap_dev: 17563648 encoded bytes
+  fn os_mmap_exec: 16908288 encoded bytes
+  fn os_mprotect: 12910592 encoded bytes
+  fn os_munmap: 12386304 encoded bytes
+  fn os_kernel_u32: 17825792 encoded bytes
+  fn os_clock_tv: 11862016 encoded bytes
+  fn os_clock_us: 28049408 encoded bytes
+  fn os_clock_ms: 26935296 encoded bytes
+  fn cstr_nop: 1900544 encoded bytes
+  fn cstr_len: 11272192 encoded bytes
+  fn cstr_dup: 15794176 encoded bytes
+  fn cstr_cmp: 24510464 encoded bytes
+  fn cstr_cmp_range: 33947648 encoded bytes
+  fn cstr_sort: 19202048 encoded bytes
+  fn cstr_merge: 46006272 encoded bytes
+  fn cstr_sorted_index: 27525120 encoded bytes
+  fn num_lib_marker: 1900544 encoded bytes
+  fn num_lim_max: 14483456 encoded bytes
+  fn num_mul_fits: 19267584 encoded bytes
+  fn num_add_fits: 9568256 encoded bytes
+  fn num_isqrt: 25493504 encoded bytes
+  fn num_step10: 4521984 encoded bytes
+  fn num_uint_upto: 51445760 encoded bytes
+  fn num_run_cap: 5505024 encoded bytes
+  fn num_cap_max: 4063232 encoded bytes
+  fn num_uint_run: 39714816 encoded bytes
+  fn num_run12: 18546688 encoded bytes
+  fn num_run_long: 45023232 encoded bytes
+  fn num_uint_upto_cs: 53542912 encoded bytes
+  fn num_uint_cs: 18350080 encoded bytes
+  fn num_dec_upto: 48889856 encoded bytes
+  fn num_sci_parts: 95420416 encoded bytes
+  fn num_dec_parts: 63373312 encoded bytes
+  fn num_int_cs: 39976960 encoded bytes
+  fn num_digits_end: 20250624 encoded bytes
+  fn num_digits_start: 20381696 encoded bytes
+  fn num_decimal_end: 19595264 encoded bytes
+  fn num_uint_lead: 17235968 encoded bytes
+  fn num_uint_lead_cs: 17235968 encoded bytes
+  fn num_ndigits: 24248320 encoded bytes
+  fn num_hundredth: 6881280 encoded bytes
+  fn num_put_uint: 65208320 encoded bytes
+  fn num_put_int: 13697024 encoded bytes
+  fn num_put_uint_w: 19136512 encoded bytes
+  fn num_uint_dup: 10027008 encoded bytes
+  fn num_frac_cmp: 62717952 encoded bytes
+  fn list_nop: 1900544 encoded bytes
+  fn list_new: 10027008 encoded bytes
+  fn list_data: 1966080 encoded bytes
+  fn list_len: 2031616 encoded bytes
+  fn list_get: 3866624 encoded bytes
+  fn list_set: 5111808 encoded bytes
+  fn list_room: 24182784 encoded bytes
+  fn list_push: 11599872 encoded bytes
+  fn list_extend: 8650752 encoded bytes
+  fn list_pop: 4587520 encoded bytes
+  fn list_free: 4063232 encoded bytes
+  fn list_free_items: 10485760 encoded bytes
+  fn list_clear: 3145728 encoded bytes
+  fn words_zeroed: 5963776 encoded bytes
+  fn words_fill: 18677760 encoded bytes
+  fn words_lower: 11993088 encoded bytes
+  fn words_seek: 37421056 encoded bytes
+  fn words_csort: 30015488 encoded bytes
+  fn string_nop: 1900544 encoded bytes
+  fn print_cstr: 13828096 encoded bytes
+  fn print_dvec: 4259840 encoded bytes
+  fn print_int_pos: 11403264 encoded bytes
+  fn print_int: 8257536 encoded bytes
+  fn print_nl: 3145728 encoded bytes
+  fn print_label_int: 4325376 encoded bytes
+  fn print_hex_byte: 18874368 encoded bytes
+  fn print_hex: 9568256 encoded bytes
+  fn print_cstr_opt: 5898240 encoded bytes
+  fn gv_nop: 1900544 encoded bytes
+  fn gv_blank: 10092544 encoded bytes
+  fn gv_skip: 25231360 encoded bytes
+  fn gv_tok_end: 29425664 encoded bytes
+  fn gv_tok_is: 28377088 encoded bytes
+  fn gv_tok_val: 14155776 encoded bytes
+  fn gv_tok_dup: 16711680 encoded bytes
+  fn gv_rec: 6225920 encoded bytes
+  fn gv_field: 41680896 encoded bytes
+  fn gv_second: 9175040 encoded bytes
+  fn gv_first_is: 7929856 encoded bytes
+  fn gv_eol: 15990784 encoded bytes
+  fn gv_play: 127860736 encoded bytes
+  fn gv_col: 51183616 encoded bytes
+  fn gv_line: 34144256 encoded bytes
+  fn gv_load: 40370176 encoded bytes
+  fn gv_base: 15532032 encoded bytes
+  fn gv_starts: 17629184 encoded bytes
+  fn gv_seg_end: 16318464 encoded bytes
+  fn gv_has_slash: 13828096 encoded bytes
+  fn gv_named: 35782656 encoded bytes
+  fn gv_over: 10027008 encoded bytes
+  fn gv_held: 8126464 encoded bytes
+  fn gv_verdict: 31916032 encoded bytes
+  fn gv_bound: 50724864 encoded bytes
+  fn gv_usable: 13893632 encoded bytes
+  fn gv_read_rec: 22478848 encoded bytes
+  fn gv_play_flagged: 50593792 encoded bytes
+  fn gv_first_of_name: 23527424 encoded bytes
+  fn gv_detect: 76218368 encoded bytes
+  fn gv_q1_windows: 7733248 encoded bytes
+  fn gv_per_column: 56098816 encoded bytes
+  fn gv_col_sum: 96731136 encoded bytes
+  fn gv_col_part: 81330176 encoded bytes
+  fn gv_mag: 28377088 encoded bytes
+  fn gv_order: 157220864 encoded bytes
+  fn gv_need: 7012352 encoded bytes
+  fn simplex_main: 106233856 encoded bytes
+  Strings: 3735552 literals, 5066063872 bytes of string data
+  Code size: 93196 bytes
+  Text section total: 170498 bytes (code + strings)
+Compilation successful.
+Built: validate/robotics/gap_ab/ga_verdict (x86_64)
+code_registry: 1 files, 1 schemas; modules read 7, changed 0; functions added 0, changed 0, removed 0; unreadable files 0, unreadable partitions 0

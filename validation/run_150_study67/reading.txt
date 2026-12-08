@@ -1,0 +1,8 @@
+RULE I67_Z_byte_for_byte_L : HELD (6 plays, 0 differ)
+dt 0.01 L: soft 0.0 box 0.0 plane 0.0 um/s
+dt 0.01 C: soft 0.0 box 0.0 plane 0.0 um/s
+dt 0.000625 L: soft -8.5 box -26.1 plane 10.9 um/s
+dt 0.000625 C: soft -5.1 box 4.6 plane -4.8 um/s
+RULE R67a_C9_soft_floor_differs_from_the_plane_by_more_than_10_um_s : FAILED
+RULE R67b_C10_box_differs_from_the_plane_by_more_than_10_um_s : FAILED
+READ 2026-12-07T01:02:05Z

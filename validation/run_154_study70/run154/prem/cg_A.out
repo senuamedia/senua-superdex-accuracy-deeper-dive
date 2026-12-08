@@ -1,0 +1,62 @@
+S6LIN body rigid dofs 6 linsolve cg psdmode never psdstrat default dt 0.01 steps 20
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(373): [Mochi] [ERROR] Matrix is singular or needs pivoting.
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(610): [Mochi] [ERROR] Factorization error prevents to compute the inverse.
+STEP 0 status 2 iters 1 res 1.960638e+01 reason 2 finite 1 q 0.000000000e+00
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(373): [Mochi] [ERROR] Matrix is singular or needs pivoting.
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(610): [Mochi] [ERROR] Factorization error prevents to compute the inverse.
+STEP 1 status 2 iters 1 res 1.960638e+01 reason 2 finite 1 q 0.000000000e+00
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(373): [Mochi] [ERROR] Matrix is singular or needs pivoting.
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(610): [Mochi] [ERROR] Factorization error prevents to compute the inverse.
+STEP 2 status 2 iters 1 res 1.960638e+01 reason 2 finite 1 q 0.000000000e+00
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(373): [Mochi] [ERROR] Matrix is singular or needs pivoting.
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(610): [Mochi] [ERROR] Factorization error prevents to compute the inverse.
+STEP 3 status 2 iters 1 res 1.960638e+01 reason 2 finite 1 q 0.000000000e+00
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(373): [Mochi] [ERROR] Matrix is singular or needs pivoting.
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(610): [Mochi] [ERROR] Factorization error prevents to compute the inverse.
+STEP 4 status 2 iters 1 res 1.960638e+01 reason 2 finite 1 q 0.000000000e+00
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(373): [Mochi] [ERROR] Matrix is singular or needs pivoting.
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(610): [Mochi] [ERROR] Factorization error prevents to compute the inverse.
+STEP 5 status 2 iters 1 res 1.960638e+01 reason 2 finite 1 q 0.000000000e+00
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(373): [Mochi] [ERROR] Matrix is singular or needs pivoting.
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(610): [Mochi] [ERROR] Factorization error prevents to compute the inverse.
+STEP 6 status 2 iters 1 res 1.960638e+01 reason 2 finite 1 q 0.000000000e+00
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(373): [Mochi] [ERROR] Matrix is singular or needs pivoting.
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(610): [Mochi] [ERROR] Factorization error prevents to compute the inverse.
+STEP 7 status 2 iters 1 res 1.960638e+01 reason 2 finite 1 q 0.000000000e+00
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(373): [Mochi] [ERROR] Matrix is singular or needs pivoting.
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(610): [Mochi] [ERROR] Factorization error prevents to compute the inverse.
+STEP 8 status 2 iters 1 res 1.960638e+01 reason 2 finite 1 q 0.000000000e+00
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(373): [Mochi] [ERROR] Matrix is singular or needs pivoting.
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(610): [Mochi] [ERROR] Factorization error prevents to compute the inverse.
+STEP 9 status 2 iters 1 res 1.960638e+01 reason 2 finite 1 q 0.000000000e+00
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(373): [Mochi] [ERROR] Matrix is singular or needs pivoting.
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(610): [Mochi] [ERROR] Factorization error prevents to compute the inverse.
+STEP 10 status 2 iters 1 res 1.960638e+01 reason 2 finite 1 q 0.000000000e+00
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(373): [Mochi] [ERROR] Matrix is singular or needs pivoting.
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(610): [Mochi] [ERROR] Factorization error prevents to compute the inverse.
+STEP 11 status 2 iters 1 res 1.960638e+01 reason 2 finite 1 q 0.000000000e+00
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(373): [Mochi] [ERROR] Matrix is singular or needs pivoting.
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(610): [Mochi] [ERROR] Factorization error prevents to compute the inverse.
+STEP 12 status 2 iters 1 res 1.960638e+01 reason 2 finite 1 q 0.000000000e+00
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(373): [Mochi] [ERROR] Matrix is singular or needs pivoting.
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(610): [Mochi] [ERROR] Factorization error prevents to compute the inverse.
+STEP 13 status 2 iters 1 res 1.960638e+01 reason 2 finite 1 q 0.000000000e+00
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(373): [Mochi] [ERROR] Matrix is singular or needs pivoting.
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(610): [Mochi] [ERROR] Factorization error prevents to compute the inverse.
+STEP 14 status 2 iters 1 res 1.960638e+01 reason 2 finite 1 q 0.000000000e+00
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(373): [Mochi] [ERROR] Matrix is singular or needs pivoting.
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(610): [Mochi] [ERROR] Factorization error prevents to compute the inverse.
+STEP 15 status 2 iters 1 res 1.960638e+01 reason 2 finite 1 q 0.000000000e+00
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(373): [Mochi] [ERROR] Matrix is singular or needs pivoting.
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(610): [Mochi] [ERROR] Factorization error prevents to compute the inverse.
+STEP 16 status 2 iters 1 res 1.960638e+01 reason 2 finite 1 q 0.000000000e+00
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(373): [Mochi] [ERROR] Matrix is singular or needs pivoting.
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(610): [Mochi] [ERROR] Factorization error prevents to compute the inverse.
+STEP 17 status 2 iters 1 res 1.960638e+01 reason 2 finite 1 q 0.000000000e+00
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(373): [Mochi] [ERROR] Matrix is singular or needs pivoting.
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(610): [Mochi] [ERROR] Factorization error prevents to compute the inverse.
+STEP 18 status 2 iters 1 res 1.960638e+01 reason 2 finite 1 q 0.000000000e+00
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(373): [Mochi] [ERROR] Matrix is singular or needs pivoting.
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(610): [Mochi] [ERROR] Factorization error prevents to compute the inverse.
+STEP 19 status 2 iters 1 res 1.960638e+01 reason 2 finite 1 q 0.000000000e+00
+STATS steps none 0 converged 0 stopped 20 diverged 0 nonfinite none 0 converged 0 stopped 0 diverged 0 first_nonfinite -1

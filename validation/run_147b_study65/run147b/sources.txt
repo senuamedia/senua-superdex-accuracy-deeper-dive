@@ -1,0 +1,2 @@
+4cda4d252e7c41f0626bf393fe363deac18edcdbeafb99452a846e7572b7eb9f  dd147b.tgz
+3e72bd301e86d12dab14f3537301e9ef5d8723e8a5298b347ccd7d8a9fb1813c  dd147b/patches/v1.1.0/superdex_evolved.patch

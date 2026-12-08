@@ -1,0 +1,2 @@
+STATS stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 8 of_stopped 8
+STATS contact dt 0.001 h0 0 vx0 1 mu 0 lock 1 mass 1.816 radius 0.0401 steps 500 converged 492 stopped 8 diverged 0 most_iterations 2 real_bits 32 extra x0=1000 abstol=1e-5

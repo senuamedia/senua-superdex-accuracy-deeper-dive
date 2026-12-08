@@ -1,0 +1,35 @@
+box 1/1 L L_start 38003.671 L_1s 38559.422 L_1.5s 38981.529
+box 1/1 B L_start 38001.410 L_1s 38001.410 L_1.5s 38001.410
+box 1/10 L L_start 38001.410 L_1s 38059.094 L_1.5s 38106.530
+box 1/10 B L_start 38001.410 L_1s 38001.410 L_1.5s 38001.410
+RULE R_J9_L_shipped_step_momentum_off_by_more_than_5_in_1000_after_1s : HELD
+RULE K_J9_B_momentum_within_1_in_10000_after_1s_and_1.5s_both_steps : HELD
+I J9_box_A_as_L plays 2 differ 0 : HELD
+I P9_A_as_run059_L s1 plays 78 differ 0 : HELD
+I P9_A_as_run059_L s2 plays 56 differ 0 : HELD
+I P9_A_as_run059_L items plays 8 differ 0 : HELD
+I P9_A_as_run059_L arm_stock plays 9 differ 0 : HELD
+I P9_A_as_run059_L arm_final plays 9 differ 0 : HELD
+I P9_A_as_run059_L chain_off plays 6 differ 0 : HELD
+I P9_A_as_run059_L chain_final plays 6 differ 0 : HELD
+I P9_A_as_run059_L chain_tight plays 3 differ 0 : HELD
+I P9_A_as_run059_L joints_stock plays 5 differ 0 : HELD
+I P9_A_as_run059_L joints_final plays 18 differ 0 : HELD
+I P9_A_as_run059_L limits_final plays 10 differ 0 : HELD
+I P9_A_as_run059_L cloud_stock plays 7 differ 0 : HELD
+I P9_A_as_run059_L cloud_final plays 7 differ 0 : HELD
+I P9_A_as_run059_L deform_stock plays 24 differ 0 : HELD
+I P9_A_as_run059_L deform_final plays 12 differ 0 : HELD
+I P9_A_as_run059_L grip_stock plays 4 differ 0 : HELD
+I P9_A_as_run059_L grip_final plays 4 differ 0 : HELD
+spin 3.52 1/1 A 3519955 B 3519955
+spin 3.52 1/4 A 3519999 B 3519999
+spin 3.52 1/16 A 3520000 B 3520000
+spin 4.52 1/1 A 4519843 B 4519843
+spin 4.52 1/4 A 4519998 B 4519998
+spin 4.52 1/16 A 4520000 B 4520000
+spin 7.13 1/1 A 7129996 B 7129996
+spin 7.13 1/4 A 7129976 B 7129976
+spin 7.13 1/16 A 7130000 B 7130000
+RULE S_J9_B_principal_spins_within_1_in_100000_of_A : HELD
+DECISION J9 : VALIDATED (R, K, I, S held; G reported, not ruled)

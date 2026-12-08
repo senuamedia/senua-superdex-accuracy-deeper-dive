@@ -1,0 +1,1 @@
+STATS deform case soft_fall dt 0.01 steps 50 settle_steps 0 nodes 125 elements 320 clamped_dofs 0 mass 1 converged 50 stopped 0 diverged 0 most_iterations 2 real_bits 64 extra none

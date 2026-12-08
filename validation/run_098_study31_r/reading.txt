@@ -1,0 +1,7 @@
+dt 0.01: soft cube creep um/s on the soft block 0.0, on the box 0.0 (the box itself 0), on the plane (control) 0.0
+dt 0.000625: soft cube creep um/s on the soft block 2.0, on the box -160.7 (the box itself -4), on the plane (control) -100.9
+RULE R_C9_L_soft_cube_on_soft_block_creeps_more_than_100_um_s_at_either_step : FAILED
+RULE R_C10_L_soft_cube_or_box_creeps_more_than_100_um_s_at_either_step : HELD
+Timelines (the cube's centre down the slope, um, every 0.25 s from 0.25 s): dt 0.01 plane 0 304 304 304 304 304 304, box 0 400 397 397 397 397 397; dt 0.000625 plane 0 261 393 394 352 313 292, box 0 563 582 388 319 370 422, soft block 0 659 741 773 772 757 743.
+DECISION C9 : NOT READ (R failed: the soft cube on the held soft block moves 0.0 and 2.0 um/s; it shifts 0.7 mm at the tilt and stays).
+DECISION C10 : NOT DECIDED. R held by its statistic (-160.7 um/s at dt 0.000625), but the timeline shows ringing about a settled offset, not creep: the cube goes back up the slope and down again (582, 388, 319, 370, 422 um), as it rings on the plane control (-100.9 um/s by the same statistic); at dt 0.01 it sticks exactly. The two-law premise is not shown, and any K at 10 um/s by this statistic would read the same ringing, so no fix is written; C10 needs a statistic that separates creep from ringing (a mean over whole ringing periods, or the settled position's drift) before it can be decided.

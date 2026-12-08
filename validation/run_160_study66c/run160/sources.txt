@@ -1,0 +1,7 @@
+976b7b8f2d6fdedbb9f477fbfac160e29f4aaf2e47ef9156f58b05ec35946c77  dd160.tgz
+a680149db54e4c094d901e9b529b028f252c1e664f5c44664a8708e8f57ddfd6  dd160/patches/v1.1.0/superdex_evolved.patch
+v1.1.0: 785aa3205b7934f4bf8093fb5928f909453fb330
+Ubuntu clang version 18.1.3 (1ubuntu1)
+cmake version 3.28.3
+Linux 7.0.0-1021-aws x86_64
+cores 16, build jobs 16

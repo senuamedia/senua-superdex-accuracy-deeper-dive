@@ -1,0 +1,2777 @@
+diff --git a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/articulated_body/transmission.h b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/articulated_body/transmission.h
+index 1f513489..a5c857dc 100644
+--- a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/articulated_body/transmission.h
++++ b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/articulated_body/transmission.h
+@@ -62,6 +62,15 @@ class TransmissionActuator {
+       real* outGradient,
+       // Derivative of the conjugate force w.r.t. displacement. Pass nullptr if not needed.
+       real* outHessian) const = 0;
++
++  // J12 (Senua): derivative of the energy above w.r.t. the previous displacement, the term a
++  // GradTarget::Previous assembly needs. 0 for an actuator whose energy does not depend on it.
++  [[nodiscard]] virtual real PreviousDisplacementGradient(
++      real /* displacement */,
++      real /* prevDisplacement */,
++      real /* timeStep */) const {
++    return 0_r;
++  }
+ };
+ 
+ // Actuator that drives the transmission toward a target generalized coordinate (its internal state
+@@ -140,6 +149,25 @@ class DisplacementControlActuator : public TransmissionActuator {
+     }
+   }
+ 
++  // J12: with compressive force, E = (k (d - t)^2 + (c / h) (d - d0)^2) / 2, so dE/dd0 = -(c / h) (d - d0); rope-like,
++  // E = F^2 / (2 (k + c / h)) while F > 0, so dE/dd0 = -F (c / h) / (k + c / h), and 0 while slack.
++  [[nodiscard]] real PreviousDisplacementGradient(
++      real displacement,
++      real previousDisplacement,
++      real timeStep) const override {
++    real const dampingOverDt = _damping / timeStep;
++    real const displacementChange = displacement - previousDisplacement;
++    if (_allowCompressiveForce) {
++      return -dampingOverDt * displacementChange;
++    }
++    real const force =
++        _stiffness * (displacement - _targetDisplacement) + dampingOverDt * displacementChange;
++    if (force <= 0_r) {
++      return 0_r;
++    }
++    return -force * dampingOverDt / (_stiffness + dampingOverDt);
++  }
++
+  private:
+   real _targetDisplacement = 0_r; // [generalized coordinate units]
+   real _stiffness = 1e9_r; // [generalized force / generalized coordinate units]
+diff --git a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/contact/contact_utils.h b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/contact/contact_utils.h
+index d7858ed5..c4941a0d 100644
+--- a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/contact/contact_utils.h
++++ b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/contact/contact_utils.h
+@@ -17,6 +17,7 @@
+ #pragma once
+ 
+ #include <concepts>
++#include <cstdlib>
+ 
+ #include <mochi_core/contact/contact_params.h>
+ #include <mochi_core/contact/contact_types.h>
+@@ -36,6 +37,7 @@
+ #include <mochi_core/utils/eval_params.h>
+ #include <mochi_core/utils/matrix_utils.h>
+ #include <mochi_core/utils/nd_array_utils.h>
++#include <mochi_core/utils/senua_switch.h>
+ #include <mochi_core/utils/no_copy.h>
+ #include <mochi_core/utils/profile.h>
+ #include <mochi_core/utils/rigid_body_size.h>
+@@ -483,6 +485,15 @@ struct ContactDetectionResult {
+    */
+   DynamicArray<bool> keepsAnchor = {};
+ 
++  /**
++   * @brief C6 (Senua, SUPERDEX_CLOUD_FRICTION_AGGREGATE): the factor each contact's Coulomb and viscous normal force
++   * is scaled by, so that a colliding sample touching several collider points takes one friction law on its net
++   * normal force: |sum of w F| over the sum of w |F| across the sample's contacts (w the collider weight, F the
++   * penalty force), 1 for a sample with one contact. Empty unless the switch is on and some sample has
++   * more than one contact (point-cloud contact); filled after each collision detection pass at TimeStep::Current.
++   */
++  DynamicArray<real> senuaFrictionScale = {};
++
+   void CheckSizes() const {
+ #define MOCHI_ASSERT_FULL(var) MOCHI_ASSERT_VERBOSE((var).size() == sampleIndices.size())
+ #define MOCHI_ASSERT_EMPTY_OR_FULL(var) \
+@@ -503,6 +514,7 @@ struct ContactDetectionResult {
+     MOCHI_ASSERT_EMPTY_OR_FULL(colliderFeatureIndices);
+     MOCHI_ASSERT_EMPTY_OR_FULL(anchorOffset);
+     MOCHI_ASSERT_EMPTY_OR_FULL(keepsAnchor);
++    MOCHI_ASSERT_EMPTY_OR_FULL(senuaFrictionScale);
+ #undef MOCHI_ASSERT_FULL
+ #undef MOCHI_ASSERT_EMPTY_OR_FULL
+ #undef MOCHI_ASSERT_EMPTY_ONE_OR_FULL
+@@ -526,6 +538,7 @@ struct ContactDetectionResult {
+     colliderFeatureIndices.clear();
+     anchorOffset.clear();
+     keepsAnchor.clear();
++    senuaFrictionScale.clear();
+     isSdfGradUnitary = true;
+     isNormalCollidingUnitary = true;
+   }
+@@ -998,13 +1011,105 @@ MOCHI_FORCE_INLINE BatchReal<kBatchSize> ComputeBatchTrustMargin(
+   return Select(isEligible, margin, V{kInf});
+ }
+ 
++/*************************************************************************************************/
++// Senua contact corrections (the first deep dive's patches A, B and F, ported to v1.1.0 as C5, C2
++// and C1). Each is off unless its environment variable is set to anything but empty or 0. With none
++// set, ComputeBatchCollisionResponse runs the instantiation of its kernel without them
++// (kSenua = false), which is the shipped code.
++
++// The switch helper, mochi::SenuaSwitchOn, is in mochi_core/utils/senua_switch.h (one helper for every correction).
++
++/**
++ * @brief C2: contact damping that cannot pull (SUPERDEX_DAMPING_UNILATERAL).
++ * @details With normal viscous damping on, the normal force of a contact is the penalty force plus
++ * the damping part -c * fN * vn. As shipped that part is not bounded, so a body leaving the surface
++ * faster than 1 / c is pulled back. With this on, the damping part can cancel the penalty force of
++ * the step being solved and no more: the normal force never goes below zero.
++ */
++inline bool ContactDampingUnilateral() {
++  static bool const kOn = SenuaSwitchOn("SUPERDEX_DAMPING_UNILATERAL");
++  return kOn;
++}
++
++/**
++ * @brief C5: friction on the full normal force (SUPERDEX_FRICTION_FULL_NORMAL).
++ * @details As shipped, Coulomb and viscous friction are proportional to the penalty part of the
++ * normal force alone, so with normal damping on friction is short of the coefficient times the
++ * normal force by the damping part. With this on, friction is proportional to the whole normal
++ * force, fN * max(0, 1 - c * vn).
++ */
++inline bool FrictionOnFullNormalForce() {
++  static bool const kOn = SenuaSwitchOn("SUPERDEX_FRICTION_FULL_NORMAL");
++  return kOn;
++}
++
++/**
++ * @brief C1: Coulomb friction on the normal force of the step being solved
++ * (SUPERDEX_FRICTION_STEP_NORMAL).
++ * @details As shipped, friction takes the normal force of the start of the step, so at an impact
++ * it arrives one step late. The shipped switch implicitNormalForceForDissipation moves friction AND
++ * contact damping to the current force, and the damping term's derivative is then incomplete. With
++ * this on, Coulomb friction alone takes the whole normal force of the step being solved (the
++ * penalty force at the current distance plus the damping part as it is applied to the body, never
++ * below zero). Damping and viscous friction keep the start-of-step force, so their derivatives stay
++ * exact. The derivative of the step's normal force is left out of friction's own derivative, as
++ * SuperDex leaves it out for its implicit setting, and friction's Hessian is the fitted one: the
++ * exact one is not positive definite once the normal force moves within the step.
++ */
++inline bool FrictionOnStepNormalForce() {
++  static bool const kOn = SenuaSwitchOn("SUPERDEX_FRICTION_STEP_NORMAL");
++  return kOn;
++}
++
++/**
++ * @brief C3: a damped stick for elasto-plastic friction (SUPERDEX_STICK_DAMPING).
++ * @details Elasto-plastic friction acts on the anchored slip, a spring of stiffness about
++ * 2 mu fN / delta with no loss: a body that slides to a stop rings on it (Study 24: 755 um/s left at
++ * 1/64 of the step). With this on, Coulomb friction acts on the anchored slip plus
++ * delta / (frictionFalloffVel dt) times the step's own displacement, inside one saturation (the
++ * bristle damping of the LuGre friction law, at the falloff speed SuperDex already has): at rest it
++ * holds as before, sliding it is mu fN as before, and in between the velocity term takes the energy
++ * out. Its position derivative gains the factor 1 + rate and its energy loses it; its derivative with
++ * respect to the anchor is unchanged. Needs elasto-plastic friction and frictionFalloffVel > 0.
++ */
++inline bool FrictionStickDamped() {
++  static bool const kOn = SenuaSwitchOn("SUPERDEX_STICK_DAMPING");
++  return kOn;
++}
++
++/**
++ * @brief C7: friction on the normal force a non-unit distance-field gradient gives (SUPERDEX_SDF_FRICTION_NORM).
++ * @details The normal force is forceNorm times the field's gradient; on a grid distance field the gradient is not of
++ * unit length near edges, but Coulomb friction is bounded by forceNorm alone, so it reaches mu / |grad| (1.43 mu at
++ * |grad| = 0.7). With this on, friction takes forceNorm times |grad| where the gradient is not unitary.
++ */
++// C6 (Senua): one friction law per colliding sample on its net normal force over every collider point it touches
++// (point-cloud contact); see ContactDetectionResult::senuaFrictionScale.
++inline bool CloudFrictionAggregate() {
++  static bool const kOn = SenuaSwitchOn("SUPERDEX_CLOUD_FRICTION_AGGREGATE");
++  return kOn;
++}
++
++inline bool FrictionOnSdfGradNorm() {
++  static bool const kOn = SenuaSwitchOn("SUPERDEX_SDF_FRICTION_NORM");
++  return kOn;
++}
++
++
++/** Whether any Senua contact correction is on; when none is, the shipped kernel runs. */
++inline bool SenuaContactPatchOn() {
++  static bool const kOn = ContactDampingUnilateral() || FrictionOnFullNormalForce() ||
++      FrictionOnStepNormalForce() || FrictionStickDamped() || FrictionOnSdfGradNorm() || CloudFrictionAggregate();
++  return kOn;
++}
++
+ // Add the requested energy, force and force derivative of friction and damping to outResponse. If
+ // outNonPotential is not null, the energy and force of friction and damping are also added to it,
+ // whatever assemEnergy and assemForce. It requires GradTarget::Current and must not overlap the
+ // other arguments. If outTrustMargin is not null and the friction is elasto-plastic Coulomb
+ // friction, it is lowered to the minimum trust margin of the contacts (see
+ // ComputeBatchTrustMargin).
+-template <int kBatchSize, GradTarget kGradTarget>
++template <int kBatchSize, GradTarget kGradTarget, bool kSenua = false>
+ MOCHI_FORCE_INLINE void ComputeBatchContactDissipationForceDForce(
+     BatchCollisionResponse<kBatchSize, kGradTarget>& outResponse,
+     BatchSymMatrix3x3<kBatchSize>* outDForceAnchor,
+@@ -1023,7 +1128,10 @@ MOCHI_FORCE_INLINE void ComputeBatchContactDissipationForceDForce(
+     bool assemDForce,
+     bool isSdfGradUnitary,
+     bool isNormalCollidingUnitary,
+-    BatchCollisionResponse<kBatchSize, kGradTarget>* outNonPotential) {
++    BatchCollisionResponse<kBatchSize, kGradTarget>* outNonPotential,
++    BatchReal<kBatchSize> const* fPenaltyNow = nullptr, // kSenua: the penalty force at the current distance
++    BatchReal<kBatchSize> const* dFPenaltyNow = nullptr, // kSenua: its derivative
++    BatchReal<kBatchSize> const* frictionScale = nullptr) { // kSenua, C6: ContactDetectionResult::senuaFrictionScale
+   static_assert(
+       kCollResponseMaxBatchSize == 8,
+       "Please update batched contact functions if the max batch size changes");
+@@ -1057,6 +1165,76 @@ MOCHI_FORCE_INLINE void ComputeBatchContactDissipationForceDForce(
+   V3 const pRelN = pRelNScalar * normal;
+   V3 const pRelT = pRel - pRelN;
+ 
++  // Senua corrections (kSenua only; see ContactDampingUnilateral, FrictionOnFullNormalForce and
++  // FrictionOnStepNormalForce). fFriction is the normal force Coulomb friction takes, fViscous the
++  // one viscous friction takes, pRelNDamp the normal displacement the damping acts on.
++  [[maybe_unused]] bool unilateralDamping = false;
++  [[maybe_unused]] bool fullNormalFriction = false;
++  [[maybe_unused]] bool stepNormalFriction = false;
++  [[maybe_unused]] V pRelNClamp MOCHI_NO_INIT;
++  [[maybe_unused]] V dampActive MOCHI_NO_INIT;
++  [[maybe_unused]] V dampScale MOCHI_NO_INIT;
++  [[maybe_unused]] V fFriction MOCHI_NO_INIT;
++  [[maybe_unused]] V fViscous MOCHI_NO_INIT;
++  [[maybe_unused]] V3 pRelNDamp MOCHI_NO_INIT;
++  [[maybe_unused]] Vd energyFriction MOCHI_NO_INIT;
++  [[maybe_unused]] real stickRate = 0_r; // C3: the damped stick's rate, 0 when it is off
++  if constexpr (kSenua) {
++    if (config.elastoPlasticFriction && FrictionStickDamped() && params.frictionFalloffVel > 0_r &&
++        dtFactor > 0_r) {
++      stickRate = params.preslidingDisplacement / (params.frictionFalloffVel * dtFactor);
++    }
++    MOCHI_ASSERT_VERBOSE(fPenaltyNow && dFPenaltyNow, "The Senua kernel needs the current force.");
++    bool const hasNormalDamping = params.normalViscousDampingCoefficient > 0_r;
++    unilateralDamping = hasNormalDamping && ContactDampingUnilateral();
++    fullNormalFriction = hasNormalDamping && FrictionOnFullNormalForce();
++    stepNormalFriction = FrictionOnStepNormalForce();
++    pRelNClamp = pRelNScalar;
++    dampActive = V{};
++    dampScale = V{1_r};
++    if (unilateralDamping || fullNormalFriction) {
++      // The normal displacement over the step at which the damping part cancels the penalty force
++      // of the step being solved. The damping part is built on fPenalty (the start-of-step force
++      // unless the implicit setting is on), so the bound is scaled by the ratio of the two forces.
++      real const dampLimitBase = dtFactor / params.normalViscousDampingCoefficient;
++      V const hasForce = fPenalty > 0_r;
++      V const forceRatio =
++          Select(hasForce, *fPenaltyNow / Select(hasForce, fPenalty, V{1_r}), V{1_r});
++      V const dampLimit = dampLimitBase * forceRatio;
++      dampActive = pRelNScalar < dampLimit;
++      if (unilateralDamping) {
++        pRelNClamp = Select(dampActive, pRelNScalar, dampLimit);
++      }
++      // The whole normal force over its penalty part, never below zero (both as friction takes them).
++      dampScale = Max(
++          V{0_r}, V{1_r} - V{params.normalViscousDampingCoefficient / dtFactor} * pRelNScalar);
++    }
++    fFriction = fullNormalFriction ? fPenalty * dampScale : fPenalty;
++    fViscous = fFriction; // viscous friction keeps the start-of-step force, as its energy does
++    pRelNDamp = unilateralDamping ? pRelNClamp * normal : pRelN;
++    energyFriction = {};
++    if (stepNormalFriction) {
++      // The penalty force at the current distance, plus the damping part exactly as it is applied
++      // to the body below, never below zero.
++      V fNormalStep = *fPenaltyNow;
++      if (hasNormalDamping) {
++        V const dampPart = (V{params.normalViscousDampingCoefficient / dtFactor} * fPenalty) *
++            (unilateralDamping ? pRelNClamp : pRelNScalar);
++        fNormalStep = fNormalStep - dampPart;
++      }
++      fFriction = Max(V{0_r}, fNormalStep);
++    }
++    if (FrictionOnSdfGradNorm() && !isSdfGradUnitary) {  // C7: the normal force the gradient actually gives
++      V const gradNorm = Sqrt(Dot(sdfGrad, sdfGrad));
++      fFriction = fFriction * gradNorm;
++      fViscous = fViscous * gradNorm;
++    }
++    if (frictionScale) { // C6: the sample's net normal force over the sum of its contacts' forces
++      fFriction = fFriction * *frictionScale;
++      fViscous = fViscous * *frictionScale;
++    }
++  }
++
+   // Eigenvalues for dforce accumulation. The dforce matrix can be decomposed as:
+   // dforce = eigP * P + eigN * n ⊗ n + eigDeltaT * t ⊗ t
+   // where P = I - n ⊗ n is the tangent plane projection matrix.
+@@ -1097,7 +1275,16 @@ MOCHI_FORCE_INLINE void ComputeBatchContactDissipationForceDForce(
+                     config.explicitNormals)));
+       }
+     }
+-    V3 const& slipT = config.elastoPlasticFriction ? anchorSlipT : pRelT;
++    // C3 (kSenua, the damped stick): the anchored slip plus the rate times the step's displacement
++    V3 slipTDamped MOCHI_NO_INIT;
++    if constexpr (kSenua) {
++      if (stickRate > 0_r) {
++        slipTDamped = anchorSlipT + stickRate * pRelT;
++      }
++    }
++    V3 const& slipT = (kSenua && stickRate > 0_r)
++        ? slipTDamped
++        : (config.elastoPlasticFriction ? anchorSlipT : pRelT);
+     V const slipTNorm = Norm(slipT);
+     V const falloffFriction =
+         V{config.elastoPlasticFriction ? params.preslidingDisplacement
+@@ -1112,10 +1299,28 @@ MOCHI_FORCE_INLINE void ComputeBatchContactDissipationForceDForce(
+     // Output energy
+     if (computeEnergyFactor) {
+       energyFactor = static_cast<double>(coulombCoefficient) * StaticCast<Vd>(smoother);
++      if constexpr (kSenua) {
++        if (stepNormalFriction) {
++          // Friction's energy is its own normal force times its own factor (see energyFriction).
++          energyFriction = energyFactor;
++          energyFactor = {};
++        } else if (fullNormalFriction) {
++          energyFactor = energyFactor * StaticCast<Vd>(dampScale);
++        }
++        if (stickRate > 0_r) {
++          // the damped stick: the energy loses the factor its derivative gains
++          double const stickScale = 1.0 / (1.0 + static_cast<double>(stickRate));
++          energyFactor = energyFactor * stickScale;
++          energyFriction = energyFriction * stickScale;
++        }
++      }
+     }
+ 
+     if (assemForce || assemDForce || assemDForceAnchor || outNonPotential) {
+       V tmp = (coulombCoefficient * fPenalty) * dSmoother_ptNorm;
++      if constexpr (kSenua) {
++        tmp = (coulombCoefficient * fFriction) * dSmoother_ptNorm;
++      }
+ 
+       // Output force
+       if (assemForce) {
+@@ -1149,19 +1354,42 @@ MOCHI_FORCE_INLINE void ComputeBatchContactDissipationForceDForce(
+         // rationale above).
+         MOCHI_ASSERT_VERBOSE(AllTrue(tmp >= 0_r), "eigP must not be positive.");
+         eigP = -tmp;
++        if constexpr (kSenua) {
++          if (stickRate > 0_r) {
++            eigP = (1_r + stickRate) * eigP; // the damped stick's slip moves 1 + rate per unit of position
++          }
++        }
+         if (!config.useFittedHessian) {
+           V ptMask = (slipTNorm > 1e-11_r);
+           V eigT = ((-coulombCoefficient) * fPenalty) * ddSmoother;
++          if constexpr (kSenua) {
++            eigT = ((-coulombCoefficient) * fFriction) * ddSmoother;
++            if (stickRate > 0_r) {
++              eigT = (1_r + stickRate) * eigT;
++            }
++          }
+           MOCHI_ASSERT_VERBOSE(AllTrue(eigT <= 0_r), "eigT must not be positive.");
+           V ptNormInv = 1_r / (slipTNorm + std::numeric_limits<real>::min());
+           MOCHI_ASSERT_VERBOSE(IsFinite(ptNormInv), "Inverse norm is not finite.");
+           tangent = slipT * ptNormInv;
+           eigDeltaT = Select(ptMask, eigT - eigP, V{});
++          if constexpr (kSenua) {
++            if (stepNormalFriction) {
++              // Friction on the step's normal force takes the fitted Hessian (see
++              // FrictionOnStepNormalForce).
++              eigDeltaT = V{};
++            }
++          }
+         }
+ 
+         // dEnergyFactor term needed for GradTarget::Previous
+         if constexpr (kGradTarget == GradTarget::Previous) {
+           dEnergyFactor = coulombCoefficient * dSmoother_ptNorm * slipT;
++          if constexpr (kSenua) {
++            if (fullNormalFriction) {
++              dEnergyFactor = dampScale * dEnergyFactor;
++            }
++          }
+         }
+       }
+     }
+@@ -1184,10 +1412,23 @@ MOCHI_FORCE_INLINE void ComputeBatchContactDissipationForceDForce(
+   if constexpr (kGradTarget == GradTarget::Current) {
+     if (assemDForceAnchor) {
+       if (params.coulombFrictionCoefficient > 0) {
+-        *outDForceAnchor = OuterSym(-eigP * normal, normal);
+-        AddToDiagonalSym3x3(*outDForceAnchor, eigP);
++        // C3 (kSenua): the slip moves 1 + rate per unit of position but 1 per unit of anchor offset
++        V eigPAnchor = eigP;
++        if constexpr (kSenua) {
++          if (stickRate > 0_r) {
++            eigPAnchor = eigP * V{1_r / (1_r + stickRate)};
++          }
++        }
++        *outDForceAnchor = OuterSym(-eigPAnchor * normal, normal);
++        AddToDiagonalSym3x3(*outDForceAnchor, eigPAnchor);
+         if (!config.useFittedHessian) {
+-          *outDForceAnchor += OuterSym(eigDeltaT * tangent, tangent);
++          V eigDeltaTAnchor = eigDeltaT;
++          if constexpr (kSenua) {
++            if (stickRate > 0_r) {
++              eigDeltaTAnchor = eigDeltaT * V{1_r / (1_r + stickRate)};
++            }
++          }
++          *outDForceAnchor += OuterSym(eigDeltaTAnchor * tangent, tangent);
+         }
+       } else {
+         *outDForceAnchor = {};
+@@ -1202,12 +1443,24 @@ MOCHI_FORCE_INLINE void ComputeBatchContactDissipationForceDForce(
+     // Output energy
+     if (computeEnergyFactor) {
+       V const pRelTNorm = Norm(pRelT);
+-      energyFactor +=
+-          0.5 * static_cast<double>(viscousCoefficient) * Sqr(StaticCast<Vd>(pRelTNorm));
++      if constexpr (kSenua) {
++        Vd viscousEnergy =
++            0.5 * static_cast<double>(viscousCoefficient) * Sqr(StaticCast<Vd>(pRelTNorm));
++        if (fullNormalFriction) {
++          viscousEnergy = viscousEnergy * StaticCast<Vd>(dampScale);
++        }
++        energyFactor += viscousEnergy;
++      } else {
++        energyFactor +=
++            0.5 * static_cast<double>(viscousCoefficient) * Sqr(StaticCast<Vd>(pRelTNorm));
++      }
+     }
+ 
+     if (assemForce || assemDForce || outNonPotential) {
+       V tmp = viscousCoefficient * fPenalty;
++      if constexpr (kSenua) {
++        tmp = viscousCoefficient * fViscous;
++      }
+ 
+       // Output force
+       if (assemForce) {
+@@ -1232,7 +1485,15 @@ MOCHI_FORCE_INLINE void ComputeBatchContactDissipationForceDForce(
+ 
+         // dEnergyFactor term needed for GradTarget::Previous
+         if constexpr (kGradTarget == GradTarget::Previous) {
+-          dEnergyFactor += viscousCoefficient * pRelT;
++          if constexpr (kSenua) {
++            V3 dViscous = viscousCoefficient * pRelT;
++            if (fullNormalFriction) {
++              dViscous = dampScale * dViscous;
++            }
++            dEnergyFactor += dViscous;
++          } else {
++            dEnergyFactor += viscousCoefficient * pRelT;
++          }
+         }
+       }
+     }
+@@ -1247,8 +1508,22 @@ MOCHI_FORCE_INLINE void ComputeBatchContactDissipationForceDForce(
+ 
+     // Output energy
+     if (computeEnergyFactor) {
+-      energyFactor +=
+-          0.5 * static_cast<double>(normalDampingCoefficient) * Sqr(StaticCast<Vd>(pRelNScalar));
++      if constexpr (kSenua) {
++        if (unilateralDamping) {
++          // The damping energy, continued in a straight line beyond the bound so that its slope
++          // stays there.
++          Vd const pc = StaticCast<Vd>(pRelNClamp);
++          Vd const pn = StaticCast<Vd>(pRelNScalar);
++          energyFactor +=
++              static_cast<double>(normalDampingCoefficient) * (0.5 * Sqr(pc) + pc * (pn - pc));
++        } else {
++          energyFactor += 0.5 * static_cast<double>(normalDampingCoefficient) *
++              Sqr(StaticCast<Vd>(pRelNScalar));
++        }
++      } else {
++        energyFactor +=
++            0.5 * static_cast<double>(normalDampingCoefficient) * Sqr(StaticCast<Vd>(pRelNScalar));
++      }
+     }
+ 
+     if (assemForce || assemDForce || outNonPotential) {
+@@ -1256,14 +1531,26 @@ MOCHI_FORCE_INLINE void ComputeBatchContactDissipationForceDForce(
+ 
+       // Output force: force = -coeff * fN * pn / dtFactor (damping in normal direction)
+       if (assemForce) {
+-        if constexpr (kGradTarget == GradTarget::Previous) {
+-          outForce += tmp * pRelN;
++        if constexpr (kSenua) {
++          if constexpr (kGradTarget == GradTarget::Previous) {
++            outForce += tmp * pRelNDamp;
++          } else {
++            outForce -= tmp * pRelNDamp;
++          }
+         } else {
+-          outForce -= tmp * pRelN;
++          if constexpr (kGradTarget == GradTarget::Previous) {
++            outForce += tmp * pRelN;
++          } else {
++            outForce -= tmp * pRelN;
++          }
+         }
+       }
+       if (outNonPotential) {
+-        outNonPotential->force -= tmp * pRelN;
++        if constexpr (kSenua) {
++          outNonPotential->force -= tmp * pRelNDamp;
++        } else {
++          outNonPotential->force -= tmp * pRelN;
++        }
+       }
+ 
+       // Output dforce: The full derivative of the damping force includes both the derivative
+@@ -1274,10 +1561,22 @@ MOCHI_FORCE_INLINE void ComputeBatchContactDissipationForceDForce(
+       if (assemDForce) {
+         MOCHI_ASSERT_VERBOSE(AllTrue(tmp >= 0_r), "eigN must not be positive.");
+         eigN = -tmp;
++        if constexpr (kSenua) {
++          if (unilateralDamping) {
++            // At its bound the damping part is minus the penalty force of the step, so its
++            // derivative is minus the penalty force derivative: the two cancel and the contact has
++            // no normal stiffness there.
++            eigN = Select(dampActive, -tmp, *dFPenaltyNow);
++          }
++        }
+ 
+         // dEnergyFactor term needed for GradTarget::Previous
+         if constexpr (kGradTarget == GradTarget::Previous) {
+-          dEnergyFactor += normalDampingCoefficient * pRelN;
++          if constexpr (kSenua) {
++            dEnergyFactor += normalDampingCoefficient * pRelNDamp;
++          } else {
++            dEnergyFactor += normalDampingCoefficient * pRelN;
++          }
+         }
+       }
+     }
+@@ -1321,9 +1620,19 @@ MOCHI_FORCE_INLINE void ComputeBatchContactDissipationForceDForce(
+   // Output energy. Add to current value.
+   if (assemEnergy) {
+     outEnergy += StaticCast<Vd>(fPenalty) * energyFactor;
++    if constexpr (kSenua) {
++      if (stepNormalFriction) {
++        outEnergy += StaticCast<Vd>(fFriction) * energyFriction;
++      }
++    }
+   }
+   if (outNonPotential) {
+     outNonPotential->energy += StaticCast<Vd>(fPenalty) * energyFactor;
++    if constexpr (kSenua) {
++      if (stepNormalFriction) {
++        outNonPotential->energy += StaticCast<Vd>(fFriction) * energyFriction;
++      }
++    }
+   }
+ 
+   // Add Previous-target terms from differentiating the explicit stage-start penalty force.
+@@ -1385,8 +1694,10 @@ MOCHI_FORCE_INLINE void ComputeBatchContactDissipationForceDForce(
+  * nullptr to skip them (GradTarget::Current with elasto-plastic friction only)
+  * @param[in,out] outTrustMargin Optional: lowered to the minimum trust margin of the contact points
+  * with elasto-plastic Coulomb friction (GradTarget::Current only, see @ref ComputeBatchTrustMargin)
++ * @note This is the kernel; ComputeBatchCollisionResponse below calls it with kSenua = false (the
++ * shipped code) unless a Senua contact correction is on (see SenuaContactPatchOn).
+  */
+-template <int kBatchSize, GradTarget kGradTarget>
++template <int kBatchSize, GradTarget kGradTarget, bool kSenua>
+ // TODO[T247578555]: This is a workaround for a bug in VS2022, but it will hurt performance.
+ // A better solution is needed.
+ #if MOCHI_COMPILER_MSVC
+@@ -1394,7 +1705,7 @@ MOCHI_NO_INLINE
+ #else
+ MOCHI_FORCE_INLINE
+ #endif
+-    void ComputeBatchCollisionResponse(
++    void ComputeBatchCollisionResponseT(
+         BatchCollisionResponse<kBatchSize, kGradTarget>& outResponse,
+         Span<real const> distance,
+         Span<Real3 const> distanceGrad,
+@@ -1414,7 +1725,8 @@ MOCHI_FORCE_INLINE
+         bool isNormalCollidingUnitary,
+         BatchCollisionResponse<kBatchSize, kGradTarget>* outNonPotential,
+         BatchSymMatrix3x3<kBatchSize>* outDForceAnchor = nullptr,
+-        real* outTrustMargin = nullptr) {
++        real* outTrustMargin = nullptr,
++        Span<real const> frictionScale = {}) { // C6: ContactDetectionResult::senuaFrictionScale, or empty
+   static_assert(
+       kCollResponseMaxBatchSize == 8,
+       "Please update batched contact functions if the max batch size changes");
+@@ -1593,7 +1905,34 @@ MOCHI_FORCE_INLINE
+           assemDForceNorm);
+     }
+ 
+-    ComputeBatchContactDissipationForceDForce<kBatchSize, kGradTarget>(
++    // kSenua: the penalty force of the step being solved and its derivative, which bound the damping
++    // part (ContactDampingUnilateral) and give friction its normal force
++    // (FrictionOnStepNormalForce).
++    [[maybe_unused]] V fPenaltyNow MOCHI_NO_INIT;
++    [[maybe_unused]] V dFPenaltyNow MOCHI_NO_INIT;
++    [[maybe_unused]] V frictionScaleV MOCHI_NO_INIT; // C6
++    bool const hasFrictionScale = kSenua && !frictionScale.empty();
++    if constexpr (kSenua) {
++      if (hasFrictionScale) {
++        frictionScaleV = Load<kBatchSize, V>(&frictionScale[0]);
++      }
++      fPenaltyNow = fPenalty;
++      dFPenaltyNow = V{};
++      if ((ContactDampingUnilateral() && params.normalViscousDampingCoefficient > 0_r) ||
++          FrictionOnStepNormalForce()) {
++        ComputeBatchContactPenaltyForceNormDForceNorm<kBatchSize>(
++            fPenaltyNow,
++            dFPenaltyNow,
++            d,
++            alignmentWeight,
++            alignmentFactor,
++            params,
++            config,
++            /*assemDForceNorm*/ true);
++      }
++    }
++
++    ComputeBatchContactDissipationForceDForce<kBatchSize, kGradTarget, kSenua>(
+         outResponse,
+         outDForceAnchor,
+         outTrustMargin,
+@@ -1611,7 +1950,10 @@ MOCHI_FORCE_INLINE
+         assemDForce,
+         isSdfGradUnitary,
+         isNormalCollidingUnitary,
+-        outNonPotential);
++        outNonPotential,
++        kSenua ? &fPenaltyNow : nullptr,
++        kSenua ? &dFPenaltyNow : nullptr,
++        hasFrictionScale ? &frictionScaleV : nullptr);
+   } else if constexpr (kGradTarget == GradTarget::Current) {
+     if (outDForceAnchor) {
+       *outDForceAnchor = {};
+@@ -1622,6 +1964,50 @@ MOCHI_FORCE_INLINE
+   // here.
+ }
+ 
++/**
++ * @brief Compute collision response for a batch of contact points: the kernel above, with the
++ * Senua contact corrections when one is on (see SenuaContactPatchOn) and as shipped otherwise.
++ * Parameters as for ComputeBatchCollisionResponseT.
++ */
++template <int kBatchSize, GradTarget kGradTarget>
++MOCHI_FORCE_INLINE void ComputeBatchCollisionResponse(
++    BatchCollisionResponse<kBatchSize, kGradTarget>& outResponse,
++    Span<real const> distance,
++    Span<Real3 const> distanceGrad,
++    Span<real const> distanceStageStart,
++    Span<Real3 const> distanceGradStageStart,
++    Span<Real3 const> normalColliding,
++    Span<Real3 const> posColliding,
++    Span<Real3 const> posCollidingStageStart,
++    Span<Real3 const> anchorOffset,
++    ContactParams const& params,
++    ContactEvalConfig const& config,
++    real dtFactor,
++    bool assemEnergy,
++    bool assemForce,
++    bool assemDForce,
++    bool isSdfGradUnitary,
++    bool isNormalCollidingUnitary,
++    BatchCollisionResponse<kBatchSize, kGradTarget>* outNonPotential,
++    BatchSymMatrix3x3<kBatchSize>* outDForceAnchor = nullptr,
++    real* outTrustMargin = nullptr,
++    Span<real const> frictionScale = {}) { // C6: ContactDetectionResult::senuaFrictionScale, or empty
++  if (SenuaContactPatchOn())
++    MOCHI_UNLIKELY {
++      ComputeBatchCollisionResponseT<kBatchSize, kGradTarget, true>(
++          outResponse, distance, distanceGrad, distanceStageStart, distanceGradStageStart,
++          normalColliding, posColliding, posCollidingStageStart, anchorOffset, params, config,
++          dtFactor, assemEnergy, assemForce, assemDForce, isSdfGradUnitary,
++          isNormalCollidingUnitary, outNonPotential, outDForceAnchor, outTrustMargin, frictionScale);
++      return;
++    }
++  ComputeBatchCollisionResponseT<kBatchSize, kGradTarget, false>(
++      outResponse, distance, distanceGrad, distanceStageStart, distanceGradStageStart,
++      normalColliding, posColliding, posCollidingStageStart, anchorOffset, params, config,
++      dtFactor, assemEnergy, assemForce, assemDForce, isSdfGradUnitary, isNormalCollidingUnitary,
++      outNonPotential, outDForceAnchor, outTrustMargin, frictionScale);
++}
++
+ /**
+  * @brief Compute collision response (energy, force, and force derivative) for a batch of contact
+  * points and store it in per-point arrays. See @ref ComputeBatchCollisionResponse.
+@@ -1662,7 +2048,8 @@ MOCHI_FORCE_INLINE void ComputeBatchCollisionForceDForce(
+     Span<double> outNonPotentialEnergy = {},
+     Span<Real3> outNonPotentialForce = {},
+     Span<VSymMatrix3x3r> outDForceAnchor = {},
+-    real* outTrustMargin = nullptr) {
++    real* outTrustMargin = nullptr,
++    Span<real const> frictionScale = {}) { // C6: ContactDetectionResult::senuaFrictionScale, or empty
+   bool const assemNonPotential = !outNonPotentialEnergy.empty();
+   MOCHI_ASSERT_VERBOSE(!assemEnergy || (outEnergy.size() == kBatchSize));
+   MOCHI_ASSERT_VERBOSE(!assemForce || (outForce.size() == kBatchSize));
+@@ -1697,7 +2084,8 @@ MOCHI_FORCE_INLINE void ComputeBatchCollisionForceDForce(
+       isNormalCollidingUnitary,
+       assemNonPotential ? &nonPotential : nullptr,
+       assemDForceAnchor ? &dForceAnchor : nullptr,
+-      outTrustMargin);
++      outTrustMargin,
++      frictionScale);
+ 
+   // Store outputs to Spans
+   if (assemNonPotential) {
+@@ -1796,6 +2184,14 @@ void ComputeCollisionResponse(
+       outTrustMargin);
+ }
+ 
++// C6 (CloudFrictionAggregate; a no-op when it is off or no sample has more than one contact): fill
++// contactQuery.senuaFrictionScale from its contacts' weighted penalty forces at their current distances (see the
++// member). Called after each collision detection pass at TimeStep::Current, before any response is evaluated.
++void FillSenuaCloudFrictionScale(
++    ContactDetectionResult& contactQuery,
++    ContactParams const& params,
++    ContactEvalConfig const& config);
++
+ /**
+  * @brief Displacement of a batch of contact points from their elasto-plastic friction anchors at
+  * the end of the last stage of a step, friction normal of the stage, and which contacts keep their
+diff --git a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/solvers/newton_solver_status.h b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/solvers/newton_solver_status.h
+index f20aec4e..77dc28c6 100644
+--- a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/solvers/newton_solver_status.h
++++ b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/solvers/newton_solver_status.h
+@@ -96,6 +96,10 @@ struct NewtonSolverStatus {
+   /// @brief Reason why the solver stopped.
+   std::string stopReasonStr;
+ 
++  /// @brief S3 (Senua): which stop criterion ended the solve: 0 none or converged, 1 the iteration limit, 2 the
++  /// relative step floor (|dx| <= solRelTol |x|), 4 no improvement in the line search, 5 the elapsed time limit.
++  int senuaStopCriterion = 0;
++
+   /// @brief Convergence status after the solve.
+   ConvergenceStatus convergence = ConvergenceStatus::None;
+ 
+diff --git a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/rigid_body_assembly.h b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/rigid_body_assembly.h
+index c379c170..ff098d2a 100644
+--- a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/rigid_body_assembly.h
++++ b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/rigid_body_assembly.h
+@@ -21,6 +21,7 @@
+ #include <mochi_core/utils/dtransform.h>
+ #include <mochi_core/utils/lie.h>
+ #include <mochi_core/utils/rigid_body_utils.h>
++#include <mochi_core/utils/senua_switch.h>
+ 
+ #include <limits>
+ 
+@@ -315,9 +316,23 @@ inline void AddRigidBodyInertiaNewtonEuler(
+   double const rotEnergy = outEnergy
+       ? static_cast<double>(0.5_r * Dot<3>(deltaOmega, DotVecMat3x3(deltaOmega, M)))
+       : 0.0;
+-  Vec4r const rotGradient = (outGradient || outNonPotential)
+-      ? DotVecMat3x3(deltaOmega / dtStage, M) + Cross3(omega, DotVecMat3x3(omega, M))
+-      : Vec4r{};
++  // J9 (SUPERDEX_NE_MOMENTUM; off unless set): the rotational residual as the change of angular
++  // momentum over the stage, (M(R1) w1 - M(R0) w0) / h, each velocity with its own rotated inertia;
++  // a free body then keeps its angular momentum exactly. As shipped, M(R1) is used for both velocity
++  // terms and the gyroscopic term stands in for the rest: a tumbling free body gains about 1% of its
++  // angular momentum a second at a 10 ms step (run 075b of the deeper dive).
++  static bool const kNeMomentum = SenuaSwitchOn("SUPERDEX_NE_MOMENTUM");
++  Vec4r rotGradient{};
++  if (outGradient || outNonPotential) {
++    if (kNeMomentum) {
++      VMatrix3x3r const M0 = RotateInertia(inertia, stageStartPos.GetRotation());
++      Vec4r const omega0 = stageStartVel.GetOmegaAndVSym().first;
++      rotGradient = (DotVecMat3x3(omega, M) - DotVecMat3x3(omega0, M0)) / dtStage;
++    } else {
++      rotGradient =
++          DotVecMat3x3(deltaOmega / dtStage, M) + Cross3(omega, DotVecMat3x3(omega, M));
++    }
++  }
+ 
+   if (outEnergy) {
+     (*outEnergy) += static_cast<double>(NormSqr<3>(deltaVCom) * mass * 0.5_r);
+diff --git a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/rigid_body_utils.h b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/rigid_body_utils.h
+index 32d12686..cff5928a 100644
+--- a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/rigid_body_utils.h
++++ b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/rigid_body_utils.h
+@@ -26,6 +26,8 @@
+ #include <mochi_core/utils/rigid_body_size.h>
+ #include <mochi_core/utils/rodrigues_utils.h>
+ #include <mochi_core/utils/simd.h>
++#include <mochi_core/utils/log.h>
++#include <mochi_core/utils/senua_switch.h>
+ #include <mochi_core/utils/span.h>
+ #include <mochi_core/utils/vmatrix.h>
+ 
+@@ -300,6 +302,14 @@ class RigidBodyVel {
+     // -(1 - c) / (h |w|^2) sk^2(w) = -h / (1 + c) sk^2(w).
+     // WARNING: We clamp the discriminant to zero, but valid omega should be checked by the caller.
+     real const cosAngle = Sqrt(Max(0_r, 1_r - h * h * NormSqr<3>(_omega)));
++    // J8 (SUPERDEX_SPIN_REPORT_LOG): a spin of one rotation per step whose sine is h |w| > 1 cannot be represented;
++    // as shipped the spin set is lost within a step without a word (run 079: 241 rad/s at 10 ms turns at 84.6 rad/s
++    // from the second step). With the switch this is named.
++    if (SenuaSwitchOn("SUPERDEX_SPIN_REPORT_LOG") && h * h * NormSqr<3>(_omega) > 1_r) {
++      MOCHI_LOG_WARNING_ONCE(
++          "SUPERDEX_SPIN_LIMIT: an angular velocity times the step exceeds 1, which the step's rotation cannot represent; "
++          "the spin set is not kept (it falls within one step). Use a smaller step for this spin.");
++    }
+     VMatrix3x3r const skewOmega = Skew3(_omega);
+     _vsym = SimdFullToSym((-h / (1_r + cosAngle)) * Dot3x3(skewOmega, skewOmega));
+   }
+diff --git a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/senua_switch.h b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/senua_switch.h
+new file mode 100644
+index 00000000..9285dc7a
+--- /dev/null
++++ b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/senua_switch.h
+@@ -0,0 +1,16 @@
++// Licensed under the Apache License, Version 2.0, as the rest of this source tree (see its LICENSE file).
++//
++// Senua corrections (the SuperDex deeper dive's patch set): the one helper that reads each correction's switch.
++#pragma once
++
++#include <cstdlib>
++
++namespace mochi {
++
++/** Reads a switch once a call: on when its environment variable is set to anything but empty or 0. */
++inline bool SenuaSwitchOn(char const* name) {
++  char const* v = std::getenv(name);
++  return v != nullptr && v[0] != 0 && !(v[0] == '0' && v[1] == 0);
++}
++
++} // namespace mochi
+diff --git a/superdex_physics/libraries/mochi/mochi_core/src/articulated_body/transmission.cpp b/superdex_physics/libraries/mochi/mochi_core/src/articulated_body/transmission.cpp
+index 8b1c9823..26fded37 100644
+--- a/superdex_physics/libraries/mochi/mochi_core/src/articulated_body/transmission.cpp
++++ b/superdex_physics/libraries/mochi/mochi_core/src/articulated_body/transmission.cpp
+@@ -21,6 +21,7 @@
+ #include <mochi_core/memory/filo_allocator.h>
+ #include <mochi_core/utils/math_utils.h>
+ #include <mochi_core/utils/rigid_body_size.h>
++#include <mochi_core/utils/senua_switch.h>
+ 
+ #include <algorithm>
+ 
+@@ -99,6 +100,12 @@ void LinearTransmission::AddObjResDRes(
+       params.assemObj ? &energy : nullptr,
+       params.assemRes ? &force : nullptr,
+       params.assemDRes ? &stiffness : nullptr);
++  // J12 (SUPERDEX_TRANSMISSION_PREV_GRAD; off unless set): a GradTarget::Previous assembly needs the energy's derivative
++  // w.r.t. the previous displacement, not the current one (Meta's TODO in SpatialTendon::AddObjResDRes).
++  static bool const kPrevGrad = SenuaSwitchOn("SUPERDEX_TRANSMISSION_PREV_GRAD");
++  if (kPrevGrad && params.assemRes && params.gradTarget == GradTarget::Previous) {
++    force = _actuator->PreviousDisplacementGradient(currentDisplacement, stageStartDisplacement, timeStep);
++  }
+ 
+   if (params.assemObj) {
+     outObjective += energy;
+@@ -413,6 +420,12 @@ void SpatialTendon::AddObjResDRes(
+       params.assemObj ? &energy : nullptr,
+       params.assemRes ? &force : nullptr,
+       params.assemDRes ? &stiffness : nullptr);
++  // J12 (SUPERDEX_TRANSMISSION_PREV_GRAD; off unless set): a GradTarget::Previous assembly needs the energy's derivative
++  // w.r.t. the previous displacement, not the current one (Meta's TODO in SpatialTendon::AddObjResDRes).
++  static bool const kPrevGrad = SenuaSwitchOn("SUPERDEX_TRANSMISSION_PREV_GRAD");
++  if (kPrevGrad && params.assemRes && params.gradTarget == GradTarget::Previous) {
++    force = _actuator->PreviousDisplacementGradient(currentDisplacement, stageStartDisplacement, timeStep);
++  }
+ 
+   if (params.assemObj) {
+     outObjective += energy;
+diff --git a/superdex_physics/libraries/mochi/mochi_core/src/contact/contact_utils.cpp b/superdex_physics/libraries/mochi/mochi_core/src/contact/contact_utils.cpp
+index 62d51c93..47fd6f53 100644
+--- a/superdex_physics/libraries/mochi/mochi_core/src/contact/contact_utils.cpp
++++ b/superdex_physics/libraries/mochi/mochi_core/src/contact/contact_utils.cpp
+@@ -27,6 +27,7 @@
+ #include <cmath>
+ #include <limits>
+ #include <optional>
++#include <vector>
+ #include <type_traits>
+ 
+ using namespace mochi;
+@@ -151,7 +152,10 @@ void mochi::ComputeCollisionResponseRange(
+           outNonPotential ? MakeSpan(outNonPotential->force).subspan(s, N) : Span<Real3>{},        \
+           assemDForceAnchor ? MakeSpan(outResponse.dforceAnchor).subspan(s, N)                     \
+                             : Span<VSymMatrix3x3r>{},                                              \
+-          outTrustMargin);                                                                         \
++          outTrustMargin,                                                                          \
++          contactQuery.senuaFrictionScale.empty()                                                  \
++              ? Span<real const>{}                                                                 \
++              : MakeConstSpan(contactQuery.senuaFrictionScale).subspan(s, N));                     \
+     }                                                                                              \
+     break;
+ 
+@@ -417,7 +421,10 @@ MOCHI_FORCE_INLINE void ComputeBatchSumsPrologue(
+       contactQuery.isNormalCollidingUnitary,
+       outNonPotential,
+       /*outDForceAnchor*/ nullptr,
+-      outTrustMargin);
++      outTrustMargin,
++      contactQuery.senuaFrictionScale.empty()
++          ? Span<real const>{}
++          : MakeConstSpan(contactQuery.senuaFrictionScale).subspan(first, kBatchSize));
+ 
+   if (!outForce.empty()) {
+     StoreTransposed<kBatchSize>(&outForce[first][0], outResponse.force);
+@@ -1887,3 +1894,67 @@ void mochi::ContactJac::CompressIndices() {
+   // The index groups are properly initialized
+   groupsInitialized = true;
+ }
++
++void mochi::FillSenuaCloudFrictionScale(
++    ContactDetectionResult& contactQuery,
++    ContactParams const& params,
++    ContactEvalConfig const& config) {
++  contactQuery.senuaFrictionScale.clear();
++  int const numContacts = isize(contactQuery.sampleIndices);
++  if (!CloudFrictionAggregate() || numContacts == 0) {
++    return;
++  }
++  // Only a result in which some sample has more than one contact needs a scale; any other keeps none, and is evaluated
++  // exactly as without the switch. (The first form also required collider weights, which a rigid body's contacts on a
++  // point cloud do not carry, so it never acted: run 094.)
++  {
++    std::vector<int> seen(static_cast<size_t>(*std::max_element(
++                              contactQuery.sampleIndices.begin(), contactQuery.sampleIndices.end())) + 1,
++                          0);
++    bool repeated = false;
++    for (int const s : contactQuery.sampleIndices) {
++      repeated = repeated || (++seen[static_cast<size_t>(s)] > 1);
++    }
++    if (!repeated) {
++      return;
++    }
++  }
++  // Each contact's penalty force times its collider weight: the response with no friction and no damping.
++  ContactParams penaltyOnly = params;
++  penaltyOnly.coulombFrictionCoefficient = 0_r;
++  penaltyOnly.viscousFrictionCoefficient = 0_r;
++  penaltyOnly.normalViscousDampingCoefficient = 0_r;
++  CollisionResponseResult response;
++  response.force.resize(numContacts);
++  ComputeCollisionResponse<GradTarget::Current>(
++      contactQuery, penaltyOnly, config, 1_r, /*assemEnergy*/ false, /*assemForce*/ true,
++      /*assemDForce*/ false, /*assemDForceAnchor*/ false, response);
++
++  // Per colliding sample: the net force, the sum of the forces' sizes, and the number of contacts.
++  int numSamples = 0;
++  for (int const s : contactQuery.sampleIndices) {
++    numSamples = Max(numSamples, s + 1);
++  }
++  std::vector<double> netX(numSamples, 0.0), netY(numSamples, 0.0), netZ(numSamples, 0.0);
++  std::vector<double> sumSize(numSamples, 0.0);
++  std::vector<int> count(numSamples, 0);
++  for (int c = 0; c < numContacts; ++c) {
++    int const s = contactQuery.sampleIndices[c];
++    double const fx = response.force[c][0], fy = response.force[c][1], fz = response.force[c][2];
++    netX[s] += fx;
++    netY[s] += fy;
++    netZ[s] += fz;
++    sumSize[s] += std::sqrt(fx * fx + fy * fy + fz * fz);
++    ++count[s];
++  }
++  contactQuery.senuaFrictionScale.resize(numContacts);
++  for (int c = 0; c < numContacts; ++c) {
++    int const s = contactQuery.sampleIndices[c];
++    real scale = 1_r; // exactly 1 for a sample with one contact, or no force
++    if (count[s] > 1 && sumSize[s] > 0.0) {
++      double const net = std::sqrt(netX[s] * netX[s] + netY[s] * netY[s] + netZ[s] * netZ[s]);
++      scale = static_cast<real>(Min(1.0, net / sumSize[s]));
++    }
++    contactQuery.senuaFrictionScale[c] = scale;
++  }
++}
+diff --git a/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp b/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp
+index d79e8e5a..79ac4849 100644
+--- a/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp
++++ b/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp
+@@ -217,6 +217,7 @@ bool NewtonSolver<T>::StopCriterionType::StopCriterion_RelStepNorm(
+   if (dxNorm <= params.solRelTol * xNorm) {
+     status.convergence = ConvergenceStatus::Stopped;
+     status.stopReasonStr = "|dx| <= solRelTol*|x|";
++    status.senuaStopCriterion = 2;
+     return true;
+   }
+ 
+@@ -234,6 +235,7 @@ bool NewtonSolver<T>::StopCriterionType::StopCriterion_MaxIters(
+   if (status.numIterDone >= params.maxIter) {
+     status.convergence = ConvergenceStatus::Stopped;
+     status.stopReasonStr = "Maximum iterations";
++    status.senuaStopCriterion = 1;
+     return true;
+   }
+ 
+@@ -251,6 +253,7 @@ bool NewtonSolver<T>::StopCriterionType::StopCriterion_MaxElapsedTime(
+       (status.timer.GetElapsed() >= params.maxElapsedTime)) {
+     status.convergence = ConvergenceStatus::Stopped;
+     status.stopReasonStr = "Maximum elapsed time";
++    status.senuaStopCriterion = 5;
+     return true;
+   } else {
+     return false;
+@@ -270,6 +273,7 @@ bool NewtonSolver<T>::StopCriterionType::StopCriterion_NoImprovement(
+     }
+     status.convergence = ConvergenceStatus::Stopped;
+     status.stopReasonStr = "No improvement";
++    status.senuaStopCriterion = 4;
+     return true;
+   } else {
+     return false;
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/include/mochi_physics/cpp_api/mochi_structs.h b/superdex_physics/libraries/mochi/mochi_physics/include/mochi_physics/cpp_api/mochi_structs.h
+index 4e476f79..6693ec93 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/include/mochi_physics/cpp_api/mochi_structs.h
++++ b/superdex_physics/libraries/mochi/mochi_physics/include/mochi_physics/cpp_api/mochi_structs.h
+@@ -684,10 +684,18 @@ struct SolverStats {
+ 
+   ConvergenceStatus convergenceStatus = ConvergenceStatus::None;
+ 
++  // S3 (Senua; filled when SUPERDEX_STOP_REASON is set, else 0): why a Stopped step stopped, one reason per step: 1 the
++  // iteration limit, 2 the relative step floor (|dx| <= solRelTol |x|) with every linear solve usable, 3 a failed
++  // linear solve (a factorisation or Krylov breakdown, whatever criterion then fired), 4 no improvement in the line
++  // search, 5 the elapsed time limit; 0 when the step did not stop. With several stopped stages or islands the reason
++  // is the first of 3, 4, 2, 5, 1 that any of them has.
++  int senuaStopReason = 0;
++
+ #if MOCHI_LANGUAGE_CPP20
+   bool operator==(SolverStats const&) const = default;
+ #endif
+ };
++#define SUPERDEX_SENUA_STOP_REASON 1
+ 
+ struct PoseTrackingParams {
+   real stiffness = 0_r;
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_actor.cpp b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_actor.cpp
+index d5e31e44..d18759bb 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_actor.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_actor.cpp
+@@ -47,6 +47,7 @@
+ 
+ #include <mochi_core/articulated_body/articulated_body_hessian.h>
+ #include <mochi_core/geometry/geometry_utils.h>
++#include <mochi_core/utils/senua_switch.h>
+ #include <mochi_core/materials/batched_smith_neo_hookean.h>
+ #include <mochi_core/materials/material_params_utils.h>
+ #include <mochi_core/utils/array_utils.h>
+@@ -59,7 +60,9 @@
+ #include <mochi_physics/mochi_physics_experimental.h>
+ 
+ #include <algorithm>
++#include <cmath>
+ #include <array>
++#include <cstdlib>
+ #include <functional>
+ #include <memory>
+ #include <numeric>
+@@ -427,8 +430,13 @@ class ActorInterfaceImpl : public ActorInterface {
+       prevRigidVelocity.angularVelocityWorld = ToSimd(angularVel);
+     }
+ 
+-    // External state changes invalidate step history.
+-    InvalidateActorStepHistory(reg, e);
++    // External state changes invalidate step history. C8 (SUPERDEX_ANCHORS_KINEMATIC; off unless set): a static
++    // collider moved by SetVelocity keeps its contacts' friction anchors, which are points in its own frame and so
++    // move with it; as shipped they are cleared every step it is given a velocity, so nothing it carries builds a
++    // preload and a held load creeps (run 074 of the deeper dive: 4.7 mm/s at the shipped step, 58.8 at 1/16).
++    static bool const kKeepAnchorsKinematic = SenuaSwitchOn("SUPERDEX_ANCHORS_KINEMATIC");
++    bool const keepAnchors = kKeepAnchorsKinematic && reg.all_of<TagStaticActor>(e);
++    InvalidateActorStepHistory(reg, e, /*releaseAnchors*/ !keepAnchors);
+     WakeUp();
+   }
+ 
+@@ -447,7 +455,26 @@ class ActorInterfaceImpl : public ActorInterface {
+ 
+   Real3 GetAngularVelocity(Error& error) const override {
+     auto const velocity = GetRigidVelocity(error);
+-    return velocity ? velocity->angularVelocityWorld : Real3{};
++    if (!velocity) {
++      return Real3{};
++    }
++    Real3 w = velocity->angularVelocityWorld;
++    // J8 (SUPERDEX_SPIN_REPORT_LOG; off unless set): the state keeps a spin whose rotation per step phi satisfies
++    // sin|phi| = h |w| (RigidBodyVel), so the body turns asin(h |w|) / h a second, faster than the |w| reported (16%
++    // at h |w| = 0.8). With the switch the spin reported is the rate the body turns, log(R R0^T) / h, from the scene's
++    // step. Under a multi-stage integrator the step-end spin combines its stages and this is the one-stage rate.
++    static bool const kReportLog = SenuaSwitchOn("SUPERDEX_SPIN_REPORT_LOG");
++    if (kReportLog) {
++      double const h = reg.ctx<CSceneTime const>().DeltaTime();
++      double const n = std::sqrt(
++          static_cast<double>(w[0]) * static_cast<double>(w[0]) + static_cast<double>(w[1]) * static_cast<double>(w[1]) +
++          static_cast<double>(w[2]) * static_cast<double>(w[2]));
++      if (n > 0.0 && h > 0.0) {
++        double const scale = std::asin(std::min(1.0, h * n)) / (h * n);
++        w = Real3{static_cast<real>(w[0] * scale), static_cast<real>(w[1] * scale), static_cast<real>(w[2] * scale)};
++      }
++    }
++    return w;
+   }
+ 
+ #define MOCHI_ERROR_RETURN_IF_STATIC(functionName, ...)                               \
+@@ -2114,7 +2141,7 @@ class ActorInterfaceImpl : public ActorInterface {
+         error,
+         "Boundary condition setters are not supported for nested link actors. Set boundary conditions on the articulated actor instead.");
+     MOCHI_ERROR_IF(
+-        reg.any_of<TagRodActor>(e),
++        reg.any_of<TagRodActor>(e) && !RodStrongBoundaryConditions(),
+         error,
+         "Boundary conditions are not supported for rod actors. Use constraints instead.");
+   }
+@@ -2222,6 +2249,44 @@ class ActorInterfaceImpl : public ActorInterface {
+       return;
+     }
+ 
++    // D1 (SUPERDEX_ROD_STRONG_BC; rods reach here only with the switch on): the rod branch v1.1.0 removed (commit
++    // 7c939d9b), restored as it was: displacement boundary conditions in ordered blocks of three, twists only at zero.
++    if (reg.any_of<TagRodActor>(e)) {
++      // Validity checking specific to rod actors:
++      int const numBcDofs = isize(dofIndices);
++      for (int i = 0; i < numBcDofs; i++) {
++        int const dofIndex = dofIndices[i];
++        int const component = dofIndex % 4;
++        bool const isTwist = (component == 3);
++        if (!isTwist) {
++          // Displacement DoFs must be given in ordered blocks of 3, to be able to transform the
++          // world-space positions here to local displacements.
++          bool invalidDisplacementDofs = (component != 0) || (i + 3 > numBcDofs) ||
++              (dofIndices[i + 1] != dofIndex + 1) || (dofIndices[i + 2] != dofIndex + 2);
++          MOCHI_ERROR_IF(
++              invalidDisplacementDofs,
++              error,
++              "Displacement boundary conditions on rod actor nodes must specify all "
++              "displacement components of constrained node in order");
++          MOCHI_ERROR_RETURN(error);
++          i += 2;
++        } else {
++          // Scalar torsional DoFs are incremental, and do not have a notion of transformation
++          // independent of position DoFs. They are only allowed to be fixed to zero by this type
++          // of hard DoF-level boundary condition. Imposing nonzero rotations in world space
++          // requires a more elaborate constraint involving both twist and position DoFs.
++          MOCHI_ERROR_IF(
++              dofValuesWorld[i] != 0_r,
++              error,
++              "Twist degrees of freedom on rod actors may only be constrained to zero by boundary "
++              "conditions");
++          MOCHI_ERROR_RETURN(error);
++        }
++      }
++      addBCs();
++      return;
++    }
++
+     // Rigid and articulated actors require sorted indices
+     for (int i = 1; i < isize(dofIndices); ++i) {
+       MOCHI_ERROR_IF(dofIndices[i] <= dofIndices[i - 1], error, "Indices must be sorted");
+@@ -2478,6 +2543,19 @@ class ActorInterfaceImpl : public ActorInterface {
+       MOCHI_ERROR_RETURN(error);
+     }
+ 
++    // S7, second form (SUPERDEX_WAKE_ON_FORCE_CHANGE; off unless set): as shipped every call wakes the actor, so a
++    // controller that applies its command before every step (as SuperDex Lab's environments do) keeps a robot at rest
++    // awake forever (run 089's trace: the resting ant converges with no iterations on 379 of 400 steps and never
++    // sleeps). With the switch, forces equal to those already applied, on the same dofs, change nothing and wake
++    // nothing.
++    static bool const kWakeOnChange = SenuaSwitchOn("SUPERDEX_WAKE_ON_FORCE_CHANGE");
++    if (kWakeOnChange &&
++        std::equal(externalForces->dofs.begin(), externalForces->dofs.end(), dofIndices.begin(), dofIndices.end()) &&
++        std::equal(
++            externalForces->forces.begin(), externalForces->forces.end(), forceValues.begin(), forceValues.end())) {
++      return;
++    }
++
+     // Assign the dofs and forces for this actor, regardless if some other dofs were receiving
+     // forces.
+     externalForces->dofs.assign(dofIndices.begin(), dofIndices.end());
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_articulated_body.cpp b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_articulated_body.cpp
+index 622508eb..ef0aa89f 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_articulated_body.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_articulated_body.cpp
+@@ -37,6 +37,7 @@
+ 
+ #include <mochi_core/articulated_body/joint_friction.h>
+ #include <mochi_core/contact/contact_partition.h>
++#include <mochi_core/utils/senua_switch.h>
+ #include <mochi_core/geometry/geometry_utils.h>
+ #include <mochi_core/geometry/model_utils.h>
+ #include <mochi_core/linear_algebra/matrix.h>
+@@ -63,6 +64,186 @@
+ using namespace mochi;
+ using namespace mochi::articulated;
+ 
++// J1 (the first deep dive's patch G, ported to v1.1.0; off unless SUPERDEX_INERTIA_TRANSPORT is
++// set), on the links of an articulated body. Backward Euler: the Jacobian of the start of the stage
++// of each articulated body, kept (dense) so that the translational inertial force of its links can
++// be projected onto the joints with it (the discrete null space method). BDF2: each link's centre at
++// the start of the last two steps, kept so that the link's centre is treated as BDF2 treats a free
++// body's, as a differential variable (the BDF2 term in EntityAssemble, and the velocity kept for the
++// link at the end of the stage).
++#include <cmath>
++#include <mutex>
++#include <unordered_map>
++namespace mochi::rigid {
++bool SenuaInertiaTransportOn();
++bool SenuaInertiaTransportLoad(void const* key, real* out);
++bool SenuaInertiaStartLoad(void const* key, real* mass, real* start);
++} // namespace mochi::rigid
++namespace {
++struct SenuaStageStartJacobian {
++  std::vector<real> pose;
++  std::vector<real> jac; // row major, rows x cols
++  int rows = 0;
++  int cols = 0;
++};
++std::mutex gSenuaJacobianMutex;
++std::unordered_map<void const*, SenuaStageStartJacobian> gSenuaJacobian;
++// A link's history for the BDF2 term (under the same mutex): its centre at the start of each of the
++// last two steps, newest first, and this step's defect D / h_s (see EntityAssemble), which is added
++// to the velocity SuperDex keeps for the link at the end of the stage.
++struct SenuaLinkHistory {
++  real x[2][3] = {};
++  real d[3] = {};
++  bool dSet = false;
++  int starts = 0;
++};
++std::unordered_map<void const*, SenuaLinkHistory> gSenuaLinkHistory;
++// The Jacobian transport is for backward Euler alone, whose stage force is the centred second
++// difference at the start of the step. 0 for every other integrator: BDF2 has its own force term
++// instead, and the rest have not been derived and validated.
++real SenuaTransportShare(TimeIntegratorState const& s) {
++  if (s.numStages == 1 && s.numSteps == 1 && s.bTilde.Cols() == 1 && s.bTilde(0) == 1_r) {
++    return 1_r;
++  }
++  return 0_r;
++}
++// BDF2 as SuperDex forms it: one stage, two steps, alpha 4/3 and -1/3.
++bool SenuaIsBdf2(TimeIntegratorState const& s) {
++  return s.numStages == 1 && s.numSteps == 2 && s.alpha.Cols() == 2 &&
++      Abs(s.alpha(0) - 4_r / 3_r) < 1e-12_r && Abs(s.alpha(1) + 1_r / 3_r) < 1e-12_r;
++}
++// The Jacobian in dense rows (6 per link: translation, then rotation), row major.
++void SenuaDenseJacobian(ArticulatedJacobian const& jac, std::vector<real>& out, int& rows, int& cols) {
++  rows = RigidSize::kDAll * jac.NumLinks();
++  cols = jac.NumDofs();
++  RowMatrix<real> dense(rows, cols);
++  jac.ToDense(dense);
++  out.resize(static_cast<size_t>(rows) * static_cast<size_t>(cols));
++  for (int r = 0; r < rows; ++r) {
++    for (int c = 0; c < cols; ++c) {
++      out[static_cast<size_t>(r) * static_cast<size_t>(cols) + static_cast<size_t>(c)] = dense(r, c);
++    }
++  }
++}
++void SenuaCaptureStageStartJacobian(
++    void const* key,
++    ColumnVector<real> const& pose,
++    ArticulatedJacobian const& jac) {
++  std::lock_guard<std::mutex> lock(gSenuaJacobianMutex);
++  auto& entry = gSenuaJacobian[key];
++  int const poseSize = static_cast<int>(pose.size());
++  entry.pose.resize(static_cast<size_t>(poseSize));
++  for (int i = 0; i < poseSize; ++i) {
++    entry.pose[static_cast<size_t>(i)] = pose(i);
++  }
++  SenuaDenseJacobian(jac, entry.jac, entry.rows, entry.cols);
++}
++} // namespace
++
++// J1: the two terms on the joints, added to target (reduced DoFs): under backward Euler the
++// translational inertial force of each link projected with the stage-start Jacobian in place of the
++// current one, (J_start - J)^T f (the current one's J^T f is projected with the full residual);
++// under BDF2 each link's own term m D / h_s^2, projected with the current Jacobian (see
++// EntityAssemble). Neither has an energy in the objective, so SuperDex's merit line search reads them
++// as non-potential terms: the caller adds them both to the Newton residual and, when the objective
++// is assembled for the merit, to the compound's non-potential residual.
++template <class RegT>
++static void SenuaAddInertiaTerms(
++    RegT const& reg,
++    CGroupMembers const& groupMembers,
++    ArticulatedJacobian const& jacobian,
++    TimeIntegratorState const& intState,
++    ColumnVector<real> const& stageStartPose,
++    ColumnVector<real> const& currPose,
++    void const* key,
++    ColumnVectorView<real> target) {
++  int const targetSize = static_cast<int>(target.Rows());
++  if (SenuaTransportShare(intState) != 0_r) {
++    int const dofs = static_cast<int>(stageStartPose.size());
++    bool atStart = static_cast<int>(currPose.size()) == dofs;
++    for (int i = 0; atStart && i < dofs; ++i) {
++      atStart = currPose(i) == stageStartPose(i);
++    }
++    if (atStart) {
++      SenuaCaptureStageStartJacobian(key, stageStartPose, jacobian);
++      return;
++    }
++    std::vector<real> now;
++    int rows = 0;
++    int cols = 0;
++    SenuaDenseJacobian(jacobian, now, rows, cols);
++    std::lock_guard<std::mutex> lock(gSenuaJacobianMutex);
++    auto const it = gSenuaJacobian.find(key);
++    bool valid = it != gSenuaJacobian.end() && it->second.rows == rows && it->second.cols == cols &&
++        static_cast<int>(it->second.pose.size()) == dofs && cols == targetSize;
++    // The Jacobian held must be the one of the stage's start
++    for (int i = 0; valid && i < dofs; ++i) {
++      valid = it->second.pose[static_cast<size_t>(i)] == stageStartPose(i);
++    }
++    if (!valid) {
++      return;
++    }
++    auto const& start = it->second;
++    for (auto bodyEntity : groupMembers.actors) {
++      auto const& bodySnle = reg.template get<CActorSnle const>(bodyEntity);
++      int const offset = reg.template get<CDofOffset const>(bodyEntity).dofsOffset;
++      real force[3] = {0_r, 0_r, 0_r};
++      if (offset + 3 > rows || !mochi::rigid::SenuaInertiaTransportLoad(&bodySnle, force)) {
++        continue;
++      }
++      for (int c = 0; c < cols; ++c) {
++        real add = 0_r;
++        for (int k = 0; k < 3; ++k) {
++          size_t const at = static_cast<size_t>(offset + k) * static_cast<size_t>(cols) +
++              static_cast<size_t>(c);
++          add += (start.jac[at] - now[at]) * force[k];
++        }
++        target(c) += add;
++      }
++    }
++    return;
++  }
++  if (SenuaIsBdf2(intState)) {
++    std::vector<real> now;
++    int rows = 0;
++    int cols = 0;
++    SenuaDenseJacobian(jacobian, now, rows, cols);
++    std::lock_guard<std::mutex> lock(gSenuaJacobianMutex);
++    for (auto bodyEntity : groupMembers.actors) {
++      auto const& bodySnle = reg.template get<CActorSnle const>(bodyEntity);
++      auto const hist = gSenuaLinkHistory.find(&bodySnle);
++      if (hist == gSenuaLinkHistory.end()) {
++        continue;
++      }
++      auto& h = hist->second;
++      real mass = 0_r;
++      real stageStart[3] = {0_r, 0_r, 0_r};
++      int const offset = reg.template get<CDofOffset const>(bodyEntity).dofsOffset;
++      if (h.starts < 2 || !mochi::rigid::SenuaInertiaStartLoad(&bodySnle, &mass, stageStart) ||
++          mass == 0_r || offset + 3 > rows) {
++        continue;
++      }
++      real const hs = intState.dtStage;
++      real const alpha1 = intState.alpha(1);
++      real force[3] = {0_r, 0_r, 0_r};
++      for (int k = 0; k < 3; ++k) {
++        real const xs = h.x[0][k] + alpha1 * (h.x[1][k] - h.x[0][k]);
++        h.d[k] = (stageStart[k] - xs) / hs;
++        force[k] = mass * h.d[k] / hs;
++      }
++      h.dSet = true;
++      for (int c = 0; c < targetSize && c < cols; ++c) {
++        real add = 0_r;
++        for (int k = 0; k < 3; ++k) {
++          add += now[static_cast<size_t>(offset + k) * static_cast<size_t>(cols) + static_cast<size_t>(c)] *
++              force[k];
++        }
++        target(c) += add;
++      }
++    }
++  }
++}
++
+ static constexpr real kDResRegularizationCoefficient = 1e-6_r;
+ 
+ // Resolve skinned local displacements.
+@@ -1002,6 +1183,23 @@ bool articulated::compound::SetTargetLinkTransforms(
+   pose.resize_noinit(props.reducedPoseDim);
+   GetPoseFromLinkTransformsCom(reg, e, linkTransformsCom, pose);
+ 
++  // J6 (SUPERDEX_JOINT_UNWRAP; off unless set): an angle rebuilt from link transforms comes back within pi of 0 (run
++  // 075 of the deeper dive: 4 rad as -2.28318531), so a pose controller would drive a joint beyond pi the long way
++  // round. With the switch each revolute angle is moved by whole turns to the one nearest the joint's current angle.
++  if (SenuaSwitchOn("SUPERDEX_JOINT_UNWRAP")) {
++    auto const* joints = reg.get<CArticulatedBodyShape const>(e).shape->GetJointsData();
++    auto const& poseInfo = reg.get<CArticulatedJointPoseInfo const>(e);
++    auto const& current = reg.get<CArticulatedReducedPose<TimeStep::Current> const>(e).value;
++    real const turn = 2_r * kPI;
++    for (int i = 0; i < isize(joints->jointTypes); ++i) {
++      if (joints->jointTypes[i] != ArticulatedJointType::Revolute) {
++        continue;
++      }
++      int const offset = poseInfo[i].offset;
++      pose[offset] += std::round((current[offset] - pose[offset]) / turn) * turn;
++    }
++  }
++
+   return SetTargetPoseImpl(reg, e, pose, linkTransformsCom);
+ }
+ 
+@@ -2917,9 +3115,36 @@ void articulated::compound::EntityAssemble(
+       // The full residual is projected by ProjectFullResidual, together with contact.
+       outCompoundSnle.reducedResidual.Resize(props.reducedDofsDim);
+       outCompoundSnle.reducedResidual.SetZero();
++      // J1 (SenuaAddInertiaTerms): the inertial terms on the joints, in the Newton residual.
++      if (gradTarget == GradTarget::Current && mochi::rigid::SenuaInertiaTransportOn()) {
++        SenuaAddInertiaTerms(
++            reg,
++            groupMembers,
++            jacobian.value,
++            intState,
++            stageStartPose.value,
++            currPose.value,
++            &outCompoundSnle,
++            outCompoundSnle.reducedResidual);
++      }
+     }
+   }
+ 
++  // J1: the same terms reported with the objective, as non-potential terms (they have no energy in
++  // it), so that the merit line search reads them as it reads every other non-potential term.
++  if (gradTarget == GradTarget::Current && mochi::rigid::SenuaInertiaTransportOn() &&
++      ReportsNonPotentialTerms(params, simParams.value)) {
++    SenuaAddInertiaTerms(
++        reg,
++        groupMembers,
++        jacobian.value,
++        intState,
++        stageStartPose.value,
++        currPose.value,
++        &outCompoundSnle,
++        outCompoundSnle.NonPotentialResidual(jacobian.value.NumDofs()));
++  }
++
+   // Reduced dresidual
+   if (params.assemDRes) {
+     MOCHI_ASSERT_VERBOSE(gradTarget == GradTarget::Current, "Unexpected grad target");
+@@ -3269,6 +3494,57 @@ static void HandleSolverDivergence(
+   }
+ }
+ 
++// S1, S2 (SUPERDEX_DIVERGENCE_RESET): as shipped, a diverged stage's reset values (the previous
++// step's DoFs, zero joint velocities) are stored as stage results and combined by the step-end
++// formula, and the multistep history keeps the steps before the reset; after a divergence an arm
++// ends the step at -v under implicit midpoint and -0.73 v under DIRK23, and BDF2 runs it on to -v
++// (run 070 of the deeper dive). With this on, such a step ends at the reset state and every earlier
++// step in the history becomes that state, so the next step starts from rest.
++static void SenuaDivergenceResetAtStepEnd(
++    ecs::Included<TagArticulatedActor>,
++    CConvergenceStatus const& convergence,
++    CArticulatedBodyShape const& bodyShape,
++    CArticulatedJointPoseInfo const& poseInfo,
++    CArticulatedParents const& parents,
++    CArticulatedRestTransforms const& restTransforms,
++    CRootTransform const& rootTransform,
++    CArticulatedReducedPose<TimeStep::Previous> const& prevReducedPose,
++    CArticulatedReducedPose<TimeStep::Current>& outCurrReducedPose,
++    CArticulatedJointVels<TimeStep::Current>& outCurrJointVels,
++    CIntegrationArticulatedReducedPose& outIntDofs,
++    CIntegrationArticulatedJointVels& outIntJointVels,
++    CArticulatedJointTransforms<TimeStep::Current>& outJointTransforms,
++    CArticulatedLinkTransforms<TimeStep::Current>& outLinkTransforms,
++    CArticulatedFullPose& outFullPose) {
++  if (convergence.stepStatus != ConvergenceStatus::Diverged) {
++    return;
++  }
++  outCurrReducedPose.value = prevReducedPose.value;
++  auto const* joints = bodyShape.shape->GetJointsData();
++  ComputeFullPose(
++      joints->jointTypes,
++      joints->jointAxes,
++      poseInfo,
++      parents,
++      restTransforms,
++      rootTransform.worldFromLocal,
++      outCurrReducedPose.value,
++      outJointTransforms,
++      outLinkTransforms,
++      outFullPose.value);
++  for (auto& jointVel : outCurrJointVels.value) {
++    jointVel.SetZero();
++  }
++  for (auto& s : outIntDofs.prevSteps) {
++    s.value = prevReducedPose.value;
++  }
++  for (auto& s : outIntJointVels.prevSteps) {
++    for (auto& jointVel : s.value) {
++      jointVel.SetZero();
++    }
++  }
++}
++
+ static void CompoundEntityPreStep(
+     ecs::Included<TagArticulatedActor>,
+     CArticulatedReducedPose<TimeStep::Current> const& currState,
+@@ -3284,8 +3560,116 @@ static void CompoundEntityPreStep(
+   }
+ }
+ 
++// J1: at the start of each step, keep each link's centre for the BDF2 term (the link's centre is
++// then the one of the end of the step before, or the one it was set to), and clear the step's
++// defect.
++static void SenuaCaptureLinkStepStart(
++    ecs::RequiredTag<TagArticulatedLinkActor>,
++    CRigidState<TimeStep::Current> const& pose,
++    CActorSnle const& snle) {
++  Real3 const centre = pose.value.GetTranslation();
++  std::lock_guard<std::mutex> lock(gSenuaJacobianMutex);
++  auto& history = gSenuaLinkHistory[&snle];
++  for (int k = 0; k < 3; ++k) {
++    history.x[1][k] = history.x[0][k];
++    history.x[0][k] = centre[k];
++    history.d[k] = 0_r;
++  }
++  history.dSet = false;
++  history.starts = history.starts < 2 ? history.starts + 1 : 2;
++}
++
++// J1, BDF2: the velocity kept for a link at the end of the stage is the BDF2 velocity of its
++// centre, (X(q) - xs) / h_s, that is SuperDex's (X(q) - X(q_s)) / h_s plus the step's D / h_s.
++// Nothing when the stage diverged (SuperDex then resets the link) or when no BDF2 term was formed.
++static void SenuaKeepLinkVelocity(
++    ecs::RequiredTag<TagArticulatedLinkActor>,
++    CConvergenceStatus const& convergence,
++    CTimeIntegratorState const& intState,
++    CActorSnle const& snle,
++    CRigidVel<TimeStep::Current>& currVel,
++    CIntegrationRigidVels& intRigidVels) {
++  if (convergence.stageStatus == ConvergenceStatus::Diverged || !SenuaIsBdf2(intState)) {
++    return;
++  }
++  std::lock_guard<std::mutex> lock(gSenuaJacobianMutex);
++  auto const it = gSenuaLinkHistory.find(&snle);
++  if (it == gSenuaLinkHistory.end() || !it->second.dSet) {
++    return;
++  }
++  Real3 const d{it->second.d[0], it->second.d[1], it->second.d[2]};
++  currVel.value.SetVCom(currVel.value.GetVCom() + ToSimd(d));
++  intRigidVels.stages[intState.currentStage].value = currVel.value;
++  it->second.dSet = false;
++}
++
++// J1: keep the Jacobian of the end of the step with the pose it belongs to (the start of the next).
++static void SenuaCaptureAtStepEnd(
++    ecs::Included<TagArticulatedActor>,
++    CArticulatedJacobian const& jacobian,
++    CArticulatedReducedPose<TimeStep::Current> const& pose,
++    CActorSnle const& snle) {
++  SenuaCaptureStageStartJacobian(&snle, pose.value, jacobian.value);
++}
++
++// J11 (SUPERDEX_JOINT_WRAP; off unless set): continuous joints are never wrapped, so a joint far from 0 loses angle
++// and speed resolution in 32-bit (run 073 of the deeper dive: at 1,000 rad a joint at 0.01 rad/s reads 12,207 urad/s;
++// at 10,000 rad it cannot move). With the switch, at the start of each step a revolute joint with no limit and more
++// than pi from 0 is moved back by whole turns, with everything that remembers its angle: the previous step's pose, the
++// multistep history and its friction anchor. An actor with a pose controller (whose targets are absolute angles) is
++// left as it is.
++static void SenuaWrapContinuousJoints(
++    ecs::Included<TagArticulatedActor>,
++    ecs::Excluded<CControllerConstraints>,
++    CArticulatedBodyShape const& bodyShape,
++    CArticulatedJointPoseInfo const& poseInfo,
++    CArticulatedJointLimits const& limits,
++    CArticulatedReducedPose<TimeStep::Current>& currState,
++    CArticulatedReducedPose<TimeStep::Previous>& prevState,
++    CIntegrationArticulatedReducedPose& intPose,
++    CArticulatedJointFrictionAnchors& anchors) {
++  auto const* joints = bodyShape.shape->GetJointsData();
++  real const turn = 2_r * kPI;
++  for (int i = 0; i < isize(joints->jointTypes); ++i) {
++    if (joints->jointTypes[i] != ArticulatedJointType::Revolute) {
++      continue;
++    }
++    int const dof = joints->dofInfo[i].offset;
++    bool limited = false;
++    for (auto const* c : limits) {
++      for (int d : c->GetDofIndicesForActor(0)) {
++        limited |= (d == dof);
++      }
++    }
++    if (limited) {
++      continue;
++    }
++    int const offset = poseInfo[i].offset;
++    real const turns = std::round(prevState.value[offset] / turn);
++    if (turns == 0_r) {
++      continue;
++    }
++    real const shift = turns * turn;
++    currState.value[offset] -= shift;
++    prevState.value[offset] -= shift;
++    for (auto& s : intPose.prevSteps) {
++      s.value[offset] -= shift;
++    }
++    if (anchors.value.Rows() > offset) {
++      anchors.value[offset] -= shift;
++    }
++  }
++}
++
+ void articulated::compound::PreStepPipeline(entt::registry& reg) {
+   ecs::InvokeForEachGlobal(&CompoundEntityPreStep, reg);
++  if (SenuaSwitchOn("SUPERDEX_JOINT_WRAP")) {
++    ecs::InvokeForEachGlobal(&SenuaWrapContinuousJoints, reg);
++  }
++  // J1: the links' centres at the start of every step (BDF2's term reads the last two)
++  if (mochi::rigid::SenuaInertiaTransportOn()) {
++    ecs::InvokeForEachGlobal(&SenuaCaptureLinkStepStart, reg);
++  }
+   ecs::InvokeForEachGlobal(&articulated::rigid::EntityPreStep, reg);
+ }
+ 
+@@ -3350,6 +3734,10 @@ void articulated::compound::PostStagePipeline(
+   // of each other.
+   ecs::InvokeForEach(&PushCurrentStateAndVelocityToIntegrationStages, reg, compounds);
+   ecs::InvokeForEach(&articulated::rigid::EntityPostStage, reg, links);
++  // J1: under BDF2, the velocity kept for each link is the BDF2 velocity of its centre
++  if (mochi::rigid::SenuaInertiaTransportOn()) {
++    ecs::InvokeForEach(&SenuaKeepLinkVelocity, reg, links);
++  }
+   ecs::InvokeForEach(&ResolveSkinning<TimeStep::Current>, reg, compounds);
+ }
+ 
+@@ -3374,10 +3762,18 @@ void articulated::compound::PostLastStagePipeline(
+   // step.
+   ecs::InvokeForEach(
+       &ComputeStateAndVelocity<TimeTarget::StepEnd, TimeStep::Current>, reg, compounds);
++  // S1, S2: a step with a diverged stage ends at the reset state, its history refilled with it.
++  if (mochi::rigid::SenuaDivergenceResetOn()) {
++    ecs::InvokeForEach(&SenuaDivergenceResetAtStepEnd, reg, compounds);
++  }
+ 
+   // Update the Jacobian to match the step-end pose.
+   ecs::InvokeForEach(
+       &articulated::compound::UpdateJacobianState<TimeStep::Current>, reg, compounds);
++  // J1: that Jacobian is the one of the start of the next step; keep it.
++  if (mochi::rigid::SenuaInertiaTransportOn()) {
++    ecs::InvokeForEach(&SenuaCaptureAtStepEnd, reg, compounds);
++  }
+ 
+   // Then, update the rigid actors in the compound (if any) and gather their velocities.
+   ecs::InvokeForEach(&articulated::rigid::EntityPostLastStage, reg, links);
+@@ -3708,6 +4104,7 @@ void articulated::rigid::EntityPostLastStage(
+     CRigidBodyInertia const& rigidInertia,
+     CDofOffset const& rigidDofOffset,
+     CTimeIntegratorState const& intState,
++    CConvergenceStatus const& convergence,
+     CArticulatedFullPoseRef const& fullPoseRef,
+     CRigidState<TimeStep::Current>& currPose,
+     CRigidVel<TimeStep::Current>& currVel,
+@@ -3723,6 +4120,17 @@ void articulated::rigid::EntityPostLastStage(
+         fullPoseRef.value, {}, {}, rigidDofOffset, rigidInertia, currPose, rootTransform);
+   }
+ 
++  // S1, S2 (SUPERDEX_DIVERGENCE_RESET): after a diverged stage the link ends the step at rest (its
++  // pose is the compound's reset pose, above) and its velocity history is refilled with rest.
++  if (mochi::rigid::SenuaDivergenceResetOn() &&
++      convergence.stepStatus == ConvergenceStatus::Diverged) {
++    currVel.value.SetZero();
++    for (auto& s : intVels.prevSteps) {
++      s.value.SetZero();
++    }
++    return;
++  }
++
+   // Compute velocity (differential variable) at the end of the time step.
+   mochi::rigid::ComputeVelocityAtTimeStepEnd(intState, intVels, currVel);
+ }
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_articulated_body.h b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_articulated_body.h
+index 328304e9..8ab9d73b 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_articulated_body.h
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_articulated_body.h
+@@ -1081,6 +1081,7 @@ void EntityPostLastStage(
+     CRigidBodyInertia const& rigidInertia,
+     CDofOffset const& rigidDofOffset,
+     CTimeIntegratorState const& intState,
++    CConvergenceStatus const& convergence,
+     CArticulatedFullPoseRef const& fullPoseRef,
+     CRigidState<TimeStep::Current>& currPose,
+     CRigidVel<TimeStep::Current>& currVel,
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_constraint.cpp b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_constraint.cpp
+index 59e97d87..757615aa 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_constraint.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_constraint.cpp
+@@ -25,11 +25,14 @@
+ #include "mochi_soft.h"
+ #include "mochi_soft_rom_components.h"
+ 
++#include <mochi_core/contact/contact_utils.h>
+ #include <mochi_core/element_operations/fem_rod.h>
+ #include <mochi_core/linear_algebra/krylov_interop.h>
+ #include <mochi_core/utils/constants.h>
+ 
++#include <cmath>
+ #include <array>
++#include <cstdlib>
+ #include <memory>
+ #include <vector>
+ 
+@@ -1859,6 +1862,70 @@ static void AssembleGlobalObjResDRes(
+   }
+ }
+ 
++// Joint limits that cannot pull (J2; the first deep dive's patch D, ported to v1.1.0). Off unless
++// the environment variable SUPERDEX_LIMIT_UNILATERAL is set.
++// A range constraint measures how far a degree of freedom is outside its range: c >= 0 in each
++// component. As shipped, the force along it is stiffness * c + (damping / dt) * (c - cOld). The
++// damping term is negative while the degree of freedom is coming back into range, so a damped limit
++// holds back a joint that is leaving it, and above critical damping it never lets go. A limit is
++// one-sided. With this on, the force along each component is
++//   max(0, stiffness * c + (damping / dt) * (c - cOld)),
++// which is the derivative of the energy max(0, g)^2 / (2 * (stiffness + damping / dt)), so the
++// solver still minimises an energy. Only range constraints without force saturation take this path.
++static bool LimitUnilateral() {
++  static bool const kOn = mochi::SenuaSwitchOn("SUPERDEX_LIMIT_UNILATERAL");  // on when set to anything but empty or 0
++  return kOn;
++}
++
++template <ConstraintType kType>
++static constexpr bool IsRangeConstraint() {
++  return kType == ConstraintType::ArticulatedSingleDofRange ||
++         kType == ConstraintType::Articulated3dRotationRange ||
++         kType == ConstraintType::JointRotationRange;
++}
++
++template <GradTarget kGradTarget, int kCSize, int kDofsSize>
++static void ComputeLocalObjResDResUnilateral(
++    CConstraintInfo const& info,
++    real dtStage,
++    ColumnVectorView<real const, kCSize> c,
++    ColumnVectorView<real const, kCSize> cOld,
++    RowMatrixView<real const, kCSize, kDofsSize> jac, // jac or jacOld, depending on kGradTarget
++    double* outObj,
++    ColumnVector<real, kDofsSize>* outRes,
++    Matrix<real, kDofsSize, kDofsSize>* outDRes) {
++  real const stiffness = info.stiffness;
++  real const dampingFactor = info.damping / dtStage;
++  real const slope = stiffness + dampingFactor;
++  ColumnVector<real, kCSize> g MOCHI_NO_INIT; // the force along each component, never below zero
++  RowMatrix<real, kCSize, kDofsSize> jacOn MOCHI_NO_INIT; // the rows of jac whose force is above zero
++  for (int i = 0; i < kCSize; ++i) {
++    real const gi = stiffness * c(i) + dampingFactor * (c(i) - cOld(i));
++    bool const on = gi > 0_r;
++    g(i) = on ? gi : 0_r;
++    // the rows are read only for the residual or its derivative; jac is not filled when neither is asked for
++    for (int j = 0; (outRes != nullptr || outDRes != nullptr) && j < kDofsSize; ++j) {
++      jacOn(i, j) = on ? jac(i, j) : 0_r;
++    }
++  }
++  if (outObj) {
++    *outObj =
++        slope > 0_r ? 0.5 * static_cast<double>(g.NormSqr()) / static_cast<double>(slope) : 0.0;
++  }
++  if (outRes) {
++    if constexpr (
++        kGradTarget == GradTarget::Previous || kGradTarget == GradTarget::PreviousInput) {
++      real const factor = slope > 0_r ? -dampingFactor / slope : 0_r;
++      *outRes = jac.Transpose() * ColumnVector<real, kCSize>(factor * g);
++    } else {
++      *outRes = jac.Transpose() * g;
++    }
++  }
++  if (outDRes) {
++    *outDRes = Matrix<real, kDofsSize, kCSize>(slope * jacOn.Transpose()) * jacOn;
++  }
++}
++
+ template <ConstraintType kType, GradTarget kGradTarget>
+ static void AssembleConstraintT(
+     AssemblyParams const& params,
+@@ -1937,6 +2004,40 @@ static void AssembleConstraintT(
+     isActive |= isActiveOld;
+   }
+ 
++  // J10 (SUPERDEX_ROTATION_RATE_RELATIVE; off unless set): a rotation constraint's value is a rotation vector wrapped
++  // to within pi of 0, so as the error crosses pi the old and new values sit on opposite branches and the damping's
++  // rate (c - cOld) / dt jumps by about 2 pi / dt (run 073 of the deeper dive: a pure damper adds 3.2 rad/s to a
++  // spin). With the switch the old value is moved by a whole turn along its own axis onto the new value's branch, so
++  // c - cOld is the rotation between the two (to first order in the step).
++  if constexpr (
++      kCSize == 3 &&
++      (kType == ConstraintType::RigidPivotRotation || kType == ConstraintType::Articulated3dRotationTarget)) {
++    static bool const kRelativeRate = SenuaSwitchOn("SUPERDEX_ROTATION_RATE_RELATIVE");
++    if (kRelativeRate && evalCOld) {
++      real const nOld = std::sqrt(cOld(0) * cOld(0) + cOld(1) * cOld(1) + cOld(2) * cOld(2));
++      if (nOld > 0_r) {
++        auto dist2 = [&](real s) {
++          real d = 0_r;
++          for (int i = 0; i < 3; ++i) {
++            real const x = c(i) - cOld(i) * s;
++            d += x * x;
++          }
++          return d;
++        };
++        real best = 1_r;
++        for (real const sign : {-1_r, 1_r}) {
++          real const s = 1_r + sign * 2_r * kPI / nOld;
++          if (dist2(s) < dist2(best)) {
++            best = s;
++          }
++        }
++        for (int i = 0; i < 3; ++i) {
++          cOld(i) *= best;
++        }
++      }
++    }
++  }
++
+   if (!isActive) {
+     // Handle force queries and early exit
+     handleQuery(ColumnVector<real, kDofsSize>::Zero());
+@@ -1947,6 +2048,34 @@ static void AssembleConstraintT(
+   double obj = 0.0;
+   ColumnVector<real, kDofsSize> res{}; // Zero-initialized to avoid "-res" UB in handleQuery
+   Matrix<real, kDofsSize, kDofsSize> dres MOCHI_NO_INIT;
++  // A joint limit that cannot pull (see LimitUnilateral); otherwise the shipped terms below.
++  bool const limitUnilateral =
++      IsRangeConstraint<kType>() && info.saturation < 0_r && LimitUnilateral();
++  if (limitUnilateral) {
++    // The one-sided force needs the constraint's value for its derivative as well. The shipped code
++    // evaluates the value only when the objective or the residual is assembled, so evaluate it here
++    // when it has not been.
++    if constexpr (IsRangeConstraint<kType>()) {
++      if (!evalC) {
++        bool unusedActive{};
++        EvalConstraintImpl<TimeStep::Current>(reg, info, data, &c, nullptr, unusedActive);
++      }
++      if (!evalCOld && info.damping > 0_r) {
++        bool unusedActive{};
++        EvalConstraintImpl<TimeStep::StageStart>(reg, info, data, &cOld, nullptr, unusedActive);
++      }
++    }
++    ComputeLocalObjResDResUnilateral<kGradTarget>(
++        info,
++        intState.dtStage,
++        AsConstView(c),
++        AsConstView(cOld),
++        AsConstView(jac),
++        params.assemObj ? &obj : nullptr,
++        params.assemRes ? &res : nullptr,
++        params.assemDRes ? &dres : nullptr);
++  }
++  if (!limitUnilateral)
+   ComputeLocalObjResDRes<kGradTarget>(
+       info,
+       intState.dtStage,
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact.cpp b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact.cpp
+index 7d44288f..ca49f9af 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact.cpp
+@@ -353,8 +353,7 @@ static void UpdatePotentialColliders(
+ 
+   // The colliding padding pads the colliding bounds, because the collider bounds are shared by all
+   // colliding actors. Colliders that ignore it are culled conservatively.
+-  real const collidingPadding =
+-      reg.get<CContactParams const>(colliding).collidingPenaltyThresholdPadding;
++  real const collidingPadding = EffectiveCollidingPadding(reg, colliding);  // D4: with its own-side thickness
+ 
+   if constexpr (kAllowFarSdfQuery) {
+     // (kAllowFarSdfQuery == true) requires is to consider contact with actors that are outside of
+@@ -5330,6 +5329,23 @@ void mochi::AdvanceFrictionAnchorOffsets(
+             collision.collisionResult,
+             pairParams,
+             MakeContactEvalConfigForCollider(config, reg, collision.colliderEntity, pairParams));
++        // C8, second form (SUPERDEX_ANCHORS_KINEMATIC): a static collider given a velocity does not move its frame;
++        // its previous pose is set behind its current one, so its surface moves as a conveyor's (SetStaticVelocity,
++        // ApplyStaticStepStart). Its contacts' anchors, kept by SetVelocity under the same switch, are points of that
++        // surface in its frame, so each is carried by the surface's displacement over the step: the anchor at local p
++        // moves by R^T (T p - T_prev p). Run 086 showed that keeping them without carrying them holds the load still
++        // in the world while the floor moves under it.
++        static bool const kCarryAnchors = SenuaSwitchOn("SUPERDEX_ANCHORS_KINEMATIC");
++        if (kCarryAnchors && reg.all_of<TagStaticActor>(collision.colliderEntity)) {
++          auto const& rt = reg.get<CRootTransform const>(collision.colliderEntity);
++          auto& result = collision.collisionResult;
++          for (int c = 0; c < isize(result.anchorOffset); ++c) {
++            Real3 const anchor = result.posColliding[c] - result.anchorOffset[c];
++            Real3 const moved =
++                rt.worldFromLocal.TransformPoint(anchor) - rt.worldFromLocalPrev.TransformPoint(anchor);
++            result.anchorOffset[c] = result.anchorOffset[c] - rt.worldFromLocal.TransformDirectionInverse(moved);
++          }
++        }
+       }
+     }
+   }
+@@ -5725,6 +5741,31 @@ static void FillActorFrictionAnchorOffsets(
+   }
+ }
+ 
++// C6 (SUPERDEX_CLOUD_FRICTION_AGGREGATE): after a collision detection pass at TimeStep::Current, each collision of a
++// colliding actor gets its per-contact friction scale (FillSenuaCloudFrictionScale), so a sample touching several
++// collider points takes one Coulomb law on its net normal force. A result in which no sample has more than one contact
++// gets none, and is evaluated as shipped.
++template <bool kIsSync>
++static void FillActorCloudFrictionScale(entt::registry& reg, entt::entity e) {
++  auto* collisions = reg.try_get<CActiveCollisions<kIsSync, TimeStep::Current>>(e);
++  if (collisions == nullptr) {
++    return;
++  }
++  entt::registry const& creg = reg;
++  ContactEvalConfig const config = MakeContactEvalConfigForColliding(
++      creg.ctx<CSimulationParams const>(), creg, e, /*psdDRes*/ false, /*useFittedHessian*/ false);
++  for (auto& collision : *collisions) {
++    auto& result = collision.collisionResult;
++    if (result.Empty()) {
++      result.senuaFrictionScale.clear();
++      continue;
++    }
++    ContactParams const pairParams = GetContactPairParams(creg, e, collision.colliderEntity);
++    FillSenuaCloudFrictionScale(
++        result, pairParams, MakeContactEvalConfigForCollider(config, creg, collision.colliderEntity, pairParams));
++  }
++}
++
+ // Computes the contact bounds of the island's potential sync colliders, for this collision
+ // detection call. Sync lists only hold members of their actor's island, so other islands never
+ // touch them.
+@@ -5850,6 +5891,9 @@ void mochi::CollisionDetectionPipeline(entt::registry& reg, CIslandDescendants c
+       if (elastoPlasticFriction) {
+         ecs::TryInvokeOnEntity(&FillActorFrictionAnchorOffsets</*kIsSync*/ false>, reg, e);
+       }
++      if (CloudFrictionAggregate()) { // C6, after the anchor offsets its evaluation reads
++        FillActorCloudFrictionScale</*kIsSync*/ false>(reg, e);
++      }
+     }
+     // Notify other systems (e.g. soft actor assembly) that async collision detection and response
+     // has been completed.
+@@ -5872,6 +5916,9 @@ void mochi::CollisionDetectionPipeline(entt::registry& reg, CIslandDescendants c
+       if (elastoPlasticFriction) {
+         ecs::TryInvokeOnEntity(&FillActorFrictionAnchorOffsets</*kIsSync*/ true>, reg, e);
+       }
++      if (CloudFrictionAggregate()) { // C6, after the anchor offsets its evaluation reads
++        FillActorCloudFrictionScale</*kIsSync*/ true>(reg, e);
++      }
+     }
+   };
+ 
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact.h b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact.h
+index 680a0266..4098c551 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact.h
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact.h
+@@ -857,15 +857,35 @@ using ContactAssemblyReg = ContactAssemblyRegWith<>;
+  *
+  * Point-cloud and mapped SDF colliders ignore it.
+  */
++// D4 (SUPERDEX_OWN_SIDE_THICKNESS; off unless set): a rod or shell has thickness on its own side too. As shipped a
++// point-cloud body's radius counts only when it is the collider, so a cloth or rod colliding with anything rests on its
++// midsurface whatever its radius (run 059 of the deeper dive: a cloth with a 10 mm radius rests 0.49 mm above a plane).
++// With the switch a point-cloud body's own radius is its colliding padding (the larger of it and the padding set), and
++// every collider type honours that padding.
++[[nodiscard]] inline bool OwnSideThicknessOn() {
++  static bool const kOn = SenuaSwitchOn("SUPERDEX_OWN_SIDE_THICKNESS");
++  return kOn;
++}
++template <typename RegT>
++[[nodiscard]] inline real EffectiveCollidingPadding(RegT const& reg, entt::entity colliding) {
++  real padding = reg.template get<CContactParams const>(colliding).collidingPenaltyThresholdPadding;
++  if (OwnSideThicknessOn()) {
++    if (auto const* pc = reg.template try_get<CPointCloudColliderParams const>(colliding)) {
++      padding = Max(padding, pc->radius);
++    }
++  }
++  return padding;
++}
++
+ [[nodiscard]] inline real
+ GetCollidingPadding(ContactAssemblyReg const& reg, entt::entity colliding, entt::entity collider) {
+-  real const padding = reg.get<CContactParams const>(colliding).collidingPenaltyThresholdPadding;
++  real const padding = EffectiveCollidingPadding(reg, colliding);
+   if (padding == 0_r) {
+     return 0_r;
+   }
+-  bool const ignoresPadding =
+-      reg.get<CColliderInfo const>(collider).type == ColliderType::PointCloud ||
+-      reg.all_of<CSdfMapping<TimeStep::Current>>(collider);
++  bool const ignoresPadding = !OwnSideThicknessOn() &&
++      (reg.get<CColliderInfo const>(collider).type == ColliderType::PointCloud ||
++       reg.all_of<CSdfMapping<TimeStep::Current>>(collider));
+   return ignoresPadding ? 0_r : padding;
+ }
+ 
+@@ -1087,8 +1107,15 @@ inline bool ValidCollidingNormals(ContactAssemblyReg const& reg, entt::entity co
+ // ContactParams::preferElastoPlasticFriction): an integration method whose step ends at its last
+ // stage, from whose contacts the anchors advance. Otherwise, all contacts use velocity-regularized
+ // friction, and the friction anchor systems do not run.
+-[[nodiscard]] constexpr bool AllowsElastoPlasticFriction(SolverParams const& params) {
+-  return EndsAtLastStage(params.integrationMethod);
++// N1 (SUPERDEX_ANCHORS_ALL_METHODS; off unless set): every integration method allows it; for a method whose step does
++// not end at its last stage (DIRK23, symplectic DIRK12 and SDIRK22), the anchors advance from a collision detection pass
++// at the step-end state (see PostLastStagePipeline's TODO, which this answers).
++inline bool AnchorsAllMethods() {
++  static bool const kOn = SenuaSwitchOn("SUPERDEX_ANCHORS_ALL_METHODS");
++  return kOn;
++}
++[[nodiscard]] inline bool AllowsElastoPlasticFriction(SolverParams const& params) {
++  return EndsAtLastStage(params.integrationMethod) || AnchorsAllMethods();
+ }
+ 
+ // Evaluation configuration shared by the contacts of a colliding actor, async and sync, whose
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact_anchors.cpp b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact_anchors.cpp
+index 28f4da3e..68783efc 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact_anchors.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact_anchors.cpp
+@@ -17,6 +17,7 @@
+ #include "mochi_contact_anchors.h"
+ 
+ #include "mochi_contact.h"
++#include <mochi_core/contact/contact_utils.h>
+ 
+ #include <mochi_core/utils/array_utils.h>
+ #include <mochi_core/utils/profile.h>
+@@ -54,12 +55,23 @@ void mochi::UpdateFrictionAnchors(
+     CActiveCollisions</*kIsSync*/ false, TimeStep::Current> const& asyncCollisions,
+     CActiveCollisions</*kIsSync*/ true, TimeStep::Current> const& syncCollisions,
+     CFrictionAnchors<AnchorSet::Pending>& outNext,
+-    CFrictionAnchorIndex<AnchorSet::Active>& outIndex) {
++    CFrictionAnchorIndex<AnchorSet::Active>& outIndex,
++    ecs::OptionalTag<TagRigidActor> isRigid,
++    CFrictionAnchors<AnchorSet::Active> const* active) {
+   outIndex.anchorsChanged = true;
+ 
+   // A stopped solve is accepted. A divergence, at any stage, resets the actor's state, which the
+   // anchors no longer match: release them.
+   if (convergence && convergence->stepStatus == ConvergenceStatus::Diverged) {
++    // C12 (SUPERDEX_DIVERGENCE_KEEP_ANCHORS; off unless set): a rigid or articulated actor resets to
++    // exactly the previous step's pose, the state its active anchors were built for, so it keeps them
++    // and a held body does not slip on a divergence (run 073 of the deeper dive: 36 um as shipped).
++    static bool const kKeep = SenuaSwitchOn("SUPERDEX_DIVERGENCE_KEEP_ANCHORS");
++    if (kKeep && isRigid && active != nullptr) {
++      outNext.anchors.clear();
++      outNext.anchors.append(active->anchors);
++      return;
++    }
+     outNext.anchors.clear();
+     return;
+   }
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact_anchors.h b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact_anchors.h
+index ebe73c8a..260113b3 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact_anchors.h
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact_anchors.h
+@@ -238,14 +238,17 @@ void FillFrictionAnchorOffsets(
+ // Rebuilds the next-step anchors of the contacts that keep them after AdvanceFrictionAnchorOffsets,
+ // including zero offsets. Only the contacts that use elasto-plastic friction, whose anchors
+ // advance, have the keep mask. Uses the Active index as scratch and reuses Pending's capacity. A
+-// diverged step empties Pending.
++// diverged step empties Pending (with SUPERDEX_DIVERGENCE_KEEP_ANCHORS, a rigid or articulated actor keeps its active
++// anchors instead: C12).
+ void UpdateFrictionAnchors(
+     CConvergenceStatus const* convergence,
+     CContactSamples<TimeStep::Current> const& samples,
+     CActiveCollisions</*kIsSync*/ false, TimeStep::Current> const& asyncCollisions,
+     CActiveCollisions</*kIsSync*/ true, TimeStep::Current> const& syncCollisions,
+     CFrictionAnchors<AnchorSet::Pending>& outNext,
+-    CFrictionAnchorIndex<AnchorSet::Active>& outIndex);
++    CFrictionAnchorIndex<AnchorSet::Active>& outIndex,
++    ecs::OptionalTag<TagRigidActor> isRigid,
++    CFrictionAnchors<AnchorSet::Active> const* active);
+ 
+ // Requests dropping, at the start of the next step, the friction anchors of an actor, both as
+ // colliding and collider (see CFrictionAnchorClearRequests).
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_island.h b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_island.h
+index c2b61f67..3b7c83df 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_island.h
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_island.h
+@@ -104,6 +104,9 @@ struct StageSolverStats {
+   int numLinearIterDone = 0;
+   LinearSolverConvergenceStatus worstLinearConvergence = LinearSolverConvergenceStatus::None;
+ 
++  // S3 (Senua): the Newton stop criterion that ended the stage (NewtonSolverStatus::senuaStopCriterion).
++  int senuaStopCriterion = 0;
++
+   inline static StageSolverStats FromNewtonSolverStatus(NewtonSolverStatus<real> const& status) {
+     return StageSolverStats{
+         .resNorm = status.resNorm,
+@@ -112,6 +115,7 @@ struct StageSolverStats {
+         .numLSIterDone = status.totalNumLSIterDone,
+         .numLinearIterDone = status.totalNumLinearIterDone,
+         .worstLinearConvergence = status.worstLinearConvergence,
++        .senuaStopCriterion = status.senuaStopCriterion,
+     };
+   }
+ };
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_joint_friction.cpp b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_joint_friction.cpp
+index 824ce081..a7b719ba 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_joint_friction.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_joint_friction.cpp
+@@ -16,9 +16,15 @@
+ 
+ #include "mochi_joint_friction.h"
+ 
++#include "mochi_constraint.h"
++
+ #include <mochi_core/articulated_body/joint_friction.h>
+ #include <mochi_core/utils/quaternion.h>
+ #include <mochi_core/utils/rigid_body_size.h>
++#include <mochi_core/utils/constants.h>
++#include <mochi_core/utils/senua_switch.h>
++
++#include <algorithm>
+ 
+ using namespace mochi;
+ 
+@@ -51,7 +57,8 @@ void articulated::compound::PrepareJointFrictionAnchors(
+     CArticulatedJointPoseInfo const& poseInfo,
+     CArticulatedJointFrictionParams const& frictionParams,
+     CArticulatedReducedPose<TimeStep::Previous> const& prevPose,
+-    CArticulatedJointFrictionAnchors& inOutAnchors) {
++    CArticulatedJointFrictionAnchors& inOutAnchors,
++    CArticulatedJointLimits const* limits) {
+   auto& anchors = inOutAnchors.value;
+   if (!HasDryFriction(frictionParams)) {
+     anchors.Resize(0);
+@@ -70,6 +77,30 @@ void articulated::compound::PrepareJointFrictionAnchors(
+   // spherical). The anchors of the other joints are not read: enabling their friction anchors them
+   // at the pose (SettleJointFrictionAnchors).
+   auto const& jointTypes = bodyShape.shape->GetJointsData()->jointTypes;
++  // J7 (SUPERDEX_JOINT_ANCHOR_LIMIT; off unless set): the radial return ignores the joint's limits, so an anchor can
++  // sit past a stop and hold the joint there once the load is gone (run 073 of the deeper dive: 8,330 urad). With
++  // the switch each revolute or prismatic anchor is kept within its joint's limits.
++  static bool const kClampToLimit = SenuaSwitchOn("SUPERDEX_JOINT_ANCHOR_LIMIT");
++  DynamicArray<real> dofLo, dofHi;
++  if (kClampToLimit && limits != nullptr) {
++    int const n = static_cast<int>(prevPose.value.Rows());
++    for (int d = 0; d < n; ++d) {
++      dofLo.push_back(-kInf);
++      dofHi.push_back(kInf);
++    }
++    for (auto const* c : *limits) {
++      auto const dofs = c->GetDofIndicesForActor(0);
++      auto const mins = c->GetLimitMinValues(ErrorAssert{});
++      auto const maxs = c->GetLimitMaxValues(ErrorAssert{});
++      for (int m = 0; m < isize(dofs); ++m) {
++        if (dofs[m] >= 0 && dofs[m] < n) {
++          dofLo[dofs[m]] = mins[m];
++          dofHi[dofs[m]] = maxs[m];
++        }
++      }
++    }
++  }
++  auto const& dofInfo = bodyShape.shape->GetJointsData()->dofInfo;
+   for (int i = 0; i < isize(jointTypes); ++i) {
+     auto const type = jointTypes[i];
+     auto const& fp = frictionParams[i];
+@@ -80,6 +111,12 @@ void articulated::compound::PrepareJointFrictionAnchors(
+       int const offset = poseInfo[i].offset;
+       anchors[offset] = AdvanceSingleDofFrictionAnchor(
+           prevPose.value[offset], anchors[offset], fp.preslidingDisplacement);
++      if (!dofLo.empty()) {
++        int const dof = dofInfo[i].offset;
++        if (dof >= 0 && dof < isize(dofLo)) {
++          anchors[offset] = std::clamp(anchors[offset], dofLo[dof], dofHi[dof]);
++        }
++      }
+     } else if (type == ArticulatedJointType::Spherical) {
+       int const offset = poseInfo[i].GetRotOffset();
+       Quaternion const anchor = AdvanceRotationFrictionAnchor(
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_joint_friction.h b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_joint_friction.h
+index 92ade6cc..f219202d 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_joint_friction.h
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_joint_friction.h
+@@ -92,7 +92,8 @@ void PrepareJointFrictionAnchors(
+     CArticulatedJointPoseInfo const& poseInfo,
+     CArticulatedJointFrictionParams const& frictionParams,
+     CArticulatedReducedPose<TimeStep::Previous> const& prevPose,
+-    CArticulatedJointFrictionAnchors& inOutAnchors);
++    CArticulatedJointFrictionAnchors& inOutAnchors,
++    CArticulatedJointLimits const* limits);
+ 
+ // Completes the last step's advance of the friction anchors of an articulated actor whose friction
+ // parameters change, with the parameters that step used, if it keeps anchors: radial return to the
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_newton_euler_terms.cpp b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_newton_euler_terms.cpp
+index 2e5fcb87..a0049e5c 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_newton_euler_terms.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_newton_euler_terms.cpp
+@@ -27,6 +27,7 @@
+ #include <mochi_core/utils/file_utils.h>
+ #include <mochi_core/utils/rigid_body_utils.h>
+ #include <mochi_core/utils/spmat_utils.h>
++#include <mochi_core/utils/senua_switch.h>
+ #include <mochi_physics/utils/mochi_prefab.h>
+ 
+ using namespace mochi;
+@@ -53,6 +54,23 @@ NewtonEulerTermsImpl::NewtonEulerTermsImpl(Actor* robot, Error& error) {
+   _robot->SetArticulatedJointFrictionParams(noFriction, error);
+   MOCHI_ERROR_RETURN(error);
+ 
++  // J5 (SUPERDEX_NE_TERMS_NO_LIMITS; off unless set): the clone's joint limits are given no stiffness and no damping, so
++  // they add nothing to M or C, as the clone already drops contact and joint friction. As shipped an active limit's
++  // stiffness enters M as k dt^2 and its force enters C (run 074 of the deeper dive: M 1.285 against 0.285 at k =
++  // 10,000). The limits are the actor's own constraints, which cannot be destroyed one by one (run 082: the first form
++  // of this fix tried, and SuperDex declined with a warning), so they are switched off in place.
++  if (SenuaSwitchOn("SUPERDEX_NE_TERMS_NO_LIMITS")) {
++    Span<Constraint* const> const limits = _robot->GetArticulatedJointLimitConstraints(error);
++    MOCHI_ERROR_RETURN(error);
++    for (Constraint* c : limits) {
++      if (c != nullptr) {
++        c->SetStiffness(0_r, error);
++        c->SetDamping(0_r, error);
++        MOCHI_ERROR_RETURN(error);
++      }
++    }
++  }
++
+   // Set solver configuration/settings
+   experimental::EnableNewtonEulerInertia(_robot, true, ErrorAssert{});
+ }
+@@ -137,6 +155,65 @@ void NewtonEulerTermsImpl::Compute(
+     AsView(outC) = f + mass * AsConstView(dq) * (1_r / dt);
+   }
+ 
++  // J4 (SUPERDEX_NE_TERMS_CORIOLIS; off unless set): the assembly above is made at the start of a step, where the
++  // velocity-product terms vanish, so C is empty (run 074 of the deeper dive: about 1e-14 against 0.236 and -0.266
++  // N m). With the switch C is the Coriolis and centrifugal term from the mass matrix's own derivative,
++  // C_i = sum_jk (dM_ij/dq_k - dM_jk/dq_i / 2) dq_j dq_k (the Christoffel symbols of the first kind), M by the same
++  // assembly at q +- eps e_k (a central difference, eps = 1e-6 rad); then the state is put back at (q, dq).
++  if (SenuaSwitchOn("SUPERDEX_NE_TERMS_CORIOLIS")) {
++    real const eps = static_cast<real>(1e-6);
++    int const n = numDofs;
++    DynamicArray<real> qs, zero;
++    for (int i = 0; i < n; ++i) {
++      qs.push_back(q[i]);
++      zero.push_back(0_r);
++    }
++    auto massAt = [&](DynamicArray<real> const& qq, Matrix<real>& out) {
++      _robot->SetArticulatedPoseFromJoints(Span<real const>(qq.data(), qq.size()), ErrorAssert{});
++      _robot->SetArticulatedJointVelocities(Span<real const>(zero.data(), zero.size()), ErrorAssert{});
++      reg.ctx<CSceneTime>().Reset(0_r, dt, dt);
++      mochi::PreStepEcs(reg);
++      ColumnVector<real> ff(n);
++      Matrix<real> dd(n, n);
++      reg.view<CIslandDescendants const>().each(
++          [&](entt::entity island, CIslandDescendants const& descendants) {
++            mochi::solver::AssembleIsland(reg, island, descendants, ff, dd);
++          });
++      out = dd * Sqr(dt);
++    };
++    DynamicArray<real> dM;  // dM[(k n + i) n + j] = dM_ij / dq_k
++    for (int k = 0; k < n * n * n; ++k) {
++      dM.push_back(0_r);
++    }
++    for (int k = 0; k < n; ++k) {
++      Matrix<real> mp(n, n), mm(n, n);
++      qs[k] = q[k] + eps;
++      massAt(qs, mp);
++      qs[k] = q[k] - eps;
++      massAt(qs, mm);
++      qs[k] = q[k];
++      for (int i = 0; i < n; ++i) {
++        for (int j = 0; j < n; ++j) {
++          dM[(k * n + i) * n + j] = (mp(i, j) - mm(i, j)) / (2_r * eps);
++        }
++      }
++    }
++    for (int i = 0; i < n; ++i) {
++      real c = 0_r;
++      for (int j = 0; j < n; ++j) {
++        for (int k = 0; k < n; ++k) {
++          c += (dM[(k * n + i) * n + j] - 0.5_r * dM[(i * n + j) * n + k]) * dq[j] * dq[k];
++        }
++      }
++      outC[i] = c;
++    }
++    // Put the state back at (q, dq), so that the Jacobian read below is the one at q.
++    _robot->SetArticulatedPoseFromJoints(q, ErrorAssert{});
++    _robot->SetArticulatedJointVelocities(dq, ErrorAssert{});
++    reg.ctx<CSceneTime>().Reset(0_r, dt, dt);
++    mochi::PreStepEcs(reg);
++  }
++
+   // External force
+   {
+     auto JtF = AsView(outJtF);
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rigid.cpp b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rigid.cpp
+index 612914a3..1171f93e 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rigid.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rigid.cpp
+@@ -29,6 +29,7 @@
+ #include "mochi_simulation.h"
+ #include "mochi_snle.h"
+ 
++#include <mochi_core/contact/contact_utils.h>
+ #include <mochi_core/contact/dmap.h>
+ #include <mochi_core/geometry/any_shape.h>
+ #include <mochi_core/geometry/geometry_utils.h>
+@@ -50,9 +51,60 @@
+ #include <variant>
+ #include <vector>
+ 
++#include <array>
++#include <cstdlib>
++#include <mutex>
++#include <unordered_map>
++
+ using namespace mochi;
+ using namespace mochi::dmap;
+ 
++// J1 (the first deep dive's patch G, ported to v1.1.0; off unless SUPERDEX_INERTIA_TRANSPORT is
++// set): the translational inertial force of each rigid body is kept here, so that the articulated
++// assembly can project it onto the joints with the Jacobian of the start of the stage (the discrete
++// null space method); under a multistep integrator, also each body's mass and its centre at the start
++// of the stage, for the articulated assembly's BDF2 term.
++namespace mochi::rigid {
++bool SenuaInertiaTransportOn() {
++  static bool const kOn = mochi::SenuaSwitchOn("SUPERDEX_INERTIA_TRANSPORT");  // on when set to anything but empty or 0
++  return kOn;
++}
++static std::mutex gSenuaInertiaForceMutex;
++static std::unordered_map<void const*, std::array<real, 3>> gSenuaInertiaForce;
++static std::unordered_map<void const*, std::array<real, 4>> gSenuaInertiaStart;
++void SenuaInertiaTransportStore(void const* key, real fx, real fy, real fz) {
++  std::lock_guard<std::mutex> lock(gSenuaInertiaForceMutex);
++  gSenuaInertiaForce[key] = std::array<real, 3>{fx, fy, fz};
++}
++bool SenuaInertiaTransportLoad(void const* key, real* out) {
++  std::lock_guard<std::mutex> lock(gSenuaInertiaForceMutex);
++  auto const it = gSenuaInertiaForce.find(key);
++  if (it == gSenuaInertiaForce.end()) {
++    return false;
++  }
++  out[0] = it->second[0];
++  out[1] = it->second[1];
++  out[2] = it->second[2];
++  return true;
++}
++void SenuaInertiaStartStore(void const* key, real mass, Real3 const& start) {
++  std::lock_guard<std::mutex> lock(gSenuaInertiaForceMutex);
++  gSenuaInertiaStart[key] = std::array<real, 4>{mass, start[0], start[1], start[2]};
++}
++bool SenuaInertiaStartLoad(void const* key, real* mass, real* start) {
++  std::lock_guard<std::mutex> lock(gSenuaInertiaForceMutex);
++  auto const it = gSenuaInertiaStart.find(key);
++  if (it == gSenuaInertiaStart.end()) {
++    return false;
++  }
++  *mass = it->second[0];
++  start[0] = it->second[1];
++  start[1] = it->second[2];
++  start[2] = it->second[3];
++  return true;
++}
++} // namespace mochi::rigid
++
+ /*****************************************************************************************************
+   Utilities
+ */
+@@ -457,17 +509,46 @@ void mochi::rigid::EntityPostStage(
+   intVels.stages[intState.currentStage].value = currVel.value;
+ }
+ 
++// S1, S2 (SUPERDEX_DIVERGENCE_RESET; off unless set): a step in which any stage diverged ends at the
++// reset state HandleSolverDivergence describes (the previous step's pose, at rest), and the multistep
++// history is refilled with that state. As shipped, the diverged stage's reset values are stored as
++// stage results and combined by the step-end formula (implicit midpoint ends the step at -v, DIRK23 at
++// -0.73 v), and the history keeps the steps before the reset (BDF2 starts the next step at -v/3 and runs
++// on to -v; run 068 of the deeper dive).
++bool mochi::rigid::SenuaDivergenceResetOn() {
++  static bool const kOn = mochi::SenuaSwitchOn("SUPERDEX_DIVERGENCE_RESET");
++  return kOn;
++}
++
+ void mochi::rigid::EntityPostLastStage(
+     ecs::Included<TagRigidActor>,
+     ecs::Excluded<TagArticulatedLinkActor>,
+     CRigidBodyInertia const& rigidInertia,
+     CTimeIntegratorState const& intState,
++    CConvergenceStatus const& convergence,
++    CRigidState<TimeStep::Previous> const& prevPose,
+     CIntegrationRigidStates& intPoses,
+     CIntegrationRigidVels& intVels,
+     CRigidState<TimeStep::Current>& currPose,
+     CRigidVel<TimeStep::Current>& currVel,
+     CRootTransform& rootTransform) {
+   MOCHI_PROFILE_SCOPE();
++  if (SenuaDivergenceResetOn() && convergence.stepStatus == ConvergenceStatus::Diverged) {
++    // S1: the step ends at the reset state, not at the step-end formula over reset stages.
++    currPose.value = prevPose.value;
++    currVel.value.SetZero();
++    RigidStateToRootTransform(
++        rigidInertia.GetCenterOfMassLocal(), currPose.value, rootTransform.worldFromLocal);
++    // S2: every earlier step in the multistep history becomes the reset state, so a multistep method
++    // restarts from rest instead of extrapolating the motion before the reset.
++    for (auto& s : intPoses.prevSteps) {
++      s.value = prevPose.value;
++    }
++    for (auto& s : intVels.prevSteps) {
++      s.value.SetZero();
++    }
++    return;
++  }
+   // Compute pose and velocity at the end of the time step.
+   ComputePoseAtTimeStepEnd(intState, intPoses, currPose);
+   RigidStateToRootTransform(
+@@ -765,10 +846,32 @@ void mochi::rigid::EntityAssemble(
+         gradient);
+   }
+ 
++  // J1 (see SenuaInertiaTransportOn): this body's translational inertial force, for the articulated
++  // assembly (zero while no inertia is assembled); under a multistep integrator also its mass (0
++  // while no inertia is assembled) and its centre at the start of the stage.
++  // Kept at every current-state assembly of the residual or of the objective: the articulated
++  // assembly reports its terms with the objective too (as non-potential terms, for the merit).
++  bool const senuaTransport = mochi::rigid::SenuaInertiaTransportOn() &&
++      (params.assemRes || params.assemObj) && gradTarget == GradTarget::Current;
++  bool const senuaMultiStep = senuaTransport && intState.numSteps > 1;
++  if (senuaTransport) {
++    mochi::rigid::SenuaInertiaTransportStore(&outActorSnle, 0_r, 0_r, 0_r);
++  }
++  if (senuaMultiStep) {
++    mochi::rigid::SenuaInertiaStartStore(
++        &outActorSnle, 0_r, stageStartPose.value.GetTranslation());
++  }
++
+   // Compute inertial terms
+   if (assembleInertia) {
+     auto inertiaFunc =
+         GetRigidInertiaFn<VMatrix3x3r>(gradTarget, useNewtonEulerInertia, params.psdDRes);
++    real senuaBefore[3] = {0_r, 0_r, 0_r};
++    if (senuaTransport && params.assemRes) {
++      senuaBefore[0] = tempGradient.data()[0];
++      senuaBefore[1] = tempGradient.data()[1];
++      senuaBefore[2] = tempGradient.data()[2];
++    }
+     inertiaFunc(
+         rigidInertia.GetMass(),
+         useNewtonEulerInertia ? rigidInertia.GetMomentOfInertiaLocal()
+@@ -781,6 +884,39 @@ void mochi::rigid::EntityAssemble(
+         gradient,
+         hessian,
+         nonPotential);
++    if (senuaTransport && params.assemRes) {
++      mochi::rigid::SenuaInertiaTransportStore(
++          &outActorSnle,
++          tempGradient.data()[0] - senuaBefore[0],
++          tempGradient.data()[1] - senuaBefore[1],
++          tempGradient.data()[2] - senuaBefore[2]);
++    } else if (senuaTransport) {
++      // An objective-only assembly: the inertial force by the same function, on its own gradient.
++      RigidGradient senuaGradient{};
++      inertiaFunc(
++          rigidInertia.GetMass(),
++          useNewtonEulerInertia ? rigidInertia.GetMomentOfInertiaLocal()
++                                : rigidInertia.GetSecondMomentLocal(),
++          intState.dtStage,
++          currPose.value,
++          stageStartPose.value,
++          stageStartVel.value,
++          nullptr,
++          &senuaGradient,
++          nullptr,
++          nullptr);
++      mochi::rigid::SenuaInertiaTransportStore(
++          &outActorSnle,
++          senuaGradient.data()[0],
++          senuaGradient.data()[1],
++          senuaGradient.data()[2]);
++    }
++    if (senuaMultiStep) {
++      mochi::rigid::SenuaInertiaStartStore(
++          &outActorSnle,
++          rigidInertia.GetMass(),
++          stageStartPose.value.GetTranslation());
++    }
+   }
+ 
+   // Compute external force terms
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rigid.h b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rigid.h
+index e9454a40..57d070d6 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rigid.h
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rigid.h
+@@ -308,12 +308,19 @@ void EntityPostStage(
+     CIntegrationRigidStates& intPoses,
+     CIntegrationRigidVels& intVels);
+ 
++// S1, S2: on when SUPERDEX_DIVERGENCE_RESET is set (anything but empty or 0). A step with a diverged stage then ends
++// at the reset state and the multistep history is refilled with it (rigid bodies here; articulated bodies and their
++// links in mochi_articulated_body.cpp).
++bool SenuaDivergenceResetOn();
++
+ // Post-last-stage callback.
+ void EntityPostLastStage(
+     ecs::Included<TagRigidActor>,
+     ecs::Excluded<TagArticulatedLinkActor>,
+     CRigidBodyInertia const& rigidInertia,
+     CTimeIntegratorState const& intState,
++    CConvergenceStatus const& convergence,
++    CRigidState<TimeStep::Previous> const& prevPose,
+     CIntegrationRigidStates& intPoses,
+     CIntegrationRigidVels& intVels,
+     CRigidState<TimeStep::Current>& currPose,
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rod.cpp b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rod.cpp
+index 88b2bb20..360d6685 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rod.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rod.cpp
+@@ -28,6 +28,7 @@
+ #include "mochi_simulation.h"
+ #include "mochi_snle.h"
+ 
++#include <mochi_core/contact/contact_utils.h>
+ #include <mochi_core/element_operations/element_assembler.h>
+ #include <mochi_core/element_operations/fem_rod.h>
+ #include <mochi_core/geometry/mesh_data.h>
+@@ -778,8 +779,85 @@ void UpdateMaxGeometrySpeed(
+   outStepBounds.maxGeometrySpeed = Max(centerlineMaxSpeed, skinMaxSpeed);
+ }
+ 
++// D1 (SUPERDEX_ROD_STRONG_BC): the conversion v1.1.0 removed (commit 7c939d9b), restored as it was. It runs only with
++// the switch on (PreStepRodActorAsync); off, a rod's CDirichletBC keeps v1.1.0's padding twist alone, set at init.
++// Update CDirichletBC based on CDofPositionsBC (if any)
++static void UpdateDirichletBC(
++    CRootTransform const& root,
++    CActorSnle const& actorSnle,
++    CDofPositionsBC const* inWorldBC,
++    CDirichletBC<real>& outLocalBC,
++    CPolylineMesh const& mesh) {
++  outLocalBC.Clear();
++  if (inWorldBC && !inWorldBC->poseIndices.empty()) {
++    TransformRT localFromWorld = Invert(root.worldFromLocal);
++    VMatrix4x4r worldToLocalT = ToVMatrix4x4Transpose(localFromWorld);
++
++    outLocalBC.dofIndices = inWorldBC->dofIndices;
++    outLocalBC.poseIndices = inWorldBC->poseIndices;
++    outLocalBC.colValueIndices = inWorldBC->colValueIndices;
++
++    int const numBcDofs = isize(inWorldBC->dofIndices);
++    outLocalBC.poseValues.resize_noinit(numBcDofs);
++    for (int i = 0; i < numBcDofs; ++i) {
++      int const dofIndex = inWorldBC->dofIndices[i];
++      int const component = dofIndex % fem::kNumRodFields;
++      if (component == 0) {
++        // It is enforced through the public API that displacement BCs are specified in full ordered
++        // blocks of three components for nodes.
++        MOCHI_ASSERT_VERBOSE(
++            (i + 2 < numBcDofs) && (inWorldBC->dofIndices[i + 1] == dofIndex + 1) &&
++                (inWorldBC->dofIndices[i + 2] == dofIndex + 2),
++            "Displacement BCs must be in ordered blocks of 3 for nodes of rod actors.");
++        Vec4r const posWorld = ToSimdPoint(Load<3, Vec4r>(&(inWorldBC->poseValues[i])));
++        Vec4r const posLocal = DotVecMat4x4(posWorld, worldToLocalT);
++        Vec4r const posRef = ToSimd(mesh.nodes[dofIndex / fem::kNumRodFields], 1_r);
++        Store<3>(&outLocalBC.poseValues[i], posLocal - posRef);
++        // Next two DoF values have been handled; skip over them in the outer loop.
++        i += 2;
++      } else {
++        // Twist DoF BCs (with values enforced by the public API to be zero) can be applied
++        // directly.
++        MOCHI_ASSERT_VERBOSE(
++            component == fem::kRodThetaDofOffset, "Unexpected BC component for twist DoF");
++        MOCHI_ASSERT_VERBOSE(inWorldBC->poseValues[i] == 0_r, "Twist BCs must be zero");
++        outLocalBC.poseValues[i] = 0_r;
++      }
++    }
++  } // Non-empty BC input
++
++  // For open rods, always fix the last twist DoF, which is artificial padding for the block
++  // structure. For closed-loop rods, all twist DOFs are physical — no padding needed.
++  if (!mesh.isClosedLoop) {
++    int const numDofs = fem::kNumRodFields * isize(mesh.nodes);
++    outLocalBC.dofIndices.push_back(numDofs - 1);
++    outLocalBC.poseIndices.push_back(numDofs - 1);
++    outLocalBC.poseValues.push_back(0_r);
++    AppendColValueIndexCache(
++        AsConstView(actorSnle.fullDResidual),
++        MakeSingletonConstSpan(outLocalBC.dofIndices.back()),
++        outLocalBC.colValueIndices);
++  }
++}
++
+ } // namespace mochi::rod
+ 
++// D1: exact boundary conditions on rods. Off unless the environment variable SUPERDEX_ROD_STRONG_BC is set. v1.1.0
++// refuses boundary conditions on rod actors and points to node position constraints, springs of a fixed stiffness
++// whatever the rod: a clamped cantilever sags 1.34, 2.4 and 6.5 times its textbook value at 32, 64 and 128 elements
++// (Study 24). With this on, the boundary-condition setter accepts rods again (mochi_actor.cpp) and each step the
++// world-space conditions become the rod's local Dirichlet conditions, as before v1.1.0.
++bool mochi::RodStrongBoundaryConditions() {
++  static bool const kOn = mochi::SenuaSwitchOn("SUPERDEX_ROD_STRONG_BC");  // on when set to anything but empty or 0
++  return kOn;
++}
++
++void mochi::PreStepRodActorAsync(entt::registry& reg, entt::entity e) {
++  MOCHI_PROFILE_SCOPE();
++  // Called to prepare a rod actor for a simulation step (D1 only)
++  ecs::InvokeOnEntity(&rod::UpdateDirichletBC, reg, e);
++}
++
+ RodSurfaceEmbeddingData mochi::ComputeRodSurfaceEmbedding(
+     Span<Real3 const> nodes,
+     Span<Real3 const> frameAxes,
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rod.h b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rod.h
+index 2bc15efa..a44a4e47 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rod.h
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rod.h
+@@ -532,4 +532,10 @@ void UpdateBounds(
+ 
+ } // namespace rod
+ 
++// D1 (SUPERDEX_ROD_STRONG_BC): exact boundary conditions on rods, off unless set; and the per-step system that turns a
++// rod's world-space boundary conditions into its local Dirichlet conditions (removed in v1.1.0, restored behind it).
++bool RodStrongBoundaryConditions();
++void PreStepRodActorAsync(entt::registry& reg, entt::entity e);
++
++
+ } // namespace mochi
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_scene.cpp b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_scene.cpp
+index 32db675b..68e2d1df 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_scene.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_scene.cpp
+@@ -56,6 +56,7 @@
+ #include "mochi_step.h"
+ 
+ #include <mochi_core/geometry/geometry_utils.h>
++#include <mochi_core/utils/senua_switch.h>
+ #include <mochi_core/integration/integration_utils.h>
+ #include <mochi_core/memory/filo_allocator.h>
+ #include <mochi_core/mochi_platform.h>
+@@ -299,10 +300,23 @@ static void ComputeAggregateSolverSceneStats(
+   outStats.maxNonLinearIters = 0;
+   outStats.maxLineSearchIters = 0;
+   outStats.convergenceStatus = ConvergenceStatus::None;
++  outStats.senuaStopReason = 0;
+   outDebugStats.maxResidualNormRelativeError = 0_r;
++  // S3 (SUPERDEX_STOP_REASON): the reason of each stopped stage, ranked so one reason names the step.
++  static bool const kStopReason = SenuaSwitchOn("SUPERDEX_STOP_REASON");
++  auto const rank = [](int reason) {
++    switch (reason) {
++      case 3: return 5;
++      case 4: return 4;
++      case 2: return 3;
++      case 5: return 2;
++      case 1: return 1;
++      default: return 0;
++    }
++  };
+   // Sleeping islands were not solved during this step, so they are excluded.
+   reg.view<CIslandSolverStats const, TagIslandIsAwake const>().each(
+-      [&outStats, &outDebugStats](auto const& islandSolverStats) {
++      [&outStats, &outDebugStats, &rank](auto const& islandSolverStats) {
+         int const islandNumStages = isize(islandSolverStats.stages);
+         MOCHI_ASSERT(
+             islandNumStages > 0 && islandNumStages <= kMaxIntegrationStages,
+@@ -314,6 +328,11 @@ static void ComputeAggregateSolverSceneStats(
+           outStats.maxNonLinearIters = Max(outStats.maxNonLinearIters, stage.numIterDone);
+           outStats.maxLineSearchIters = Max(outStats.maxLineSearchIters, stage.numLSIterDone);
+           outStats.convergenceStatus = Max(outStats.convergenceStatus, stage.convergence);
++          if (kStopReason && stage.convergence == ConvergenceStatus::Stopped) {
++            int const reason =
++                stage.worstLinearConvergence == LinearSolverConvergenceStatus::Diverged ? 3 : stage.senuaStopCriterion;
++            if (rank(reason) > rank(outStats.senuaStopReason)) outStats.senuaStopReason = reason;
++          }
+           outDebugStats.maxResidualNormRelativeError =
+               Max(outDebugStats.maxResidualNormRelativeError, stage.resNormError);
+         }
+@@ -770,6 +789,7 @@ void SceneImpl::Step(double timeStepSec) {
+       _lastSolverStats.residualNorm = 0.0;
+       _lastSolverStats.maxLineSearchIters = 0;
+       _lastSolverStats.convergenceStatus = ConvergenceStatus::None;
++      _lastSolverStats.senuaStopReason = 0;
+       _lastDebugStats.maxResidualNormRelativeError = 0.0;
+     }
+ 
+@@ -1004,6 +1024,21 @@ void SceneImpl::RestoreStateFromBytes(Span<uint8_t const> data, Error& error) {
+   MOCHI_ERROR_RETURN(error);
+   ScopedSchedulerBinding schedulerBinding(this);
+ 
++  // S8 (SUPERDEX_RESTORE_VALIDATE; off unless set): a restore writes the components one type at a time, so one that
++  // fails part way leaves the scene half overwritten. With the switch the scene's state is copied first and put back
++  // if the restore fails, so a failed restore leaves the scene exactly as it was.
++  if (SenuaSwitchOn("SUPERDEX_RESTORE_VALIDATE")) {
++    DynamicArray<uint8_t> before;
++    capture::CaptureState(_registry, before, error);
++    MOCHI_ERROR_RETURN(error);
++    capture::RestoreState(_registry, data, error);
++    if (!error.IsOK()) {
++      Error putBack;
++      capture::RestoreState(_registry, before, putBack);
++    }
++    return;
++  }
++
+   capture::RestoreState(_registry, data, error);
+ }
+ 
+@@ -1024,7 +1059,18 @@ void SceneImpl::RestorePartialState(
+   auto const& stateBuffer = FindState(handle, error);
+   MOCHI_ERROR_RETURN(error);
+ 
+-  // Restore state from stateBuffer
++  // Restore state from stateBuffer (S8, as in RestoreStateFromBytes: with the switch a failed restore is undone)
++  if (SenuaSwitchOn("SUPERDEX_RESTORE_VALIDATE")) {
++    DynamicArray<uint8_t> before;
++    capture::CaptureState(_registry, before, error);
++    MOCHI_ERROR_RETURN(error);
++    capture::RestorePartialState(_registry, stateBuffer, excludedAttributes, error);
++    if (!error.IsOK()) {
++      Error putBack;
++      capture::RestoreState(_registry, before, putBack);
++    }
++    return;
++  }
+   capture::RestorePartialState(_registry, stateBuffer, excludedAttributes, error);
+ }
+ 
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_simulation.cpp b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_simulation.cpp
+index eb7e0fb1..87844d0a 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_simulation.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_simulation.cpp
+@@ -138,7 +138,7 @@ void mochi::SetDirichletBCs(
+   }
+ }
+ 
+-void mochi::InvalidateActorStepHistory(entt::registry& reg, entt::entity actor) {
++void mochi::InvalidateActorStepHistory(entt::registry& reg, entt::entity actor, bool releaseAnchors) {
+   // For multi-step integrators, clear previous step data.
+   integration::ClearMultiStepIntegrationData(reg, actor);
+ 
+@@ -153,7 +153,9 @@ void mochi::InvalidateActorStepHistory(entt::registry& reg, entt::entity actor)
+   }
+ 
+   // Clear friction preload (anchors) on the next step.
+-  RequestFrictionAnchorClear(reg, actor);
++  if (releaseAnchors) {
++    RequestFrictionAnchorClear(reg, actor);
++  }
+ }
+ 
+ namespace mochi::simulation {
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_simulation.h b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_simulation.h
+index 19fdb7e3..855e907b 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_simulation.h
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_simulation.h
+@@ -306,7 +306,9 @@ void SetDirichletBCs(CDirichletBC<real> const& dirichlet, ColumnVectorView<real>
+ // Call after externally overwriting actor state. Clears multi-step integration data and the
+ // convergence status, enables conservative-step-bounds relaxation for the next step, and requests
+ // clearing friction preload.
+-void InvalidateActorStepHistory(entt::registry& reg, entt::entity actor);
++// releaseAnchors false keeps the friction anchors (C8, SUPERDEX_ANCHORS_KINEMATIC: a static collider moved by
++// SetVelocity carries its contacts' anchors, which are points in its own frame).
++void InvalidateActorStepHistory(entt::registry& reg, entt::entity actor, bool releaseAnchors = true);
+ 
+ namespace simulation {
+ void InitializeOnce(entt::registry& reg);
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_sleep.cpp b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_sleep.cpp
+index 9b66f482..ddd92b34 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_sleep.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_sleep.cpp
+@@ -61,7 +61,13 @@ void sleep::InitIsland(entt::registry& reg, entt::entity island) {
+ }
+ 
+ real sleep::StageRestValue(NewtonSolverStatus<real> const& status) {
+-  if (status.convergence != ConvergenceStatus::Converged) {
++  // S7 (SUPERDEX_SLEEP_ON_MOTION; off unless set): as shipped only a Converged stage can be at rest, so an island at rest
++  // whose steps end Stopped (most of the ant's at the shipped 4 iterations) never sleeps. With the switch a Stopped
++  // stage is judged as a Converged one is, by how far the solve had to move its residual (resNorm / resNorm0).
++  static bool const kStoppedCanRest = SenuaSwitchOn("SUPERDEX_SLEEP_ON_MOTION");
++  bool const judged = status.convergence == ConvergenceStatus::Converged ||
++      (kStoppedCanRest && status.convergence == ConvergenceStatus::Stopped);
++  if (!judged) {
+     return 0_r;
+   }
+   if (status.numIterDone == 0) {
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_solve.cpp b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_solve.cpp
+index 205c95e7..a1ff9ecb 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_solve.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_solve.cpp
+@@ -1077,6 +1077,12 @@ static void PostLastStageLocalPipeline(
+   // pass at the step-end state here (after updating the state it depends on), followed by
+   // FillFrictionAnchorOffsets, before advancing them.
+   if (AllowsElastoPlasticFriction(reg.ctx<CSimulationParams const>())) {
++    // N1 (SUPERDEX_ANCHORS_ALL_METHODS, the only way a method that does not end at its last stage gets here): the
++    // TODO above. The PostLastStage systems have set the step-end state; a collision detection pass at it gives the
++    // step-end contacts and fills their anchor offsets, from which the anchors advance as for the other methods.
++    if (!EndsAtLastStage(reg.ctx<CSimulationParams const>().integrationMethod)) {
++      CollisionDetectionPipeline<TimeStep::Current>(reg, descendants);
++    }
+     ParallelForEach("UpdateFrictionAnchors", descendants.actors, 1, [&](entt::entity e) {
+       ecs::TryInvokeOnEntity(&AdvanceFrictionAnchorOffsets, reg, e);
+       ecs::TryInvokeOnEntity(&UpdateFrictionAnchors, reg, e);
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_step.cpp b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_step.cpp
+index dabaa85b..3a65de85 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_step.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_step.cpp
+@@ -351,6 +351,9 @@ void mochi::PreStepIslandAsync(entt::registry& reg, CIslandDescendants const& de
+     if (advanceStep) {
+       ecs::TryInvokeOnEntity(&rod::RecenterSolutionUsingPivotNode, reg, e);
+     }
++    if (RodStrongBoundaryConditions()) {  // D1: the rod's boundary conditions, each step
++      PreStepRodActorAsync(reg, e);
++    }
+   }
+ 
+   // PreStepRigidActorAsync is used for both (normal) rigid bodies and for articulated rigid bodies.

@@ -1,0 +1,122 @@
+numbers: mu 0.407, v0 1.92 m/s, dt 0.01 s; one step's decrement dv 39886 um/s, the bound (1 in 100 of dv) 398 um/s; Coulomb's stop 48.14 steps
+R75: Z P, backward Euler, shipped: the speed first below 5 in 100 of v0 at step 2 at 5 km (at step 46 at the origin); a tenth of Coulomb's stop is 4.81
+RULE R75_Z_P_5_km_slide_stopped_within_a_tenth_of_Coulombs_stop : HELD
+  K75a ship be 1000 m: stop step 47 (origin 47), the largest gap before it 1 um/s held
+  K75a ship be 5000 m: stop step 47 (origin 47), the largest gap before it 1 um/s held
+  K75a ship be 10000 m: stop step 47 (origin 47), the largest gap before it 1 um/s held
+  K75a ship bdf2 1000 m: stop step 47 (origin 47), the largest gap before it 1 um/s held
+  K75a ship bdf2 5000 m: stop step 47 (origin 47), the largest gap before it 1 um/s held
+  K75a ship bdf2 10000 m: stop step 47 (origin 47), the largest gap before it 2 um/s held
+  K75a ship dirk33 1000 m: stop step 46 (origin 46), the largest gap before it 3 um/s held
+  K75a ship dirk33 5000 m: stop step 46 (origin 46), the largest gap before it 3 um/s held
+  K75a ship dirk33 10000 m: stop step 46 (origin 46), the largest gap before it 3 um/s held
+  K75a rec be 1000 m: stop step 48 (origin 48), the largest gap before it 0 um/s held
+  K75a rec be 5000 m: stop step 48 (origin 48), the largest gap before it 1 um/s held
+  K75a rec be 10000 m: stop step 48 (origin 48), the largest gap before it 1 um/s held
+  K75a rec bdf2 1000 m: stop step 47 (origin 47), the largest gap before it 1 um/s held
+  K75a rec bdf2 5000 m: stop step 47 (origin 47), the largest gap before it 1 um/s held
+  K75a rec bdf2 10000 m: stop step 47 (origin 47), the largest gap before it 1 um/s held
+  K75a rec dirk33 1000 m: stop step 46 (origin 46), the largest gap before it 3 um/s held
+  K75a rec dirk33 5000 m: stop step 46 (origin 46), the largest gap before it 2 um/s held
+  K75a rec dirk33 10000 m: stop step 46 (origin 46), the largest gap before it 3 um/s held
+RULE K75a_S4_P_slides_stop_at_the_origins_step_and_move_as_at_the_origin_within_1_in_100_of_dv : HELD
+  K75b x0 0 m: abstol 1e-4 converged/stopped 500 0; abstol 1e-5 492 8 (the origin's stopped 8) held
+  K75b x0 1 m: abstol 1e-4 converged/stopped 500 0; abstol 1e-5 492 8 (the origin's stopped 8) held
+  K75b x0 2 m: abstol 1e-4 converged/stopped 500 0; abstol 1e-5 492 8 (the origin's stopped 8) held
+  K75b x0 10 m: abstol 1e-4 converged/stopped 500 0; abstol 1e-5 492 8 (the origin's stopped 8) held
+  K75b x0 1000 m: abstol 1e-4 converged/stopped 500 0; abstol 1e-5 492 8 (the origin's stopped 8) held
+  K75b x0 5000 m: abstol 1e-4 converged/stopped 500 0; abstol 1e-5 492 8 (the origin's stopped 8) held
+RULE K75b_S4_P_run_075_converged_at_1e-4_and_the_origins_count_at_1e-5_at_every_distance : HELD
+  K75c ship be 1000 m: the largest gap from step 47 on 0 um/s held
+  K75c ship be 5000 m: the largest gap from step 47 on 0 um/s held
+  K75c ship be 10000 m: the largest gap from step 47 on 0 um/s held
+  K75c ship bdf2 1000 m: the largest gap from step 47 on 0 um/s held
+  K75c ship bdf2 5000 m: the largest gap from step 47 on 0 um/s held
+  K75c ship bdf2 10000 m: the largest gap from step 47 on 2 um/s held
+  K75c ship dirk33 1000 m: the largest gap from step 46 on 1 um/s held
+  K75c ship dirk33 5000 m: the largest gap from step 46 on 1 um/s held
+  K75c ship dirk33 10000 m: the largest gap from step 46 on 1 um/s held
+  K75c rec be 1000 m: the largest gap from step 48 on 0 um/s held
+  K75c rec be 5000 m: the largest gap from step 48 on 0 um/s held
+  K75c rec be 10000 m: the largest gap from step 48 on 0 um/s held
+  K75c rec bdf2 1000 m: the largest gap from step 47 on 0 um/s held
+  K75c rec bdf2 5000 m: the largest gap from step 47 on 0 um/s held
+  K75c rec bdf2 10000 m: the largest gap from step 47 on 0 um/s held
+  K75c rec dirk33 1000 m: the largest gap from step 46 on 2 um/s held
+  K75c rec dirk33 5000 m: the largest gap from step 46 on 2 um/s held
+  K75c rec dirk33 10000 m: the largest gap from step 46 on 3 um/s held
+RULE K75c_S4_P_the_stopped_cube_moves_as_at_the_origin_within_1_in_100_of_dv : HELD
+S75a the study's plays under Z, P against P0 (.txt and .out): plays 48 differ 0
+S75b the standing parts, P against P0 (every file): files 298 differ 0
+S75c Meta's tests on P, S4 against Z: LOST 0 GAINED 0 COMPLETE yes; verdict lists identical (Z: LISTED 4908 GIVEN 4908, 4605 OK)
+RULE S75_switch_off_P_is_P0_play_for_play_and_Meta_verdicts_unchanged_with_the_switch : HELD
+reported: every slide's stop step (Coulomb's stop 48.14 steps) and converged/stopped steps:
+  ship_be_0                Z P: stop 47, 99 1   S4 P: stop 47, 99 1
+  ship_be_1000             Z P: stop 34, 63 37   S4 P: stop 47, 99 1
+  ship_be_5000             Z P: stop 3, 95 5   S4 P: stop 47, 99 1
+  ship_be_10000            Z P: stop 2, 95 5   S4 P: stop 47, 99 1
+  ship_bdf2_0              Z P: stop 47, 97 3   S4 P: stop 47, 97 3
+  ship_bdf2_1000           Z P: stop 43, 48 52   S4 P: stop 47, 97 3
+  ship_bdf2_5000           Z P: stop 4, 88 12   S4 P: stop 47, 97 3
+  ship_bdf2_10000          Z P: stop 2, 89 11   S4 P: stop 47, 97 3
+  ship_dirk33_0            Z P: stop 46, 91 9   S4 P: stop 46, 92 8
+  ship_dirk33_1000         Z P: stop 37, 59 41   S4 P: stop 46, 92 8
+  ship_dirk33_5000         Z P: stop 5, 73 27   S4 P: stop 46, 92 8
+  ship_dirk33_10000        Z P: stop 5, 72 28   S4 P: stop 46, 92 8
+  rec_be_0                 Z P: stop 48, 85 15   S4 P: stop 48, 90 10
+  rec_be_1000              Z P: stop 34, 63 37   S4 P: stop 48, 90 10
+  rec_be_5000              Z P: stop 3, 95 5   S4 P: stop 48, 90 10
+  rec_be_10000             Z P: stop 2, 95 5   S4 P: stop 48, 90 10
+  rec_bdf2_0               Z P: stop 47, 47 53   S4 P: stop 47, 88 12
+  rec_bdf2_1000            Z P: stop 44, 47 53   S4 P: stop 47, 88 12
+  rec_bdf2_5000            Z P: stop 4, 87 13   S4 P: stop 47, 88 12
+  rec_bdf2_10000           Z P: stop 2, 88 12   S4 P: stop 47, 88 12
+  rec_dirk33_0             Z P: stop 46, 17 83   S4 P: stop 46, 64 36
+  rec_dirk33_1000          Z P: stop 45, 51 49   S4 P: stop 46, 64 36
+  rec_dirk33_5000          Z P: stop 5, 87 13   S4 P: stop 46, 64 36
+  rec_dirk33_10000         Z P: stop 5, 87 13   S4 P: stop 46, 64 36
+reported: the largest gap from the origin over the whole slide under Z (the defect) and under S4, um/s:
+  ship_be_1000             Z 539863   S4 1
+  ship_be_5000             Z 1795094   S4 1
+  ship_be_10000            Z 1842722   S4 1
+  ship_bdf2_1000           Z 225207   S4 1
+  ship_bdf2_5000           Z 2180690   S4 1
+  ship_bdf2_10000          Z 2180690   S4 2
+  ship_dirk33_1000         Z 410967   S4 3
+  ship_dirk33_5000         Z 2316576   S4 3
+  ship_dirk33_10000        Z 2540627   S4 3
+  rec_be_1000              Z 542485   S4 0
+  rec_be_5000              Z 1798989   S4 1
+  rec_be_10000             Z 1845630   S4 1
+  rec_bdf2_1000            Z 176020   S4 1
+  rec_bdf2_5000            Z 2181506   S4 1
+  rec_bdf2_10000           Z 2181506   S4 1
+  rec_dirk33_1000          Z 384718   S4 3
+  rec_dirk33_5000          Z 2544114   S4 2
+  rec_dirk33_10000         Z 2544114   S4 3
+reported: the free cube (lock=0), the largest gap from the origin under Z and under S4 (um/s), before step 30 and over the whole play, and converged/stopped steps:
+  be_1000        Z 49543 / 140553 (0 100)   S4 2 / 2 (100 0)
+  be_5000        Z 513410 / 522345 (0 100)   S4 2 / 2 (100 0)
+  be_10000       Z 725168 / 725168 (5 95)   S4 2 / 2 (100 0)
+  bdf2_1000      Z 18311 / 41780 (0 100)   S4 2 / 2 (100 0)
+  bdf2_5000      Z 753044 / 753044 (1 99)   S4 3 / 3 (100 0)
+  bdf2_10000     Z 386719 / 456641 (34 66)   S4 2 / 2 (100 0)
+  dirk33_1000    Z 173467 / 327235 (0 100)   S4 5 / 91 (100 0)
+  dirk33_5000    Z 362985 / 915368 (50 50)   S4 5 / 45 (100 0)
+  dirk33_10000   Z 868555 / 868555 (68 32)   S4 5 / 79 (100 0)
+reported: run 075's plays under Z on P (converged/stopped):
+  abstol 1e-4 x0 0 m: 272 228
+  abstol 1e-4 x0 1 m: 276 224
+  abstol 1e-4 x0 2 m: 276 224
+  abstol 1e-4 x0 10 m: 276 224
+  abstol 1e-4 x0 1000 m: 192 308
+  abstol 1e-4 x0 5000 m: 192 308
+  abstol 1e-5 x0 0 m: 34 466
+  abstol 1e-5 x0 1 m: 36 464
+  abstol 1e-5 x0 2 m: 36 464
+  abstol 1e-5 x0 10 m: 36 464
+  abstol 1e-5 x0 1000 m: 28 472
+  abstol 1e-5 x0 5000 m: 28 472
+reported: plays 144, with a non-zero exit 0
+DECISION S4 (SUPERDEX_FLOATING_ORIGIN) : VALIDATED
+READ 2026-12-07T07:18:27Z

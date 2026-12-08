@@ -1,0 +1,21 @@
+the same once the rig's line and wall-clock are set aside: ./runs/bench/ant_final.out
+the same once the rig's line and wall-clock are set aside: ./runs/bench/ant_nof.out
+the same once the rig's line and wall-clock are set aside: ./runs/bench/ant_nog.out
+the same once the rig's line and wall-clock are set aside: ./runs/bench/ant_stock.out
+the same once the rig's line and wall-clock are set aside: ./runs/bench/cart_pole_final.out
+the same once the rig's line and wall-clock are set aside: ./runs/bench/cart_pole_nof.out
+the same once the rig's line and wall-clock are set aside: ./runs/bench/cart_pole_nog.out
+the same once the rig's line and wall-clock are set aside: ./runs/bench/cart_pole_stock.out
+the same once the rig's line and wall-clock are set aside: ./runs/bench/half_cheetah_final.out
+the same once the rig's line and wall-clock are set aside: ./runs/bench/half_cheetah_nof.out
+the same once the rig's line and wall-clock are set aside: ./runs/bench/half_cheetah_nog.out
+the same once the rig's line and wall-clock are set aside: ./runs/bench/half_cheetah_stock.out
+the same once the rig's line and wall-clock are set aside: ./runs/bench/stats.txt
+the same once the rig's line and wall-clock are set aside: ./runs/cloud_final/stats.txt
+the same once the rig's line and wall-clock are set aside: ./runs/cloud_stock/stats.txt
+the same once the rig's line and wall-clock are set aside: ./runs/s1/final/stats.txt
+the same once the rig's line and wall-clock are set aside: ./runs/s1/nof/stats.txt
+the same once the rig's line and wall-clock are set aside: ./runs/s2/final/stats.txt
+the same once the rig's line and wall-clock are set aside: ./runs/s2/nof/stats.txt
+timing file: ./times.txt
+R3 trace: of 20 differing files, 1 timing, 19 the same once the rig's stop_reasons line and wall-clock are set aside, 0 differing otherwise

@@ -1,0 +1,19 @@
+rod_plane deform case=rod_slide dt=0.001 mu=0.385 v0=0.61 settle=0.3 cpsample=1 secs=0.65 len=0.2 n=32 h0=0.001
+rod_groove deform case=rod_slide dt=0.001 mu=0.385 v0=0.61 settle=0.3 cpsample=1 secs=0.65 len=0.2 n=32 floor=cloth floorsize=0.6 clothh=0.01 rodz=0.005 h0=0.0102 pcradius=0.0001
+rod_groove_both deform case=rod_slide dt=0.001 mu=0.385 v0=0.61 settle=0.3 cpsample=1 secs=0.65 len=0.2 n=32 floor=cloth floorsize=0.6 clothh=0.01 rodz=0.005 h0=0.0102
+rod_groove_dense deform case=rod_slide dt=0.001 mu=0.385 v0=0.61 settle=0.3 cpsample=1 secs=0.65 len=0.2 n=32 floor=cloth floorsize=0.6 clothh=0.01 clothhx=0.002 rodz=0.005 h0=0.0102 pcradius=0.0001
+rod_pinch deform case=rod_slide dt=0.001 mu=0.385 v0=0.61 settle=0.3 cpsample=1 secs=0.65 len=0.2 n=32 floor=cloth2 floorsize=0.6 clothh=0.01 clothhx=0.002 clothgap=0.021 rodz=0 h0=0.0105 pcradius=0.0001
+shell_plane deform case=shell_slide dt=0.001 mu=0.385 v0=0.61 settle=0.3 cpsample=1 secs=1 h0=0.001
+shell_sheet deform case=shell_slide dt=0.001 mu=0.385 v0=0.61 settle=0.3 cpsample=1 secs=1 floor=cloth floorsize=0.6 clothh=0.01 h0=0.015
+shell_sheet_r03 deform case=shell_slide dt=0.001 mu=0.385 v0=0.61 settle=0.3 cpsample=1 secs=1 floor=cloth floorsize=0.6 clothh=0.01 clothr=0.03 h0=0.035
+shell_sheet_fwd deform case=shell_slide dt=0.001 mu=0.385 v0=0.61 settle=0.3 cpsample=1 secs=1 floor=cloth floorsize=0.6 clothh=0.01 h0=0.015 pcradius=0.0001
+soft_slide deform case=soft_slide dt=0.005 mu=0.385 v0=0.61
+soft_rest deform case=soft_rest dt=0.005
+shell_rest deform case=shell_rest dt=0.005
+rod_hang deform case=rod_hang dt=0.005
+cube_plane contact dt=0.01 mass=1.400 radius=0.0405 mu=0.385 secs=0.3 h0=0.081 vx0=2.45
+cube_plane_damped contact dt=0.01 mass=1.400 radius=0.0405 mu=0.385 secs=0.3 h0=0.081 vx0=2.45 ndamp=5
+cube_cloud contact dt=0.01 mass=1.400 radius=0.0405 mu=0.385 secs=0.3 h0=0.081 vx0=2.45 floor=cloud
+cube_cloud_r03 contact dt=0.01 mass=1.400 radius=0.0405 mu=0.385 secs=0.3 h0=0.081 vx0=2.45 floor=cloud pcradius=0.03
+cube_cloud_q6 contact dt=0.01 mass=1.400 radius=0.0405 mu=0.385 secs=0.3 h0=0.081 vx0=2.45 floor=cloud pcquad=q6
+cube_soft contact dt=0.01 mass=1.400 radius=0.0405 mu=0.385 secs=0.3 h0=0.081 vx0=2.45 floor=soft

@@ -1,0 +1,11 @@
+s8=3 L: S8STATE mode 3 bytes_before 1647 bytes_after 1423 bytes_changed 409 S8 mode 3 restore_error 1 start_y_nm 396900000 before_y_nm 343000000 before_x_nm 73000000 before_vx_ums 730000 after_y_nm 343000000 after_x_nm 73000000 after_vx_ums 730000 
+s8=3 A: S8STATE mode 3 bytes_before 1647 bytes_after 1423 bytes_changed 409 S8 mode 3 restore_error 1 start_y_nm 396900000 before_y_nm 343000000 before_x_nm 73000000 before_vx_ums 730000 after_y_nm 343000000 after_x_nm 73000000 after_vx_ums 730000 
+s8=3 B: S8STATE mode 3 bytes_before 1647 bytes_after 1647 bytes_changed 0 S8 mode 3 restore_error 1 start_y_nm 396900000 before_y_nm 343000000 before_x_nm 73000000 before_vx_ums 730000 after_y_nm 343000000 after_x_nm 73000000 after_vx_ums 730000 
+s8=2 L: S8STATE mode 2 bytes_before 1647 bytes_after 1423 bytes_changed 377 S8 mode 2 restore_error 0 start_y_nm 396900000 before_y_nm 343000000 before_x_nm 73000000 before_vx_ums 730000 after_y_nm 396900000 after_x_nm 0 after_vx_ums 730000 
+s8=2 A: S8STATE mode 2 bytes_before 1647 bytes_after 1423 bytes_changed 377 S8 mode 2 restore_error 0 start_y_nm 396900000 before_y_nm 343000000 before_x_nm 73000000 before_vx_ums 730000 after_y_nm 396900000 after_x_nm 0 after_vx_ums 730000 
+s8=2 B: S8STATE mode 2 bytes_before 1647 bytes_after 1423 bytes_changed 377 S8 mode 2 restore_error 0 start_y_nm 396900000 before_y_nm 343000000 before_x_nm 73000000 before_vx_ums 730000 after_y_nm 396900000 after_x_nm 0 after_vx_ums 730000 
+RULE R_S8b_L_partway_restore_fails_and_changes_the_scene : HELD
+RULE K_S8b_B_partway_restore_changes_nothing_and_matching_restore_puts_back : HELD
+RULE S_S8b_B_matching_restore_as_A : HELD
+RULE I_S8b_A_as_L : HELD
+DECISION S8 (amendment 6, a part-way restore) : VALIDATED (R, K, S, I held)

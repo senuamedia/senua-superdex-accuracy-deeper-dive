@@ -1,0 +1,13 @@
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(401): [Mochi] [ERROR] Matrix is singular or needs pivoting.
+UNIT singular LDLT status Diverged iters 0 x 0,0,0 finite 1 bx 0
+UNIT singular LU status Converged iters 0 x 1,1,0 finite 1 bx 2
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/krylov/pcg.h(196): [Mochi] [WARNING] Matrix does not seem to be SPD at iteration 2. A-dot product: 0.000000e+00.
+UNIT singular CG status Diverged iters 2 x -nan,-nan,inf finite 0 bx -nan
+UNIT indefinite LDLT status Converged iters 0 x 1,-2,0 finite 1 bx -3
+UNIT indefinite LU status Converged iters 0 x 1,-2,0 finite 1 bx -3
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/krylov/pcg.h(196): [Mochi] [WARNING] Matrix does not seem to be SPD at iteration 1. A-dot product: -3.000000e+00.
+UNIT indefinite CG status Converged iters 2 x 1.0000000000000004,-1.9999999999999996,0 finite 1 bx -2.9999999999999987
+UNIT zero LDLT status Converged iters 0 x 1,-1 finite 1 bx 0
+UNIT zero LU status Converged iters 0 x 1,-1 finite 1 bx 0
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/krylov/pcg.h(196): [Mochi] [WARNING] Matrix does not seem to be SPD at iteration 1. A-dot product: 0.000000e+00.
+UNIT zero CG status Diverged iters 1 x inf,inf finite 0 bx inf

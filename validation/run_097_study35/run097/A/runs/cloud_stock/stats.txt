@@ -1,0 +1,7 @@
+STATS run oblique_1 contact dt 0.01 h0 0.062 vx0 3.02 mu 0.385 lock 1 mass 1.076 radius 0.0355 steps 30 converged 28 stopped 2 diverged 0 most_iterations 200 real_bits 64 extra floor=cloud cloudwid=0.16
+STATS run oblique_4 contact dt 0.0025 h0 0.062 vx0 3.02 mu 0.385 lock 1 mass 1.076 radius 0.0355 steps 120 converged 120 stopped 0 diverged 0 most_iterations 7 real_bits 64 extra floor=cloud cloudwid=0.16
+STATS run slide_1 contact dt 0.01 h0 0 vx0 3.51 mu 0.385 lock 1 mass 1.076 radius 0.0355 steps 50 converged 49 stopped 1 diverged 0 most_iterations 200 real_bits 64 extra floor=cloud cloudwid=0.16
+STATS run rest_1 contact dt 0.01 h0 0 vx0 0 mu 0 lock 1 mass 1.076 radius 0.0355 steps 200 converged 200 stopped 0 diverged 0 most_iterations 4 real_bits 64 extra floor=cloud cloudwid=0.16
+STATS run hold_1 contact dt 0.01 h0 0 vx0 0 mu 0.462 lock 1 mass 1.076 radius 0.0355 steps 200 converged 200 stopped 0 diverged 0 most_iterations 4 real_bits 64 extra push=2.92301856 pushat=0.5 floor=cloud cloudwid=0.16
+STATS run slip_1 contact dt 0.01 h0 0 vx0 0 mu 0.462 lock 1 mass 1.076 radius 0.0355 steps 200 converged 196 stopped 4 diverged 0 most_iterations 200 real_bits 64 extra push=5.84603712 pushat=0.5 floor=cloud cloudwid=0.16
+STATS run lift_1 contact dt 0.01 h0 0 vx0 0 mu 0 lock 1 mass 1.076 radius 0.0355 steps 40 converged 40 stopped 0 diverged 0 most_iterations 4 real_bits 64 extra lift=31.6344 liftat=0.3 floor=cloud cloudwid=0.16

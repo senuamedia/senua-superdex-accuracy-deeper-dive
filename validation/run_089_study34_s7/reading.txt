@@ -1,0 +1,8 @@
+ant at rest L: STATS sleep asleep_steps 0 first_asleep_step -1 awake_steps_after_first 0 of 400 | solver_steps 400 converged 398 stopped 2
+ant at rest A: STATS sleep asleep_steps 0 first_asleep_step -1 awake_steps_after_first 0 of 400 | solver_steps 400 converged 398 stopped 2
+ant at rest B: STATS sleep asleep_steps 0 first_asleep_step -1 awake_steps_after_first 0 of 400 | solver_steps 400 converged 398 stopped 2
+RULE R_S7_L_never_asleep : HELD
+RULE K_S7_B_asleep_by_step_200_and_stays : FAILED
+RULE S_S7_B_sleep_off_as_A : HELD
+RULE I_S7_A_as_L : HELD
+DECISION S7 : NOT VALIDATED, and not isolated by this play (K failed). The ant at rest converges on 398 of its 400 steps on every arm, so S7's premise (an island at rest whose steps end Stopped) does not occur here, and the ant never sleeps on L, A or B for another reason. R held on that other reason. Next: trace why the resting ant never sleeps (whether island sleeping took effect, whether an articulated body on the ground can sleep, and the rig's asleep reading) before any new registration.

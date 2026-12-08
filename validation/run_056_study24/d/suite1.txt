@@ -1,0 +1,59 @@
+CONFIG rig settings: none
+CONFIG SUPERDEX_STICK_DISTANCE=unset
+CONFIG SUPERDEX_FRICTION_FULL_NORMAL=unset
+CONFIG SUPERDEX_DAMPING_UNILATERAL=unset
+free 1/1 against 1/2 | GAP base_ns 10000000 dt_ns 10000000 against dt_ns 5000000 instants 100 summed_height_difference_um 1237250 largest_um 24500 summed_speed_difference_mm_s 0
+free 1/2 against 1/4 | GAP base_ns 10000000 dt_ns 5000000 against dt_ns 2500000 instants 100 summed_height_difference_um 618600 largest_um 12250 summed_speed_difference_mm_s 0
+free 1/4 against 1/8 | GAP base_ns 10000000 dt_ns 2500000 against dt_ns 1250000 instants 100 summed_height_difference_um 309300 largest_um 6125 summed_speed_difference_mm_s 0
+free 1/8 against 1/16 | GAP base_ns 10000000 dt_ns 1250000 against dt_ns 625000 instants 100 summed_height_difference_um 154650 largest_um 3062 summed_speed_difference_mm_s 0
+free 1/16 against 1/32 | GAP base_ns 10000000 dt_ns 625000 against dt_ns 312500 instants 100 summed_height_difference_um 77321 largest_um 1531 summed_speed_difference_mm_s 0
+free 1/32 against 1/64 | GAP base_ns 10000000 dt_ns 312500 against dt_ns 156250 instants 100 summed_height_difference_um 38667 largest_um 766 summed_speed_difference_mm_s 0
+slide 1/1 | CREEP dt_ns 10000000 steps 25 mean_speed_ums 1638324 friction_over_normal_per_10000 3880 friction_limit_per_10000 3880
+slide 1/16 | CREEP dt_ns 625000 steps 400 mean_speed_ums 1624914 friction_over_normal_per_10000 3880 friction_limit_per_10000 3880
+rest 1/1 | REST dt_ns 10000000 mean_ground_force_mN 17467 weight_mN 17473
+rest 1/16 | REST dt_ns 625000 mean_ground_force_mN 17457 weight_mN 17473
+drop 1/1 | BOUNCE dt_ns 10000000 speed_in_ums 1176000 steps_to_turn 3 rebound_nm -489625 drop_nm 82000000 rebound_per_10000 0
+drop 1/2 | BOUNCE dt_ns 5000000 speed_in_ums 1225000 steps_to_turn 3 rebound_nm 70610 drop_nm 82000000 rebound_per_10000 8
+drop 1/4 | BOUNCE dt_ns 2500000 speed_in_ums 1225000 steps_to_turn 4 rebound_nm 2779053 drop_nm 82000000 rebound_per_10000 338
+drop 1/8 | BOUNCE dt_ns 1250000 speed_in_ums 1249500 steps_to_turn 5 rebound_nm 10412655 drop_nm 82000000 rebound_per_10000 1269
+drop 1/16 | BOUNCE dt_ns 625000 speed_in_ums 1255625 steps_to_turn 8 rebound_nm 24738804 drop_nm 82000000 rebound_per_10000 3016
+drop 1/32 | BOUNCE dt_ns 312500 speed_in_ums 1258687 steps_to_turn 15 rebound_nm 42609143 drop_nm 82000000 rebound_per_10000 5196
+drop 1/64 | BOUNCE dt_ns 156250 speed_in_ums 1260219 steps_to_turn 28 rebound_nm 58192434 drop_nm 82000000 rebound_per_10000 7096
+oblique 1/1 | IMPACT dt_ns 10000000 steps 3 horizontal_lost_ums 526478 vertical_given_ums 1537212 ratio_per_10000 3424 friction_per_10000 3880 still_sliding_ums 2363522
+oblique 1/2 | IMPACT dt_ns 5000000 steps 3 horizontal_lost_ums 489372 vertical_given_ums 1503904 ratio_per_10000 3253 friction_per_10000 3880 still_sliding_ums 2400628
+oblique 1/4 | IMPACT dt_ns 2500000 steps 4 horizontal_lost_ums 399054 vertical_given_ums 1472576 ratio_per_10000 2709 friction_per_10000 3880 still_sliding_ums 2490946
+oblique 1/8 | IMPACT dt_ns 1250000 steps 5 horizontal_lost_ums 420648 vertical_given_ums 1509111 ratio_per_10000 2787 friction_per_10000 3880 still_sliding_ums 2469352
+oblique 1/16 | IMPACT dt_ns 625000 steps 8 horizontal_lost_ums 420738 vertical_given_ums 1446737 ratio_per_10000 2907 friction_per_10000 3880 still_sliding_ums 2469262
+oblique 1/32 | IMPACT dt_ns 312500 steps 15 horizontal_lost_ums 498562 vertical_given_ums 1513834 ratio_per_10000 3293 friction_per_10000 3880 still_sliding_ums 2391438
+oblique 1/64 | IMPACT dt_ns 156250 steps 28 horizontal_lost_ums 492393 vertical_given_ums 1405916 ratio_per_10000 3501 friction_per_10000 3880 still_sliding_ums 2397607
+settle 1/1 | SETTLE dt_ns 10000000 steps 10 horizontal_lost_ums 799219 vertical_given_ums 2156711 ratio_per_10000 3705 friction_per_10000 3880 still_sliding_ums 2090781
+settle 1/2 | SETTLE dt_ns 5000000 steps 20 horizontal_lost_ums 835163 vertical_given_ums 2203541 ratio_per_10000 3789 friction_per_10000 3880 still_sliding_ums 2054837
+settle 1/4 | SETTLE dt_ns 2500000 steps 40 horizontal_lost_ums 841848 vertical_given_ums 2175991 ratio_per_10000 3868 friction_per_10000 3880 still_sliding_ums 2048152
+settle 1/8 | SETTLE dt_ns 1250000 steps 80 horizontal_lost_ums 707272 vertical_given_ums 1822814 ratio_per_10000 3879 friction_per_10000 3880 still_sliding_ums 2182728
+settle 1/16 | SETTLE dt_ns 625000 steps 160 horizontal_lost_ums 795031 vertical_given_ums 2049022 ratio_per_10000 3879 friction_per_10000 3880 still_sliding_ums 2094969
+settle 1/32 | SETTLE dt_ns 312500 steps 320 horizontal_lost_ums 876157 vertical_given_ums 2258106 ratio_per_10000 3879 friction_per_10000 3880 still_sliding_ums 2013843
+settle 1/64 | SETTLE dt_ns 156250 steps 640 horizontal_lost_ums 934447 vertical_given_ums 2408343 ratio_per_10000 3879 friction_per_10000 3880 still_sliding_ums 1955553
+hold 1/1 | CREEP dt_ns 10000000 steps 100 mean_speed_ums 0 friction_over_normal_per_10000 2814 friction_limit_per_10000 4700
+hold 1/16 | CREEP dt_ns 625000 steps 1600 mean_speed_ums 0 friction_over_normal_per_10000 2813 friction_limit_per_10000 4700
+slip 1/1 | SLIP dt_ns 10000000 mean_speed_ums 923200 predicted_ums 921000 push_mN 9855 friction_limit_mN 8212
+slip 1/16 | SLIP dt_ns 625000 mean_speed_ums 934500 predicted_ums 921000 push_mN 9855 friction_limit_mN 8212
+chain 1/1 against 1/2 | GAP base_ns 10000000 dt_ns 10000000 against dt_ns 5000000 instants 100 summed_height_difference_um 21329 largest_um 2940 summed_speed_difference_mm_s 637
+chain 1/2 against 1/4 | GAP base_ns 10000000 dt_ns 5000000 against dt_ns 2500000 instants 100 summed_height_difference_um 22920 largest_um 3165 summed_speed_difference_mm_s 503
+chain 1/4 against 1/8 | GAP base_ns 10000000 dt_ns 2500000 against dt_ns 1250000 instants 100 summed_height_difference_um 76622 largest_um 10630 summed_speed_difference_mm_s 1188
+chain 1/8 against 1/16 | GAP base_ns 10000000 dt_ns 1250000 against dt_ns 625000 instants 100 summed_height_difference_um 269479 largest_um 21874 summed_speed_difference_mm_s 2646
+chain 1/16 against 1/32 | GAP base_ns 10000000 dt_ns 625000 against dt_ns 312500 instants 100 summed_height_difference_um 743956 largest_um 30607 summed_speed_difference_mm_s 3194
+chain 1/32 against 1/64 | GAP base_ns 10000000 dt_ns 312500 against dt_ns 156250 instants 100 summed_height_difference_um 1306087 largest_um 41547 summed_speed_difference_mm_s 3262
+lift 1/1 | PULL dt_ns 10000000 lowest_ground_force_mN 0 steps_pulling 0
+lift 1/16 | PULL dt_ns 625000 lowest_ground_force_mN 0 steps_pulling 0
+rebound 1/16 | PULL dt_ns 625000 lowest_ground_force_mN 0 steps_pulling 0
+T01 nothing touches the cube: each gap in parts of 10,000 of the one before (right answer 5,000): 5000 5000 5000 5001 5002 : PASS
+T02 steady sliding, friction over normal force per 10,000 (right answer 3880): 3880 3880 : PASS
+T03 at rest, the ground carries the weight: its mean force in mN (allowed 1 in 100; right answer 17473): 17467 17457 : PASS
+T04 the bounce does not depend on the step: rebound per 10,000 of the drop height, step 1 to 1/64: 0 8 338 1269 3016 5196 7096 ; spread 7096 (allowed 500) : FAIL
+T05 Coulomb at impact: friction impulse over normal impulse per 10,000, step 1 to 1/64 (right answer 3880): 3424 3253 2709 2787 2907 3293 3501 ; still sliding 1 : FAIL
+T06 held below the friction limit: mean speed in um/s (right answer 0, allowed 10): 0 0 : PASS
+T07 pushed above the friction limit: mean speed in um/s over the second half (right answer 921000, allowed 3 in 100): 923200 934500 : PASS
+T08 the refinement chain falls at every step: 21329 22920 76622 269479 743956 1306087 : FAIL
+T09 the ground never pulls: lowest ground force in mN, lifted (two steps) and on a fast rebound (right answer 0 or more): 0 0 0 : PASS
+T10 friction over the impact and the 0.1 s after it, per 10,000 of the normal impulse, step 1 to 1/64 (right answer 3880; never more than 1 in 100 above it, and within 1 in 100 at the three finest steps): 3705 3789 3868 3879 3879 3879 3879 : PASS
+SUITE passed 7 of 10

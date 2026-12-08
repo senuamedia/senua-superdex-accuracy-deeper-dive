@@ -1,0 +1,23 @@
+cant1 n32 textbook 2240845 L_across 2846953 B1_across 2239591 B1_node0 2102896
+cant1 n64 textbook 2240845 L_across 4707157 B1_across 2240446 B1_node0 2171335
+cant1 n128 textbook 2240845 L_across 12185167 B1_across 2240657 B1_node0 2205852
+cant2 n32 textbook 1970184 L_across 2471208 B1_across 1969215 B1_node0 1848983
+cant2 n64 textbook 1970184 L_across 4010943 B1_across 1969965 B1_node0 1909343
+cant2 n128 textbook 1970184 L_across 10197544 B1_across 1970149 B1_node0 1939770
+cant3 n32 textbook 1081541 L_across 1535936 B1_across 1080971 B1_node0 1014975
+cant3 n64 textbook 1081541 L_across 2929662 B1_across 1081382 B1_node0 1047981
+cant3 n128 textbook 1081541 L_across 8531643 B1_across 1081483 B1_node0 1064683
+RULE R_D1_L_across_at_64_128_at_least_1.01_textbook : HELD
+RULE K_D1_B1_across_within_1_in_1000_at_64_128_and_1_in_200_at_32 : HELD
+I D1_cantilevers_A_as_L plays 18 differ 0 : HELD
+S D1_B1_deform_stock_shell_soft_rodfall_as_A plays 22 differ 0 : HELD
+S D1_B1_deform_final_shell_soft_rodfall_as_A plays 12 differ 0 : HELD
+reported rod_hang deform_stock/rod_hang_0.001.txt tip_drop_nm 572126 (the twenty-fifth's answer 572751)
+reported rod_hang deform_stock/rod_hang_0.01.txt tip_drop_nm 572372 (the twenty-fifth's answer 572751)
+RULE R_D2_B1_node0_at_64_at_most_0.99_textbook : HELD
+reported B1    6 stopped 0 diverged 0
+reported B1    8 stopped 1 diverged 0
+reported B1    3 stopped 3 diverged 0
+reported B1    1 stopped 4 diverged 0
+DECISION D1 : VALIDATED (I: run 076's 18 cantilevers and run 080's 17 parts held; R held; K held; S held; G reported, not ruled: the gate is not validated, Study 25)
+DECISION D2 : R HELD (on B1 clamped at node 0 every cantilever at 64 elements is short of the textbook by (1 - 1/N)^2); K and S withdrawn by amendment 1, to be registered again with a node-0-only clamp

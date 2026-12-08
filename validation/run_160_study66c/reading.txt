@@ -1,0 +1,56 @@
+Study 66's statistic (the law: 0.3), and on C1 and C15 from the full-precision rows: the statistic, backward Euler's own value for the play's impulses, and the largest per-step identity error over the compression (Study 66's plays: the shipped rotation lock, reported)
+1/16 Z: 0.143494 (off 0.521687)
+1/16 C5: 0.246676 (off 0.177747)
+1/16 C1: 0.143494 (off 0.521687) | full precision 0.143494662, backward Euler's own value 0.289656641, per-step identity worst 1.000e+00 (step 159 of 8)
+1/16 C15: 0.289646 (off 0.0345133) | full precision 0.289646805, backward Euler's own value 0.289656641, per-step identity worst 3.095e-04 (step 163 of 8)
+1/64 Z: 0.118401 (off 0.60533)
+1/64 C5: 0.284471 (off 0.0517633)
+1/64 C1: 0.118401 (off 0.60533) | full precision 0.118401561, backward Euler's own value 0.296780767, per-step identity worst 9.959e-01 (step 640 of 25)
+1/64 C15: 0.296782 (off 0.0107267) | full precision 0.296783012, backward Euler's own value 0.296780767, per-step identity worst 4.180e-04 (step 653 of 25)
+1/256 Z: 0.109477 (off 0.635077)
+1/256 C5: 0.295946 (off 0.0135133)
+1/256 C1: 0.109477 (off 0.635077) | full precision 0.109477461, backward Euler's own value 0.299145707, per-step identity worst 8.811e-01 (step 2563 of 93)
+1/256 C15: 0.299152 (off 0.00282667) | full precision 0.299152813, backward Euler's own value 0.299145707, per-step identity worst 4.407e-04 (step 2612 of 93)
+1/1024 Z: 0.108299 (off 0.639003)
+1/1024 C5: 0.298987 (off 0.00337667)
+1/1024 C1: 0.108299 (off 0.639003) | full precision 0.108299064, backward Euler's own value 0.299783691, per-step identity worst 8.407e-01 (step 10253 of 369)
+1/1024 C15: 0.299793 (off 0.00069) | full precision 0.299792549, backward Euler's own value 0.299783691, per-step identity worst 4.456e-04 (step 10449 of 369)
+reported: C15's gap to the law shrinks by 3.22 from 1/16 to 1/64, 3.79 to 1/256 and 4.10 to 1/1024 (first order: 4)
+RULE R66c_C1_alone_at_1_64_more_than_1_in_100_off_the_law : HELD
+RULE K66c1_C15_within_1_in_100_of_the_law_at_1_256_and_1_1024 : HELD
+identity play 1/16 C1: statistic 0.143503168, backward Euler's own value 0.289656641, per-step identity worst 1.000e+00 (step 159 of 8 steps); stopped 0 diverged 0 
+identity play 1/16 C15: statistic 0.289656641, backward Euler's own value 0.289656641, per-step identity worst 6.424e-09 (step 159 of 8 steps); stopped 0 diverged 0 
+identity play 1/64 C1: statistic 0.118409365, backward Euler's own value 0.296780767, per-step identity worst 9.959e-01 (step 640 of 25 steps); stopped 0 diverged 0 
+identity play 1/64 C15: statistic 0.296780767, backward Euler's own value 0.296780767, per-step identity worst 4.272e-07 (step 640 of 25 steps); stopped 0 diverged 0 
+RULE K66c2_C15_per_step_backward_Euler_identity_within_1_in_10^6_at_every_compression_step_at_1_16_and_1_64 : HELD
+  made to pass: MochiArticulatedArticulatedContact.ContactAssembly/ViscousPrevious C1 OK C15 OK
+  made to pass: MochiRigidMovingStaticContact.ContactAssembly/ViscousPrevious C1 OK C15 OK
+  made to pass: MochiRigidRigidContact.ContactAssembly/ViscousPrevious C1 OK C15 OK
+  made to pass: MochiRigidStaticContact.ContactAssembly/ViscousPrevious C1 OK C15 OK
+  made to pass: MochiArticulatedArticulatedContact.ContactAssembly/Viscous C1 OK C15 OK
+  made to pass: MochiArticulatedArticulatedContact.ContactAssembly/ViscousExplicit C1 OK C15 OK
+  made to pass: MochiRigidRigidContact.ContactAssembly/Viscous C1 OK C15 OK
+  made to pass: MochiRigidRigidContact.ContactAssembly/ViscousExplicit C1 OK C15 OK
+  made to pass: MochiRigidSoftContact.ContactAssembly/Viscous C1 OK C15 OK
+  made to pass: MochiRigidSoftContact.ContactAssembly/ViscousExplicit C1 OK C15 OK
+  made to pass: MochiSkinnedSoftRigidContact.ContactAssembly/Viscous C1 OK C15 OK
+  made to pass: MochiSkinnedSoftRigidContact.ContactAssembly/ViscousExplicit C1 OK C15 OK
+  made to pass: MochiSkinnedSoftStaticContact.ContactAssembly/Viscous C1 OK C15 OK
+  made to pass: MochiSkinnedSoftStaticContact.ContactAssembly/ViscousExplicit C1 OK C15 OK
+  made to pass: MochiSoftMovingStaticContact.ContactAssembly/Viscous C1 OK C15 OK
+  made to pass: MochiSoftMovingStaticContact.ContactAssembly/ViscousExplicit C1 OK C15 OK
+  made to pass: MochiSoftRigidContact.ContactAssembly/Viscous C1 OK C15 OK
+  made to pass: MochiSoftRigidContact.ContactAssembly/ViscousExplicit C1 OK C15 OK
+  made to pass: MochiSoftSoftContact.ContactAssembly/Viscous C1 OK C15 OK
+  made to pass: MochiSoftSoftContact.ContactAssembly/ViscousExplicit C1 OK C15 OK
+  made to pass: MochiSoftStaticContact.ContactAssembly/Viscous C1 OK C15 OK
+  made to pass: MochiSoftStaticContact.ContactAssembly/ViscousExplicit C1 OK C15 OK
+  made to pass: MochiSkinnedSoftMovingStaticContact.ContactAssembly/ViscousExplicit C1 OK C15 OK
+  made to pass: MochiSoftSoftContact.ContactAssembly/ViscousExplicitCollidingNormal C1 OK C15 OK
+RULE K66c3_named_Meta_tests_pass_with_C1_and_C5 : HELD
+S66c-a with C5 or C1 unset, plays against the record's (runs 148 and 151): plays 8 differ 0
+S66c-b with no viscous friction, C15 against C1: plays 4 differ 0
+S66c-c Meta's tests, C15 against C1: LOST 3 GAINED 0 COMPLETE yes; verdicts changed 3, named as unable to pass 3 (Z: LISTED 4941 GIVEN 4941, 4668 OK)
+RULE S66c_C5_unset_byte_for_byte_and_Meta_verdicts_otherwise_unchanged : HELD
+DECISION C5 (its viscous part, with C1; SUPERDEX_FRICTION_FULL_NORMAL) : VALIDATED
+READ 2026-12-07T07:18:15Z

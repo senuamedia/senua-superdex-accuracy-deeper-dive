@@ -1,0 +1,2 @@
+STATS scene cart_pole integ be maxiter 200 sub 1 smooth -1 contact_actors_set 2 episodes 108 readings 21600 dofs 2 solver_steps 21600 converged 21600 stopped 0 diverged 0 unset 0 most_iterations 8 enc_min -4143 enc_max 4143 wall_s 0.6 real_bits 64 worst_residual 0.00894 extra ndamp=5 falloff=0.03 newtoneuler=1 abstol=1e-4 reltol=1e-8
+STATS stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 0 of_stopped 0

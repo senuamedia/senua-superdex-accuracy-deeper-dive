@@ -1,0 +1,20 @@
+Note: Google Test filter = ContactPenalties.SenuaC7*
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from ContactPenalties
+[ RUN      ] ContactPenalties.SenuaC7FrictionOnTheNormalForceOfANonUnitGradient
+SENUA_C7 force 2620.8 0 5241.6
+SENUA_C7 switch 1 friction_over_normal 0.500000000 mu 0.500000000
+[       OK ] ContactPenalties.SenuaC7FrictionOnTheNormalForceOfANonUnitGradient (0 ms)
+[ RUN      ] ContactPenalties.SenuaC7FrictionEnergyIsThePotentialOfItsForce
+SENUA_C7E switch 1 explicit 0 viscous 0 force_x 2620.8 minus_dE_dx 2620.8 ratio 1.000000000
+SENUA_C7E switch 1 explicit 0 viscous 1 force_x 2620.8 minus_dE_dx 2620.8 ratio 1.000000000
+SENUA_C7E switch 1 explicit 1 viscous 0 force_x 2620.8 minus_dE_dx 2620.8 ratio 1.000000000
+SENUA_C7E switch 1 explicit 1 viscous 1 force_x 2620.8 minus_dE_dx 2620.8 ratio 1.000000000
+[       OK ] ContactPenalties.SenuaC7FrictionEnergyIsThePotentialOfItsForce (0 ms)
+[----------] 2 tests from ContactPenalties (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 2 tests.
+rc 0

@@ -1,0 +1,32 @@
+S6LIN body soft dofs 81 linsolve gmres psdmode default psdstrat default dt 0.01 steps 30
+STEP 0 status 1 iters 2 res 4.181551e-06 reason 0 finite 1 q 9.799996145e-04
+STEP 1 status 1 iters 2 res 8.592404e-06 reason 0 finite 1 q 1.959998377e-03
+STEP 2 status 1 iters 2 res 1.331966e-05 reason 0 finite 1 q 2.939996390e-03
+STEP 3 status 1 iters 2 res 1.844502e-05 reason 0 finite 1 q 3.919993742e-03
+STEP 4 status 1 iters 2 res 2.404466e-05 reason 0 finite 1 q 4.899990428e-03
+STEP 5 status 1 iters 2 res 3.018231e-05 reason 0 finite 1 q 5.879986438e-03
+STEP 6 status 1 iters 2 res 3.690958e-05 reason 0 finite 1 q 6.859981770e-03
+STEP 7 status 1 iters 2 res 4.426796e-05 reason 0 finite 1 q 7.839976424e-03
+STEP 8 status 1 iters 2 res 5.229060e-05 reason 0 finite 1 q 8.819970396e-03
+STEP 9 status 1 iters 2 res 6.100383e-05 reason 0 finite 1 q 9.799963687e-03
+STEP 10 status 1 iters 2 res 5.819049e-05 reason 0 finite 1 q 1.077995944e-02
+STEP 11 status 1 iters 2 res 6.854369e-05 reason 0 finite 1 q 1.175995907e-02
+STEP 12 status 1 iters 2 res 7.960032e-05 reason 0 finite 1 q 1.273995701e-02
+STEP 13 status 1 iters 2 res 9.145134e-05 reason 0 finite 1 q 1.371995400e-02
+STEP 14 status 1 iters 2 res 1.041024e-04 reason 0 finite 1 q 1.469995074e-02
+STEP 15 status 1 iters 2 res 1.175564e-04 reason 0 finite 1 q 1.567994723e-02
+STEP 16 status 1 iters 2 res 1.318178e-04 reason 0 finite 1 q 1.665994341e-02
+STEP 17 status 1 iters 2 res 1.468903e-04 reason 0 finite 1 q 1.763993927e-02
+STEP 18 status 1 iters 2 res 1.627768e-04 reason 0 finite 1 q 1.861993482e-02
+STEP 19 status 1 iters 2 res 1.794801e-04 reason 0 finite 1 q 1.959993007e-02
+STEP 20 status 1 iters 2 res 1.970024e-04 reason 0 finite 1 q 2.057992500e-02
+STEP 21 status 1 iters 2 res 2.153457e-04 reason 0 finite 1 q 2.155991962e-02
+STEP 22 status 1 iters 2 res 2.345117e-04 reason 0 finite 1 q 2.253991393e-02
+STEP 23 status 1 iters 2 res 2.545018e-04 reason 0 finite 1 q 2.351990794e-02
+STEP 24 status 1 iters 2 res 2.753172e-04 reason 0 finite 1 q 2.449990163e-02
+STEP 25 status 1 iters 2 res 2.969591e-04 reason 0 finite 1 q 2.547989502e-02
+STEP 26 status 1 iters 2 res 3.194282e-04 reason 0 finite 1 q 2.645988810e-02
+STEP 27 status 1 iters 2 res 3.427255e-04 reason 0 finite 1 q 2.743988087e-02
+STEP 28 status 1 iters 2 res 3.668515e-04 reason 0 finite 1 q 2.841987333e-02
+STEP 29 status 1 iters 2 res 3.918068e-04 reason 0 finite 1 q 2.939986549e-02
+STATS steps none 0 converged 30 stopped 0 diverged 0 nonfinite none 0 converged 0 stopped 0 diverged 0 first_nonfinite -1

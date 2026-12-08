@@ -1,0 +1,58 @@
+FAMILY limits_final window 32 pfa 1 / 100 normal needs 6400 seed 25
+PLAYS 10
+KIND CONTACT columns 5
+  PLAY limits_final/lift_1.txt role 1 rows 160 regroup_differ 0 max 0 test_differ 62 max 67 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY limits_final/lift_16.txt role 2 rows 2560 regroup_differ 0 max 0 test_differ 932 max 1062 level 666 change 1140 of 2529 magnitude 1352967 q1 331 q2 194 q3 0 q4 141
+  PLAY limits_final/rel1_1.txt role 0 rows 50 regroup_differ 0 max 0 test_differ 50 max 234 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY limits_final/rel1_16.txt role 1 rows 800 regroup_differ 0 max 0 test_differ 798 max 1142 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY limits_final/rel1_64.txt role 2 rows 3200 regroup_differ 0 max 0 test_differ 3184 max 4239 level 3155 change 3169 of 3169 magnitude 206418634 q1 755 q2 800 q3 800 q4 800
+  PLAY limits_final/rel2_1.txt role 0 rows 50 regroup_differ 0 max 0 test_differ 50 max 82 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY limits_final/rel2_16.txt role 1 rows 800 regroup_differ 0 max 0 test_differ 798 max 87 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY limits_final/rel2_64.txt role 2 rows 3200 regroup_differ 0 max 0 test_differ 3190 max 87 level 3114 change 3169 of 3169 magnitude 3378856 q1 765 q2 800 q3 800 q4 749
+  PLAY limits_final/rest_1.txt role 0 rows 300 regroup_differ 0 max 0 test_differ 52 max 67 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY limits_final/rest_16.txt role 1 rows 4800 regroup_differ 0 max 0 test_differ 775 max 89 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+COL 0 fold 2 plays 10 readings 15920 normal_readings 6560 regroup_differ 0 max 0 test_differ 9891 max 4239 normal_ok 1 level 6935 change 7478 of 8867 magnitude 211150457
+  PLAY limits_final/lift_1.txt role 1 rows 160 regroup_differ 0 max 0 test_differ 80 max 4380 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY limits_final/lift_16.txt role 2 rows 2560 regroup_differ 0 max 0 test_differ 1275 max 19074 level 1279 change 1395 of 2529 magnitude 53141397 q1 350 q2 640 q3 138 q4 151
+  PLAY limits_final/rel1_1.txt role 0 rows 50 regroup_differ 0 max 0 test_differ 50 max 2500 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY limits_final/rel1_16.txt role 1 rows 800 regroup_differ 0 max 0 test_differ 800 max 4681 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY limits_final/rel1_64.txt role 2 rows 3200 regroup_differ 0 max 0 test_differ 3200 max 8833 level 3169 change 3169 of 3169 magnitude 863625001 q1 769 q2 800 q3 800 q4 800
+  PLAY limits_final/rel2_1.txt role 0 rows 50 regroup_differ 0 max 0 test_differ 50 max 1910 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY limits_final/rel2_16.txt role 1 rows 800 regroup_differ 0 max 0 test_differ 800 max 2538 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY limits_final/rel2_64.txt role 2 rows 3200 regroup_differ 0 max 0 test_differ 3200 max 2595 level 3169 change 3169 of 3169 magnitude 34998722 q1 769 q2 800 q3 800 q4 800
+  PLAY limits_final/rest_1.txt role 0 rows 300 regroup_differ 0 max 0 test_differ 70 max 4380 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY limits_final/rest_16.txt role 1 rows 4800 regroup_differ 0 max 0 test_differ 1115 max 14574 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+COL 1 fold 2 plays 10 readings 15920 normal_readings 6560 regroup_differ 0 max 0 test_differ 10640 max 19074 normal_ok 1 level 7617 change 7733 of 8867 magnitude 951765120
+  PLAY limits_final/lift_1.txt role 1 rows 160 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY limits_final/lift_16.txt role 2 rows 2560 regroup_differ 0 max 0 test_differ 0 max 0 level 5 change 0 of 2529 magnitude 78 q1 0 q2 0 q3 2 q4 3
+  PLAY limits_final/rel1_1.txt role 0 rows 50 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY limits_final/rel1_16.txt role 1 rows 800 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY limits_final/rel1_64.txt role 2 rows 3200 regroup_differ 0 max 0 test_differ 0 max 0 level 21 change 0 of 3169 magnitude 314 q1 6 q2 0 q3 10 q4 5
+  PLAY limits_final/rel2_1.txt role 0 rows 50 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY limits_final/rel2_16.txt role 1 rows 800 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY limits_final/rel2_64.txt role 2 rows 3200 regroup_differ 0 max 0 test_differ 0 max 0 level 37 change 0 of 3169 magnitude 605 q1 17 q2 0 q3 1 q4 19
+  PLAY limits_final/rest_1.txt role 0 rows 300 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY limits_final/rest_16.txt role 1 rows 4800 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+COL 2 fold 2 plays 10 readings 15920 normal_readings 6560 regroup_differ 0 max 0 test_differ 0 max 0 normal_ok 1 level 63 change 0 of 8867 magnitude 997
+  PLAY limits_final/lift_1.txt role 1 rows 160 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY limits_final/lift_16.txt role 2 rows 2560 regroup_differ 0 max 0 test_differ 0 max 0 level 16 change 0 of 2529 magnitude 281 q1 9 q2 0 q3 0 q4 7
+  PLAY limits_final/rel1_1.txt role 0 rows 50 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY limits_final/rel1_16.txt role 1 rows 800 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY limits_final/rel1_64.txt role 2 rows 3200 regroup_differ 0 max 0 test_differ 0 max 0 level 14 change 0 of 3169 magnitude 204 q1 6 q2 2 q3 3 q4 3
+  PLAY limits_final/rel2_1.txt role 0 rows 50 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY limits_final/rel2_16.txt role 1 rows 800 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY limits_final/rel2_64.txt role 2 rows 3200 regroup_differ 0 max 0 test_differ 0 max 0 level 123 change 0 of 3169 magnitude 1908 q1 6 q2 49 q3 41 q4 27
+  PLAY limits_final/rest_1.txt role 0 rows 300 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY limits_final/rest_16.txt role 1 rows 4800 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+COL 3 fold 2 plays 10 readings 15920 normal_readings 6560 regroup_differ 0 max 0 test_differ 0 max 0 normal_ok 1 level 153 change 0 of 8867 magnitude 2393
+  PLAY limits_final/lift_1.txt role 1 rows 160 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY limits_final/lift_16.txt role 2 rows 2560 regroup_differ 0 max 0 test_differ 0 max 0 level 38 change 0 of 2529 magnitude 710 q1 5 q2 11 q3 5 q4 17
+  PLAY limits_final/rel1_1.txt role 0 rows 50 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY limits_final/rel1_16.txt role 1 rows 800 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY limits_final/rel1_64.txt role 2 rows 3200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 3169 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY limits_final/rel2_1.txt role 0 rows 50 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY limits_final/rel2_16.txt role 1 rows 800 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY limits_final/rel2_64.txt role 2 rows 3200 regroup_differ 0 max 0 test_differ 0 max 0 level 4 change 0 of 3169 magnitude 65 q1 1 q2 3 q3 0 q4 0
+  PLAY limits_final/rest_1.txt role 0 rows 300 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY limits_final/rest_16.txt role 1 rows 4800 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+COL 4 fold 2 plays 10 readings 15920 normal_readings 6560 regroup_differ 0 max 0 test_differ 0 max 0 normal_ok 1 level 42 change 0 of 8867 magnitude 775

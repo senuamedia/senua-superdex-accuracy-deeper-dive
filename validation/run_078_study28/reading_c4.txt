@@ -1,0 +1,11 @@
+hold bdf2 1/1 A_um_s 0 B_um_s 0
+hold bdf2 1/16 A_um_s 21351 B_um_s 21
+hold bdf3 1/1 A_um_s -45982 B_um_s -2
+hold bdf3 1/16 A_um_s 23777 B_um_s -2
+hold dirk22 1/1 A_um_s 114 B_um_s 1
+hold dirk22 1/16 A_um_s 22857 B_um_s 1
+hold dirk33 1/1 A_um_s 0 B_um_s 0
+hold dirk33 1/16 A_um_s 22847 B_um_s 3
+R_C4 at_least_one_A_hold_above_1000_um_s : HELD
+K_C4 every_B_hold_at_most_10_um_s : FAILED
+DECISION C4 (a setting: R and K) : NOT_VALIDATED

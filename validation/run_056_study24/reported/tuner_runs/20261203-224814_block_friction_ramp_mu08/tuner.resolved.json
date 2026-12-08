@@ -1,0 +1,94 @@
+{
+  "assetsRoot": "",
+  "comment": "Ramped horizontal push (5 N/s from t = 0.5 s) 2 cm above the ground on a 1 kg, 10 cm block. Friction (block.contactForce.x) should saturate at mu m g: 4.9 N (t ~ 1.5 s) for mu = 0.5, 7.8 N (t ~ 2.1 s) for mu = 0.8. Try: --set prefabOverrides[0].value=0.8",
+  "loads": [
+    {
+      "direction": [
+        1,
+        0,
+        0
+      ],
+      "drive": {
+        "dampingRatio": 1,
+        "maxAcceleration": 30,
+        "maxAngularAcceleration": 30,
+        "responseHz": 6,
+        "rotDampingRatio": 1,
+        "rotResponseHz": 4,
+        "rotation": true
+      },
+      "enabled": true,
+      "frame": "World",
+      "name": "push",
+      "pointLocal": [
+        0.038640372455120087,
+        0.053445674479007721,
+        0.099708765745162964
+      ],
+      "pointWorld": [
+        0,
+        0,
+        0
+      ],
+      "profile": {
+        "animateDirection": false,
+        "animatePoint": false,
+        "end": 0,
+        "fallTime": 0,
+        "freqHz": 1,
+        "keys": [],
+        "kind": "Envelope",
+        "magnitude": 10,
+        "offset": 0,
+        "phase": 0,
+        "riseTime": 2,
+        "start": 0.5
+      },
+      "target": "block",
+      "type": "Force",
+      "waypoints": []
+    }
+  ],
+  "plots": [],
+  "prefab": "/home/ubuntu/work/src-v110/superdex_asset_tuner/examples/block_on_ground.mochi_scene",
+  "prefabOverrides": [
+    {
+      "path": "actors.rigid[name=block].contact.coulombFrictionCoefficient",
+      "value": "0.8"
+    }
+  ],
+  "probes": [
+    {
+      "ignoreGround": false,
+      "kind": "BodyPose",
+      "target": "block"
+    },
+    {
+      "ignoreGround": false,
+      "kind": "BodyVelocity",
+      "target": "block"
+    },
+    {
+      "ignoreGround": false,
+      "kind": "ContactForce",
+      "target": "block"
+    },
+    {
+      "ignoreGround": false,
+      "kind": "SolverStats",
+      "target": ""
+    }
+  ],
+  "run": {
+    "dt": 0.01,
+    "duration": 3,
+    "groundHeight": 0.0009999983012676239,
+    "groundPlane": true,
+    "record": {
+      "contactForces": false,
+      "enabled": true
+    },
+    "singleThreaded": true
+  },
+  "stopConditions": []
+}

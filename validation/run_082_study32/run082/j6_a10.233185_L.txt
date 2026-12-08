@@ -1,0 +1,2 @@
+CONTACT dt_ns 10000000 h0_nm 0 vx0_ums 0 mu_ppm 0 mass_g 2056 steps 1
+0 10233185 0 0 0 0

@@ -1,0 +1,1 @@
+STATS contact dt 0.0025 h0 0.1 vx0 2.24 mu 0.517 lock 1 mass 2.47 radius 0.0424 steps 200 converged 200 stopped 0 diverged 0 most_iterations 12 real_bits 64 extra ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 floor=cloud sdfdiv=4

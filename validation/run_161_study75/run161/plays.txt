@@ -1,0 +1,48 @@
+slide_ship_be_0 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=be x0=0
+slide_rec_be_0 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=be x0=0 ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 maxiter=200
+free_be_0 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=be x0=0 lock=0
+slide_ship_bdf2_0 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=bdf2 x0=0
+slide_rec_bdf2_0 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=bdf2 x0=0 ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 maxiter=200
+free_bdf2_0 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=bdf2 x0=0 lock=0
+slide_ship_dirk33_0 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=dirk33 x0=0
+slide_rec_dirk33_0 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=dirk33 x0=0 ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 maxiter=200
+free_dirk33_0 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=dirk33 x0=0 lock=0
+slide_ship_be_1000 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=be x0=1000
+slide_rec_be_1000 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=be x0=1000 ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 maxiter=200
+free_be_1000 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=be x0=1000 lock=0
+slide_ship_bdf2_1000 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=bdf2 x0=1000
+slide_rec_bdf2_1000 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=bdf2 x0=1000 ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 maxiter=200
+free_bdf2_1000 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=bdf2 x0=1000 lock=0
+slide_ship_dirk33_1000 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=dirk33 x0=1000
+slide_rec_dirk33_1000 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=dirk33 x0=1000 ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 maxiter=200
+free_dirk33_1000 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=dirk33 x0=1000 lock=0
+slide_ship_be_5000 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=be x0=5000
+slide_rec_be_5000 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=be x0=5000 ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 maxiter=200
+free_be_5000 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=be x0=5000 lock=0
+slide_ship_bdf2_5000 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=bdf2 x0=5000
+slide_rec_bdf2_5000 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=bdf2 x0=5000 ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 maxiter=200
+free_bdf2_5000 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=bdf2 x0=5000 lock=0
+slide_ship_dirk33_5000 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=dirk33 x0=5000
+slide_rec_dirk33_5000 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=dirk33 x0=5000 ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 maxiter=200
+free_dirk33_5000 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=dirk33 x0=5000 lock=0
+slide_ship_be_10000 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=be x0=10000
+slide_rec_be_10000 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=be x0=10000 ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 maxiter=200
+free_be_10000 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=be x0=10000 lock=0
+slide_ship_bdf2_10000 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=bdf2 x0=10000
+slide_rec_bdf2_10000 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=bdf2 x0=10000 ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 maxiter=200
+free_bdf2_10000 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=bdf2 x0=10000 lock=0
+slide_ship_dirk33_10000 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=dirk33 x0=10000
+slide_rec_dirk33_10000 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=dirk33 x0=10000 ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 maxiter=200
+free_dirk33_10000 dt=0.01 mass=1.258 radius=0.0396 mu=0.407 h0=0 vx0=1.92 secs=1 integ=dirk33 x0=10000 lock=0
+r075_a1e-4_x0 dt=0.001 mass=1.816 radius=0.0401 h0=0 vx0=1 secs=0.5 mu=0 x0=0 abstol=1e-4
+r075_a1e-4_x1 dt=0.001 mass=1.816 radius=0.0401 h0=0 vx0=1 secs=0.5 mu=0 x0=1 abstol=1e-4
+r075_a1e-4_x2 dt=0.001 mass=1.816 radius=0.0401 h0=0 vx0=1 secs=0.5 mu=0 x0=2 abstol=1e-4
+r075_a1e-4_x10 dt=0.001 mass=1.816 radius=0.0401 h0=0 vx0=1 secs=0.5 mu=0 x0=10 abstol=1e-4
+r075_a1e-4_x1000 dt=0.001 mass=1.816 radius=0.0401 h0=0 vx0=1 secs=0.5 mu=0 x0=1000 abstol=1e-4
+r075_a1e-4_x5000 dt=0.001 mass=1.816 radius=0.0401 h0=0 vx0=1 secs=0.5 mu=0 x0=5000 abstol=1e-4
+r075_a1e-5_x0 dt=0.001 mass=1.816 radius=0.0401 h0=0 vx0=1 secs=0.5 mu=0 x0=0 abstol=1e-5
+r075_a1e-5_x1 dt=0.001 mass=1.816 radius=0.0401 h0=0 vx0=1 secs=0.5 mu=0 x0=1 abstol=1e-5
+r075_a1e-5_x2 dt=0.001 mass=1.816 radius=0.0401 h0=0 vx0=1 secs=0.5 mu=0 x0=2 abstol=1e-5
+r075_a1e-5_x10 dt=0.001 mass=1.816 radius=0.0401 h0=0 vx0=1 secs=0.5 mu=0 x0=10 abstol=1e-5
+r075_a1e-5_x1000 dt=0.001 mass=1.816 radius=0.0401 h0=0 vx0=1 secs=0.5 mu=0 x0=1000 abstol=1e-5
+r075_a1e-5_x5000 dt=0.001 mass=1.816 radius=0.0401 h0=0 vx0=1 secs=0.5 mu=0 x0=5000 abstol=1e-5

@@ -1,0 +1,12 @@
+hold bdf2 1/1 mean um/s over 1 s to 2 s: L0 0 A 0 B 0 C 0
+hold bdf2 1/16 mean um/s over 1 s to 2 s: L0 21351 A 21 B 0 C 0
+hold bdf3 1/1 mean um/s over 1 s to 2 s: L0 -45982 A -2 B 0 C 0
+hold bdf3 1/16 mean um/s over 1 s to 2 s: L0 23777 A -2 B 0 C 0
+hold dirk22 1/1 mean um/s over 1 s to 2 s: L0 114 A 1 B 0 C 0
+hold dirk22 1/16 mean um/s over 1 s to 2 s: L0 22857 A 1 B 0 C 0
+hold dirk33 1/1 mean um/s over 1 s to 2 s: L0 0 A 0 B 0 C 0
+hold dirk33 1/16 mean um/s over 1 s to 2 s: L0 22847 A 3 B 0 C 0
+RULE R63_L0_some_hold_above_1000_um_s : HELD
+RULE K63b_B_every_hold_at_most_10_um_s : HELD
+RULE K63c_C_every_hold_at_most_10_um_s : HELD
+READ 2026-12-07T23:29:09Z

@@ -1,0 +1,9 @@
+tag: 785aa3205b7934f4bf8093fb5928f909453fb330	refs/tags/v1.1.0
+checkout: 785aa3205b7934f4bf8093fb5928f909453fb330, local changes: 0
+2413f3004dad1b13c897ab88157eaf4b95cf7d697e8849fc16b9e04f69c8b122  dd.tgz
+a0d6174e6cd853b60c93dbc362afca04d7a6bfb9a0b17cf351cb922c65397d15  dd/patches/v1.1.0/superdex_evolved.patch
+Ubuntu clang version 18.1.3 (1ubuntu1)
+cmake version 3.28.3
+Linux 7.0.0-1021-aws x86_64
+cores 16
+PRETTY_NAME="Ubuntu 24.04.5 LTS"

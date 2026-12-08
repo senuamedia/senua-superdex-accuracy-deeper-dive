@@ -1,0 +1,4 @@
+STATS grip gripper fr3 dt 0.01 secs 2 settle 0.5 ramp 0.1 mass 0.137 half 0.0135 mu 0.49 grip 7.5 maxiter 200 dofs 2 contact_actors_set 14 link_query 3 steps 200 release_step 50 converged 200 stopped 0 diverged 0 most_iterations 4 missed_readings 0 real_bits 64 extra none
+TIME user 0.06 sys 0.02 wall 0.09
+EXIT 0
+WALL_US 93718

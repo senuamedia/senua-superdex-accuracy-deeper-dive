@@ -1,0 +1,1 @@
+STATS joint dt 0.01 mass 2.198 radius 0.0416 arm 0.445 angle0 0 gravity 0 dofs 1 steps 20 converged 20 stopped 0 diverged 0 most_iterations 2 real_bits 64 extra integ=be

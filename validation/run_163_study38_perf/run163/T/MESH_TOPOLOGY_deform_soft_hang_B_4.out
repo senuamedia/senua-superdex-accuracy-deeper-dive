@@ -1,0 +1,4 @@
+STATS deform case soft_hang dt 0.001 steps 2000 settle_steps 0 nodes 336 elements 900 clamped_dofs 48 mass 0.96922 converged 2000 stopped 0 diverged 0 most_iterations 2 real_bits 64 extra rho=1127 young=1850000 nu=0 len=0.344
+TIME user 0.59 sys 0.00 wall 0.59
+EXIT 0
+WALL_US 600407

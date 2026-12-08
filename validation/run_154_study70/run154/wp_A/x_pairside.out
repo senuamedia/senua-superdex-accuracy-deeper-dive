@@ -1,0 +1,1 @@
+STATS pair dt 0.01 layout side massa 2 ra 0.1 massb 0.5 rb 0.03 mu 0 mug 0 steps 50 converged 50 stopped 0 diverged 0 most_iterations 6 real_bits 64 extra none

@@ -1,0 +1,5 @@
+~/work/src-P11/superdex_physics/libraries/mochi/mochi_physics/src/mochi_prefab_export.cpp(951): [Mochi] Exported articulated actor 'actor'
+~/work/src-P11/superdex_physics/libraries/mochi/mochi_physics/src/mochi_prefab_export.cpp(1116): [Mochi] Export directory: /tmp/mochi_actor_clone_18ee00b6c25bd2e800/actor
+~/work/src-P11/superdex_physics/libraries/mochi/mochi_physics/src/mochi_scene.cpp(3258): [Mochi] [WARNING] Constraints created automatically while creating or configuring an actor cannot be destroyed individually. Remove the corresponding actor feature, if supported, or destroy the actor.
+NETERMS ndof 1 M 0.472060392 C -18.68 JtF 0
+STATS joint dt 0.01 mass 2.056 radius 0.0407 arm 0.371 angle0 0.28 gravity 0 dofs 1 steps 1 converged 1 stopped 0 diverged 0 most_iterations 1 real_bits 64 extra lo=0.29 hi=3 limitk=1868 neterms=1

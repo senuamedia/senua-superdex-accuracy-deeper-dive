@@ -1,0 +1,12 @@
+SPINSTEP 0 wx_urads 0 wy_urads 92729517 wz_urads 0 iterations 17
+TURN 0 angle_urad 927295 rate_urads 92729517 reported_urads 92729517
+SPINSTEP 1 wx_urads 0 wy_urads 92729513 wz_urads 0 iterations 17
+TURN 1 angle_urad 927295 rate_urads 92729513 reported_urads 92729513
+SPINSTEP 2 wx_urads 0 wy_urads 92729508 wz_urads 0 iterations 17
+TURN 2 angle_urad 927295 rate_urads 92729508 reported_urads 92729508
+SPINSTEP 3 wx_urads 0 wy_urads 92729504 wz_urads 0 iterations 17
+TURN 3 angle_urad 927295 rate_urads 92729504 reported_urads 92729504
+SPINSTEP 4 wx_urads 0 wy_urads 92729500 wz_urads 0 iterations 17
+TURN 4 angle_urad 927295 rate_urads 92729500 reported_urads 92729500
+STATS spin wz0_urads 80000000 wz_end_urads 92729500
+STATS contact dt 0.01 h0 20 vx0 0 mu 0 lock 0 mass 2.314 radius 0.0392 steps 5 converged 5 stopped 0 diverged 0 most_iterations 17 real_bits 64 extra turnlog=1 spinset=1 ne=1 abstol=1e-6 reltol=1e-10 wz0=80

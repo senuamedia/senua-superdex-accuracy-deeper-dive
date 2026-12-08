@@ -1,0 +1,9 @@
+Test project /home/ubuntu/work/b-v110-full
+    Start 1: mochi_core_test
+    Start 2: mochi_physics_test
+1/2 Test #2: mochi_physics_test ...............   Passed   19.82 sec
+2/2 Test #1: mochi_core_test ..................   Passed   75.09 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =  75.09 sec

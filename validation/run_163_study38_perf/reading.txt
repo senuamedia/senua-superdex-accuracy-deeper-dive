@@ -1,0 +1,39 @@
+record's patch: applied
+performance.diff: already in the record's patch
+flags: SAME
+switches read by SenuaPerfOn: SenuaPerfOn("SUPERDEX_MESH_TOPOLOGY") SenuaPerfOn("SUPERDEX_SAMPLE_TREE_CACHE") 
+RULE R0_L_and_P_built_with_the_same_flags_P_reads_each_switch : HELD
+same-physics arms: 8 played, non-zero exits: 0
+I163 plays, P with nothing set (N) against L (LN): files 359 differ 0
+I163 Meta's tests: L's 4937, the same verdict on P with nothing set 4937
+I163 timing: A's outputs against L's: 90 compared
+RULE I163_P_with_nothing_set_is_v110_plays_tests_and_timing_outputs : HELD
+S163 MESH_TOPOLOGY plays at stock, MESH_TOPOLOGY against Z: files 359 differ 0
+S163 MESH_TOPOLOGY plays under the uplift, UMESH_TOPOLOGY against UZ: files 359 differ 0
+S163 MESH_TOPOLOGY Meta's tests, MESH_TOPOLOGY against N: LOST 0 GAINED 0 COMPLETE yes; verdict lists identical (N: LISTED 4941 GIVEN 4941, 4668 OK)
+S163 MESH_TOPOLOGY Meta's tests, UMESH_TOPOLOGY against UZ: LOST 0 GAINED 0 COMPLETE yes; verdict lists identical (UZ: LISTED 4941 GIVEN 4941, 4617 OK)
+S163 MESH_TOPOLOGY timing: B's outputs against A's: 45 compared
+RULE S163_MESH_TOPOLOGY_the_same_physics_every_play_every_test_stock_and_uplift : HELD
+K163 MESH_TOPOLOGY cart_pole (reported): wall s A [ 0.614623 0.623945 0.619572 0.612619 0.625652 ] B [ 0.587822 0.584601 0.585942 0.582044 0.586109 ]; medians A 0.620 B 0.586, B faster by 0.0543; B slowest 0.588, A fastest 0.613
+K163 MESH_TOPOLOGY half_cheetah (targeted): wall s A [ 23.810469 23.686325 23.571753 23.448439 23.426851 ] B [ 12.818155 12.926514 12.831216 12.701767 12.757029 ]; medians A 23.572 B 12.818, B faster by 0.4562; B slowest 12.927, A fastest 23.427
+K163 MESH_TOPOLOGY ant (targeted): wall s A [ 7.741435 7.720796 7.799704 7.742386 7.752078 ] B [ 4.941589 4.904225 4.958964 4.951288 4.960707 ]; medians A 7.742 B 4.951, B faster by 0.3605; B slowest 4.961, A fastest 7.721
+K163 MESH_TOPOLOGY grip_fr3_strong (targeted): wall s A [ 0.227897 0.230032 0.230039 0.228506 0.228807 ] B [ 0.093718 0.095417 0.092326 0.095522 0.093687 ]; medians A 0.229 B 0.094, B faster by 0.5904; B slowest 0.096, A fastest 0.228
+K163 MESH_TOPOLOGY grip_fr3_weak (targeted): wall s A [ 0.285072 0.283859 0.284279 0.284696 0.284983 ] B [ 0.150239 0.151850 0.148836 0.149760 0.150718 ]; medians A 0.285 B 0.150, B faster by 0.4723; B slowest 0.152, A fastest 0.284
+K163 MESH_TOPOLOGY deform_soft_hang (reported): wall s A [ 0.599111 0.601479 0.602578 0.604195 0.598982 ] B [ 0.598073 0.600383 0.603702 0.600407 0.597868 ]; medians A 0.601 B 0.600, B faster by 0.0018; B slowest 0.604, A fastest 0.599
+RULE K163_MESH_TOPOLOGY_B_median_10_in_100_faster_and_slowest_below_A_fastest_on_every_targeted_play : HELD
+S163 ALL plays at stock, F against Z: files 359 differ 0
+S163 ALL plays under the uplift, UF against UZ: files 359 differ 0
+S163 ALL Meta's tests, F against N: LOST 0 GAINED 0 COMPLETE yes; verdict lists identical (N: LISTED 4941 GIVEN 4941, 4668 OK)
+S163 ALL Meta's tests, UF against UZ: LOST 0 GAINED 0 COMPLETE yes; verdict lists identical (UZ: LISTED 4941 GIVEN 4941, 4617 OK)
+S163 ALL timing: B's outputs against A's: 45 compared
+RULE S163_ALL_the_same_physics_every_play_every_test_stock_and_uplift : HELD
+K163 ALL cart_pole (reported): wall s A [ 0.631957 0.634975 0.630223 0.627155 0.630414 ] B [ 0.563092 0.576955 0.559079 0.566676 0.564252 ]; medians A 0.630 B 0.564, B faster by 0.1050; B slowest 0.577, A fastest 0.627
+K163 ALL half_cheetah (targeted): wall s A [ 23.872166 23.681799 23.766035 23.759879 23.888531 ] B [ 9.276274 9.199026 9.146289 9.223282 9.239108 ]; medians A 23.766 B 9.223, B faster by 0.6119; B slowest 9.276, A fastest 23.682
+K163 ALL ant (targeted): wall s A [ 7.757206 7.789318 7.785881 7.770504 7.758840 ] B [ 3.668963 3.665073 3.661175 3.680227 3.664957 ]; medians A 7.771 B 3.665, B faster by 0.5283; B slowest 3.680, A fastest 7.757
+K163 ALL grip_fr3_strong (targeted): wall s A [ 0.229142 0.226929 0.229368 0.226070 0.230358 ] B [ 0.091728 0.092574 0.095768 0.092419 0.092627 ]; medians A 0.229 B 0.093, B faster by 0.5960; B slowest 0.096, A fastest 0.226
+K163 ALL grip_fr3_weak (targeted): wall s A [ 0.287526 0.283831 0.283911 0.287328 0.283008 ] B [ 0.151704 0.149765 0.149208 0.150033 0.149040 ]; medians A 0.284 B 0.150, B faster by 0.4725; B slowest 0.152, A fastest 0.283
+K163 ALL deform_soft_hang (reported): wall s A [ 0.601751 0.598756 0.599270 0.598909 0.602431 ] B [ 0.612353 0.597318 0.619476 0.596196 0.604092 ]; medians A 0.599 B 0.604, B faster by -0.0080; B slowest 0.619, A fastest 0.599
+RULE K163_ALL_B_median_10_in_100_faster_and_slowest_below_A_fastest_on_every_targeted_play : HELD
+DECISION MESH_TOPOLOGY : VALIDATED (the same physics, faster)
+DECISION ALL : VALIDATED (the same physics, faster)
+READ 2026-12-07T06:56:02Z

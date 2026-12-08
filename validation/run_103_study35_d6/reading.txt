@@ -1,0 +1,3 @@
+D6 L: tip height pulled -3183657 nm, plain -8615186 nm; sag ratio pulled / plain 0.3695; tip moved along x by the pull 81390865 nm (stretch about 1.1453); SuperDex bending factor (l/L)^2 at that stretch 1.3118; tension 38.7 N, the string term T L^2 / EI = 4.49
+D6 P: tip height pulled -2360175 nm, plain -5759733 nm; sag ratio pulled / plain 0.4098; tip moved along x by the pull 81323474 nm (stretch about 1.1452); SuperDex bending factor (l/L)^2 at that stretch 1.3115; tension 38.7 N, the string term T L^2 / EI = 4.49
+D6 : MEASURED, NOT DECIDED (amendment 3)

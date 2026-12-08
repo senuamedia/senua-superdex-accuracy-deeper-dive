@@ -1,0 +1,265 @@
+-- The C compiler identification is Clang 18.1.3
+-- The CXX compiler identification is Clang 18.1.3
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/clang++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- [Mochi] Target Architecture: x86_64
+-- Performing Test MOCHI_HAS_WNO_MISSING_DESIGNATED_FIELD_INITIALIZERS
+-- Performing Test MOCHI_HAS_WNO_MISSING_DESIGNATED_FIELD_INITIALIZERS - Failed
+-- [Mochi] Including Marl
+-- The ASM compiler identification is Clang with GNU-like command-line
+-- Found assembler: /usr/bin/clang
+-- Performing Test MARL_THREAD_SAFETY_ANALYSIS_SUPPORTED
+-- Performing Test MARL_THREAD_SAFETY_ANALYSIS_SUPPORTED - Success
+-- Performing Test MARL_UCONTEXT_SUPPORTED
+-- Performing Test MARL_UCONTEXT_SUPPORTED - Success
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- [Mochi] Including Eigen
+-- [Mochi] Including EnTT
+-- [Mochi] Including GTest
+-- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+-- [Mochi] Including ZLIB
+-- Looking for sys/types.h
+-- Looking for sys/types.h - found
+-- Looking for stdint.h
+-- Looking for stdint.h - found
+-- Looking for stddef.h
+-- Looking for stddef.h - found
+-- Check size of off64_t
+-- Check size of off64_t - done
+-- Looking for fseeko
+-- Looking for fseeko - found
+-- Looking for unistd.h
+-- Looking for unistd.h - found
+-- [Mochi] Including HDF5
+-- Final: share
+-- Looking for include file sys/file.h
+-- Looking for include file sys/file.h - found
+-- Looking for include files sys/file.h, sys/ioctl.h
+-- Looking for include files sys/file.h, sys/ioctl.h - found
+-- Looking for 3 include files sys/file.h, ..., sys/resource.h
+-- Looking for 3 include files sys/file.h, ..., sys/resource.h - found
+-- Looking for 4 include files sys/file.h, ..., sys/socket.h
+-- Looking for 4 include files sys/file.h, ..., sys/socket.h - found
+-- Looking for 5 include files sys/file.h, ..., sys/stat.h
+-- Looking for 5 include files sys/file.h, ..., sys/stat.h - found
+-- Looking for 6 include files sys/file.h, ..., sys/time.h
+-- Looking for 6 include files sys/file.h, ..., sys/time.h - found
+-- Looking for 7 include files sys/file.h, ..., sys/types.h
+-- Looking for 7 include files sys/file.h, ..., sys/types.h - found
+-- Looking for 8 include files sys/file.h, ..., features.h
+-- Looking for 8 include files sys/file.h, ..., features.h - found
+-- Looking for 9 include files sys/file.h, ..., dirent.h
+-- Looking for 9 include files sys/file.h, ..., dirent.h - found
+-- Looking for 10 include files sys/file.h, ..., unistd.h
+-- Looking for 10 include files sys/file.h, ..., unistd.h - found
+-- Looking for 11 include files sys/file.h, ..., pwd.h
+-- Looking for 11 include files sys/file.h, ..., pwd.h - found
+-- Looking for 12 include files sys/file.h, ..., pthread.h
+-- Looking for 12 include files sys/file.h, ..., pthread.h - found
+-- Looking for 13 include files sys/file.h, ..., dlfcn.h
+-- Looking for 13 include files sys/file.h, ..., dlfcn.h - found
+-- Looking for 14 include files sys/file.h, ..., netinet/in.h
+-- Looking for 14 include files sys/file.h, ..., netinet/in.h - found
+-- Looking for 15 include files sys/file.h, ..., netdb.h
+-- Looking for 15 include files sys/file.h, ..., netdb.h - found
+-- Looking for 16 include files sys/file.h, ..., arpa/inet.h
+-- Looking for 16 include files sys/file.h, ..., arpa/inet.h - found
+-- Looking for include file quadmath.h
+-- Looking for include file quadmath.h - not found
+-- Looking for ceil in m;
+-- Looking for ceil in m; - found
+-- Looking for dlopen in dl;m
+-- Looking for dlopen in dl;m - found
+-- Looking for WSAStartup in ws2_32;m;dl
+-- Looking for WSAStartup in ws2_32;m;dl - not found
+-- Looking for gethostbyname in wsock32;m;dl
+-- Looking for gethostbyname in wsock32;m;dl - not found
+-- Looking for gethostname in ucb;m;dl
+-- Looking for gethostname in ucb;m;dl - not found
+-- Check size of char
+-- Check size of char - done
+-- Check size of short
+-- Check size of short - done
+-- Check size of int
+-- Check size of int - done
+-- Check size of unsigned
+-- Check size of unsigned - done
+-- Check size of long
+-- Check size of long - done
+-- Check size of long long
+-- Check size of long long - done
+-- Check size of float
+-- Check size of float - done
+-- Check size of double
+-- Check size of double - done
+-- Check size of long double
+-- Check size of long double - done
+-- Check size of int8_t
+-- Check size of int8_t - done
+-- Check size of uint8_t
+-- Check size of uint8_t - done
+-- Check size of int_least8_t
+-- Check size of int_least8_t - done
+-- Check size of uint_least8_t
+-- Check size of uint_least8_t - done
+-- Check size of int_fast8_t
+-- Check size of int_fast8_t - done
+-- Check size of uint_fast8_t
+-- Check size of uint_fast8_t - done
+-- Check size of int16_t
+-- Check size of int16_t - done
+-- Check size of uint16_t
+-- Check size of uint16_t - done
+-- Check size of int_least16_t
+-- Check size of int_least16_t - done
+-- Check size of uint_least16_t
+-- Check size of uint_least16_t - done
+-- Check size of int_fast16_t
+-- Check size of int_fast16_t - done
+-- Check size of uint_fast16_t
+-- Check size of uint_fast16_t - done
+-- Check size of int32_t
+-- Check size of int32_t - done
+-- Check size of uint32_t
+-- Check size of uint32_t - done
+-- Check size of int_least32_t
+-- Check size of int_least32_t - done
+-- Check size of uint_least32_t
+-- Check size of uint_least32_t - done
+-- Check size of int_fast32_t
+-- Check size of int_fast32_t - done
+-- Check size of uint_fast32_t
+-- Check size of uint_fast32_t - done
+-- Check size of int64_t
+-- Check size of int64_t - done
+-- Check size of uint64_t
+-- Check size of uint64_t - done
+-- Check size of int_least64_t
+-- Check size of int_least64_t - done
+-- Check size of uint_least64_t
+-- Check size of uint_least64_t - done
+-- Check size of int_fast64_t
+-- Check size of int_fast64_t - done
+-- Check size of uint_fast64_t
+-- Check size of uint_fast64_t - done
+-- Check size of size_t
+-- Check size of size_t - done
+-- Check size of ssize_t
+-- Check size of ssize_t - done
+-- Check size of ptrdiff_t
+-- Check size of ptrdiff_t - done
+-- Check size of off_t
+-- Check size of off_t - done
+-- Check size of time_t
+-- Check size of time_t - done
+-- Check size of _Bool
+-- Check size of _Bool - done
+-- Looking for CLOCK_MONOTONIC
+-- Looking for CLOCK_MONOTONIC - not found
+-- Performing Test H5_HAVE_TM_GMTOFF
+-- Performing Test H5_HAVE_TM_GMTOFF - Success
+-- Performing Test H5_HAVE___TM_GMTOFF
+-- Performing Test H5_HAVE___TM_GMTOFF - Failed
+-- Performing Test H5_HAVE_STRUCT_TIMEZONE
+-- Performing Test H5_HAVE_STRUCT_TIMEZONE - Failed
+-- Looking for gettimeofday
+-- Looking for gettimeofday - found
+-- Performing Test H5_HAVE_STAT_ST_BLOCKS
+-- Performing Test H5_HAVE_STAT_ST_BLOCKS - Success
+-- Looking for ioctl
+-- Looking for ioctl - found
+-- Performing Test H5_HAVE_STRUCT_VIDEOCONFIG
+-- Performing Test H5_HAVE_STRUCT_VIDEOCONFIG - Failed
+-- Performing Test H5_HAVE_STRUCT_TEXT_INFO
+-- Performing Test H5_HAVE_STRUCT_TEXT_INFO - Failed
+-- Looking for _getvideoconfig
+-- Looking for _getvideoconfig - not found
+-- Looking for gettextinfo
+-- Looking for gettextinfo - not found
+-- Looking for _scrsize
+-- Looking for _scrsize - not found
+-- Looking for GetConsoleScreenBufferInfo
+-- Looking for GetConsoleScreenBufferInfo - not found
+-- Looking for TIOCGWINSZ
+-- Looking for TIOCGWINSZ - found
+-- Looking for TIOCGETD
+-- Looking for TIOCGETD - found
+-- Looking for alarm
+-- Looking for alarm - found
+-- Looking for fcntl
+-- Looking for fcntl - found
+-- Looking for flock
+-- Looking for flock - found
+-- Looking for fork
+-- Looking for fork - found
+-- Looking for gethostname
+-- Looking for gethostname - found
+-- Looking for getrusage
+-- Looking for getrusage - found
+-- Looking for pread
+-- Looking for pread - found
+-- Looking for pwrite
+-- Looking for pwrite - found
+-- Looking for rand_r
+-- Looking for rand_r - found
+-- Looking for random
+-- Looking for random - found
+-- Looking for strcasestr
+-- Looking for strcasestr - found
+-- Looking for strdup
+-- Looking for strdup - found
+-- Looking for symlink
+-- Looking for symlink - found
+-- Looking for tmpfile
+-- Looking for tmpfile - found
+-- Looking for asprintf
+-- Looking for asprintf - found
+-- Looking for vasprintf
+-- Looking for vasprintf - found
+-- Looking for waitpid
+-- Looking for waitpid - found
+-- Looking for sigsetjmp
+-- Looking for sigsetjmp - found
+-- Looking for clock_gettime
+-- Looking for clock_gettime - found
+-- Looking for clock_gettime in rt
+-- Looking for clock_gettime in rt - found
+-- Looking for clock_gettime in posix4
+-- Looking for clock_gettime in posix4 - not found
+-- Check size of CLOCK_MONOTONIC_COARSE
+-- Check size of CLOCK_MONOTONIC_COARSE - done
+-- Checking if _Float16 support is available
+-- Check size of _Float16
+-- Check size of _Float16 - done
+-- Looking for FLT16_EPSILON
+-- Looking for FLT16_EPSILON - found
+-- Looking for FLT16_MIN
+-- Looking for FLT16_MIN - found
+-- Looking for FLT16_MAX
+-- Looking for FLT16_MAX - found
+-- Looking for FLT16_MIN_10_EXP
+-- Looking for FLT16_MIN_10_EXP - found
+-- Looking for FLT16_MAX_10_EXP
+-- Looking for FLT16_MAX_10_EXP - found
+-- Looking for FLT16_MANT_DIG
+-- Looking for FLT16_MANT_DIG - found
+-- Looking for fabsf16
+-- Looking for fabsf16 - not found
+-- Found Perl: /usr/bin/perl (found version "5.38.2") 
+-- Filter PLUGIN file is /
+-- [Mochi] Adding simple_reflection at '/home/ubuntu/work/src-r155/superdex_physics/libraries/simple_reflection'
+-- Performing Test CITYHASH_COMPILER_SUPPORTS_FPIC
+-- Performing Test CITYHASH_COMPILER_SUPPORTS_FPIC - Success
+-- Configuring done (12.8s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/ubuntu/work/b-r155

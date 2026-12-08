@@ -1,0 +1,1052 @@
+diff --git a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/contact/contact_utils.h b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/contact/contact_utils.h
+index d7858ed5..d2b67f4a 100644
+--- a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/contact/contact_utils.h
++++ b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/contact/contact_utils.h
+@@ -17,6 +17,7 @@
+ #pragma once
+ 
+ #include <concepts>
++#include <cstdlib>
+ 
+ #include <mochi_core/contact/contact_params.h>
+ #include <mochi_core/contact/contact_types.h>
+@@ -998,13 +999,74 @@ MOCHI_FORCE_INLINE BatchReal<kBatchSize> ComputeBatchTrustMargin(
+   return Select(isEligible, margin, V{kInf});
+ }
+ 
++/*************************************************************************************************/
++// Senua contact corrections (the first deep dive's patches A, B and F, ported to v1.1.0 as C5, C2
++// and C1). Each is off unless its environment variable is set to anything but empty or 0. With none
++// set, ComputeBatchCollisionResponse runs the instantiation of its kernel without them
++// (kSenua = false), which is the shipped code.
++
++/** Reads a switch once: on when set to anything but empty or 0. */
++inline bool SenuaSwitchOn(char const* name) {
++  char const* v = std::getenv(name);
++  return v != nullptr && v[0] != 0 && !(v[0] == '0' && v[1] == 0);
++}
++
++/**
++ * @brief C2: contact damping that cannot pull (SUPERDEX_DAMPING_UNILATERAL).
++ * @details With normal viscous damping on, the normal force of a contact is the penalty force plus
++ * the damping part -c * fN * vn. As shipped that part is not bounded, so a body leaving the surface
++ * faster than 1 / c is pulled back. With this on, the damping part can cancel the penalty force of
++ * the step being solved and no more: the normal force never goes below zero.
++ */
++inline bool ContactDampingUnilateral() {
++  static bool const kOn = SenuaSwitchOn("SUPERDEX_DAMPING_UNILATERAL");
++  return kOn;
++}
++
++/**
++ * @brief C5: friction on the full normal force (SUPERDEX_FRICTION_FULL_NORMAL).
++ * @details As shipped, Coulomb and viscous friction are proportional to the penalty part of the
++ * normal force alone, so with normal damping on friction is short of the coefficient times the
++ * normal force by the damping part. With this on, friction is proportional to the whole normal
++ * force, fN * max(0, 1 - c * vn).
++ */
++inline bool FrictionOnFullNormalForce() {
++  static bool const kOn = SenuaSwitchOn("SUPERDEX_FRICTION_FULL_NORMAL");
++  return kOn;
++}
++
++/**
++ * @brief C1: Coulomb friction on the normal force of the step being solved
++ * (SUPERDEX_FRICTION_STEP_NORMAL).
++ * @details As shipped, friction takes the normal force of the start of the step, so at an impact
++ * it arrives one step late. The shipped switch implicitNormalForceForDissipation moves friction AND
++ * contact damping to the current force, and the damping term's derivative is then incomplete. With
++ * this on, Coulomb friction alone takes the whole normal force of the step being solved (the
++ * penalty force at the current distance plus the damping part as it is applied to the body, never
++ * below zero). Damping and viscous friction keep the start-of-step force, so their derivatives stay
++ * exact. The derivative of the step's normal force is left out of friction's own derivative, as
++ * SuperDex leaves it out for its implicit setting, and friction's Hessian is the fitted one: the
++ * exact one is not positive definite once the normal force moves within the step.
++ */
++inline bool FrictionOnStepNormalForce() {
++  static bool const kOn = SenuaSwitchOn("SUPERDEX_FRICTION_STEP_NORMAL");
++  return kOn;
++}
++
++/** Whether any Senua contact correction is on; when none is, the shipped kernel runs. */
++inline bool SenuaContactPatchOn() {
++  static bool const kOn =
++      ContactDampingUnilateral() || FrictionOnFullNormalForce() || FrictionOnStepNormalForce();
++  return kOn;
++}
++
+ // Add the requested energy, force and force derivative of friction and damping to outResponse. If
+ // outNonPotential is not null, the energy and force of friction and damping are also added to it,
+ // whatever assemEnergy and assemForce. It requires GradTarget::Current and must not overlap the
+ // other arguments. If outTrustMargin is not null and the friction is elasto-plastic Coulomb
+ // friction, it is lowered to the minimum trust margin of the contacts (see
+ // ComputeBatchTrustMargin).
+-template <int kBatchSize, GradTarget kGradTarget>
++template <int kBatchSize, GradTarget kGradTarget, bool kSenua = false>
+ MOCHI_FORCE_INLINE void ComputeBatchContactDissipationForceDForce(
+     BatchCollisionResponse<kBatchSize, kGradTarget>& outResponse,
+     BatchSymMatrix3x3<kBatchSize>* outDForceAnchor,
+@@ -1023,7 +1085,9 @@ MOCHI_FORCE_INLINE void ComputeBatchContactDissipationForceDForce(
+     bool assemDForce,
+     bool isSdfGradUnitary,
+     bool isNormalCollidingUnitary,
+-    BatchCollisionResponse<kBatchSize, kGradTarget>* outNonPotential) {
++    BatchCollisionResponse<kBatchSize, kGradTarget>* outNonPotential,
++    BatchReal<kBatchSize> const* fPenaltyNow = nullptr, // kSenua: the penalty force at the current distance
++    BatchReal<kBatchSize> const* dFPenaltyNow = nullptr) { // kSenua: its derivative
+   static_assert(
+       kCollResponseMaxBatchSize == 8,
+       "Please update batched contact functions if the max batch size changes");
+@@ -1057,6 +1121,62 @@ MOCHI_FORCE_INLINE void ComputeBatchContactDissipationForceDForce(
+   V3 const pRelN = pRelNScalar * normal;
+   V3 const pRelT = pRel - pRelN;
+ 
++  // Senua corrections (kSenua only; see ContactDampingUnilateral, FrictionOnFullNormalForce and
++  // FrictionOnStepNormalForce). fFriction is the normal force Coulomb friction takes, fViscous the
++  // one viscous friction takes, pRelNDamp the normal displacement the damping acts on.
++  [[maybe_unused]] bool unilateralDamping = false;
++  [[maybe_unused]] bool fullNormalFriction = false;
++  [[maybe_unused]] bool stepNormalFriction = false;
++  [[maybe_unused]] V pRelNClamp MOCHI_NO_INIT;
++  [[maybe_unused]] V dampActive MOCHI_NO_INIT;
++  [[maybe_unused]] V dampScale MOCHI_NO_INIT;
++  [[maybe_unused]] V fFriction MOCHI_NO_INIT;
++  [[maybe_unused]] V fViscous MOCHI_NO_INIT;
++  [[maybe_unused]] V3 pRelNDamp MOCHI_NO_INIT;
++  [[maybe_unused]] Vd energyFriction MOCHI_NO_INIT;
++  if constexpr (kSenua) {
++    MOCHI_ASSERT_VERBOSE(fPenaltyNow && dFPenaltyNow, "The Senua kernel needs the current force.");
++    bool const hasNormalDamping = params.normalViscousDampingCoefficient > 0_r;
++    unilateralDamping = hasNormalDamping && ContactDampingUnilateral();
++    fullNormalFriction = hasNormalDamping && FrictionOnFullNormalForce();
++    stepNormalFriction = FrictionOnStepNormalForce();
++    pRelNClamp = pRelNScalar;
++    dampActive = V{};
++    dampScale = V{1_r};
++    if (unilateralDamping || fullNormalFriction) {
++      // The normal displacement over the step at which the damping part cancels the penalty force
++      // of the step being solved. The damping part is built on fPenalty (the start-of-step force
++      // unless the implicit setting is on), so the bound is scaled by the ratio of the two forces.
++      real const dampLimitBase = dtFactor / params.normalViscousDampingCoefficient;
++      V const hasForce = fPenalty > 0_r;
++      V const forceRatio =
++          Select(hasForce, *fPenaltyNow / Select(hasForce, fPenalty, V{1_r}), V{1_r});
++      V const dampLimit = dampLimitBase * forceRatio;
++      dampActive = pRelNScalar < dampLimit;
++      if (unilateralDamping) {
++        pRelNClamp = Select(dampActive, pRelNScalar, dampLimit);
++      }
++      // The whole normal force over its penalty part, never below zero (both as friction takes them).
++      dampScale = Max(
++          V{0_r}, V{1_r} - V{params.normalViscousDampingCoefficient / dtFactor} * pRelNScalar);
++    }
++    fFriction = fullNormalFriction ? fPenalty * dampScale : fPenalty;
++    fViscous = fFriction; // viscous friction keeps the start-of-step force, as its energy does
++    pRelNDamp = unilateralDamping ? pRelNClamp * normal : pRelN;
++    energyFriction = {};
++    if (stepNormalFriction) {
++      // The penalty force at the current distance, plus the damping part exactly as it is applied
++      // to the body below, never below zero.
++      V fNormalStep = *fPenaltyNow;
++      if (hasNormalDamping) {
++        V const dampPart = (V{params.normalViscousDampingCoefficient / dtFactor} * fPenalty) *
++            (unilateralDamping ? pRelNClamp : pRelNScalar);
++        fNormalStep = fNormalStep - dampPart;
++      }
++      fFriction = Max(V{0_r}, fNormalStep);
++    }
++  }
++
+   // Eigenvalues for dforce accumulation. The dforce matrix can be decomposed as:
+   // dforce = eigP * P + eigN * n ⊗ n + eigDeltaT * t ⊗ t
+   // where P = I - n ⊗ n is the tangent plane projection matrix.
+@@ -1112,10 +1232,22 @@ MOCHI_FORCE_INLINE void ComputeBatchContactDissipationForceDForce(
+     // Output energy
+     if (computeEnergyFactor) {
+       energyFactor = static_cast<double>(coulombCoefficient) * StaticCast<Vd>(smoother);
++      if constexpr (kSenua) {
++        if (stepNormalFriction) {
++          // Friction's energy is its own normal force times its own factor (see energyFriction).
++          energyFriction = energyFactor;
++          energyFactor = {};
++        } else if (fullNormalFriction) {
++          energyFactor = energyFactor * StaticCast<Vd>(dampScale);
++        }
++      }
+     }
+ 
+     if (assemForce || assemDForce || assemDForceAnchor || outNonPotential) {
+       V tmp = (coulombCoefficient * fPenalty) * dSmoother_ptNorm;
++      if constexpr (kSenua) {
++        tmp = (coulombCoefficient * fFriction) * dSmoother_ptNorm;
++      }
+ 
+       // Output force
+       if (assemForce) {
+@@ -1152,16 +1284,31 @@ MOCHI_FORCE_INLINE void ComputeBatchContactDissipationForceDForce(
+         if (!config.useFittedHessian) {
+           V ptMask = (slipTNorm > 1e-11_r);
+           V eigT = ((-coulombCoefficient) * fPenalty) * ddSmoother;
++          if constexpr (kSenua) {
++            eigT = ((-coulombCoefficient) * fFriction) * ddSmoother;
++          }
+           MOCHI_ASSERT_VERBOSE(AllTrue(eigT <= 0_r), "eigT must not be positive.");
+           V ptNormInv = 1_r / (slipTNorm + std::numeric_limits<real>::min());
+           MOCHI_ASSERT_VERBOSE(IsFinite(ptNormInv), "Inverse norm is not finite.");
+           tangent = slipT * ptNormInv;
+           eigDeltaT = Select(ptMask, eigT - eigP, V{});
++          if constexpr (kSenua) {
++            if (stepNormalFriction) {
++              // Friction on the step's normal force takes the fitted Hessian (see
++              // FrictionOnStepNormalForce).
++              eigDeltaT = V{};
++            }
++          }
+         }
+ 
+         // dEnergyFactor term needed for GradTarget::Previous
+         if constexpr (kGradTarget == GradTarget::Previous) {
+           dEnergyFactor = coulombCoefficient * dSmoother_ptNorm * slipT;
++          if constexpr (kSenua) {
++            if (fullNormalFriction) {
++              dEnergyFactor = dampScale * dEnergyFactor;
++            }
++          }
+         }
+       }
+     }
+@@ -1202,12 +1349,24 @@ MOCHI_FORCE_INLINE void ComputeBatchContactDissipationForceDForce(
+     // Output energy
+     if (computeEnergyFactor) {
+       V const pRelTNorm = Norm(pRelT);
+-      energyFactor +=
+-          0.5 * static_cast<double>(viscousCoefficient) * Sqr(StaticCast<Vd>(pRelTNorm));
++      if constexpr (kSenua) {
++        Vd viscousEnergy =
++            0.5 * static_cast<double>(viscousCoefficient) * Sqr(StaticCast<Vd>(pRelTNorm));
++        if (fullNormalFriction) {
++          viscousEnergy = viscousEnergy * StaticCast<Vd>(dampScale);
++        }
++        energyFactor += viscousEnergy;
++      } else {
++        energyFactor +=
++            0.5 * static_cast<double>(viscousCoefficient) * Sqr(StaticCast<Vd>(pRelTNorm));
++      }
+     }
+ 
+     if (assemForce || assemDForce || outNonPotential) {
+       V tmp = viscousCoefficient * fPenalty;
++      if constexpr (kSenua) {
++        tmp = viscousCoefficient * fViscous;
++      }
+ 
+       // Output force
+       if (assemForce) {
+@@ -1232,7 +1391,15 @@ MOCHI_FORCE_INLINE void ComputeBatchContactDissipationForceDForce(
+ 
+         // dEnergyFactor term needed for GradTarget::Previous
+         if constexpr (kGradTarget == GradTarget::Previous) {
+-          dEnergyFactor += viscousCoefficient * pRelT;
++          if constexpr (kSenua) {
++            V3 dViscous = viscousCoefficient * pRelT;
++            if (fullNormalFriction) {
++              dViscous = dampScale * dViscous;
++            }
++            dEnergyFactor += dViscous;
++          } else {
++            dEnergyFactor += viscousCoefficient * pRelT;
++          }
+         }
+       }
+     }
+@@ -1247,8 +1414,22 @@ MOCHI_FORCE_INLINE void ComputeBatchContactDissipationForceDForce(
+ 
+     // Output energy
+     if (computeEnergyFactor) {
+-      energyFactor +=
+-          0.5 * static_cast<double>(normalDampingCoefficient) * Sqr(StaticCast<Vd>(pRelNScalar));
++      if constexpr (kSenua) {
++        if (unilateralDamping) {
++          // The damping energy, continued in a straight line beyond the bound so that its slope
++          // stays there.
++          Vd const pc = StaticCast<Vd>(pRelNClamp);
++          Vd const pn = StaticCast<Vd>(pRelNScalar);
++          energyFactor +=
++              static_cast<double>(normalDampingCoefficient) * (0.5 * Sqr(pc) + pc * (pn - pc));
++        } else {
++          energyFactor += 0.5 * static_cast<double>(normalDampingCoefficient) *
++              Sqr(StaticCast<Vd>(pRelNScalar));
++        }
++      } else {
++        energyFactor +=
++            0.5 * static_cast<double>(normalDampingCoefficient) * Sqr(StaticCast<Vd>(pRelNScalar));
++      }
+     }
+ 
+     if (assemForce || assemDForce || outNonPotential) {
+@@ -1256,14 +1437,26 @@ MOCHI_FORCE_INLINE void ComputeBatchContactDissipationForceDForce(
+ 
+       // Output force: force = -coeff * fN * pn / dtFactor (damping in normal direction)
+       if (assemForce) {
+-        if constexpr (kGradTarget == GradTarget::Previous) {
+-          outForce += tmp * pRelN;
++        if constexpr (kSenua) {
++          if constexpr (kGradTarget == GradTarget::Previous) {
++            outForce += tmp * pRelNDamp;
++          } else {
++            outForce -= tmp * pRelNDamp;
++          }
+         } else {
+-          outForce -= tmp * pRelN;
++          if constexpr (kGradTarget == GradTarget::Previous) {
++            outForce += tmp * pRelN;
++          } else {
++            outForce -= tmp * pRelN;
++          }
+         }
+       }
+       if (outNonPotential) {
+-        outNonPotential->force -= tmp * pRelN;
++        if constexpr (kSenua) {
++          outNonPotential->force -= tmp * pRelNDamp;
++        } else {
++          outNonPotential->force -= tmp * pRelN;
++        }
+       }
+ 
+       // Output dforce: The full derivative of the damping force includes both the derivative
+@@ -1274,10 +1467,22 @@ MOCHI_FORCE_INLINE void ComputeBatchContactDissipationForceDForce(
+       if (assemDForce) {
+         MOCHI_ASSERT_VERBOSE(AllTrue(tmp >= 0_r), "eigN must not be positive.");
+         eigN = -tmp;
++        if constexpr (kSenua) {
++          if (unilateralDamping) {
++            // At its bound the damping part is minus the penalty force of the step, so its
++            // derivative is minus the penalty force derivative: the two cancel and the contact has
++            // no normal stiffness there.
++            eigN = Select(dampActive, -tmp, *dFPenaltyNow);
++          }
++        }
+ 
+         // dEnergyFactor term needed for GradTarget::Previous
+         if constexpr (kGradTarget == GradTarget::Previous) {
+-          dEnergyFactor += normalDampingCoefficient * pRelN;
++          if constexpr (kSenua) {
++            dEnergyFactor += normalDampingCoefficient * pRelNDamp;
++          } else {
++            dEnergyFactor += normalDampingCoefficient * pRelN;
++          }
+         }
+       }
+     }
+@@ -1321,9 +1526,19 @@ MOCHI_FORCE_INLINE void ComputeBatchContactDissipationForceDForce(
+   // Output energy. Add to current value.
+   if (assemEnergy) {
+     outEnergy += StaticCast<Vd>(fPenalty) * energyFactor;
++    if constexpr (kSenua) {
++      if (stepNormalFriction) {
++        outEnergy += StaticCast<Vd>(fFriction) * energyFriction;
++      }
++    }
+   }
+   if (outNonPotential) {
+     outNonPotential->energy += StaticCast<Vd>(fPenalty) * energyFactor;
++    if constexpr (kSenua) {
++      if (stepNormalFriction) {
++        outNonPotential->energy += StaticCast<Vd>(fFriction) * energyFriction;
++      }
++    }
+   }
+ 
+   // Add Previous-target terms from differentiating the explicit stage-start penalty force.
+@@ -1385,8 +1600,10 @@ MOCHI_FORCE_INLINE void ComputeBatchContactDissipationForceDForce(
+  * nullptr to skip them (GradTarget::Current with elasto-plastic friction only)
+  * @param[in,out] outTrustMargin Optional: lowered to the minimum trust margin of the contact points
+  * with elasto-plastic Coulomb friction (GradTarget::Current only, see @ref ComputeBatchTrustMargin)
++ * @note This is the kernel; ComputeBatchCollisionResponse below calls it with kSenua = false (the
++ * shipped code) unless a Senua contact correction is on (see SenuaContactPatchOn).
+  */
+-template <int kBatchSize, GradTarget kGradTarget>
++template <int kBatchSize, GradTarget kGradTarget, bool kSenua>
+ // TODO[T247578555]: This is a workaround for a bug in VS2022, but it will hurt performance.
+ // A better solution is needed.
+ #if MOCHI_COMPILER_MSVC
+@@ -1394,7 +1611,7 @@ MOCHI_NO_INLINE
+ #else
+ MOCHI_FORCE_INLINE
+ #endif
+-    void ComputeBatchCollisionResponse(
++    void ComputeBatchCollisionResponseT(
+         BatchCollisionResponse<kBatchSize, kGradTarget>& outResponse,
+         Span<real const> distance,
+         Span<Real3 const> distanceGrad,
+@@ -1593,7 +1810,29 @@ MOCHI_FORCE_INLINE
+           assemDForceNorm);
+     }
+ 
+-    ComputeBatchContactDissipationForceDForce<kBatchSize, kGradTarget>(
++    // kSenua: the penalty force of the step being solved and its derivative, which bound the damping
++    // part (ContactDampingUnilateral) and give friction its normal force
++    // (FrictionOnStepNormalForce).
++    [[maybe_unused]] V fPenaltyNow MOCHI_NO_INIT;
++    [[maybe_unused]] V dFPenaltyNow MOCHI_NO_INIT;
++    if constexpr (kSenua) {
++      fPenaltyNow = fPenalty;
++      dFPenaltyNow = V{};
++      if ((ContactDampingUnilateral() && params.normalViscousDampingCoefficient > 0_r) ||
++          FrictionOnStepNormalForce()) {
++        ComputeBatchContactPenaltyForceNormDForceNorm<kBatchSize>(
++            fPenaltyNow,
++            dFPenaltyNow,
++            d,
++            alignmentWeight,
++            alignmentFactor,
++            params,
++            config,
++            /*assemDForceNorm*/ true);
++      }
++    }
++
++    ComputeBatchContactDissipationForceDForce<kBatchSize, kGradTarget, kSenua>(
+         outResponse,
+         outDForceAnchor,
+         outTrustMargin,
+@@ -1611,7 +1850,9 @@ MOCHI_FORCE_INLINE
+         assemDForce,
+         isSdfGradUnitary,
+         isNormalCollidingUnitary,
+-        outNonPotential);
++        outNonPotential,
++        kSenua ? &fPenaltyNow : nullptr,
++        kSenua ? &dFPenaltyNow : nullptr);
+   } else if constexpr (kGradTarget == GradTarget::Current) {
+     if (outDForceAnchor) {
+       *outDForceAnchor = {};
+@@ -1622,6 +1863,49 @@ MOCHI_FORCE_INLINE
+   // here.
+ }
+ 
++/**
++ * @brief Compute collision response for a batch of contact points: the kernel above, with the
++ * Senua contact corrections when one is on (see SenuaContactPatchOn) and as shipped otherwise.
++ * Parameters as for ComputeBatchCollisionResponseT.
++ */
++template <int kBatchSize, GradTarget kGradTarget>
++MOCHI_FORCE_INLINE void ComputeBatchCollisionResponse(
++    BatchCollisionResponse<kBatchSize, kGradTarget>& outResponse,
++    Span<real const> distance,
++    Span<Real3 const> distanceGrad,
++    Span<real const> distanceStageStart,
++    Span<Real3 const> distanceGradStageStart,
++    Span<Real3 const> normalColliding,
++    Span<Real3 const> posColliding,
++    Span<Real3 const> posCollidingStageStart,
++    Span<Real3 const> anchorOffset,
++    ContactParams const& params,
++    ContactEvalConfig const& config,
++    real dtFactor,
++    bool assemEnergy,
++    bool assemForce,
++    bool assemDForce,
++    bool isSdfGradUnitary,
++    bool isNormalCollidingUnitary,
++    BatchCollisionResponse<kBatchSize, kGradTarget>* outNonPotential,
++    BatchSymMatrix3x3<kBatchSize>* outDForceAnchor = nullptr,
++    real* outTrustMargin = nullptr) {
++  if (SenuaContactPatchOn())
++    MOCHI_UNLIKELY {
++      ComputeBatchCollisionResponseT<kBatchSize, kGradTarget, true>(
++          outResponse, distance, distanceGrad, distanceStageStart, distanceGradStageStart,
++          normalColliding, posColliding, posCollidingStageStart, anchorOffset, params, config,
++          dtFactor, assemEnergy, assemForce, assemDForce, isSdfGradUnitary,
++          isNormalCollidingUnitary, outNonPotential, outDForceAnchor, outTrustMargin);
++      return;
++    }
++  ComputeBatchCollisionResponseT<kBatchSize, kGradTarget, false>(
++      outResponse, distance, distanceGrad, distanceStageStart, distanceGradStageStart,
++      normalColliding, posColliding, posCollidingStageStart, anchorOffset, params, config,
++      dtFactor, assemEnergy, assemForce, assemDForce, isSdfGradUnitary, isNormalCollidingUnitary,
++      outNonPotential, outDForceAnchor, outTrustMargin);
++}
++
+ /**
+  * @brief Compute collision response (energy, force, and force derivative) for a batch of contact
+  * points and store it in per-point arrays. See @ref ComputeBatchCollisionResponse.
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_articulated_body.cpp b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_articulated_body.cpp
+index 622508eb..a73cecaf 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_articulated_body.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_articulated_body.cpp
+@@ -63,6 +63,185 @@
+ using namespace mochi;
+ using namespace mochi::articulated;
+ 
++// J1 (the first deep dive's patch G, ported to v1.1.0; off unless SUPERDEX_INERTIA_TRANSPORT is
++// set), on the links of an articulated body. Backward Euler: the Jacobian of the start of the stage
++// of each articulated body, kept (dense) so that the translational inertial force of its links can
++// be projected onto the joints with it (the discrete null space method). BDF2: each link's centre at
++// the start of the last two steps, kept so that the link's centre is treated as BDF2 treats a free
++// body's, as a differential variable (the BDF2 term in EntityAssemble, and the velocity kept for the
++// link at the end of the stage).
++#include <mutex>
++#include <unordered_map>
++namespace mochi::rigid {
++bool SenuaInertiaTransportOn();
++bool SenuaInertiaTransportLoad(void const* key, real* out);
++bool SenuaInertiaStartLoad(void const* key, real* mass, real* start);
++} // namespace mochi::rigid
++namespace {
++struct SenuaStageStartJacobian {
++  std::vector<real> pose;
++  std::vector<real> jac; // row major, rows x cols
++  int rows = 0;
++  int cols = 0;
++};
++std::mutex gSenuaJacobianMutex;
++std::unordered_map<void const*, SenuaStageStartJacobian> gSenuaJacobian;
++// A link's history for the BDF2 term (under the same mutex): its centre at the start of each of the
++// last two steps, newest first, and this step's defect D / h_s (see EntityAssemble), which is added
++// to the velocity SuperDex keeps for the link at the end of the stage.
++struct SenuaLinkHistory {
++  real x[2][3] = {};
++  real d[3] = {};
++  bool dSet = false;
++  int starts = 0;
++};
++std::unordered_map<void const*, SenuaLinkHistory> gSenuaLinkHistory;
++// The Jacobian transport is for backward Euler alone, whose stage force is the centred second
++// difference at the start of the step. 0 for every other integrator: BDF2 has its own force term
++// instead, and the rest have not been derived and validated.
++real SenuaTransportShare(TimeIntegratorState const& s) {
++  if (s.numStages == 1 && s.numSteps == 1 && s.bTilde.Cols() == 1 && s.bTilde(0) == 1_r) {
++    return 1_r;
++  }
++  return 0_r;
++}
++// BDF2 as SuperDex forms it: one stage, two steps, alpha 4/3 and -1/3.
++bool SenuaIsBdf2(TimeIntegratorState const& s) {
++  return s.numStages == 1 && s.numSteps == 2 && s.alpha.Cols() == 2 &&
++      Abs(s.alpha(0) - 4_r / 3_r) < 1e-12_r && Abs(s.alpha(1) + 1_r / 3_r) < 1e-12_r;
++}
++// The Jacobian in dense rows (6 per link: translation, then rotation), row major.
++void SenuaDenseJacobian(ArticulatedJacobian const& jac, std::vector<real>& out, int& rows, int& cols) {
++  rows = RigidSize::kDAll * jac.NumLinks();
++  cols = jac.NumDofs();
++  RowMatrix<real> dense(rows, cols);
++  jac.ToDense(dense);
++  out.resize(static_cast<size_t>(rows) * static_cast<size_t>(cols));
++  for (int r = 0; r < rows; ++r) {
++    for (int c = 0; c < cols; ++c) {
++      out[static_cast<size_t>(r) * static_cast<size_t>(cols) + static_cast<size_t>(c)] = dense(r, c);
++    }
++  }
++}
++void SenuaCaptureStageStartJacobian(
++    void const* key,
++    ColumnVector<real> const& pose,
++    ArticulatedJacobian const& jac) {
++  std::lock_guard<std::mutex> lock(gSenuaJacobianMutex);
++  auto& entry = gSenuaJacobian[key];
++  int const poseSize = static_cast<int>(pose.size());
++  entry.pose.resize(static_cast<size_t>(poseSize));
++  for (int i = 0; i < poseSize; ++i) {
++    entry.pose[static_cast<size_t>(i)] = pose(i);
++  }
++  SenuaDenseJacobian(jac, entry.jac, entry.rows, entry.cols);
++}
++} // namespace
++
++// J1: the two terms on the joints, added to target (reduced DoFs): under backward Euler the
++// translational inertial force of each link projected with the stage-start Jacobian in place of the
++// current one, (J_start - J)^T f (the current one's J^T f is projected with the full residual);
++// under BDF2 each link's own term m D / h_s^2, projected with the current Jacobian (see
++// EntityAssemble). Neither has an energy in the objective, so SuperDex's merit line search reads them
++// as non-potential terms: the caller adds them both to the Newton residual and, when the objective
++// is assembled for the merit, to the compound's non-potential residual.
++template <class RegT>
++static void SenuaAddInertiaTerms(
++    RegT const& reg,
++    CGroupMembers const& groupMembers,
++    ArticulatedJacobian const& jacobian,
++    TimeIntegratorState const& intState,
++    ColumnVector<real> const& stageStartPose,
++    ColumnVector<real> const& currPose,
++    void const* key,
++    ColumnVectorView<real> target) {
++  int const targetSize = static_cast<int>(target.Rows());
++  if (SenuaTransportShare(intState) != 0_r) {
++    int const dofs = static_cast<int>(stageStartPose.size());
++    bool atStart = static_cast<int>(currPose.size()) == dofs;
++    for (int i = 0; atStart && i < dofs; ++i) {
++      atStart = currPose(i) == stageStartPose(i);
++    }
++    if (atStart) {
++      SenuaCaptureStageStartJacobian(key, stageStartPose, jacobian);
++      return;
++    }
++    std::vector<real> now;
++    int rows = 0;
++    int cols = 0;
++    SenuaDenseJacobian(jacobian, now, rows, cols);
++    std::lock_guard<std::mutex> lock(gSenuaJacobianMutex);
++    auto const it = gSenuaJacobian.find(key);
++    bool valid = it != gSenuaJacobian.end() && it->second.rows == rows && it->second.cols == cols &&
++        static_cast<int>(it->second.pose.size()) == dofs && cols == targetSize;
++    // The Jacobian held must be the one of the stage's start
++    for (int i = 0; valid && i < dofs; ++i) {
++      valid = it->second.pose[static_cast<size_t>(i)] == stageStartPose(i);
++    }
++    if (!valid) {
++      return;
++    }
++    auto const& start = it->second;
++    for (auto bodyEntity : groupMembers.actors) {
++      auto const& bodySnle = reg.template get<CActorSnle const>(bodyEntity);
++      int const offset = reg.template get<CDofOffset const>(bodyEntity).dofsOffset;
++      real force[3] = {0_r, 0_r, 0_r};
++      if (offset + 3 > rows || !mochi::rigid::SenuaInertiaTransportLoad(&bodySnle, force)) {
++        continue;
++      }
++      for (int c = 0; c < cols; ++c) {
++        real add = 0_r;
++        for (int k = 0; k < 3; ++k) {
++          size_t const at = static_cast<size_t>(offset + k) * static_cast<size_t>(cols) +
++              static_cast<size_t>(c);
++          add += (start.jac[at] - now[at]) * force[k];
++        }
++        target(c) += add;
++      }
++    }
++    return;
++  }
++  if (SenuaIsBdf2(intState)) {
++    std::vector<real> now;
++    int rows = 0;
++    int cols = 0;
++    SenuaDenseJacobian(jacobian, now, rows, cols);
++    std::lock_guard<std::mutex> lock(gSenuaJacobianMutex);
++    for (auto bodyEntity : groupMembers.actors) {
++      auto const& bodySnle = reg.template get<CActorSnle const>(bodyEntity);
++      auto const hist = gSenuaLinkHistory.find(&bodySnle);
++      if (hist == gSenuaLinkHistory.end()) {
++        continue;
++      }
++      auto& h = hist->second;
++      real mass = 0_r;
++      real stageStart[3] = {0_r, 0_r, 0_r};
++      int const offset = reg.template get<CDofOffset const>(bodyEntity).dofsOffset;
++      if (h.starts < 2 || !mochi::rigid::SenuaInertiaStartLoad(&bodySnle, &mass, stageStart) ||
++          mass == 0_r || offset + 3 > rows) {
++        continue;
++      }
++      real const hs = intState.dtStage;
++      real const alpha1 = intState.alpha(1);
++      real force[3] = {0_r, 0_r, 0_r};
++      for (int k = 0; k < 3; ++k) {
++        real const xs = h.x[0][k] + alpha1 * (h.x[1][k] - h.x[0][k]);
++        h.d[k] = (stageStart[k] - xs) / hs;
++        force[k] = mass * h.d[k] / hs;
++      }
++      h.dSet = true;
++      for (int c = 0; c < targetSize && c < cols; ++c) {
++        real add = 0_r;
++        for (int k = 0; k < 3; ++k) {
++          add += now[static_cast<size_t>(offset + k) * static_cast<size_t>(cols) + static_cast<size_t>(c)] *
++              force[k];
++        }
++        target(c) += add;
++      }
++    }
++  }
++}
++
+ static constexpr real kDResRegularizationCoefficient = 1e-6_r;
+ 
+ // Resolve skinned local displacements.
+@@ -2917,9 +3096,36 @@ void articulated::compound::EntityAssemble(
+       // The full residual is projected by ProjectFullResidual, together with contact.
+       outCompoundSnle.reducedResidual.Resize(props.reducedDofsDim);
+       outCompoundSnle.reducedResidual.SetZero();
++      // J1 (SenuaAddInertiaTerms): the inertial terms on the joints, in the Newton residual.
++      if (gradTarget == GradTarget::Current && mochi::rigid::SenuaInertiaTransportOn()) {
++        SenuaAddInertiaTerms(
++            reg,
++            groupMembers,
++            jacobian.value,
++            intState,
++            stageStartPose.value,
++            currPose.value,
++            &outCompoundSnle,
++            outCompoundSnle.reducedResidual);
++      }
+     }
+   }
+ 
++  // J1: the same terms reported with the objective, as non-potential terms (they have no energy in
++  // it), so that the merit line search reads them as it reads every other non-potential term.
++  if (gradTarget == GradTarget::Current && mochi::rigid::SenuaInertiaTransportOn() &&
++      ReportsNonPotentialTerms(params, simParams.value)) {
++    SenuaAddInertiaTerms(
++        reg,
++        groupMembers,
++        jacobian.value,
++        intState,
++        stageStartPose.value,
++        currPose.value,
++        &outCompoundSnle,
++        outCompoundSnle.NonPotentialResidual(jacobian.value.NumDofs()));
++  }
++
+   // Reduced dresidual
+   if (params.assemDRes) {
+     MOCHI_ASSERT_VERBOSE(gradTarget == GradTarget::Current, "Unexpected grad target");
+@@ -3284,8 +3490,64 @@ static void CompoundEntityPreStep(
+   }
+ }
+ 
++// J1: at the start of each step, keep each link's centre for the BDF2 term (the link's centre is
++// then the one of the end of the step before, or the one it was set to), and clear the step's
++// defect.
++static void SenuaCaptureLinkStepStart(
++    ecs::RequiredTag<TagArticulatedLinkActor>,
++    CRigidState<TimeStep::Current> const& pose,
++    CActorSnle const& snle) {
++  Real3 const centre = pose.value.GetTranslation();
++  std::lock_guard<std::mutex> lock(gSenuaJacobianMutex);
++  auto& history = gSenuaLinkHistory[&snle];
++  for (int k = 0; k < 3; ++k) {
++    history.x[1][k] = history.x[0][k];
++    history.x[0][k] = centre[k];
++    history.d[k] = 0_r;
++  }
++  history.dSet = false;
++  history.starts = history.starts < 2 ? history.starts + 1 : 2;
++}
++
++// J1, BDF2: the velocity kept for a link at the end of the stage is the BDF2 velocity of its
++// centre, (X(q) - xs) / h_s, that is SuperDex's (X(q) - X(q_s)) / h_s plus the step's D / h_s.
++// Nothing when the stage diverged (SuperDex then resets the link) or when no BDF2 term was formed.
++static void SenuaKeepLinkVelocity(
++    ecs::RequiredTag<TagArticulatedLinkActor>,
++    CConvergenceStatus const& convergence,
++    CTimeIntegratorState const& intState,
++    CActorSnle const& snle,
++    CRigidVel<TimeStep::Current>& currVel,
++    CIntegrationRigidVels& intRigidVels) {
++  if (convergence.stageStatus == ConvergenceStatus::Diverged || !SenuaIsBdf2(intState)) {
++    return;
++  }
++  std::lock_guard<std::mutex> lock(gSenuaJacobianMutex);
++  auto const it = gSenuaLinkHistory.find(&snle);
++  if (it == gSenuaLinkHistory.end() || !it->second.dSet) {
++    return;
++  }
++  Real3 const d{it->second.d[0], it->second.d[1], it->second.d[2]};
++  currVel.value.SetVCom(currVel.value.GetVCom() + ToSimd(d));
++  intRigidVels.stages[intState.currentStage].value = currVel.value;
++  it->second.dSet = false;
++}
++
++// J1: keep the Jacobian of the end of the step with the pose it belongs to (the start of the next).
++static void SenuaCaptureAtStepEnd(
++    ecs::Included<TagArticulatedActor>,
++    CArticulatedJacobian const& jacobian,
++    CArticulatedReducedPose<TimeStep::Current> const& pose,
++    CActorSnle const& snle) {
++  SenuaCaptureStageStartJacobian(&snle, pose.value, jacobian.value);
++}
++
+ void articulated::compound::PreStepPipeline(entt::registry& reg) {
+   ecs::InvokeForEachGlobal(&CompoundEntityPreStep, reg);
++  // J1: the links' centres at the start of every step (BDF2's term reads the last two)
++  if (mochi::rigid::SenuaInertiaTransportOn()) {
++    ecs::InvokeForEachGlobal(&SenuaCaptureLinkStepStart, reg);
++  }
+   ecs::InvokeForEachGlobal(&articulated::rigid::EntityPreStep, reg);
+ }
+ 
+@@ -3350,6 +3612,10 @@ void articulated::compound::PostStagePipeline(
+   // of each other.
+   ecs::InvokeForEach(&PushCurrentStateAndVelocityToIntegrationStages, reg, compounds);
+   ecs::InvokeForEach(&articulated::rigid::EntityPostStage, reg, links);
++  // J1: under BDF2, the velocity kept for each link is the BDF2 velocity of its centre
++  if (mochi::rigid::SenuaInertiaTransportOn()) {
++    ecs::InvokeForEach(&SenuaKeepLinkVelocity, reg, links);
++  }
+   ecs::InvokeForEach(&ResolveSkinning<TimeStep::Current>, reg, compounds);
+ }
+ 
+@@ -3378,6 +3644,10 @@ void articulated::compound::PostLastStagePipeline(
+   // Update the Jacobian to match the step-end pose.
+   ecs::InvokeForEach(
+       &articulated::compound::UpdateJacobianState<TimeStep::Current>, reg, compounds);
++  // J1: that Jacobian is the one of the start of the next step; keep it.
++  if (mochi::rigid::SenuaInertiaTransportOn()) {
++    ecs::InvokeForEach(&SenuaCaptureAtStepEnd, reg, compounds);
++  }
+ 
+   // Then, update the rigid actors in the compound (if any) and gather their velocities.
+   ecs::InvokeForEach(&articulated::rigid::EntityPostLastStage, reg, links);
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_constraint.cpp b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_constraint.cpp
+index 59e97d87..57e6e4df 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_constraint.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_constraint.cpp
+@@ -30,6 +30,7 @@
+ #include <mochi_core/utils/constants.h>
+ 
+ #include <array>
++#include <cstdlib>
+ #include <memory>
+ #include <vector>
+ 
+@@ -1859,6 +1860,74 @@ static void AssembleGlobalObjResDRes(
+   }
+ }
+ 
++// Joint limits that cannot pull (J2; the first deep dive's patch D, ported to v1.1.0). Off unless
++// the environment variable SUPERDEX_LIMIT_UNILATERAL is set.
++// A range constraint measures how far a degree of freedom is outside its range: c >= 0 in each
++// component. As shipped, the force along it is stiffness * c + (damping / dt) * (c - cOld). The
++// damping term is negative while the degree of freedom is coming back into range, so a damped limit
++// holds back a joint that is leaving it, and above critical damping it never lets go. A limit is
++// one-sided. With this on, the force along each component is
++//   max(0, stiffness * c + (damping / dt) * (c - cOld)),
++// which is the derivative of the energy max(0, g)^2 / (2 * (stiffness + damping / dt)), so the
++// solver still minimises an energy. Only range constraints without force saturation take this path.
++static bool LimitUnilateral() {
++  // on when set to anything but empty or 0
++  static bool const kOn = [] {
++    char const* v = std::getenv("SUPERDEX_LIMIT_UNILATERAL");
++    return v != nullptr && v[0] != 0 && !(v[0] == '0' && v[1] == 0);
++  }();
++  return kOn;
++}
++
++template <ConstraintType kType>
++static constexpr bool IsRangeConstraint() {
++  return kType == ConstraintType::ArticulatedSingleDofRange ||
++         kType == ConstraintType::Articulated3dRotationRange ||
++         kType == ConstraintType::JointRotationRange;
++}
++
++template <GradTarget kGradTarget, int kCSize, int kDofsSize>
++static void ComputeLocalObjResDResUnilateral(
++    CConstraintInfo const& info,
++    real dtStage,
++    ColumnVectorView<real const, kCSize> c,
++    ColumnVectorView<real const, kCSize> cOld,
++    RowMatrixView<real const, kCSize, kDofsSize> jac, // jac or jacOld, depending on kGradTarget
++    double* outObj,
++    ColumnVector<real, kDofsSize>* outRes,
++    Matrix<real, kDofsSize, kDofsSize>* outDRes) {
++  real const stiffness = info.stiffness;
++  real const dampingFactor = info.damping / dtStage;
++  real const slope = stiffness + dampingFactor;
++  ColumnVector<real, kCSize> g MOCHI_NO_INIT; // the force along each component, never below zero
++  RowMatrix<real, kCSize, kDofsSize> jacOn MOCHI_NO_INIT; // the rows of jac whose force is above zero
++  for (int i = 0; i < kCSize; ++i) {
++    real const gi = stiffness * c(i) + dampingFactor * (c(i) - cOld(i));
++    bool const on = gi > 0_r;
++    g(i) = on ? gi : 0_r;
++    // the rows are read only for the residual or its derivative; jac is not filled when neither is asked for
++    for (int j = 0; (outRes != nullptr || outDRes != nullptr) && j < kDofsSize; ++j) {
++      jacOn(i, j) = on ? jac(i, j) : 0_r;
++    }
++  }
++  if (outObj) {
++    *outObj =
++        slope > 0_r ? 0.5 * static_cast<double>(g.NormSqr()) / static_cast<double>(slope) : 0.0;
++  }
++  if (outRes) {
++    if constexpr (
++        kGradTarget == GradTarget::Previous || kGradTarget == GradTarget::PreviousInput) {
++      real const factor = slope > 0_r ? -dampingFactor / slope : 0_r;
++      *outRes = jac.Transpose() * ColumnVector<real, kCSize>(factor * g);
++    } else {
++      *outRes = jac.Transpose() * g;
++    }
++  }
++  if (outDRes) {
++    *outDRes = Matrix<real, kDofsSize, kCSize>(slope * jacOn.Transpose()) * jacOn;
++  }
++}
++
+ template <ConstraintType kType, GradTarget kGradTarget>
+ static void AssembleConstraintT(
+     AssemblyParams const& params,
+@@ -1947,6 +2016,34 @@ static void AssembleConstraintT(
+   double obj = 0.0;
+   ColumnVector<real, kDofsSize> res{}; // Zero-initialized to avoid "-res" UB in handleQuery
+   Matrix<real, kDofsSize, kDofsSize> dres MOCHI_NO_INIT;
++  // A joint limit that cannot pull (see LimitUnilateral); otherwise the shipped terms below.
++  bool const limitUnilateral =
++      IsRangeConstraint<kType>() && info.saturation < 0_r && LimitUnilateral();
++  if (limitUnilateral) {
++    // The one-sided force needs the constraint's value for its derivative as well. The shipped code
++    // evaluates the value only when the objective or the residual is assembled, so evaluate it here
++    // when it has not been.
++    if constexpr (IsRangeConstraint<kType>()) {
++      if (!evalC) {
++        bool unusedActive{};
++        EvalConstraintImpl<TimeStep::Current>(reg, info, data, &c, nullptr, unusedActive);
++      }
++      if (!evalCOld && info.damping > 0_r) {
++        bool unusedActive{};
++        EvalConstraintImpl<TimeStep::StageStart>(reg, info, data, &cOld, nullptr, unusedActive);
++      }
++    }
++    ComputeLocalObjResDResUnilateral<kGradTarget>(
++        info,
++        intState.dtStage,
++        AsConstView(c),
++        AsConstView(cOld),
++        AsConstView(jac),
++        params.assemObj ? &obj : nullptr,
++        params.assemRes ? &res : nullptr,
++        params.assemDRes ? &dres : nullptr);
++  }
++  if (!limitUnilateral)
+   ComputeLocalObjResDRes<kGradTarget>(
+       info,
+       intState.dtStage,
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rigid.cpp b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rigid.cpp
+index 612914a3..fe83905c 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rigid.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rigid.cpp
+@@ -50,9 +50,64 @@
+ #include <variant>
+ #include <vector>
+ 
++#include <array>
++#include <cstdlib>
++#include <mutex>
++#include <unordered_map>
++
+ using namespace mochi;
+ using namespace mochi::dmap;
+ 
++// J1 (the first deep dive's patch G, ported to v1.1.0; off unless SUPERDEX_INERTIA_TRANSPORT is
++// set): the translational inertial force of each rigid body is kept here, so that the articulated
++// assembly can project it onto the joints with the Jacobian of the start of the stage (the discrete
++// null space method); under a multistep integrator, also each body's mass and its centre at the start
++// of the stage, for the articulated assembly's BDF2 term.
++namespace mochi::rigid {
++bool SenuaInertiaTransportOn() {
++  // on when set to anything but empty or 0
++  static bool const kOn = [] {
++    char const* v = std::getenv("SUPERDEX_INERTIA_TRANSPORT");
++    return v != nullptr && v[0] != 0 && !(v[0] == '0' && v[1] == 0);
++  }();
++  return kOn;
++}
++static std::mutex gSenuaInertiaForceMutex;
++static std::unordered_map<void const*, std::array<real, 3>> gSenuaInertiaForce;
++static std::unordered_map<void const*, std::array<real, 4>> gSenuaInertiaStart;
++void SenuaInertiaTransportStore(void const* key, real fx, real fy, real fz) {
++  std::lock_guard<std::mutex> lock(gSenuaInertiaForceMutex);
++  gSenuaInertiaForce[key] = std::array<real, 3>{fx, fy, fz};
++}
++bool SenuaInertiaTransportLoad(void const* key, real* out) {
++  std::lock_guard<std::mutex> lock(gSenuaInertiaForceMutex);
++  auto const it = gSenuaInertiaForce.find(key);
++  if (it == gSenuaInertiaForce.end()) {
++    return false;
++  }
++  out[0] = it->second[0];
++  out[1] = it->second[1];
++  out[2] = it->second[2];
++  return true;
++}
++void SenuaInertiaStartStore(void const* key, real mass, Real3 const& start) {
++  std::lock_guard<std::mutex> lock(gSenuaInertiaForceMutex);
++  gSenuaInertiaStart[key] = std::array<real, 4>{mass, start[0], start[1], start[2]};
++}
++bool SenuaInertiaStartLoad(void const* key, real* mass, real* start) {
++  std::lock_guard<std::mutex> lock(gSenuaInertiaForceMutex);
++  auto const it = gSenuaInertiaStart.find(key);
++  if (it == gSenuaInertiaStart.end()) {
++    return false;
++  }
++  *mass = it->second[0];
++  start[0] = it->second[1];
++  start[1] = it->second[2];
++  start[2] = it->second[3];
++  return true;
++}
++} // namespace mochi::rigid
++
+ /*****************************************************************************************************
+   Utilities
+ */
+@@ -765,10 +820,32 @@ void mochi::rigid::EntityAssemble(
+         gradient);
+   }
+ 
++  // J1 (see SenuaInertiaTransportOn): this body's translational inertial force, for the articulated
++  // assembly (zero while no inertia is assembled); under a multistep integrator also its mass (0
++  // while no inertia is assembled) and its centre at the start of the stage.
++  // Kept at every current-state assembly of the residual or of the objective: the articulated
++  // assembly reports its terms with the objective too (as non-potential terms, for the merit).
++  bool const senuaTransport = mochi::rigid::SenuaInertiaTransportOn() &&
++      (params.assemRes || params.assemObj) && gradTarget == GradTarget::Current;
++  bool const senuaMultiStep = senuaTransport && intState.numSteps > 1;
++  if (senuaTransport) {
++    mochi::rigid::SenuaInertiaTransportStore(&outActorSnle, 0_r, 0_r, 0_r);
++  }
++  if (senuaMultiStep) {
++    mochi::rigid::SenuaInertiaStartStore(
++        &outActorSnle, 0_r, stageStartPose.value.GetTranslation());
++  }
++
+   // Compute inertial terms
+   if (assembleInertia) {
+     auto inertiaFunc =
+         GetRigidInertiaFn<VMatrix3x3r>(gradTarget, useNewtonEulerInertia, params.psdDRes);
++    real senuaBefore[3] = {0_r, 0_r, 0_r};
++    if (senuaTransport && params.assemRes) {
++      senuaBefore[0] = tempGradient.data()[0];
++      senuaBefore[1] = tempGradient.data()[1];
++      senuaBefore[2] = tempGradient.data()[2];
++    }
+     inertiaFunc(
+         rigidInertia.GetMass(),
+         useNewtonEulerInertia ? rigidInertia.GetMomentOfInertiaLocal()
+@@ -781,6 +858,39 @@ void mochi::rigid::EntityAssemble(
+         gradient,
+         hessian,
+         nonPotential);
++    if (senuaTransport && params.assemRes) {
++      mochi::rigid::SenuaInertiaTransportStore(
++          &outActorSnle,
++          tempGradient.data()[0] - senuaBefore[0],
++          tempGradient.data()[1] - senuaBefore[1],
++          tempGradient.data()[2] - senuaBefore[2]);
++    } else if (senuaTransport) {
++      // An objective-only assembly: the inertial force by the same function, on its own gradient.
++      RigidGradient senuaGradient{};
++      inertiaFunc(
++          rigidInertia.GetMass(),
++          useNewtonEulerInertia ? rigidInertia.GetMomentOfInertiaLocal()
++                                : rigidInertia.GetSecondMomentLocal(),
++          intState.dtStage,
++          currPose.value,
++          stageStartPose.value,
++          stageStartVel.value,
++          nullptr,
++          &senuaGradient,
++          nullptr,
++          nullptr);
++      mochi::rigid::SenuaInertiaTransportStore(
++          &outActorSnle,
++          senuaGradient.data()[0],
++          senuaGradient.data()[1],
++          senuaGradient.data()[2]);
++    }
++    if (senuaMultiStep) {
++      mochi::rigid::SenuaInertiaStartStore(
++          &outActorSnle,
++          rigidInertia.GetMass(),
++          stageStartPose.value.GetTranslation());
++    }
+   }
+ 
+   // Compute external force terms

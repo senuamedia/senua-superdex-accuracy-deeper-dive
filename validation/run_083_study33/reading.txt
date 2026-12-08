@@ -1,0 +1,24 @@
+J11 from 0 rad: speed read back urad/s L 13000 A 13000 B 13000 (set 13000)
+J11 from 2602 rad: speed read back urad/s L 24414 A 24414 B 13015 (set 13000)
+RULE R_J11_L32_from_2602_more_than_1_in_10_off : HELD
+RULE K_J11_B32_within_1_in_100_from_both : HELD
+RULE S_J11_B32_from_0_as_A : HELD
+I J11_A32_as_L32 plays 2 differ 0 : HELD
+I P12_A_as_run059_L s1 plays 78 differ 0 : HELD
+I P12_A_as_run059_L s2 plays 56 differ 0 : HELD
+I P12_A_as_run059_L items plays 8 differ 0 : HELD
+I P12_A_as_run059_L arm_stock plays 9 differ 0 : HELD
+I P12_A_as_run059_L arm_final plays 9 differ 0 : HELD
+I P12_A_as_run059_L chain_off plays 6 differ 0 : HELD
+I P12_A_as_run059_L chain_final plays 6 differ 0 : HELD
+I P12_A_as_run059_L chain_tight plays 3 differ 0 : HELD
+I P12_A_as_run059_L joints_stock plays 5 differ 0 : HELD
+I P12_A_as_run059_L joints_final plays 18 differ 0 : HELD
+I P12_A_as_run059_L limits_final plays 10 differ 0 : HELD
+I P12_A_as_run059_L cloud_stock plays 7 differ 0 : HELD
+I P12_A_as_run059_L cloud_final plays 7 differ 0 : HELD
+I P12_A_as_run059_L deform_stock plays 24 differ 0 : HELD
+I P12_A_as_run059_L deform_final plays 12 differ 0 : HELD
+I P12_A_as_run059_L grip_stock plays 4 differ 0 : HELD
+I P12_A_as_run059_L grip_final plays 4 differ 0 : HELD
+DECISION J11 : VALIDATED (R, K, S, I held; G reported, not ruled)

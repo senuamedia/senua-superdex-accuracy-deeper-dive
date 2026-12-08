@@ -1,0 +1,13 @@
+test with the switch at 0: SENUA_C7 switch 0 friction_over_normal 0.714285714 mu 0.500000000 | 1 passed | rc 0
+test with the switch at 1: SENUA_C7 switch 1 friction_over_normal 0.500000000 mu 0.500000000 | 1 passed | rc 0
+RULE R65_A_friction_over_normal_is_mu_over_0_7 : HELD
+RULE K65_B_friction_over_normal_is_mu : HELD
+S65a Meta's tests, C7 at 0 against 1: LOST 6 GAINED 0 COMPLETE yes
+RULE S65a_no_test_lost_with_C7 : FAILED
+  lost with C7: F2_T05_within_1_in_100_of_the_law ()
+  lost with C7: F2_T10_passes (FAILED)
+  lost with C7: F3_K1_first_suite_all_ten (FAILED)
+  lost with C7: F6_the_other_eight_tests_read_the_same (FAILED)
+S65b rules held on run 142's B:      109, not held with C7 added: 4
+RULE S65b_nothing_held_on_142B_lost : FAILED
+READ 2026-12-07T02:06:25Z

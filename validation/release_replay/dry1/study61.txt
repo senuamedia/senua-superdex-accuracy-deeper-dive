@@ -1,0 +1,38 @@
+I61 plays 24 differ 0
+RULE I61_Z_byte_for_byte_L : HELD
+hold dirk23 1/1 (mean um/s over whole periods, periods found, amplitude um/s; amplitude 1.5 s to 2 s): L 15612.0 0 0 0 Z 15612.0 0 0 0 A 0.0 0 0 0 B 0.0 0 0 0
+hold dirk23 1/16 (mean um/s over whole periods, periods found, amplitude um/s; amplitude 1.5 s to 2 s): L 15612.0 0 0 0 Z 15612.0 0 0 0 A 1.0 1 9010 8728 B 0.0 0 0 0
+hold sdirk12 1/1 (mean um/s over whole periods, periods found, amplitude um/s; amplitude 1.5 s to 2 s): L 15610.5 1 0 0 Z 15610.5 1 0 0 A -21.2 1 9852 9759 B 0.0 1 4 4
+hold sdirk12 1/16 (mean um/s over whole periods, periods found, amplitude um/s; amplitude 1.5 s to 2 s): L 15612.0 0 0 0 Z 15612.0 0 0 0 A 0.6 1 9216 9132 B 0.0 0 0 0
+hold sdirk22 1/1 (mean um/s over whole periods, periods found, amplitude um/s; amplitude 1.5 s to 2 s): L 15611.6 0 1 1 Z 15611.6 0 1 1 A -0.5 1 9491 9440 B 0.0 1 1 1
+hold sdirk22 1/16 (mean um/s over whole periods, periods found, amplitude um/s; amplitude 1.5 s to 2 s): L 15611.0 0 0 0 Z 15611.0 0 0 0 A 0.2 1 9280 9265 B 0.0 0 0 0
+RULE R61a_A_some_hold_amplitude_above_1000_um_s : HELD
+RULE K61a_B_every_hold_mean_and_late_amplitude_at_most_10_um_s : HELD
+land dirk23 1/16 mean abs speed x, y um/s over the last 0.5 s: L 0 0 Z 0 0 A 12886 0 B 0 0
+stop dirk23 1/16 mean abs speed x, y um/s over the last 0.5 s: L 0 0 Z 0 0 A 12854 0 B 0 0
+land dirk23 1/64 mean abs speed x, y um/s over the last 0.5 s: L 0 0 Z 0 0 A 13880 0 B 0 0
+stop dirk23 1/64 mean abs speed x, y um/s over the last 0.5 s: L 0 0 Z 0 0 A 13916 0 B 0 0
+land sdirk12 1/16 mean abs speed x, y um/s over the last 0.5 s: L 0 0 Z 0 0 A 13950 0 B 0 0
+stop sdirk12 1/16 mean abs speed x, y um/s over the last 0.5 s: L 0 0 Z 0 0 A 13775 0 B 0 0
+land sdirk12 1/64 mean abs speed x, y um/s over the last 0.5 s: L 0 0 Z 0 0 A 13951 0 B 0 0
+stop sdirk12 1/64 mean abs speed x, y um/s over the last 0.5 s: L 0 0 Z 0 0 A 13955 0 B 0 0
+land sdirk22 1/16 mean abs speed x, y um/s over the last 0.5 s: L 0 0 Z 0 0 A 13968 0 B 0 0
+stop sdirk22 1/16 mean abs speed x, y um/s over the last 0.5 s: L 0 0 Z 0 0 A 13910 0 B 0 0
+land sdirk22 1/64 mean abs speed x, y um/s over the last 0.5 s: L 0 0 Z 0 0 A 14050 0 B 0 0
+stop sdirk22 1/64 mean abs speed x, y um/s over the last 0.5 s: L 0 0 Z 0 0 A 13955 0 B 0 0
+land be 1/16 mean abs speed x, y um/s over the last 0.5 s: L 0 0 Z 0 0 C 0 0
+stop be 1/16 mean abs speed x, y um/s over the last 0.5 s: L 0 0 Z 0 0 C 0 0
+land be 1/64 mean abs speed x, y um/s over the last 0.5 s: L 2 0 Z 2 0 C 0 0
+stop be 1/64 mean abs speed x, y um/s over the last 0.5 s: L 0 0 Z 0 0 C 0 0
+RULE K61b_B_and_C_every_landing_and_stop_at_most_10_um_s_each_axis : HELD
+soft cube on the tilt, D3's statistic um/s: 0.001 L 119.0 0.001 Z 119.0 0.001 C 69.8 0.00025 L 474.9 0.00025 Z 474.9 0.00025 C 320.8
+RULE R61b_L_soft_cube_above_100_um_s_at_1_ms : HELD
+RULE K61c_C_soft_cube_at_most_10_um_s_both_steps : FAILED
+S61 K on S: STUDY37 rule lines held 105 failed 12 ; patch F's (F1 to F6) held 9 failed 4 ; patch G's (G1 to G9) held 30 failed 0 ; values missing 1 ; measuring complete 0
+  lost with N1 and C3: F2_T05_within_1_in_100_of_the_law ()
+  lost with N1 and C3: F2_T10_passes (FAILED)
+  lost with N1 and C3: F3_K1_first_suite_all_ten (FAILED)
+  lost with N1 and C3: F6_the_other_eight_tests_read_the_same (FAILED)
+S61 rules held on run 142's B:      109, not held with N1 and C3 added: 4
+RULE S61_nothing_held_on_142B_lost : FAILED
+READ 2026-12-07T02:05:25Z

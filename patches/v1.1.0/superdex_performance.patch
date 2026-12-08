@@ -1,0 +1,604 @@
+diff --git a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/geometry/sphere_tree.h b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/geometry/sphere_tree.h
+index 14855bc..e86e07f 100644
+--- a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/geometry/sphere_tree.h
++++ b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/geometry/sphere_tree.h
+@@ -65,6 +65,12 @@ class SphereTree {
+    */
+   static SphereTree FromPoints(Span<Real3 const> points, int maxPerLeaf);
+ 
++  /**
++   * @brief superdex-evolved S19: a copy of the tree. The copy constructor is deleted because a plain copy of the indices
++   * would not keep the SIMD guard region past their end; this one leaves it as @ref FromPoints does.
++   */
++  SphereTree Clone() const;
++
+   /**
+    * @brief Finds candidate point indices using a custom sphere-overlap test.
+    *
+diff --git a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/senua_switch.h b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/senua_switch.h
+new file mode 100644
+index 0000000..e7b9092
+--- /dev/null
++++ b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/senua_switch.h
+@@ -0,0 +1,29 @@
++// Copyright (c) 2026 Senua AI. Licensed under the Apache License, Version 2.0.
++//
++// The switches of the SuperDex Deeper Dive's performance patch. With none set, SuperDex runs v1.1.0's code.
++#pragma once
++
++#include <cstdlib>
++
++namespace mochi {
++
++/** Every performance patch at once: SUPERDEX_PERFORMANCE=1 turns every one on; 0 or unset leaves SuperDex as v1.1.0. */
++inline bool SenuaPerformanceOn() {
++  static bool const kOn = [] {
++    char const* v = std::getenv("SUPERDEX_PERFORMANCE");
++    return v != nullptr && v[0] != 0 && !(v[0] == '0' && v[1] == 0);
++  }();
++  return kOn;
++}
++
++/** One performance patch: on with SUPERDEX_PERFORMANCE; its own environment variable, when set, decides it alone (1 on,
++    0 off). */
++inline bool SenuaPerfOn(char const* name) {
++  char const* v = std::getenv(name);
++  if (v != nullptr && v[0] != 0) {
++    return !(v[0] == '0' && v[1] == 0);
++  }
++  return SenuaPerformanceOn();
++}
++
++} // namespace mochi
+diff --git a/superdex_physics/libraries/mochi/mochi_core/src/geometry/simplicial_mesh.cpp b/superdex_physics/libraries/mochi/mochi_core/src/geometry/simplicial_mesh.cpp
+index abf1dc3..3c5ec0a 100644
+--- a/superdex_physics/libraries/mochi/mochi_core/src/geometry/simplicial_mesh.cpp
++++ b/superdex_physics/libraries/mochi/mochi_core/src/geometry/simplicial_mesh.cpp
+@@ -18,6 +18,7 @@
+ #include <mochi_core/geometry/simplicial_mesh.h>
+ #include <mochi_core/utils/array_utils.h>
+ #include <mochi_core/utils/nd_array_utils.h>
++#include <mochi_core/utils/senua_switch.h>
+ 
+ #include <algorithm>
+ #include <numeric>
+@@ -27,6 +28,92 @@
+ 
+ namespace mochi {
+ 
++// SUPERDEX_MESH_TOPOLOGY (Senua performance patch; on with SUPERDEX_PERFORMANCE=1, 0 turns it off; with
++// nothing set, v1.1.0's code): a mesh's
++// topology (the elements at each node, the edges, the boundary edges and faces) built in flat arrays bucketed by their
++// lowest node (a counting sort), in place of hash and tree containers that allocate one node per entry. Every list
++// comes out the same, in the same order. Every load of a shape file builds these (each episode of Meta's training loop
++// with the file cache off, as shipped); also read by tetrahedral_mesh.cpp and triangular_mesh.cpp.
++bool SenuaMeshTopologyOn() {
++  static bool const kOn = SenuaPerfOn("SUPERDEX_MESH_TOPOLOGY");
++  return kOn;
++}
++
++// SUPERDEX_MESH_TOPOLOGY: the unique edges of a mesh's elements in Int2Less order (lower node, then the other), and, if
++// outElementCounts is given, the number of element edges on each. Each element's edge {a, b}, a <= b, goes to bucket a
++// (a counting sort); each bucket keeps each b once, counted, and its few b are sorted.
++void SenuaSortedEdges(
++    Span<int const> connectivity,
++    int numNodesPerElement,
++    std::vector<Int2>& outEdges,
++    std::vector<int>* outElementCounts) {
++  int const numElements = isize(connectivity) / numNodesPerElement;
++  int numNodes = 0;
++  for (int i : connectivity) {
++    numNodes = Max(numNodes, i + 1);
++  }
++  std::vector<int> start(static_cast<size_t>(numNodes) + 1, 0);
++  for (int e = 0; e < numElements; ++e) {
++    int const base = e * numNodesPerElement;
++    for (int i = 0; i < numNodesPerElement; ++i) {
++      for (int j = i + 1; j < numNodesPerElement; ++j) {
++        ++start[static_cast<size_t>(Min(connectivity[base + i], connectivity[base + j])) + 1];
++      }
++    }
++  }
++  for (int a = 0; a < numNodes; ++a) {
++    start[a + 1] += start[a];
++  }
++  std::vector<int> other(static_cast<size_t>(start[numNodes]));
++  std::vector<int> next(start.begin(), start.end() - 1);
++  for (int e = 0; e < numElements; ++e) {
++    int const base = e * numNodesPerElement;
++    for (int i = 0; i < numNodesPerElement; ++i) {
++      for (int j = i + 1; j < numNodesPerElement; ++j) {
++        int const a = Min(connectivity[base + i], connectivity[base + j]);
++        other[next[a]++] = Max(connectivity[base + i], connectivity[base + j]);
++      }
++    }
++  }
++  // each bucket's b kept once (moved to its front, next[a] then marks the end) and sorted, with its count
++  std::vector<int> seenIn(static_cast<size_t>(numNodes), -1);
++  std::vector<int> countOf(static_cast<size_t>(numNodes), 0);
++  std::vector<int> count(other.size(), 0);
++  size_t numEdges = 0;
++  for (int a = 0; a < numNodes; ++a) {
++    int unique = start[a];
++    for (int k = start[a]; k < start[a + 1]; ++k) {
++      int const b = other[k];
++      if (seenIn[b] != a) {
++        seenIn[b] = a;
++        countOf[b] = 0;
++        other[unique++] = b;
++      }
++      ++countOf[b];
++    }
++    std::sort(other.begin() + start[a], other.begin() + unique);
++    for (int k = start[a]; k < unique; ++k) {
++      count[k] = countOf[other[k]];
++    }
++    next[a] = unique;
++    numEdges += static_cast<size_t>(unique - start[a]);
++  }
++  outEdges.clear();
++  outEdges.reserve(numEdges);
++  if (outElementCounts != nullptr) {
++    outElementCounts->clear();
++    outElementCounts->reserve(numEdges);
++  }
++  for (int a = 0; a < numNodes; ++a) {
++    for (int k = start[a]; k < next[a]; ++k) {
++      outEdges.push_back({a, other[k]});
++      if (outElementCounts != nullptr) {
++        outElementCounts->push_back(count[k]);
++      }
++    }
++  }
++}
++
+ // Compute the barycenter for each element in a simplicial mesh
+ static std::vector<Real3> CalcElementBarycenters(
+     Span<Real3 const> coordinates,
+@@ -70,8 +157,18 @@ SimplicialMesh::SimplicialMesh(
+ 
+   // Set up arrays realted to active nodes
+   // Active nodes are defined as the subset of nodes used in the connectivity
+-  std::set<int> activeNodesSet(elementConnectivity.begin(), elementConnectivity.end());
+-  _activeNodes = std::vector<int>(activeNodesSet.begin(), activeNodesSet.end());
++  // S16 (superdex-evolved): the active nodes in ascending order from a mark over the nodes, in linear time; the ordered
++  // set this replaces gave the same list (the connectivity indexes nodeCoordinates, as the loop below requires)
++  std::vector<char> nodeUsed(nodeCoordinates.size(), 0);
++  for (int i : elementConnectivity) {
++    MOCHI_ASSERT_VERBOSE(i >= 0 && i < isize(nodeUsed), "Connectivity index out of range");
++    nodeUsed[static_cast<size_t>(i)] = 1;
++  }
++  for (int i = 0; i < isize(nodeUsed); ++i) {
++    if (nodeUsed[static_cast<size_t>(i)] != 0) {
++      _activeNodes.push_back(i);
++    }
++  }
+   _coordinatesActiveNodes.reserve(_activeNodes.size());
+   for (int i : _activeNodes) {
+     _coordinatesActiveNodes.push_back(nodeCoordinates[i]);
+@@ -138,6 +235,47 @@ std::vector<int> SimplicialMesh::BuildSimplicialMeshAdjacency(
+     size_t numNodes,
+     Span<int const> connectivity,
+     int numNodesPerElement) {
++  if (SenuaMeshTopologyOn()) {
++    // SUPERDEX_MESH_TOPOLOGY: the same table, counted and then filled in two passes over the elements in order, so
++    // each node's list comes out ascending without a hash set per node and a sort per list. A node repeated within an
++    // element is taken once, as the set took it once.
++    int const numSimplices = isize(connectivity) / numNodesPerElement;
++    std::vector<int> lastSimplex(numNodes, -1);
++    std::vector<int> count(numNodes, 0);
++    for (int iSimplex = 0; iSimplex < numSimplices; ++iSimplex) {
++      for (int iNode = 0; iNode < numNodesPerElement; ++iNode) {
++        int const node = connectivity[iSimplex * numNodesPerElement + iNode];
++        if (lastSimplex[node] != iSimplex) {
++          lastSimplex[node] = iSimplex;
++          ++count[node];
++        }
++      }
++    }
++    size_t size = numNodes + 1; // the offsets, then each node's list
++    for (int c : count) {
++      size += static_cast<size_t>(c);
++    }
++    std::vector<int> adjacency(size);
++    int offset = static_cast<int>(numNodes + 1);
++    for (size_t i = 0; i < numNodes; ++i) {
++      adjacency[i] = offset;
++      offset += count[i];
++    }
++    adjacency[numNodes] = offset; // The end offset
++    std::vector<int> next(adjacency.begin(), adjacency.begin() + numNodes);
++    std::fill(lastSimplex.begin(), lastSimplex.end(), -1);
++    for (int iSimplex = 0; iSimplex < numSimplices; ++iSimplex) {
++      for (int iNode = 0; iNode < numNodesPerElement; ++iNode) {
++        int const node = connectivity[iSimplex * numNodesPerElement + iNode];
++        if (lastSimplex[node] != iSimplex) {
++          lastSimplex[node] = iSimplex;
++          adjacency[next[node]++] = iSimplex;
++        }
++      }
++    }
++    return adjacency;
++  }
++
+   // If k = _numNodesPerElement, the mesh is comprised with k-simplices.
+   // For each vertex build out the unique list of adjacent vertices.
+   // adjacencySets maps a vertex index to all the adjacent vertices.
+diff --git a/superdex_physics/libraries/mochi/mochi_core/src/geometry/sphere_tree.cpp b/superdex_physics/libraries/mochi/mochi_core/src/geometry/sphere_tree.cpp
+index f8ee004..8c928ab 100644
+--- a/superdex_physics/libraries/mochi/mochi_core/src/geometry/sphere_tree.cpp
++++ b/superdex_physics/libraries/mochi/mochi_core/src/geometry/sphere_tree.cpp
+@@ -308,6 +308,22 @@ SphereTree<kNodeSize> SphereTree<kNodeSize>::FromPoints(Span<Real3 const> points
+   return tree;
+ }
+ 
++template <int kNodeSize>
++SphereTree<kNodeSize> SphereTree<kNodeSize>::Clone() const {
++  SphereTree out;
++  out._spheres = _spheres;
++  out._children = _children;
++  out._leaves = _leaves;
++  // The indices with the guard region FromPoints leaves past their end (zeros within the capacity)
++  out._indices.reserve(_indices.size() + Simd<int>::kSize);
++  out._indices.resize(_indices.size() + Simd<int>::kSize, 0);
++  std::copy(_indices.begin(), _indices.end(), out._indices.begin());
++  out._indices.resize(_indices.size());
++  out._bounds = _bounds;
++  out._maxPerLeaf = _maxPerLeaf;
++  return out;
++}
++
+ template <int kNodeSize>
+ void SphereTree<kNodeSize>::AssertNodeIsValid(
+     [[maybe_unused]] Span<Real3 const> points,
+diff --git a/superdex_physics/libraries/mochi/mochi_core/src/geometry/tetrahedral_mesh.cpp b/superdex_physics/libraries/mochi/mochi_core/src/geometry/tetrahedral_mesh.cpp
+index 0ee46a7..fac3dde 100644
+--- a/superdex_physics/libraries/mochi/mochi_core/src/geometry/tetrahedral_mesh.cpp
++++ b/superdex_physics/libraries/mochi/mochi_core/src/geometry/tetrahedral_mesh.cpp
+@@ -41,6 +41,14 @@
+ 
+ namespace mochi {
+ 
++// SUPERDEX_MESH_TOPOLOGY (Senua performance patch), simplicial_mesh.cpp
++bool SenuaMeshTopologyOn();
++void SenuaSortedEdges(
++    Span<int const> connectivity,
++    int numNodesPerElement,
++    std::vector<Int2>& outEdges,
++    std::vector<int>* outElementCounts);
++
+ // Calculate the volume for each tetrahedral element
+ static std::vector<real> CalcElementVolume(
+     Span<Real3 const> coordinates,
+@@ -96,6 +104,91 @@ CreateFaceToElementMap(Span<Int4 const> connectivity) {
+ 
+ } // namespace impl
+ 
++// SUPERDEX_MESH_TOPOLOGY: the unique faces counted and the boundary faces found by bucketing every element's faces by
++// their lowest node (a counting sort) and, within a bucket, chaining the faces that share the middle node, in place of a
++// hash map of faces. A face that occurs once is a boundary face, with the element and local face the map kept for it:
++// the same count of unique faces and the same boundary faces, which FindBoundaryFaces then sorts as before. Returns the
++// number of boundary faces.
++static size_t SenuaFindBoundaryFaceInfo(
++    Span<Int4 const> connectivity,
++    int& outNumUniqueFaces,
++    std::vector<TetrahedralMesh::BoundaryFaceInfo>& outBoundaryFaces) {
++  struct FaceRef {
++    int b; // the face's middle and highest nodes
++    int c;
++    int elementFace; // element * numFacesPerElement + local face
++  };
++  int const numFacesPerElement = isize(TetFaces::kIndices);
++  auto sortedFace = [&](int e, int f) {
++    Int3 key = GetTetFaceNodes(connectivity[e], f);
++    std::sort(key.begin(), key.end());
++    return key;
++  };
++  int numNodes = 0;
++  for (Int4 const& tet : connectivity) {
++    for (int n = 0; n < 4; ++n) {
++      numNodes = Max(numNodes, tet[n] + 1);
++    }
++  }
++  std::vector<int> start(static_cast<size_t>(numNodes) + 1, 0);
++  for (int e = 0; e < isize(connectivity); ++e) {
++    for (int f = 0; f < numFacesPerElement; ++f) {
++      ++start[static_cast<size_t>(sortedFace(e, f)[0]) + 1];
++    }
++  }
++  for (int a = 0; a < numNodes; ++a) {
++    start[a + 1] += start[a];
++  }
++  std::vector<FaceRef> faces(static_cast<size_t>(start[numNodes]));
++  std::vector<int> next(start.begin(), start.end() - 1);
++  for (int e = 0; e < isize(connectivity); ++e) {
++    for (int f = 0; f < numFacesPerElement; ++f) {
++      Int3 const key = sortedFace(e, f);
++      faces[next[key[0]]++] = {key[1], key[2], e * numFacesPerElement + f};
++    }
++  }
++  // each face's first copy in its bucket counts the copies; the first copies with the same middle node are chained
++  std::vector<int> seenIn(static_cast<size_t>(numNodes), -1);
++  std::vector<int> chainHead(static_cast<size_t>(numNodes), -1);
++  std::vector<int> chainNext(faces.size(), -1);
++  std::vector<int> copies(faces.size(), 0);
++  outNumUniqueFaces = 0;
++  for (int a = 0; a < numNodes; ++a) {
++    for (int k = start[a]; k < start[a + 1]; ++k) {
++      int const b = faces[k].b;
++      if (seenIn[b] != a) {
++        seenIn[b] = a;
++        chainHead[b] = -1;
++      }
++      int first = chainHead[b];
++      while (first != -1 && faces[first].c != faces[k].c) {
++        first = chainNext[first];
++      }
++      if (first == -1) {
++        chainNext[k] = chainHead[b];
++        chainHead[b] = k;
++        copies[k] = 1;
++        ++outNumUniqueFaces;
++      } else {
++        ++copies[first];
++      }
++    }
++  }
++  size_t numBoundaryFaces = 0;
++  for (int n : copies) {
++    numBoundaryFaces += (n == 1) ? 1 : 0;
++  }
++  outBoundaryFaces.clear();
++  outBoundaryFaces.reserve(numBoundaryFaces);
++  for (size_t k = 0; k < faces.size(); ++k) {
++    if (copies[k] == 1) {
++      int const ef = faces[k].elementFace;
++      outBoundaryFaces.push_back({.element = ef / numFacesPerElement, .faceNum = ef % numFacesPerElement});
++    }
++  }
++  return numBoundaryFaces;
++}
++
+ // Get the unique triangular faces on the surface of a TetrahedralMesh
+ [[nodiscard]] static std::vector<Int3> FindBoundaryFaces(
+     Span<Real3 const> coordinates,
+@@ -103,24 +196,28 @@ CreateFaceToElementMap(Span<Int4 const> connectivity) {
+     Span<Real3 const> elementBarycenters,
+     int& outNumUniqueFaces,
+     std::vector<TetrahedralMesh::BoundaryFaceInfo>& outBoundaryFaces) {
+-  auto const faceToElement = impl::CreateFaceToElementMap(connectivity);
+-
+-  // Return the number of unique faces (including interior faces)
+-  outNumUniqueFaces = isize(faceToElement);
+-
+-  // Count the boundary faces (faces referenced by exactly one element)
+   size_t numBoundaryFaces = 0;
+-  for (auto const& [face, info] : faceToElement) {
+-    if (info.count == 1) {
+-      ++numBoundaryFaces;
++  if (SenuaMeshTopologyOn()) {
++    numBoundaryFaces = SenuaFindBoundaryFaceInfo(connectivity, outNumUniqueFaces, outBoundaryFaces);
++  } else {
++    auto const faceToElement = impl::CreateFaceToElementMap(connectivity);
++
++    // Return the number of unique faces (including interior faces)
++    outNumUniqueFaces = isize(faceToElement);
++
++    // Count the boundary faces (faces referenced by exactly one element)
++    for (auto const& [face, info] : faceToElement) {
++      if (info.count == 1) {
++        ++numBoundaryFaces;
++      }
+     }
+-  }
+ 
+-  outBoundaryFaces.clear();
+-  outBoundaryFaces.reserve(numBoundaryFaces);
+-  for (auto const& [face, info] : faceToElement) {
+-    if (info.count == 1) {
+-      outBoundaryFaces.push_back({.element = info.element, .faceNum = info.faceNum});
++    outBoundaryFaces.clear();
++    outBoundaryFaces.reserve(numBoundaryFaces);
++    for (auto const& [face, info] : faceToElement) {
++      if (info.count == 1) {
++        outBoundaryFaces.push_back({.element = info.element, .faceNum = info.faceNum});
++      }
+     }
+   }
+ 
+@@ -153,6 +250,12 @@ CreateFaceToElementMap(Span<Int4 const> connectivity) {
+ }
+ 
+ static std::vector<Int2> FindAllEdges(Span<int const> connectivity, int numNodesPerElement) {
++  if (SenuaMeshTopologyOn()) {
++    // SUPERDEX_MESH_TOPOLOGY: the same sorted unique edges, bucketed by their lower node (simplicial_mesh.cpp)
++    std::vector<Int2> edges;
++    SenuaSortedEdges(connectivity, numNodesPerElement, edges, nullptr);
++    return edges;
++  }
+   std::unordered_set<Int2, Int2Hash> uniqueEdges;
+   int const numElements = isize(connectivity) / numNodesPerElement;
+   for (int e = 0; e < numElements; ++e) {
+diff --git a/superdex_physics/libraries/mochi/mochi_core/src/geometry/triangular_mesh.cpp b/superdex_physics/libraries/mochi/mochi_core/src/geometry/triangular_mesh.cpp
+index 22126f7..a3326cb 100644
+--- a/superdex_physics/libraries/mochi/mochi_core/src/geometry/triangular_mesh.cpp
++++ b/superdex_physics/libraries/mochi/mochi_core/src/geometry/triangular_mesh.cpp
+@@ -34,6 +34,14 @@
+ 
+ namespace mochi {
+ 
++// SUPERDEX_MESH_TOPOLOGY (Senua performance patch), simplicial_mesh.cpp
++bool SenuaMeshTopologyOn();
++void SenuaSortedEdges(
++    Span<int const> connectivity,
++    int numNodesPerElement,
++    std::vector<Int2>& outEdges,
++    std::vector<int>* outElementCounts);
++
+ // Find the edges and boundary edges of a triangular mesh
+ static void FindTriangularMeshEdges(
+     Span<int const> connectivity,
+@@ -46,6 +54,25 @@ static void FindTriangularMeshEdges(
+   outEdges.clear();
+   outBoundaryEdges.clear();
+ 
++  if (SenuaMeshTopologyOn()) {
++    // SUPERDEX_MESH_TOPOLOGY: the edges bucketed by their lower node and counted (simplicial_mesh.cpp), in place of an
++    // ordered map with a tree node per edge: the same sorted edges, and the same sorted boundary edges (those of one
++    // element), each list at the size the map's gave it.
++    std::vector<int> elementCounts;
++    SenuaSortedEdges(connectivity, numNodesPerElement, outEdges, &elementCounts);
++    size_t numBoundaryEdges = 0;
++    for (int count : elementCounts) {
++      numBoundaryEdges += (count == 1) ? 1 : 0;
++    }
++    outBoundaryEdges.reserve(numBoundaryEdges);
++    for (size_t i = 0; i < outEdges.size(); ++i) {
++      if (elementCounts[i] == 1) {
++        outBoundaryEdges.push_back(outEdges[i]);
++      }
++    }
++    return;
++  }
++
+   // Maps a sorted edge to the number of elements sharing it
+   std::map<Int2, int, Int2Less> edgeToElementCount;
+ 
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rigid.cpp b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rigid.cpp
+index 612914a..c5fee64 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rigid.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rigid.cpp
+@@ -38,12 +38,17 @@
+ #include <mochi_core/utils/differentiability.h>
+ #include <mochi_core/utils/profile.h>
+ #include <mochi_core/utils/quaternion.h>
++#include <mochi_core/utils/senua_switch.h>
+ #include <mochi_core/utils/rigid_body_assembly.h>
+ #include <mochi_core/utils/rigid_body_utils.h>
+ #include <mochi_core/utils/spmat_utils.h>
+ 
++#include <cstdint>
++#include <cstring>
+ #include <functional>
+ #include <memory>
++#include <mutex>
++#include <optional>
+ #include <string>
+ #include <tuple>
+ #include <type_traits>
+@@ -53,6 +58,106 @@
+ using namespace mochi;
+ using namespace mochi::dmap;
+ 
++namespace mochi::rigid {
++// S19 (SUPERDEX_SAMPLE_TREE_CACHE, a Senua performance patch: on with SUPERDEX_PERFORMANCE=1, 0 turns it off): a rigid actor's
++// contact-sample sphere tree is built from its shape's surface samples in its own frame, the same for every actor made from that shape, and Meta's training
++// loop makes its scene again every episode, so the same trees were built again each time (about a fifth of a default
++// half_cheetah play, most of it in minimum bounding spheres). The trees are kept by their points: a hash of every
++// coordinate's bytes and the leaf size, then an exact bitwise comparison, so a tree is reused only for exactly the
++// points it was built from, as a copy that keeps its SIMD guard region (SphereTree::Clone). At most 64 are kept, the
++// least recently used dropped first, so a process that keeps making new shapes holds a bounded amount.
++namespace {
++struct SenuaSampleTreeEntry {
++  uint64_t hash = 0;
++  int maxPerLeaf = 0;
++  std::vector<Real3> points;
++  std::optional<SphereOctTree> tree;
++  uint64_t lastUse = 0;
++};
++std::mutex gSenuaSampleTreeMutex;
++std::vector<SenuaSampleTreeEntry> gSenuaSampleTrees;
++uint64_t gSenuaSampleTreeClock = 0;
++constexpr size_t kSenuaSampleTreeCapacity = 64;
++
++// S19b: a coordinate at a time (its bits as one word, a multiply-xorshift mix), not a byte at a time: the byte-wise
++// hash cost 3.3% of a default half_cheetah play
++uint64_t SenuaSampleTreeHash(Span<Real3 const> points, int maxPerLeaf) {
++  uint64_t h = 0x9E3779B97F4A7C15ull ^ static_cast<uint64_t>(points.size());
++  auto const mix = [&h](uint64_t w) {
++    h ^= w;
++    h *= 0xBF58476D1CE4E5B9ull;
++    h ^= h >> 31;
++  };
++  for (Real3 const& p : points) {
++    for (int k = 0; k < 3; ++k) {
++      real const v = p[k];
++      uint64_t w = 0;
++      std::memcpy(&w, &v, sizeof(v));
++      mix(w);
++    }
++  }
++  mix(static_cast<uint64_t>(maxPerLeaf));
++  return h;
++}
++
++bool SenuaSamePoints(Span<Real3 const> a, std::vector<Real3> const& b) {
++  if (a.size() != b.size()) {
++    return false;
++  }
++  if constexpr (sizeof(Real3) == 3 * sizeof(real)) {  // S19b: no padding, so the bytes are the coordinates
++    return std::memcmp(a.data(), b.data(), a.size() * sizeof(Real3)) == 0;
++  }
++  for (size_t i = 0; i < a.size(); ++i) {
++    for (int k = 0; k < 3; ++k) {
++      real const x = a[i][k];
++      real const y = b[i][k];
++      if (std::memcmp(&x, &y, sizeof(real)) != 0) {
++        return false;
++      }
++    }
++  }
++  return true;
++}
++
++SphereOctTree SenuaSampleTree(Span<Real3 const> points, int maxPerLeaf) {
++  // On with SUPERDEX_PERFORMANCE=1 (the same trees, byte for byte); 0 turns it off
++  static bool const kOn = mochi::SenuaPerfOn("SUPERDEX_SAMPLE_TREE_CACHE");
++  if (!kOn) {
++    return SphereOctTree::FromPoints(points, maxPerLeaf);
++  }
++  uint64_t const hash = SenuaSampleTreeHash(points, maxPerLeaf);
++  {
++    std::lock_guard<std::mutex> lock(gSenuaSampleTreeMutex);
++    for (auto& entry : gSenuaSampleTrees) {
++      if (entry.hash == hash && entry.maxPerLeaf == maxPerLeaf && SenuaSamePoints(points, entry.points)) {
++        entry.lastUse = ++gSenuaSampleTreeClock;
++        return entry.tree->Clone();
++      }
++    }
++  }
++  SphereOctTree tree = SphereOctTree::FromPoints(points, maxPerLeaf);
++  std::lock_guard<std::mutex> lock(gSenuaSampleTreeMutex);
++  if (gSenuaSampleTrees.size() >= kSenuaSampleTreeCapacity) {
++    auto oldest = gSenuaSampleTrees.begin();
++    for (auto it = gSenuaSampleTrees.begin(); it != gSenuaSampleTrees.end(); ++it) {
++      if (it->lastUse < oldest->lastUse) {
++        oldest = it;
++      }
++    }
++    gSenuaSampleTrees.erase(oldest);
++  }
++  SenuaSampleTreeEntry entry;
++  entry.hash = hash;
++  entry.maxPerLeaf = maxPerLeaf;
++  entry.points.assign(points.begin(), points.end());
++  entry.tree.emplace(tree.Clone());
++  entry.lastUse = ++gSenuaSampleTreeClock;
++  gSenuaSampleTrees.push_back(std::move(entry));
++  return tree;
++}
++} // namespace
++} // namespace mochi::rigid
++
+ /*****************************************************************************************************
+   Utilities
+ */
+@@ -1128,7 +1233,7 @@ static void InitRigidActor_Dynamic(
+       int constexpr kMaxSamplePointsPerLeaf = 16;
+       auto const samplePoints = activeBoundaryFaces ? MakeConstSpan(contactSamples.activePositions)
+                                                     : MakeConstSpan(contactSamples.positions);
+-      contactSamples.bsh = SphereOctTree::FromPoints(samplePoints, kMaxSamplePointsPerLeaf);
++      contactSamples.bsh = rigid::SenuaSampleTree(samplePoints, kMaxSamplePointsPerLeaf);
+ #if MOCHI_DEBUG && MOCHI_ASSERT_ENABLED
+       contactSamples.bsh->AssertTreeIsValid(samplePoints);
+ #endif

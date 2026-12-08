@@ -1,0 +1,264 @@
+FAMILY grip_stock,grip_final window 32 pfa 1 / 100 normal needs 6400 seed 25
+PLAYS 8
+KIND GRIP columns 29
+  PLAY grip_final/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+COL 0 fold -1 plays 8 readings 1600 normal_readings 1600 regroup_differ 0 max 0 test_differ 0 max 0 normal_ok 0 level 0 change 0 of 0 magnitude 0
+  PLAY grip_final/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+COL 1 fold -1 plays 8 readings 1600 normal_readings 1600 regroup_differ 0 max 0 test_differ 0 max 0 normal_ok 0 level 0 change 0 of 0 magnitude 0
+  PLAY grip_final/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+COL 2 fold -1 plays 8 readings 1600 normal_readings 1600 regroup_differ 0 max 0 test_differ 0 max 0 normal_ok 0 level 0 change 0 of 0 magnitude 0
+  PLAY grip_final/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 198 max 812934461 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 200 max 2899 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 197 max 757052458 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 200 max 25153 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+COL 3 fold -1 plays 8 readings 1600 normal_readings 1600 regroup_differ 0 max 0 test_differ 795 max 812934461 normal_ok 0 level 0 change 0 of 0 magnitude 0
+  PLAY grip_final/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 161 max 566217 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 14 max 226 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 163 max 526070 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 15 max 1995 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+COL 4 fold -1 plays 8 readings 1600 normal_readings 1600 regroup_differ 0 max 0 test_differ 353 max 566217 normal_ok 0 level 0 change 0 of 0 magnitude 0
+  PLAY grip_final/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 145 max 287862 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 191 max 1571510 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 7 max 34 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+COL 5 fold -1 plays 8 readings 1600 normal_readings 1600 regroup_differ 0 max 0 test_differ 343 max 1571510 normal_ok 0 level 0 change 0 of 0 magnitude 0
+  PLAY grip_final/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 199 max 772907 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 200 max 543 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 197 max 5648014 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 200 max 10581 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+COL 6 fold -1 plays 8 readings 1600 normal_readings 1600 regroup_differ 0 max 0 test_differ 796 max 5648014 normal_ok 0 level 0 change 0 of 0 magnitude 0
+  PLAY grip_final/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 197 max 369405 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 200 max 429 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 196 max 58014 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 199 max 1401 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+COL 7 fold -1 plays 8 readings 1600 normal_readings 1600 regroup_differ 0 max 0 test_differ 792 max 369405 normal_ok 0 level 0 change 0 of 0 magnitude 0
+  PLAY grip_final/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 145 max 1153085 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 160 max 128202 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 5 max 99 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+COL 8 fold -1 plays 8 readings 1600 normal_readings 1600 regroup_differ 0 max 0 test_differ 310 max 1153085 normal_ok 0 level 0 change 0 of 0 magnitude 0
+  PLAY grip_final/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 145 max 1061182 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 197 max 341904 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 12 max 125 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+COL 9 fold -1 plays 8 readings 1600 normal_readings 1600 regroup_differ 0 max 0 test_differ 354 max 1061182 normal_ok 0 level 0 change 0 of 0 magnitude 0
+  PLAY grip_final/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 198 max 812934461 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 200 max 2899 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 197 max 757052458 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 200 max 25153 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+COL 10 fold -1 plays 8 readings 1600 normal_readings 1600 regroup_differ 0 max 0 test_differ 795 max 812934461 normal_ok 0 level 0 change 0 of 0 magnitude 0
+  PLAY grip_final/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 198 max 812934461 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 200 max 2899 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 197 max 757052458 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 200 max 25153 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+COL 11 fold -1 plays 8 readings 1600 normal_readings 1600 regroup_differ 0 max 0 test_differ 795 max 812934461 normal_ok 0 level 0 change 0 of 0 magnitude 0
+  PLAY grip_final/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 163 max 5609217 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 52 max 1289 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 196 max 790059 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 21 max 3710 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+COL 12 fold -1 plays 8 readings 1600 normal_readings 1600 regroup_differ 0 max 0 test_differ 432 max 5609217 normal_ok 0 level 0 change 0 of 0 magnitude 0
+  PLAY grip_final/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 163 max 5583115 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 52 max 1289 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 196 max 774129 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 21 max 3759 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+COL 13 fold -1 plays 8 readings 1600 normal_readings 1600 regroup_differ 0 max 0 test_differ 432 max 5583115 normal_ok 0 level 0 change 0 of 0 magnitude 0
+  PLAY grip_final/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 56 max 356953 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 16 max 95 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 50 max 31147 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 19 max 215 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+COL 14 fold -1 plays 8 readings 1600 normal_readings 1600 regroup_differ 0 max 0 test_differ 141 max 356953 normal_ok 0 level 0 change 0 of 0 magnitude 0
+  PLAY grip_final/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 56 max 352522 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 16 max 95 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 50 max 31147 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 19 max 216 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+COL 15 fold -1 plays 8 readings 1600 normal_readings 1600 regroup_differ 0 max 0 test_differ 141 max 352522 normal_ok 0 level 0 change 0 of 0 magnitude 0
+  PLAY grip_final/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 163 max 5618575 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 52 max 1289 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 196 max 1579480 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 53 max 3677 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+COL 16 fold -1 plays 8 readings 1600 normal_readings 1600 regroup_differ 0 max 0 test_differ 464 max 5618575 normal_ok 0 level 0 change 0 of 0 magnitude 0
+  PLAY grip_final/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 163 max 5573756 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 52 max 1289 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 197 max 1579468 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 22 max 3793 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+COL 17 fold -1 plays 8 readings 1600 normal_readings 1600 regroup_differ 0 max 0 test_differ 434 max 5573756 normal_ok 0 level 0 change 0 of 0 magnitude 0
+  PLAY grip_final/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 54 max 562729 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 54 max 449 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 55 max 288111 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 198 max 2404 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+COL 18 fold -1 plays 8 readings 1600 normal_readings 1600 regroup_differ 0 max 0 test_differ 361 max 562729 normal_ok 0 level 0 change 0 of 0 magnitude 0
+  PLAY grip_final/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 54 max 561829 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 54 max 449 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 54 max 325699 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 198 max 2402 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+COL 19 fold -1 plays 8 readings 1600 normal_readings 1600 regroup_differ 0 max 0 test_differ 360 max 561829 normal_ok 0 level 0 change 0 of 0 magnitude 0
+  PLAY grip_final/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 23 max 2083927 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 165 max 3291 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 27 max 913880 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 167 max 25676 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+COL 20 fold -1 plays 8 readings 1600 normal_readings 1600 regroup_differ 0 max 0 test_differ 382 max 2083927 normal_ok 0 level 0 change 0 of 0 magnitude 0
+  PLAY grip_final/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 23 max 2111876 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 165 max 3291 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 55 max 932150 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 199 max 24670 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+COL 21 fold -1 plays 8 readings 1600 normal_readings 1600 regroup_differ 0 max 0 test_differ 442 max 2111876 normal_ok 0 level 0 change 0 of 0 magnitude 0
+  PLAY grip_final/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 23 max 46542 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 51 max 698 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 56 max 46342 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 198 max 11890 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+COL 22 fold -1 plays 8 readings 1600 normal_readings 1600 regroup_differ 0 max 0 test_differ 328 max 46542 normal_ok 0 level 0 change 0 of 0 magnitude 0
+  PLAY grip_final/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 23 max 50674 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 51 max 698 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 56 max 34847 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 199 max 10623 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+COL 23 fold -1 plays 8 readings 1600 normal_readings 1600 regroup_differ 0 max 0 test_differ 329 max 50674 normal_ok 0 level 0 change 0 of 0 magnitude 0
+  PLAY grip_final/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 4 max 11710 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 23 max 87757 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 9 max 70 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+COL 24 fold -1 plays 8 readings 1600 normal_readings 1600 regroup_differ 0 max 0 test_differ 36 max 87757 normal_ok 0 level 0 change 0 of 0 magnitude 0
+  PLAY grip_final/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 24 max 4195803 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 200 max 6581 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 55 max 1837623 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 200 max 50345 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+COL 25 fold -1 plays 8 readings 1600 normal_readings 1600 regroup_differ 0 max 0 test_differ 479 max 4195803 normal_ok 0 level 0 change 0 of 0 magnitude 0
+  PLAY grip_final/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 58 max 42712 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 17 max 1395 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 27 max 81189 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 15 max 22514 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+COL 26 fold -1 plays 8 readings 1600 normal_readings 1600 regroup_differ 0 max 0 test_differ 117 max 81189 normal_ok 0 level 0 change 0 of 0 magnitude 0
+  PLAY grip_final/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 195 max 1029935 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 54 max 449 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 80 max 331517 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 198 max 2404 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+COL 27 fold -1 plays 8 readings 1600 normal_readings 1600 regroup_differ 0 max 0 test_differ 527 max 1029935 normal_ok 0 level 0 change 0 of 0 magnitude 0
+  PLAY grip_final/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 195 max 1030835 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 54 max 449 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 79 max 331517 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_final/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 198 max 2402 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/built_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_0.5.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY grip_stock/fr3_8.6.txt role 3 rows 200 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+COL 28 fold -1 plays 8 readings 1600 normal_readings 1600 regroup_differ 0 max 0 test_differ 526 max 1030835 normal_ok 0 level 0 change 0 of 0 magnitude 0

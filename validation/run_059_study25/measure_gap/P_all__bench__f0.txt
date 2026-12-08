@@ -1,0 +1,16 @@
+FAMILY bench window 32 pfa 1 / 100 normal needs 6400 seed 25
+PLAYS 12
+KIND PCM columns 1
+  PLAY bench/ant_final_enc.pcm role 0 rows 21600 regroup_differ 0 max 0 test_differ 21405 max 2817 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY bench/ant_nof_enc.pcm role 1 rows 21600 regroup_differ 0 max 0 test_differ 21407 max 2810 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY bench/ant_nog_enc.pcm role 2 rows 21600 regroup_differ 0 max 0 test_differ 21409 max 2784 level 21284 change 21569 of 21569 magnitude 193670584 q1 5223 q2 5368 q3 5385 q4 5308
+  PLAY bench/ant_stock_enc.pcm role 0 rows 21600 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY bench/cart_pole_final_enc.pcm role 1 rows 21600 regroup_differ 0 max 0 test_differ 7576 max 786 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY bench/cart_pole_nof_enc.pcm role 2 rows 21600 regroup_differ 0 max 0 test_differ 7576 max 786 level 4770 change 14676 of 21569 magnitude 2959228 q1 1284 q2 1182 q3 1168 q4 1136
+  PLAY bench/cart_pole_nog_enc.pcm role 0 rows 21600 regroup_differ 0 max 0 test_differ 336 max 93 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY bench/cart_pole_stock_enc.pcm role 1 rows 21600 regroup_differ 0 max 0 test_differ 0 max 0 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY bench/half_cheetah_final_enc.pcm role 2 rows 21600 regroup_differ 0 max 0 test_differ 20488 max 541 level 20049 change 21569 of 21569 magnitude 15943704 q1 4990 q2 5058 q3 4984 q4 5017
+  PLAY bench/half_cheetah_nof_enc.pcm role 0 rows 21600 regroup_differ 0 max 0 test_differ 19995 max 451 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY bench/half_cheetah_nog_enc.pcm role 1 rows 21600 regroup_differ 0 max 0 test_differ 20047 max 544 level 0 change 0 of 0 magnitude 0 q1 0 q2 0 q3 0 q4 0
+  PLAY bench/half_cheetah_stock_enc.pcm role 2 rows 21600 regroup_differ 0 max 0 test_differ 0 max 0 level 275 change 0 of 21569 magnitude 4571 q1 54 q2 66 q3 81 q4 74
+COL 0 fold 0 plays 12 readings 259200 normal_readings 86400 regroup_differ 0 max 0 test_differ 140239 max 2817 normal_ok 1 level 46378 change 57814 of 86276 magnitude 212578087

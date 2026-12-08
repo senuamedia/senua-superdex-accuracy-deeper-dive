@@ -1,0 +1,27 @@
+rest_L: STATS sleep asleep_steps 0 first_asleep_step -1 awake_steps_after_first 0 of 400 | converged 398 stopped 2
+rest_A: STATS sleep asleep_steps 0 first_asleep_step -1 awake_steps_after_first 0 of 400 | converged 398 stopped 2
+rest_B: STATS sleep asleep_steps 359 first_asleep_step 41 awake_steps_after_first 0 of 400 | converged 39 stopped 2
+moving_A: STATS sleep asleep_steps 0 first_asleep_step -1 awake_steps_after_first 0 of 21600 | converged 5591 stopped 16009
+moving_B: STATS sleep asleep_steps 0 first_asleep_step -1 awake_steps_after_first 0 of 21600 | converged 5591 stopped 16009
+RULE R_S7b_L_rest_never_asleep : HELD
+RULE K_S7b_B_rest_asleep_by_step_200_and_stays : HELD
+RULE S_S7b_B_sleep_off_and_moving_as_A : HELD
+RULE I_S7b_A_rest_as_L : HELD
+I P19_A_as_run059_L s1 plays 78 differ 0 : HELD
+I P19_A_as_run059_L s2 plays 56 differ 0 : HELD
+I P19_A_as_run059_L items plays 8 differ 0 : HELD
+I P19_A_as_run059_L arm_stock plays 9 differ 0 : HELD
+I P19_A_as_run059_L arm_final plays 9 differ 0 : HELD
+I P19_A_as_run059_L chain_off plays 6 differ 0 : HELD
+I P19_A_as_run059_L chain_final plays 6 differ 0 : HELD
+I P19_A_as_run059_L chain_tight plays 3 differ 0 : HELD
+I P19_A_as_run059_L joints_stock plays 5 differ 0 : HELD
+I P19_A_as_run059_L joints_final plays 18 differ 0 : HELD
+I P19_A_as_run059_L limits_final plays 10 differ 0 : HELD
+I P19_A_as_run059_L cloud_stock plays 7 differ 0 : HELD
+I P19_A_as_run059_L cloud_final plays 7 differ 0 : HELD
+I P19_A_as_run059_L deform_stock plays 24 differ 0 : HELD
+I P19_A_as_run059_L deform_final plays 12 differ 0 : HELD
+I P19_A_as_run059_L grip_stock plays 4 differ 0 : HELD
+I P19_A_as_run059_L grip_final plays 4 differ 0 : HELD
+DECISION S7 (second form, amendment 5) : VALIDATED (R, K, S, I held; G reported, not ruled)

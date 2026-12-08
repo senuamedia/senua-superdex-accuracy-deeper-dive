@@ -1,0 +1,21 @@
+spin 3.52 1/1 A set_urad_s 3520000 end_urad_s 3151061 ratio 0.8951878
+spin 3.52 1/1 B set_urad_s 3520000 end_urad_s 3519955 ratio 0.9999872
+spin 3.52 1/4 A set_urad_s 3520000 end_urad_s 3415781 ratio 0.9703923
+spin 3.52 1/4 B set_urad_s 3520000 end_urad_s 3519999 ratio 0.9999997
+spin 3.52 1/16 A set_urad_s 3520000 end_urad_s 3493054 ratio 0.9923449
+spin 3.52 1/16 B set_urad_s 3520000 end_urad_s 3520000 ratio 1.0000000
+spin 4.52 1/1 A set_urad_s 4520000 end_urad_s 3808170 ratio 0.8425155
+spin 4.52 1/1 B set_urad_s 4520000 end_urad_s 4519843 ratio 0.9999653
+spin 4.52 1/4 A set_urad_s 4520000 end_urad_s 4305435 ratio 0.9525299
+spin 4.52 1/4 B set_urad_s 4520000 end_urad_s 4519998 ratio 0.9999996
+spin 4.52 1/16 A set_urad_s 4520000 end_urad_s 4463366 ratio 0.9874704
+spin 4.52 1/16 B set_urad_s 4520000 end_urad_s 4520000 ratio 1.0000000
+spin 7.13 1/1 A set_urad_s 7130000 end_urad_s 5019591 ratio 0.7040100
+spin 7.13 1/1 B set_urad_s 7130000 end_urad_s 7129996 ratio 0.9999994
+spin 7.13 1/4 A set_urad_s 7130000 end_urad_s 6366573 ratio 0.8929275
+spin 7.13 1/4 B set_urad_s 7130000 end_urad_s 7129976 ratio 0.9999966
+spin 7.13 1/16 A set_urad_s 7130000 end_urad_s 6913712 ratio 0.9696651
+spin 7.13 1/16 B set_urad_s 7130000 end_urad_s 7130000 ratio 1.0000000
+R_J3 A_7.13_shipped_step_below_99_in_100 : HELD
+K_J3 every_B_spin_within_1_in_10000 : HELD
+DECISION J3 (a setting: R and K) : VALIDATED

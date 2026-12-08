@@ -1,0 +1,25 @@
+land 1/16 L mean_abs_vx_um_s 0 mean_abs_vy_um_s 0
+land 1/16 A mean_abs_vx_um_s 0 mean_abs_vy_um_s 0
+land 1/16 B mean_abs_vx_um_s 0 mean_abs_vy_um_s 0
+stop 1/16 L mean_abs_vx_um_s 0 mean_abs_vy_um_s 0
+stop 1/16 A mean_abs_vx_um_s 0 mean_abs_vy_um_s 0
+stop 1/16 B mean_abs_vx_um_s 0 mean_abs_vy_um_s 0
+land 1/64 L mean_abs_vx_um_s 2 mean_abs_vy_um_s 0
+land 1/64 A mean_abs_vx_um_s 2 mean_abs_vy_um_s 0
+land 1/64 B mean_abs_vx_um_s 0 mean_abs_vy_um_s 0
+stop 1/64 L mean_abs_vx_um_s 0 mean_abs_vy_um_s 0
+stop 1/64 A mean_abs_vx_um_s 0 mean_abs_vy_um_s 0
+stop 1/64 B mean_abs_vx_um_s 0 mean_abs_vy_um_s 0
+RULE R_C3_L_at_1_64_landing_or_stop_above_100_um_s : FAILED
+RULE K_C3_B_both_plays_at_most_10_um_s_each_axis_at_1_16_and_1_64 : HELD
+I C3_A_as_L plays 4 differ 0 : HELD
+S C3_B_no_contact_as_A arm_stock plays 9 differ 0 : HELD
+S C3_B_no_contact_as_A arm_final plays 9 differ 0 : HELD
+S C3_B_no_contact_as_A chain_off plays 6 differ 0 : HELD
+S C3_B_no_contact_as_A chain_final plays 6 differ 0 : HELD
+S C3_B_no_contact_as_A chain_tight plays 3 differ 0 : HELD
+S C3_B_no_contact_as_A joints_stock plays 5 differ 0 : HELD
+S C3_B_no_contact_as_A joints_final plays 18 differ 0 : HELD
+S C3_B_no_contact_as_A limits_final plays 10 differ 0 : HELD
+S C3_B_free_plays_as_A s1/final plays 7 differ 0 : HELD
+DECISION C3 : NOT READ (R failed: on these numbers v1.1.0's landing and stop settle, 0 to 2 um/s mean absolute speed over the last 0.5 s at 1/64; K, I and S held but are not decided without R)

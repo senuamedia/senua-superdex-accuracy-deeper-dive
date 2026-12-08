@@ -1,0 +1,633 @@
+first suite, final | free 1/1 against 1/2 | a file is missing or not whole
+first suite, final | free 1/2 against 1/4 | a file is missing or not whole
+first suite, final | free 1/4 against 1/8 | a file is missing or not whole
+first suite, final | free 1/8 against 1/16 | a file is missing or not whole
+first suite, final | free 1/16 against 1/32 | a file is missing or not whole
+first suite, final | free 1/32 against 1/64 | a file is missing or not whole
+first suite, final | slide 1/1 | the file is missing or not whole
+first suite, final | slide 1/16 | the file is missing or not whole
+first suite, final | rest 1/1 | the file is missing or not whole
+first suite, final | rest 1/16 | the file is missing or not whole
+first suite, final | drop 1/1 | the file is missing or not whole
+first suite, final | drop 1/2 | the file is missing or not whole
+first suite, final | drop 1/4 | the file is missing or not whole
+first suite, final | drop 1/8 | the file is missing or not whole
+first suite, final | drop 1/16 | the file is missing or not whole
+first suite, final | drop 1/32 | the file is missing or not whole
+first suite, final | drop 1/64 | the file is missing or not whole
+first suite, final | oblique 1/1 | the file is missing or not whole
+first suite, final | oblique 1/2 | the file is missing or not whole
+first suite, final | oblique 1/4 | the file is missing or not whole
+first suite, final | oblique 1/8 | the file is missing or not whole
+first suite, final | oblique 1/16 | the file is missing or not whole
+first suite, final | oblique 1/32 | the file is missing or not whole
+first suite, final | oblique 1/64 | the file is missing or not whole
+first suite, final | settle 1/1 | the file is missing or not whole
+first suite, final | settle 1/2 | the file is missing or not whole
+first suite, final | settle 1/4 | the file is missing or not whole
+first suite, final | settle 1/8 | the file is missing or not whole
+first suite, final | settle 1/16 | the file is missing or not whole
+first suite, final | settle 1/32 | the file is missing or not whole
+first suite, final | settle 1/64 | the file is missing or not whole
+first suite, final | hold 1/1 | the file is missing or not whole
+first suite, final | hold 1/16 | the file is missing or not whole
+first suite, final | slip 1/1 | the file is missing or not whole
+first suite, final | slip 1/16 | the file is missing or not whole
+first suite, final | chain 1/1 against 1/2 | a file is missing or not whole
+first suite, final | chain 1/2 against 1/4 | a file is missing or not whole
+first suite, final | chain 1/4 against 1/8 | a file is missing or not whole
+first suite, final | chain 1/8 against 1/16 | a file is missing or not whole
+first suite, final | chain 1/16 against 1/32 | a file is missing or not whole
+first suite, final | chain 1/32 against 1/64 | a file is missing or not whole
+first suite, final | lift 1/1 | the file is missing or not whole
+first suite, final | lift 1/16 | the file is missing or not whole
+first suite, final | rebound 1/16 | the file is missing or not whole
+first suite, final | SUITE needs 48 numbers, got 12
+first suite, nof | free 1/1 against 1/2 | a file is missing or not whole
+first suite, nof | free 1/2 against 1/4 | a file is missing or not whole
+first suite, nof | free 1/4 against 1/8 | a file is missing or not whole
+first suite, nof | free 1/8 against 1/16 | a file is missing or not whole
+first suite, nof | free 1/16 against 1/32 | a file is missing or not whole
+first suite, nof | free 1/32 against 1/64 | a file is missing or not whole
+first suite, nof | slide 1/1 | the file is missing or not whole
+first suite, nof | slide 1/16 | the file is missing or not whole
+first suite, nof | rest 1/1 | the file is missing or not whole
+first suite, nof | rest 1/16 | the file is missing or not whole
+first suite, nof | drop 1/1 | the file is missing or not whole
+first suite, nof | drop 1/2 | the file is missing or not whole
+first suite, nof | drop 1/4 | the file is missing or not whole
+first suite, nof | drop 1/8 | the file is missing or not whole
+first suite, nof | drop 1/16 | the file is missing or not whole
+first suite, nof | drop 1/32 | the file is missing or not whole
+first suite, nof | drop 1/64 | the file is missing or not whole
+first suite, nof | oblique 1/1 | the file is missing or not whole
+first suite, nof | oblique 1/2 | the file is missing or not whole
+first suite, nof | oblique 1/4 | the file is missing or not whole
+first suite, nof | oblique 1/8 | the file is missing or not whole
+first suite, nof | oblique 1/16 | the file is missing or not whole
+first suite, nof | oblique 1/32 | the file is missing or not whole
+first suite, nof | oblique 1/64 | the file is missing or not whole
+first suite, nof | settle 1/1 | the file is missing or not whole
+first suite, nof | settle 1/2 | the file is missing or not whole
+first suite, nof | settle 1/4 | the file is missing or not whole
+first suite, nof | settle 1/8 | the file is missing or not whole
+first suite, nof | settle 1/16 | the file is missing or not whole
+first suite, nof | settle 1/32 | the file is missing or not whole
+first suite, nof | settle 1/64 | the file is missing or not whole
+first suite, nof | hold 1/1 | the file is missing or not whole
+first suite, nof | hold 1/16 | the file is missing or not whole
+first suite, nof | slip 1/1 | the file is missing or not whole
+first suite, nof | slip 1/16 | the file is missing or not whole
+first suite, nof | chain 1/1 against 1/2 | a file is missing or not whole
+first suite, nof | chain 1/2 against 1/4 | a file is missing or not whole
+first suite, nof | chain 1/4 against 1/8 | a file is missing or not whole
+first suite, nof | chain 1/8 against 1/16 | a file is missing or not whole
+first suite, nof | chain 1/16 against 1/32 | a file is missing or not whole
+first suite, nof | chain 1/32 against 1/64 | a file is missing or not whole
+first suite, nof | lift 1/1 | the file is missing or not whole
+first suite, nof | lift 1/16 | the file is missing or not whole
+first suite, nof | rebound 1/16 | the file is missing or not whole
+first suite, nof | SUITE needs 48 numbers, got 12
+second suite, final, stop 1/1 | the file is missing or not whole
+second suite, final, stop 1/4 | the file is missing or not whole
+second suite, final, stop 1/16 | the file is missing or not whole
+second suite, final, stop 1/64 | the file is missing or not whole
+second suite, final, land 1/1 | the file is missing or not whole
+second suite, final, land 1/4 | the file is missing or not whole
+second suite, final, land 1/16 | the file is missing or not whole
+second suite, final, land 1/64 | the file is missing or not whole
+second suite, final, rest 1/1 | a file is missing or not whole
+second suite, final, carry 1/1 | a file is missing or not whole
+second suite, final, slip A 1/1 | the file is missing or not whole
+second suite, final, slip B 1/1 | the file is missing or not whole
+second suite, final, side 1/1 | a file is missing or not whole
+second suite, final, top 1/1 | a file is missing or not whole
+second suite, final, rest 1/16 | a file is missing or not whole
+second suite, final, carry 1/16 | a file is missing or not whole
+second suite, final, slip A 1/16 | the file is missing or not whole
+second suite, final, slip B 1/16 | the file is missing or not whole
+second suite, final, side 1/16 | a file is missing or not whole
+second suite, final, top 1/16 | a file is missing or not whole
+second suite, final | suite2 takes 37 numbers
+second suite, nof, stop 1/1 | the file is missing or not whole
+second suite, nof, stop 1/4 | the file is missing or not whole
+second suite, nof, stop 1/16 | the file is missing or not whole
+second suite, nof, stop 1/64 | the file is missing or not whole
+second suite, nof, land 1/1 | the file is missing or not whole
+second suite, nof, land 1/4 | the file is missing or not whole
+second suite, nof, land 1/16 | the file is missing or not whole
+second suite, nof, land 1/64 | the file is missing or not whole
+second suite, nof, rest 1/1 | a file is missing or not whole
+second suite, nof, carry 1/1 | a file is missing or not whole
+second suite, nof, slip A 1/1 | the file is missing or not whole
+second suite, nof, slip B 1/1 | the file is missing or not whole
+second suite, nof, side 1/1 | a file is missing or not whole
+second suite, nof, top 1/1 | a file is missing or not whole
+second suite, nof, rest 1/16 | a file is missing or not whole
+second suite, nof, carry 1/16 | a file is missing or not whole
+second suite, nof, slip A 1/16 | the file is missing or not whole
+second suite, nof, slip B 1/16 | the file is missing or not whole
+second suite, nof, side 1/16 | a file is missing or not whole
+second suite, nof, top 1/16 | a file is missing or not whole
+second suite, nof | suite2 takes 37 numbers
+codes | first suite: recommended  ; without patch F 
+codes | second suite: recommended  ; without patch F  (reported)
+solver on the suites | recommended: stopped 1999999998 diverged 1999999998 ; without patch F: stopped 1999999998
+item 1, pa, block 1/1 | the file is missing or not whole
+item 1, pa, light cube 1/1 | the file is missing or not whole
+item 1, pa, block 1/16 | the file is missing or not whole
+item 1, pa, light cube 1/16 | the file is missing or not whole
+item 1, pb, block 1/1 | the file is missing or not whole
+item 1, pb, light cube 1/1 | the file is missing or not whole
+item 1, pb, block 1/16 | the file is missing or not whole
+item 1, pb, light cube 1/16 | the file is missing or not whole
+cantilever 1, 32 elements | the deform file is missing or not whole
+cantilever 1, 64 elements | the deform file is missing or not whole
+cantilever 1, 128 elements | the deform file is missing or not whole
+cantilever 2, 32 elements | the deform file is missing or not whole
+cantilever 2, 64 elements | the deform file is missing or not whole
+cantilever 2, 128 elements | the deform file is missing or not whole
+cantilever 3, 32 elements | the deform file is missing or not whole
+cantilever 3, 64 elements | the deform file is missing or not whole
+cantilever 3, 128 elements | the deform file is missing or not whole
+cantilevers | stopped (reported) 999999999 diverged 999999999 most_iterations 0
+one arm, stock, released at 1.93 rad/s, 1/1 | FINAL dt_ns 10000000 angle_urad 1895432 speed_urads 1862295
+one arm, stock, released at 1.93 rad/s, 1/4 | FINAL dt_ns 2500000 angle_urad 1921103 speed_urads 1912303
+one arm, stock, released at 1.93 rad/s, 1/16 | FINAL dt_ns 625000 angle_urad 1927760 speed_urads 1925525
+one arm, final, released at 1.93 rad/s, 1/1 | FINAL dt_ns 10000000 angle_urad 1930119 speed_urads 1929998
+one arm, final, released at 1.93 rad/s, 1/4 | FINAL dt_ns 2500000 angle_urad 1930007 speed_urads 1930000
+one arm, final, released at 1.93 rad/s, 1/16 | FINAL dt_ns 625000 angle_urad 1930000 speed_urads 1930000
+one arm, stock, released at 3.37 rad/s, 1/1 | FINAL dt_ns 10000000 angle_urad 3198061 speed_urads 3043728
+one arm, stock, released at 3.37 rad/s, 1/4 | FINAL dt_ns 2500000 angle_urad 3323505 speed_urads 3278349
+one arm, stock, released at 3.37 rad/s, 1/16 | FINAL dt_ns 625000 angle_urad 3358126 speed_urads 3346341
+one arm, final, released at 3.37 rad/s, 1/1 | FINAL dt_ns 10000000 angle_urad 3370620 speed_urads 3369964
+one arm, final, released at 3.37 rad/s, 1/4 | FINAL dt_ns 2500000 angle_urad 3370040 speed_urads 3369999
+one arm, final, released at 3.37 rad/s, 1/16 | FINAL dt_ns 625000 angle_urad 3370002 speed_urads 3370000
+one arm, stock, released at 5.38 rad/s, 1/1 | FINAL dt_ns 10000000 angle_urad 4769358 speed_urads 4285319
+one arm, stock, released at 5.38 rad/s, 1/4 | FINAL dt_ns 2500000 angle_urad 5198388 speed_urads 5028897
+one arm, stock, released at 5.38 rad/s, 1/16 | FINAL dt_ns 625000 angle_urad 5332207 speed_urads 5285275
+one arm, final, released at 5.38 rad/s, 1/1 | FINAL dt_ns 10000000 angle_urad 5382598 speed_urads 5379999
+one arm, final, released at 5.38 rad/s, 1/4 | FINAL dt_ns 2500000 angle_urad 5380159 speed_urads 5379994
+one arm, final, released at 5.38 rad/s, 1/16 | FINAL dt_ns 625000 angle_urad 5380010 speed_urads 5380000
+two arms, off, free, 1/1 | the chain file is missing or not whole
+two arms, off, free, 1/4 | the chain file is missing or not whole
+two arms, off, free, 1/16 | the chain file is missing or not whole
+two arms, off, swing, 1/1 | the chain file is missing or not whole
+two arms, off, swing, 1/4 | the chain file is missing or not whole
+two arms, off, swing, 1/16 | the chain file is missing or not whole
+two arms, final, free, 1/1 | the chain file is missing or not whole
+two arms, final, free, 1/4 | the chain file is missing or not whole
+two arms, final, free, 1/16 | the chain file is missing or not whole
+two arms, final, swing, 1/1 | the chain file is missing or not whole
+two arms, final, swing, 1/4 | the chain file is missing or not whole
+two arms, final, swing, 1/16 | the chain file is missing or not whole
+two arms, solver converged, free, 1/1 | the chain file is missing or not whole
+two arms, solver converged, free, 1/4 | the chain file is missing or not whole
+two arms, solver converged, free, 1/16 | the chain file is missing or not whole
+solver | one arm and two arms, recommended configuration: steps stopped 999999999 diverged 999999999 ; solver converged: stopped (reported) 999999999
+arm, stock, free spin 1/1 (reported) | FINAL dt_ns 10000000 angle_urad 3409987 speed_urads 3224087
+arm, final, free spin 1/1 | FINAL dt_ns 10000000 angle_urad 3620765 speed_urads 3619948
+arm, final, driven 1/1 | FINAL dt_ns 10000000 angle_urad 3187615 speed_urads 6309984
+arm, final, free spin 1/4 (reported) | FINAL dt_ns 2500000 angle_urad 3620049 speed_urads 3619999
+arm, final, driven 1/4 (reported) | FINAL dt_ns 2500000 angle_urad 3162957 speed_urads 6310013
+arm, final, free spin 1/16 (reported) | FINAL dt_ns 625000 angle_urad 3620003 speed_urads 3620000
+arm, final, driven 1/16 (reported) | FINAL dt_ns 625000 angle_urad 3156976 speed_urads 6310010
+arm, final, free spin 1/64 (reported) | FINAL dt_ns 156250 angle_urad 3620000 speed_urads 3620000
+arm, final, driven 1/64 (reported) | FINAL dt_ns 156250 angle_urad 3155489 speed_urads 6310001
+arm, final, pendulum 1/1 (reported) | SWING dt_ns 10000000 released_at_urad 0 turn_urad -3020605 swing_per_10000 9614 turn_urad -232640 swing_per_10000 8874 turn_urad -2806119 swing_per_10000 8191 turn_urad -430600 swing_per_10000 7561 turns 4
+arm, final, pendulum 1/4 (reported) | SWING dt_ns 2500000 released_at_urad -1 turn_urad -3110313 swing_per_10000 9900 turn_urad -61908 swing_per_10000 9703 turn_urad -3049694 swing_per_10000 9510 turn_urad -121262 swing_per_10000 9321 turns 4
+arm, final, pendulum 1/16 (reported) | SWING dt_ns 625000 released_at_urad 0 turn_urad -3133713 swing_per_10000 9974 turn_urad -15716 swing_per_10000 9924 turn_urad -3118081 swing_per_10000 9874 turn_urad -31265 swing_per_10000 9825 turns 4
+arm, final, pendulum 1/64 (reported) | SWING dt_ns 156250 released_at_urad -1 turn_urad -3139638 swing_per_10000 9993 turn_urad -3907 swing_per_10000 9981 turn_urad -3135737 swing_per_10000 9968 turn_urad -7803 swing_per_10000 9956 turns 4
+arm, final, hold 1/1 | CREEP dt_ns 10000000 steps 100 mean_speed_ums -338 friction_over_normal_per_10000 -1 friction_limit_per_10000 0
+arm, stock, hold 1/1 | CREEP dt_ns 10000000 steps 100 mean_speed_ums 0 friction_over_normal_per_10000 -1 friction_limit_per_10000 0
+arm, final, hold 1/16 (reported) | CREEP dt_ns 625000 steps 1600 mean_speed_ums -338 friction_over_normal_per_10000 -1 friction_limit_per_10000 0
+arm, stock, hold 1/16 (reported) | CREEP dt_ns 625000 steps 1600 mean_speed_ums 0 friction_over_normal_per_10000 -1 friction_limit_per_10000 0
+arm, final, slip 1/1 | FINAL dt_ns 10000000 angle_urad 2089258 speed_urads 4136544
+arm, final, slip 1/16 | FINAL dt_ns 625000 angle_urad 2069563 speed_urads 4136549
+arm, stock, slip 1/1 (reported) | FINAL dt_ns 10000000 angle_urad 2054637 speed_urads 3972606
+arm, stock, slip 1/16 (reported) | FINAL dt_ns 625000 angle_urad 2079009 speed_urads 4137216
+arm, final, swing of 20 s, 1/1, turns placed between the steps | SWINGQ dt_ns 10000000 released_at_urad 0 turn_urad -3020605 swing_per_10000 9614 turn_urad -232580 swing_per_10000 8874 turn_urad -2806169 swing_per_10000 8191 turn_urad -430311 swing_per_10000 7562 turns 31 least_per_10000 863 most_per_10000 9614 last_per_10000 863
+arm, final, swing of 20 s, 1/16, turns placed between the steps | SWINGQ dt_ns 625000 released_at_urad 0 turn_urad -3133714 swing_per_10000 9974 turn_urad -15716 swing_per_10000 9924 turn_urad -3118081 swing_per_10000 9874 turn_urad -31265 swing_per_10000 9825 turns 28 least_per_10000 8712 most_per_10000 9974 last_per_10000 8712
+swing of 20 s | steps stopped (reported) 0, diverged 0, most iterations of any step 2
+limit, rest 1/1 | the file is missing or not whole
+limit, rest 1/16 | the file is missing or not whole
+limit, lift 1/1 | the file is missing or not whole
+limit, lift 1/16 | the file is missing or not whole
+limit, release, damping 1, 1/64 | the file is missing or not whole
+limit, release, damping 1, 1/1 | the file is missing or not whole
+limit, release, damping 1, 1/16 | the file is missing or not whole
+limit, release, damping 2, 1/64 | the file is missing or not whole
+limit, release, damping 2, 1/1 | the file is missing or not whole
+limit, release, damping 2, 1/16 | the file is missing or not whole
+rotations | the file is missing or not whole
+cloud stock, oblique impact 1/1 | IMPACT dt_ns 10000000 steps 2 horizontal_lost_ums 1868683 vertical_given_ums 1313997 ratio_per_10000 14221 friction_per_10000 3970 still_sliding_ums 1451317
+cloud stock, oblique impact 1/4 | IMPACT dt_ns 2500000 steps 4 horizontal_lost_ums 642196 vertical_given_ums 1375478 ratio_per_10000 4668 friction_per_10000 3970 still_sliding_ums 2677804
+cloud stock, the 0.1 s after the impact 1/1 (reported) | SETTLE dt_ns 10000000 steps 10 horizontal_lost_ums 2648376 vertical_given_ums 2057798 ratio_per_10000 12870 friction_per_10000 3970 still_sliding_ums 671624
+cloud stock, slide 1/1 | CREEP dt_ns 10000000 steps 25 mean_speed_ums 26746 friction_over_normal_per_10000 1033 friction_limit_per_10000 3970
+cloud stock, rest 1/1 | REST dt_ns 10000000 mean_ground_force_mN 11298 weight_mN 11309
+cloud stock, hold 1/1 | CREEP dt_ns 10000000 steps 100 mean_speed_ums 0 friction_over_normal_per_10000 2426 friction_limit_per_10000 4050
+cloud stock, slip 1/1 | SLIP dt_ns 10000000 mean_speed_ums 375000 predicted_ums 793000 push_mN 5496 friction_limit_mN 4580
+cloud stock, lift 1/1 | PULL dt_ns 10000000 lowest_ground_force_mN 0 steps_pulling 0
+cloud stock | steps 840 stopped 10 diverged 0 most_iterations 200
+cloud final, oblique impact 1/1 | IMPACT dt_ns 10000000 steps 2 horizontal_lost_ums 520965 vertical_given_ums 1292345 ratio_per_10000 4030 friction_per_10000 3970 still_sliding_ums 2799035
+cloud final, oblique impact 1/4 | IMPACT dt_ns 2500000 steps 3 horizontal_lost_ums 514499 vertical_given_ums 1232430 ratio_per_10000 4173 friction_per_10000 3970 still_sliding_ums 2805501
+cloud final, the 0.1 s after the impact 1/1 (reported) | SETTLE dt_ns 10000000 steps 10 horizontal_lost_ums 825575 vertical_given_ums 2057997 ratio_per_10000 4011 friction_per_10000 3970 still_sliding_ums 2494425
+cloud final, slide 1/1 | CREEP dt_ns 10000000 steps 25 mean_speed_ums 2506121 friction_over_normal_per_10000 3980 friction_limit_per_10000 3970
+cloud final, rest 1/1 | REST dt_ns 10000000 mean_ground_force_mN 11309 weight_mN 11309
+cloud final, hold 1/1 | CREEP dt_ns 10000000 steps 100 mean_speed_ums 0 friction_over_normal_per_10000 2429 friction_limit_per_10000 4050
+cloud final, slip 1/1 | SLIP dt_ns 10000000 mean_speed_ums 783900 predicted_ums 793000 push_mN 5496 friction_limit_mN 4580
+cloud final, lift 1/1 | PULL dt_ns 10000000 lowest_ground_force_mN 0 steps_pulling 0
+cloud final | steps 840 stopped 0 diverged 0 most_iterations 19
+deform, stock, rod fall, 0.01 s | DEFORM case 1 dt_ns 10000000 steps 50 settle_steps 0 end_com_x_nm 0 end_com_y_nm -1249500000 end_vx_ums 0 end_vy_ums -4900000 moved_x_nm 0 moved_y_nm -1249500000 tip_drop_nm 1153460000 tip_swing_nm 190120000 tip_lowest_drop_nm 1249500000 tip_along_x_nm 0 centre_drop_nm 1153460000 rest_centre_y_nm -1153460000 rest_tip_y_nm -1153460000 tail_largest_vx_ums 0 tail_largest_vy_ums 4900000 crossings 0 period_ns 0 fall_worst_nm 0 shape_worst_nm 0 slow_step -1
+deform, stock, shell fall, 0.01 s | DEFORM case 4 dt_ns 10000000 steps 50 settle_steps 0 end_com_x_nm 0 end_com_y_nm -1249499872 end_vx_ums 0 end_vy_ums -4900000 moved_x_nm 0 moved_y_nm -1249499872 tip_drop_nm 1153460488 tip_swing_nm 190119915 tip_lowest_drop_nm 1249500425 tip_along_x_nm 0 centre_drop_nm 1153459879 rest_centre_y_nm -1153459879 rest_tip_y_nm -1153460488 tail_largest_vx_ums 0 tail_largest_vy_ums 4900000 crossings 0 period_ns 0 fall_worst_nm 128 shape_worst_nm 4197 slow_step -1
+deform, stock, soft fall, 0.01 s | DEFORM case 9 dt_ns 10000000 steps 50 settle_steps 0 end_com_x_nm 0 end_com_y_nm -1199498440 end_vx_ums 0 end_vy_ums -4899991 moved_x_nm 0 moved_y_nm -1249498440 tip_drop_nm 1153458613 tip_swing_nm 190119661 tip_lowest_drop_nm 1249498440 tip_along_x_nm 0 centre_drop_nm 1153458612 rest_centre_y_nm -1103458612 rest_tip_y_nm -1153458613 tail_largest_vx_ums 0 tail_largest_vy_ums 4899991 crossings 0 period_ns 0 fall_worst_nm 1560 shape_worst_nm 1 slow_step -1
+deform, stock, rod hang, 0.01 s | DEFORM case 2 dt_ns 10000000 steps 200 settle_steps 0 end_com_x_nm 0 end_com_y_nm -240855398 end_vx_ums 0 end_vy_ums 0 moved_x_nm 0 moved_y_nm -355398 tip_drop_nm 533072 tip_swing_nm 0 tip_lowest_drop_nm 624679 tip_along_x_nm 0 centre_drop_nm 355398 rest_centre_y_nm -240855398 rest_tip_y_nm -481533072 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 2 period_ns 71350000 fall_worst_nm 0 shape_worst_nm 624679 slow_step -1
+deform, stock, shell hang, 0.01 s | DEFORM case 5 dt_ns 10000000 steps 200 settle_steps 0 end_com_x_nm -5950 end_com_y_nm -155846377 end_vx_ums 0 end_vy_ums 0 moved_x_nm -5950 moved_y_nm -346377 tip_drop_nm 520089 tip_swing_nm 0 tip_lowest_drop_nm 607286 tip_along_x_nm -16827 centre_drop_nm 346377 rest_centre_y_nm -155846377 rest_tip_y_nm -311520089 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 2 period_ns 71540000 fall_worst_nm 0 shape_worst_nm 610762 slow_step -1
+deform, stock, soft hang, 0.01 s | DEFORM case 10 dt_ns 10000000 steps 200 settle_steps 0 end_com_x_nm 0 end_com_y_nm -230918314 end_vx_ums 0 end_vy_ums 0 moved_x_nm 0 moved_y_nm -418314 tip_drop_nm 627498 tip_swing_nm 0 tip_lowest_drop_nm 751234 tip_along_x_nm 0 centre_drop_nm 418314 rest_centre_y_nm -230918314 rest_tip_y_nm -461627498 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 2 period_ns 70090000 fall_worst_nm 0 shape_worst_nm 751745 slow_step -1
+deform, stock, rod fall, 0.001 s | DEFORM case 1 dt_ns 1000000 steps 500 settle_steps 0 end_com_x_nm 0 end_com_y_nm -1227450000 end_vx_ums 0 end_vy_ums -4900000 moved_x_nm 0 moved_y_nm -1227450000 tip_drop_nm 1111241600 tip_swing_nm 228575200 tip_lowest_drop_nm 1227450000 tip_along_x_nm 0 centre_drop_nm 1111241600 rest_centre_y_nm -1111241600 rest_tip_y_nm -1111241600 tail_largest_vx_ums 0 tail_largest_vy_ums 4900000 crossings 0 period_ns 0 fall_worst_nm 0 shape_worst_nm 0 slow_step -1
+deform, stock, shell fall, 0.001 s | DEFORM case 4 dt_ns 1000000 steps 500 settle_steps 0 end_com_x_nm 0 end_com_y_nm -1227449939 end_vx_ums 0 end_vy_ums -4899999 moved_x_nm 0 moved_y_nm -1227449939 tip_drop_nm 1111234667 tip_swing_nm 228574128 tip_lowest_drop_nm 1227442694 tip_along_x_nm -4 centre_drop_nm 1111241559 rest_centre_y_nm -1111241559 rest_tip_y_nm -1111234667 tail_largest_vx_ums 0 tail_largest_vy_ums 4899999 crossings 0 period_ns 0 fall_worst_nm 61 shape_worst_nm 31327 slow_step -1
+deform, stock, soft fall, 0.001 s | DEFORM case 9 dt_ns 1000000 steps 500 settle_steps 0 end_com_x_nm 0 end_com_y_nm -1177446776 end_vx_ums 0 end_vy_ums -4899992 moved_x_nm 0 moved_y_nm -1227446776 tip_drop_nm 1111238571 tip_swing_nm 228574812 tip_lowest_drop_nm 1227446776 tip_along_x_nm 0 centre_drop_nm 1111238570 rest_centre_y_nm -1061238570 rest_tip_y_nm -1111238571 tail_largest_vx_ums 0 tail_largest_vy_ums 4899992 crossings 0 period_ns 0 fall_worst_nm 3224 shape_worst_nm 8 slow_step -1
+deform, stock, rod hang, 0.001 s | DEFORM case 2 dt_ns 1000000 steps 2000 settle_steps 0 end_com_x_nm 0 end_com_y_nm -240855974 end_vx_ums 0 end_vy_ums 0 moved_x_nm 0 moved_y_nm -355974 tip_drop_nm 533976 tip_swing_nm 0 tip_lowest_drop_nm 965938 tip_along_x_nm 0 centre_drop_nm 355974 rest_centre_y_nm -240855974 rest_tip_y_nm -481533976 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 9 period_ns 41946000 fall_worst_nm 0 shape_worst_nm 965938 slow_step -1
+deform, stock, shell hang, 0.001 s | DEFORM case 5 dt_ns 1000000 steps 2000 settle_steps 0 end_com_x_nm -890 end_com_y_nm -155846535 end_vx_ums 0 end_vy_ums 0 moved_x_nm -890 moved_y_nm -346535 tip_drop_nm 520343 tip_swing_nm 0 tip_lowest_drop_nm 941637 tip_along_x_nm -4359 centre_drop_nm 346535 rest_centre_y_nm -155846535 rest_tip_y_nm -311520343 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 9 period_ns 41457000 fall_worst_nm 0 shape_worst_nm 945880 slow_step -1
+deform, stock, soft hang, 0.001 s | DEFORM case 10 dt_ns 1000000 steps 2000 settle_steps 0 end_com_x_nm 0 end_com_y_nm -230918148 end_vx_ums 0 end_vy_ums 0 moved_x_nm 0 moved_y_nm -418148 tip_drop_nm 627238 tip_swing_nm 0 tip_lowest_drop_nm 1146922 tip_along_x_nm 0 centre_drop_nm 418148 rest_centre_y_nm -230918148 rest_tip_y_nm -461627238 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 9 period_ns 45599000 fall_worst_nm 0 shape_worst_nm 1147734 slow_step -1
+deform stock, shell slide, 0.01 s, where it stopped | DEFORMSTOP dt_ns 10000000 stop_step 65 moved_at_stop_nm 57712769 furthest_nm 57766053 end_nm 57666051
+deform stock, shell slide, 0.01 s (reported) | DEFORM case 7 dt_ns 10000000 steps 150 settle_steps 50 end_com_x_nm 57666051 end_com_y_nm 472000 end_vx_ums 0 end_vy_ums 0 moved_x_nm 57666051 moved_y_nm 105 tip_drop_nm 528000 tip_swing_nm 0 tip_lowest_drop_nm 562948 tip_along_x_nm 57666053 centre_drop_nm 528000 rest_centre_y_nm 472000 rest_tip_y_nm 472000 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 2 period_ns 475930000 fall_worst_nm 0 shape_worst_nm 131 slow_step 65
+deform stock, shell hold, 0.01 s | DEFORM case 8 dt_ns 10000000 steps 150 settle_steps 50 end_com_x_nm 45992 end_com_y_nm 478683 end_vx_ums 0 end_vy_ums 0 moved_x_nm 45992 moved_y_nm 6788 tip_drop_nm 521317 tip_swing_nm 0 tip_lowest_drop_nm 562948 tip_along_x_nm 45992 centre_drop_nm 521317 rest_centre_y_nm 478683 rest_tip_y_nm 478683 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 2 period_ns 54460000 fall_worst_nm 0 shape_worst_nm 131 slow_step -1
+deform stock, shell hold, 0.01 s, between the second and the last quarter | DEFORMDRIFT dt_ns 10000000 quarter_steps 25 second_quarter_x_nm 45992 last_quarter_x_nm 45992 drift_nm 0
+deform stock, shell rest, 0.01 s | DEFORM case 6 dt_ns 10000000 steps 100 settle_steps 0 end_com_x_nm 0 end_com_y_nm 472031 end_vx_ums 0 end_vy_ums 0 moved_x_nm 0 moved_y_nm -9527969 tip_drop_nm 9527969 tip_swing_nm 0 tip_lowest_drop_nm 9711358 tip_along_x_nm -1 centre_drop_nm 9527969 rest_centre_y_nm 472031 rest_tip_y_nm 472031 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 2 period_ns 52100000 fall_worst_nm 0 shape_worst_nm 83 slow_step -1
+deform stock, soft slide, 0.01 s, where it stopped | DEFORMSTOP dt_ns 10000000 stop_step 69 moved_at_stop_nm 56857502 furthest_nm 57747371 end_nm 57069809
+deform stock, soft slide, 0.01 s (reported) | DEFORM case 12 dt_ns 10000000 steps 150 settle_steps 50 end_com_x_nm 57069809 end_com_y_nm 45152865 end_vx_ums 0 end_vy_ums 0 moved_x_nm 57069809 moved_y_nm -167 tip_drop_nm 1319148 tip_swing_nm 0 tip_lowest_drop_nm 1488454 tip_along_x_nm 57077861 centre_drop_nm 1347135 rest_centre_y_nm 45152865 rest_tip_y_nm -319148 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 4 period_ns 294250000 fall_worst_nm 0 shape_worst_nm 1200047 slow_step 69
+deform stock, soft hold, 0.01 s | DEFORM case 13 dt_ns 10000000 steps 150 settle_steps 50 end_com_x_nm 420996 end_com_y_nm 45221533 end_vx_ums 0 end_vy_ums 0 moved_x_nm 420996 moved_y_nm 68501 tip_drop_nm 915120 tip_swing_nm 0 tip_lowest_drop_nm 1436119 tip_along_x_nm 61964 centre_drop_nm 1278467 rest_centre_y_nm 45221533 rest_tip_y_nm 84880 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 3 period_ns 109740000 fall_worst_nm 0 shape_worst_nm 754201 slow_step -1
+deform stock, soft hold, 0.01 s, between the second and the last quarter | DEFORMDRIFT dt_ns 10000000 quarter_steps 25 second_quarter_x_nm 421781 last_quarter_x_nm 420996 drift_nm -785
+deform stock, soft rest, 0.01 s | DEFORM case 11 dt_ns 10000000 steps 100 settle_steps 0 end_com_x_nm 0 end_com_y_nm 45152840 end_vx_ums 0 end_vy_ums 0 moved_x_nm 0 moved_y_nm -10347160 tip_drop_nm 10316125 tip_swing_nm 0 tip_lowest_drop_nm 10736227 tip_along_x_nm -291 centre_drop_nm 10347160 rest_centre_y_nm 45152840 rest_tip_y_nm -316125 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 2 period_ns 59000000 fall_worst_nm 0 shape_worst_nm 117566 slow_step -1
+deform stock, shell slide, 0.001 s, where it stopped | DEFORMSTOP dt_ns 1000000 stop_step 654 moved_at_stop_nm 61290914 furthest_nm 61291730 end_nm 61191672
+deform stock, shell slide, 0.001 s (reported) | DEFORM case 7 dt_ns 1000000 steps 1500 settle_steps 500 end_com_x_nm 61191672 end_com_y_nm 472000 end_vx_ums 0 end_vy_ums 0 moved_x_nm 61191672 moved_y_nm 104 tip_drop_nm 528000 tip_swing_nm 0 tip_lowest_drop_nm 690386 tip_along_x_nm 61191672 centre_drop_nm 528000 rest_centre_y_nm 472000 rest_tip_y_nm 472000 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 9 period_ns 60835000 fall_worst_nm 0 shape_worst_nm 611 slow_step 654
+deform stock, shell hold, 0.001 s | DEFORM case 8 dt_ns 1000000 steps 1500 settle_steps 500 end_com_x_nm 45928 end_com_y_nm 478684 end_vx_ums 0 end_vy_ums 0 moved_x_nm 45928 moved_y_nm 6788 tip_drop_nm 521316 tip_swing_nm 0 tip_lowest_drop_nm 690386 tip_along_x_nm 45928 centre_drop_nm 521316 rest_centre_y_nm 478684 rest_tip_y_nm 478684 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 9 period_ns 71769000 fall_worst_nm 0 shape_worst_nm 611 slow_step -1
+deform stock, shell hold, 0.001 s, between the second and the last quarter | DEFORMDRIFT dt_ns 1000000 quarter_steps 250 second_quarter_x_nm 45928 last_quarter_x_nm 45928 drift_nm 0
+deform stock, shell rest, 0.001 s | DEFORM case 6 dt_ns 1000000 steps 1000 settle_steps 0 end_com_x_nm 0 end_com_y_nm 472091 end_vx_ums 0 end_vy_ums 0 moved_x_nm 0 moved_y_nm -9527909 tip_drop_nm 9527909 tip_swing_nm 0 tip_lowest_drop_nm 9982800 tip_along_x_nm 0 centre_drop_nm 9527909 rest_centre_y_nm 472091 rest_tip_y_nm 472091 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 9 period_ns 23916000 fall_worst_nm 0 shape_worst_nm 13858 slow_step -1
+deform stock, soft slide, 0.001 s, where it stopped | DEFORMSTOP dt_ns 1000000 stop_step 654 moved_at_stop_nm 61347032 furthest_nm 61347032 end_nm 60924505
+deform stock, soft slide, 0.001 s (reported) | DEFORM case 12 dt_ns 1000000 steps 1500 settle_steps 500 end_com_x_nm 60924505 end_com_y_nm 45152797 end_vx_ums -1399 end_vy_ums 49 moved_x_nm 60924505 moved_y_nm -229 tip_drop_nm 1317332 tip_swing_nm 58245 tip_lowest_drop_nm 1747861 tip_along_x_nm 60944897 centre_drop_nm 1347006 rest_centre_y_nm 45152994 rest_tip_y_nm -317332 tail_largest_vx_ums 2679 tail_largest_vy_ums 128 crossings 9 period_ns 36048000 fall_worst_nm 0 shape_worst_nm 2051805 slow_step 654
+deform stock, soft hold, 0.001 s | DEFORM case 13 dt_ns 1000000 steps 1500 settle_steps 500 end_com_x_nm 513313 end_com_y_nm 45215450 end_vx_ums 2768 end_vy_ums 725 moved_x_nm 513313 moved_y_nm 62424 tip_drop_nm 924430 tip_swing_nm 132617 tip_lowest_drop_nm 1747861 tip_along_x_nm 176931 centre_drop_nm 1280030 rest_centre_y_nm 45219970 rest_tip_y_nm 75570 tail_largest_vx_ums 4173 tail_largest_vy_ums 1247 crossings 9 period_ns 147328000 fall_worst_nm 0 shape_worst_nm 1043281 slow_step -1
+deform stock, soft hold, 0.001 s, between the second and the last quarter | DEFORMDRIFT dt_ns 1000000 quarter_steps 250 second_quarter_x_nm 549323 last_quarter_x_nm 531733 drift_nm -17590
+deform stock, soft rest, 0.001 s | DEFORM case 11 dt_ns 1000000 steps 1000 settle_steps 0 end_com_x_nm 0 end_com_y_nm 45152591 end_vx_ums 0 end_vy_ums 0 moved_x_nm 0 moved_y_nm -10347409 tip_drop_nm 10316347 tip_swing_nm 0 tip_lowest_drop_nm 11212639 tip_along_x_nm -292 centre_drop_nm 10347409 rest_centre_y_nm 45152591 rest_tip_y_nm -316347 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 9 period_ns 41694000 fall_worst_nm 0 shape_worst_nm 402971 slow_step -1
+deform final, shell slide, 0.01 s, where it stopped | DEFORMSTOP dt_ns 10000000 stop_step 65 moved_at_stop_nm 57740749 furthest_nm 57813438 end_nm 57513449
+deform final, shell slide, 0.01 s (reported) | DEFORM case 7 dt_ns 10000000 steps 150 settle_steps 50 end_com_x_nm 57513449 end_com_y_nm 472000 end_vx_ums 0 end_vy_ums 0 moved_x_nm 57513449 moved_y_nm -3 tip_drop_nm 528000 tip_swing_nm 0 tip_lowest_drop_nm 560975 tip_along_x_nm 57513452 centre_drop_nm 528000 rest_centre_y_nm 472000 rest_tip_y_nm 472000 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 2 period_ns 56920000 fall_worst_nm 0 shape_worst_nm 26 slow_step 65
+deform final, shell hold, 0.01 s | DEFORM case 8 dt_ns 10000000 steps 150 settle_steps 50 end_com_x_nm 138353 end_com_y_nm 478686 end_vx_ums 0 end_vy_ums 0 moved_x_nm 138353 moved_y_nm 6683 tip_drop_nm 521314 tip_swing_nm 0 tip_lowest_drop_nm 560975 tip_along_x_nm 138352 centre_drop_nm 521314 rest_centre_y_nm 478686 rest_tip_y_nm 478686 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 2 period_ns 53030000 fall_worst_nm 0 shape_worst_nm 26 slow_step -1
+deform final, shell hold, 0.01 s, between the second and the last quarter | DEFORMDRIFT dt_ns 10000000 quarter_steps 25 second_quarter_x_nm 138353 last_quarter_x_nm 138353 drift_nm 0
+deform final, shell rest, 0.01 s | DEFORM case 6 dt_ns 10000000 steps 100 settle_steps 0 end_com_x_nm 0 end_com_y_nm 472002 end_vx_ums 0 end_vy_ums 0 moved_x_nm 0 moved_y_nm -9527998 tip_drop_nm 9527998 tip_swing_nm 0 tip_lowest_drop_nm 9709674 tip_along_x_nm 0 centre_drop_nm 9527998 rest_centre_y_nm 472002 rest_tip_y_nm 472002 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 2 period_ns 55280000 fall_worst_nm 0 shape_worst_nm 21 slow_step -1
+deform final, soft slide, 0.01 s, where it stopped | DEFORMSTOP dt_ns 10000000 stop_step 70 moved_at_stop_nm 56682788 furthest_nm 57757033 end_nm 56865078
+deform final, soft slide, 0.01 s (reported) | DEFORM case 12 dt_ns 10000000 steps 150 settle_steps 50 end_com_x_nm 56865078 end_com_y_nm 45152847 end_vx_ums 0 end_vy_ums 0 moved_x_nm 56865078 moved_y_nm 17 tip_drop_nm 1317734 tip_swing_nm 0 tip_lowest_drop_nm 1473666 tip_along_x_nm 56868799 centre_drop_nm 1347153 rest_centre_y_nm 45152847 rest_tip_y_nm -317734 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 4 period_ns 294660000 fall_worst_nm 0 shape_worst_nm 1071440 slow_step 70
+deform final, soft hold, 0.01 s | DEFORM case 13 dt_ns 10000000 steps 150 settle_steps 50 end_com_x_nm 514729 end_com_y_nm 45221869 end_vx_ums 0 end_vy_ums 0 moved_x_nm 514729 moved_y_nm 69039 tip_drop_nm 914348 tip_swing_nm 0 tip_lowest_drop_nm 1429280 tip_along_x_nm 155786 centre_drop_nm 1278131 rest_centre_y_nm 45221869 rest_tip_y_nm 85652 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 4 period_ns 117730000 fall_worst_nm 0 shape_worst_nm 720805 slow_step -1
+deform final, soft hold, 0.01 s, between the second and the last quarter | DEFORMDRIFT dt_ns 10000000 quarter_steps 25 second_quarter_x_nm 514894 last_quarter_x_nm 514729 drift_nm -165
+deform final, soft rest, 0.01 s | DEFORM case 11 dt_ns 10000000 steps 100 settle_steps 0 end_com_x_nm 0 end_com_y_nm 45152813 end_vx_ums 0 end_vy_ums 0 moved_x_nm 0 moved_y_nm -10347187 tip_drop_nm 10316101 tip_swing_nm 0 tip_lowest_drop_nm 10733986 tip_along_x_nm -351 centre_drop_nm 10347187 rest_centre_y_nm 45152813 rest_tip_y_nm -316101 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 2 period_ns 62450000 fall_worst_nm 0 shape_worst_nm 117253 slow_step -1
+deform final, shell slide, 0.001 s, where it stopped | DEFORMSTOP dt_ns 1000000 stop_step 654 moved_at_stop_nm 61311996 furthest_nm 61313108 end_nm 61013103
+deform final, shell slide, 0.001 s (reported) | DEFORM case 7 dt_ns 1000000 steps 1500 settle_steps 500 end_com_x_nm 61013103 end_com_y_nm 472000 end_vx_ums 0 end_vy_ums 0 moved_x_nm 61013103 moved_y_nm 5 tip_drop_nm 528000 tip_swing_nm 0 tip_lowest_drop_nm 671529 tip_along_x_nm 61013103 centre_drop_nm 528000 rest_centre_y_nm 472000 rest_tip_y_nm 472000 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 9 period_ns 63306000 fall_worst_nm 0 shape_worst_nm 13 slow_step 654
+deform final, shell hold, 0.001 s | DEFORM case 8 dt_ns 1000000 steps 1500 settle_steps 500 end_com_x_nm 138343 end_com_y_nm 478680 end_vx_ums 0 end_vy_ums 0 moved_x_nm 138343 moved_y_nm 6685 tip_drop_nm 521320 tip_swing_nm 0 tip_lowest_drop_nm 671529 tip_along_x_nm 138343 centre_drop_nm 521320 rest_centre_y_nm 478680 rest_tip_y_nm 478680 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 7 period_ns 95785000 fall_worst_nm 0 shape_worst_nm 13 slow_step -1
+deform final, shell hold, 0.001 s, between the second and the last quarter | DEFORMDRIFT dt_ns 1000000 quarter_steps 250 second_quarter_x_nm 138343 last_quarter_x_nm 138343 drift_nm 0
+deform final, shell rest, 0.001 s | DEFORM case 6 dt_ns 1000000 steps 1000 settle_steps 0 end_com_x_nm 0 end_com_y_nm 472007 end_vx_ums 0 end_vy_ums 0 moved_x_nm 0 moved_y_nm -9527993 tip_drop_nm 9527993 tip_swing_nm 0 tip_lowest_drop_nm 9946122 tip_along_x_nm 0 centre_drop_nm 9527993 rest_centre_y_nm 472007 rest_tip_y_nm 472007 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 8 period_ns 22874000 fall_worst_nm 0 shape_worst_nm 59 slow_step -1
+deform final, soft slide, 0.001 s, where it stopped | DEFORMSTOP dt_ns 1000000 stop_step 653 moved_at_stop_nm 61272149 furthest_nm 61274721 end_nm 60459963
+deform final, soft slide, 0.001 s (reported) | DEFORM case 12 dt_ns 1000000 steps 1500 settle_steps 500 end_com_x_nm 60459963 end_com_y_nm 45152847 end_vx_ums -13 end_vy_ums 0 moved_x_nm 60459963 moved_y_nm 31 tip_drop_nm 1317730 tip_swing_nm 2432 tip_lowest_drop_nm 1675919 tip_along_x_nm 60462891 centre_drop_nm 1347154 rest_centre_y_nm 45152846 rest_tip_y_nm -317730 tail_largest_vx_ums 161 tail_largest_vy_ums 0 crossings 9 period_ns 118256000 fall_worst_nm 0 shape_worst_nm 1768334 slow_step 653
+deform final, soft hold, 0.001 s | DEFORM case 13 dt_ns 1000000 steps 1500 settle_steps 500 end_com_x_nm 516007 end_com_y_nm 45221920 end_vx_ums -56 end_vy_ums -14 moved_x_nm 516007 moved_y_nm 69104 tip_drop_nm 914053 tip_swing_nm 3538 tip_lowest_drop_nm 1675919 tip_along_x_nm 157096 centre_drop_nm 1278034 rest_centre_y_nm 45221966 rest_tip_y_nm 85947 tail_largest_vx_ums 152 tail_largest_vy_ums 37 crossings 9 period_ns 103582000 fall_worst_nm 0 shape_worst_nm 965853 slow_step -1
+deform final, soft hold, 0.001 s, between the second and the last quarter | DEFORMDRIFT dt_ns 1000000 quarter_steps 250 second_quarter_x_nm 524279 last_quarter_x_nm 516058 drift_nm -8221
+deform final, soft rest, 0.001 s | DEFORM case 11 dt_ns 1000000 steps 1000 settle_steps 0 end_com_x_nm 0 end_com_y_nm 45152864 end_vx_ums 0 end_vy_ums 0 moved_x_nm 0 moved_y_nm -10347136 tip_drop_nm 10316056 tip_swing_nm 0 tip_lowest_drop_nm 11101315 tip_along_x_nm -351 centre_drop_nm 10347136 rest_centre_y_nm 45152864 rest_tip_y_nm -316056 tail_largest_vx_ums 0 tail_largest_vy_ums 0 crossings 9 period_ns 38121000 fall_worst_nm 0 shape_worst_nm 383613 slow_step -1
+deform | stock and final: stopped 0 diverged 0
+grip stock, built, 7 N | GRIP dt_ns 10000000 steps 200 release_step 50 mass_mg 125000 mu_ppm 474000 grip_uN 7000000 gap_nm 25600000 maxgap_nm 80000000 press_a_before_uN 6999767 press_b_before_uN 6999767 press_a_uN 7000007 press_b_uN 7000007 lift_a_uN 612456 lift_b_uN 612456 lift_all_uN 1224912 slipped_nm -11522 slip_a_nm -11522 slip_b_nm -11522 creep_nms 0 end_speed_ums 0 window_steps 3 accel_ums2 400 most_along_nm 0 most_across_nm 7405 most_roll_urad 858 most_pitch_urad 0 most_yaw_urad 0
+grip stock, built, 0.86 N (reported) | GRIP dt_ns 10000000 steps 200 release_step 50 mass_mg 125000 mu_ppm 474000 grip_uN 860000 gap_nm 25600000 maxgap_nm 80000000 press_a_before_uN 859969 press_b_before_uN 859969 press_a_uN 0 press_b_uN 0 lift_a_uN 0 lift_b_uN 0 lift_all_uN 0 slipped_nm -10131197597 slip_a_nm -10131197597 slip_b_nm -10131197597 creep_nms -10458465462 end_speed_ums -14035465 window_steps 10 accel_ums2 -3252300 most_along_nm 1052980 most_across_nm 5318453 most_roll_urad 53211 most_pitch_urad 1485798 most_yaw_urad 1570534
+grip stock, fr3, 7 N | GRIP dt_ns 10000000 steps 200 release_step 50 mass_mg 125000 mu_ppm 474000 grip_uN 7000000 gap_nm 25600000 maxgap_nm 39832480 press_a_before_uN 7000030 press_b_before_uN 7000033 press_a_uN 6999987 press_b_uN 6999989 lift_a_uN 614437 lift_b_uN 610521 lift_all_uN 1224958 slipped_nm -10763 slip_a_nm -10763 slip_b_nm -10763 creep_nms 0 end_speed_ums 0 window_steps 3 accel_ums2 300 most_along_nm 276 most_across_nm 14264 most_roll_urad 1114 most_pitch_urad 207 most_yaw_urad 625
+grip stock, fr3, 0.86 N (reported) | GRIP dt_ns 10000000 steps 200 release_step 50 mass_mg 125000 mu_ppm 474000 grip_uN 860000 gap_nm 25600000 maxgap_nm 39832480 press_a_before_uN 859916 press_b_before_uN 859910 press_a_uN 0 press_b_uN 0 lift_a_uN 0 lift_b_uN 0 lift_all_uN 0 slipped_nm -9873239934 slip_a_nm -9873239934 slip_b_nm -9873239934 creep_nms -10274552545 end_speed_ums -13851553 window_steps 10 accel_ums2 -2588200 most_along_nm 305910 most_across_nm 55236093 most_roll_urad 1848431 most_pitch_urad 76921 most_yaw_urad 221276
+grip final, built, 7 N | GRIP dt_ns 10000000 steps 200 release_step 50 mass_mg 125000 mu_ppm 474000 grip_uN 7000000 gap_nm 25600000 maxgap_nm 80000000 press_a_before_uN 7000002 press_b_before_uN 7000002 press_a_uN 6999999 press_b_uN 6999999 lift_a_uN 612462 lift_b_uN 612462 lift_all_uN 1224925 slipped_nm -32281 slip_a_nm -32281 slip_b_nm -32281 creep_nms 0 end_speed_ums 0 window_steps 3 accel_ums2 -13700 most_along_nm 0 most_across_nm 12482 most_roll_urad 1328 most_pitch_urad 0 most_yaw_urad 0
+grip final, built, 0.86 N (reported) | GRIP dt_ns 10000000 steps 200 release_step 50 mass_mg 125000 mu_ppm 474000 grip_uN 860000 gap_nm 25600000 maxgap_nm 80000000 press_a_before_uN 860000 press_b_before_uN 860000 press_a_uN 0 press_b_uN 0 lift_a_uN 0 lift_b_uN 0 lift_all_uN 0 slipped_nm -10396956985 slip_a_nm -10396956985 slip_b_nm -10396956985 creep_nms -10645328271 end_speed_ums -14222328 window_steps 10 accel_ums2 -5023200 most_along_nm 31530855 most_across_nm 27257746 most_roll_urad 3111951 most_pitch_urad 852759 most_yaw_urad 851656
+grip final, fr3, 7 N | GRIP dt_ns 10000000 steps 200 release_step 50 mass_mg 125000 mu_ppm 474000 grip_uN 7000000 gap_nm 25600000 maxgap_nm 39832480 press_a_before_uN 6999990 press_b_before_uN 6999990 press_a_uN 7000001 press_b_uN 7000001 lift_a_uN 612595 lift_b_uN 612332 lift_all_uN 1224927 slipped_nm -31430 slip_a_nm -31430 slip_b_nm -31430 creep_nms 0 end_speed_ums 0 window_steps 3 accel_ums2 -13300 most_along_nm 50 most_across_nm 177 most_roll_urad 120 most_pitch_urad 10 most_yaw_urad 115
+grip final, fr3, 0.86 N (reported) | GRIP dt_ns 10000000 steps 200 release_step 50 mass_mg 125000 mu_ppm 474000 grip_uN 860000 gap_nm 25600000 maxgap_nm 39832480 press_a_before_uN 859991 press_b_before_uN 859991 press_a_uN 0 press_b_uN 0 lift_a_uN 0 lift_b_uN 0 lift_all_uN 0 slipped_nm -10251476676 slip_a_nm -10251476676 slip_b_nm -10251476676 creep_nms -10542753544 end_speed_ums -14119754 window_steps 10 accel_ums2 -3997400 most_along_nm 114874 most_across_nm 18380183 most_roll_urad 3121105 most_pitch_urad 51414 most_yaw_urad 60609
+grip | stopped steps of the weak grip (reported): final 0 and 2
+benchmark | half_cheetah stock steps 21600 stopped 0 diverged 0 most_iterations 167 wall_s 51.4
+benchmark | half_cheetah final steps 21600 stopped 5 diverged 0 most_iterations 200 wall_s 113.6
+benchmark | half_cheetah nof steps 21600 stopped 4 diverged 0 most_iterations 200 wall_s 68.6
+benchmark | half_cheetah nog steps 21600 stopped 9 diverged 0 most_iterations 200 wall_s 128.4
+benchmark | ant stock steps 21600 stopped 241 diverged 0 most_iterations 200 wall_s 18.7
+benchmark | ant final steps 21600 stopped 1 diverged 0 most_iterations 200 wall_s 30.8
+benchmark | ant nof steps 21600 stopped 15 diverged 0 most_iterations 200 wall_s 27.6
+benchmark | ant nog steps 21600 stopped 1 diverged 0 most_iterations 200 wall_s 17.3
+benchmark | cart_pole stock steps 21600 stopped 0 diverged 0 most_iterations 7 wall_s 1.1
+benchmark | cart_pole final steps 21600 stopped 0 diverged 0 most_iterations 8 wall_s 1.7
+benchmark | cart_pole nof steps 21600 stopped 0 diverged 0 most_iterations 8 wall_s 1.8
+benchmark | cart_pole nog steps 21600 stopped 0 diverged 0 most_iterations 7 wall_s 1.7
+order | half_cheetah 1/1 steps 999999999 stopped 999999999 (at the iteration limit 999999999, below it 999999999) diverged 999999999 most_iterations 999999999 wall_s 999999999
+order | half_cheetah 1/2 steps 999999999 stopped 999999999 (at the iteration limit 999999999, below it 999999999) diverged 999999999 most_iterations 999999999 wall_s 999999999
+order | half_cheetah 1/4 steps 999999999 stopped 999999999 (at the iteration limit 999999999, below it 999999999) diverged 999999999 most_iterations 999999999 wall_s 999999999
+order | half_cheetah 1/8 steps 999999999 stopped 999999999 (at the iteration limit 999999999, below it 999999999) diverged 999999999 most_iterations 999999999 wall_s 999999999
+order | half_cheetah 1/16 steps 999999999 stopped 999999999 (at the iteration limit 999999999, below it 999999999) diverged 999999999 most_iterations 999999999 wall_s 999999999
+order | ant 1/1 steps 999999999 stopped 999999999 (at the iteration limit 999999999, below it 999999999) diverged 999999999 most_iterations 999999999 wall_s 999999999
+order | ant 1/2 steps 999999999 stopped 999999999 (at the iteration limit 999999999, below it 999999999) diverged 999999999 most_iterations 999999999 wall_s 999999999
+order | ant 1/4 steps 999999999 stopped 999999999 (at the iteration limit 999999999, below it 999999999) diverged 999999999 most_iterations 999999999 wall_s 999999999
+order | ant 1/8 steps 999999999 stopped 999999999 (at the iteration limit 999999999, below it 999999999) diverged 999999999 most_iterations 999999999 wall_s 999999999
+order | ant 1/16 steps 999999999 stopped 999999999 (at the iteration limit 999999999, below it 999999999) diverged 999999999 most_iterations 999999999 wall_s 999999999
+order | the chains: steps stopped (reported) 9999999990, at the iteration limit 9999999990 ; diverged 9999999990
+order | half_cheetah at step 1 against the benchmark's play under the configuration (reported): differs
+order | ant at step 1 against the benchmark's play under the configuration (reported): differs
+rules | every rule below is judged by sx_contact rule from the numbers above and the registered bounds
+RULE E0_F0_G0_every_play_identical_or_the_linux_play_named eq 0 0 : HELD
+RULE E0_F0_G0_parts_played eq 0 11 : FAILED
+RULE F1_T05_fails_without_patch_f eq 0 0 : HELD
+reported, not a rule (change 4) | F1 without patch F, the shipped step's friction over the impact per 10,000: missing, 8 tenths of the law 3104
+rule: unknown kind or the wrong count of numbers
+RULE F2_T10_passes eq 0 1 : FAILED
+RULE F3_K1_first_suite_all_ten eq 0 1111111111 : FAILED
+RULE F3_K2_second_suite_all_seven eq 0 1111111 : FAILED
+RULE F4_K3_no_suite_step_stops eq 1999999998 0 : FAILED
+RULE F4_K3_no_suite_step_diverges eq 1999999998 0 : FAILED
+RULE F5_half_cheetah_no_step_diverges eq 0 0 : HELD
+RULE F5_half_cheetah_stops_no_more_than_without_patch_f_plus_21 le_plus 5 4 21 : HELD
+RULE F5_ant_no_step_diverges eq 0 0 : HELD
+RULE F5_ant_stops_no_more_than_without_patch_f_plus_21 le_plus 1 15 21 : HELD
+RULE F5_cart_pole_no_step_diverges eq 0 0 : HELD
+RULE F5_cart_pole_stops_no_more_than_without_patch_f_plus_21 le_plus 0 0 21 : HELD
+RULE F6_the_other_eight_tests_read_the_same eq 1 1 : HELD
+RULE G1_stock_at_the_law_at_1.93 within 1862295 1861892 100 : HELD
+RULE G1_stock_at_the_law_at_3.37 within 3043728 3042168 100 : HELD
+RULE G1_stock_at_the_law_at_5.38 within 4285319 4281605 100 : HELD
+RULE G2_one_arm_keeps_its_speed_1.93 all_in 1928070 1931930 1929998 1930000 1930000 : HELD
+RULE G2_one_arm_keeps_its_speed_3.37 all_in 3366630 3373370 3369964 3369999 3370000 : HELD
+RULE G2_one_arm_keeps_its_speed_5.38 all_in 5374620 5385380 5379999 5379994 5380000 : HELD
+RULE G3_no_switch_loses_energy le 999999999 900000 : FAILED
+RULE G3_no_switch_loses_momentum le 999999999 -30000 : FAILED
+RULE G4_momentum_kept_solver_converged all_in -100 100 999999999 999999999 999999999 : FAILED
+RULE G4_energy_drift_shipped_step le 999999999 5000 : FAILED
+RULE G4_energy_drift_quarter_step le 999999999 1000 : FAILED
+RULE G4_energy_drift_sixteenth_step le 999999999 500 : FAILED
+RULE G5_energy all_in 990000 1010000 999999999 999999999 999999999 : FAILED
+RULE G5_momentum all_in -5000 5000 999999999 999999999 999999999 : FAILED
+RULE G6_loss_under_gravity_1/1 share 999999999 999999999 6 10 : FAILED
+RULE G6_loss_under_gravity_1/4 share 999999999 999999999 6 10 : FAILED
+RULE G6_loss_under_gravity_1/16 share 999999999 999999999 6 10 : FAILED
+RULE G6_loss_falls_with_the_step falls 999999999 999999999 999999999 : FAILED
+RULE G7_no_step_stops eq 999999999 0 : FAILED
+RULE G7_no_step_diverges eq 999999999 0 : FAILED
+RULE G8_JT1_a_free_arm_keeps_its_speed ge 3619948 3583800 : HELD
+RULE G8_J2_a_driven_arm within 6309984 6310024 100 : HELD
+RULE G8_J3_joint_friction_holds_as_stock near -338 0 10 : FAILED
+RULE G8_J4_slip_at_its_right_answer all_within 4136571 100 4136544 4136549 : HELD
+RULE G9_half_cheetah_no_step_diverges eq 0 0 : HELD
+RULE G9_half_cheetah_stops_no_more_than_without_patch_g_plus_21 le_plus 5 9 21 : HELD
+RULE G9_ant_no_step_diverges eq 0 0 : HELD
+RULE G9_ant_stops_no_more_than_without_patch_g_plus_21 le_plus 1 1 21 : HELD
+RULE G9_cart_pole_no_step_diverges eq 0 0 : HELD
+RULE G9_cart_pole_stops_no_more_than_without_patch_g_plus_21 le_plus 0 0 21 : HELD
+RULE J1_a_free_arm_keeps_999_in_1000 ge 3619948 3616380 : HELD
+RULE J5_no_arm_step_stops_or_diverges all_eq 0 0 0 : HELD
+RULE L1_the_limit_at_rest_band all_in -357472 -357404 999999999 999999999 : FAILED
+RULE L2_release_speed_damping_1 within 999999999 1990591 50 : FAILED
+RULE L2_release_speed_damping_2 within 999999999 574988 50 : FAILED
+RULE L2_released_at_the_coarser_steps all_ge -353000 999999999 999999999 999999999 999999999 : HELD
+RULE L2_moving_at_the_end_damping_1 all_ge 199060 999999999 999999999 : HELD
+RULE L2_moving_at_the_end_damping_2 all_ge 57499 999999999 999999999 : HELD
+RULE L3_lifted_off_the_limit all_ge -232063 999999999 999999999 : HELD
+RULE L4_no_limit_step_stops_or_diverges all_eq 0 999999999 999999999 : FAILED
+RULE R1_every_rotation_vector_right all_eq 20 999999999 999999999 : FAILED
+RULE P1_stock_friction_at_the_impact_over_the_law ge 14221 4764 : HELD
+RULE P1_stock_slip_short_of_the_law share 375000 793000 8 10 : HELD
+RULE P2_rest_carries_the_weight within 11309 11309 100 : HELD
+RULE P2_lift_never_pulls eq 0 0 : HELD
+RULE P2_hold_does_not_creep in 0 -10 10 : HELD
+RULE P2_slide_friction_within_1_in_100 within 3980 3970 100 : HELD
+RULE P2_slip_reaches_95_in_100 share 793000 783900 100 95 : HELD
+RULE P2_friction_at_the_impact_within_1_in_25 all_within 3970 25 4030 4173 : FAILED
+RULE P2_no_step_diverges eq 0 0 : HELD
+RULE P2_no_step_stops_at_the_iteration_limit le 19 199 : HELD
+RULE V1_pair_a_cube all_within 4371 100 999999999 999999999 : FAILED
+RULE V1_pair_a_block all_within 6991 100 999999999 999999999 : FAILED
+RULE V1_pair_b_cube all_within 3459 100 999999999 999999999 : FAILED
+RULE V1_pair_b_block all_within 5348 100 999999999 999999999 : FAILED
+RULE I1d_no_pair_step_stops_or_diverges all_eq 0 999999999 999999999 : FAILED
+RULE V2_arm_1.93_within_1_in_10000 all_within 1930000 10000 1929998 1930000 1930000 : HELD
+RULE V2_arm_3.37_within_1_in_10000 all_within 3370000 10000 3369964 3369999 3370000 : HELD
+RULE V2_arm_5.38_within_1_in_10000 all_within 5380000 10000 5379999 5379994 5380000 : HELD
+RULE V2_free_chain_energy all_within 1000000 1000 999999999 999999999 999999999 : FAILED
+RULE V2_free_chain_momentum all_le 100 999999999 999999999 999999999 : FAILED
+RULE V4_cantilever_1_64_128_within_1_in_1000 all_within 2646994 1000 999999999 999999999 : FAILED
+RULE V4_cantilever_1_32_within_1_in_200 within 999999999 2646994 200 : FAILED
+RULE V4_cantilever_2_64_128_within_1_in_1000 all_within 9886651 1000 999999999 999999999 : FAILED
+RULE V4_cantilever_2_32_within_1_in_200 within 999999999 9886651 200 : FAILED
+RULE V4_cantilever_3_64_128_within_1_in_1000 all_within 9567326 1000 999999999 999999999 : FAILED
+RULE V4_cantilever_3_32_within_1_in_200 within 999999999 9567326 200 : FAILED
+RULE V9_final_never_gains all_le 10000 9614 9974 : HELD
+RULE V9_no_step_diverges eq 0 0 : HELD
+RULE V9_no_step_stops_at_the_iteration_limit le 2 199 : HELD
+RULE D1_falls_rod_and_strip all_le 1000 0 0 128 61 : HELD
+RULE D1_falls_soft all_le 50000 1560 3224 : HELD
+RULE D2_rod_hangs all_within 532826 200 533072 533976 : HELD
+RULE D2_strip_hangs all_within 520388 200 520089 520343 : HELD
+RULE D2_bar_hangs all_within 628193 200 627498 627238 : HELD
+RULE D4_slides_reach_stock_shipped_step all_within 57758986 100 57766053 57747371 : HELD
+RULE D4_slides_reach_stock_tenth_step all_within 61313986 100 61291730 61347032 : HELD
+RULE D7_rests_stock all_in -10 10 0 0 0 0 0 0 0 0 : HELD
+RULE D4_slides_reach_final_shipped_step all_within 57758986 100 57813438 57757033 : HELD
+RULE D4_slides_reach_final_tenth_step all_within 61313986 100 61313108 61274721 : HELD
+RULE D7_rests_final all_in -10 10 0 0 0 0 0 0 0 0 : HELD
+RULE D5_stock_creeps_as_its_law_says all_within 4611 10 0 0 0 2768 : FAILED
+RULE D6_stock_drifts all_ge 1000000 0 0 -785 -17590 : FAILED
+RULE D6_final_holds_within_the_stick_distance all_in -300000 300000 0 0 -165 -8221 : HELD
+RULE D8_no_step_stops_or_diverges all_eq 0 0 0 : HELD
+RULE GR1_grip_force_final_built all_within 7000000 100 6999999 6999999 : HELD
+RULE GR2_each_finger_carries_half_final_built all_within 612500 100 612462 612462 : HELD
+RULE GR1_grip_force_final_fr3 all_within 7000000 100 7000001 7000001 : HELD
+RULE GR2_each_finger_carries_half_final_fr3 all_within 612500 100 612595 612332 : HELD
+RULE GR3_stock_lets_it_creep all_le -10000 0 0 : FAILED
+RULE GR4_final_holds all_in -1000 1000 0 0 : HELD
+RULE GR4_final_slips_under_a_tenth_of_a_millimetre all_in -100000 100000 -32281 -31430 : HELD
+RULE GR5_no_final_grip_step_stops_or_diverges all_eq 0 0 0 : HELD
+RULE B1_half_cheetah_final_no_step_diverges eq 0 0 : HELD
+RULE B2_half_cheetah_final_stops_no_more_than_1_in_1000 share 5 21600 1 1000 : HELD
+RULE B1_ant_final_no_step_diverges eq 0 0 : HELD
+RULE B2_ant_final_stops_no_more_than_1_in_1000 share 1 21600 1 1000 : HELD
+RULE B1_cart_pole_final_no_step_diverges eq 0 0 : HELD
+RULE B2_cart_pole_final_stops_no_more_than_1_in_1000 share 0 21600 1 1000 : HELD
+RULE B3_half_cheetah_in_order_3_folds_of_3 eq 999999999 3 : FAILED
+RULE B3_ant_in_order_3_folds_of_3 eq 999999999 3 : FAILED
+RULE B3_no_step_diverges_in_the_chains eq 9999999990 0 : FAILED
+STUDY23 rule lines held 71 failed 46 ; patch F's (F1 to F6) held 8 failed 5 ; patch G's (G1 to G9) held 15 failed 15 ; values missing 185 ; measuring complete 0
+missing | <local copy of run 056>/c/identity.txt
+missing | <local copy of run 056>/c/runs/s1/final/stats.txt
+missing | <local copy of run 056>/c/runs/s2/final/stats.txt
+missing | <local copy of run 056>/c/runs/s1/final/stats.txt
+missing | <local copy of run 056>/c/runs/s2/final/stats.txt
+missing | <local copy of run 056>/c/runs/s1/nof/stats.txt
+missing | <local copy of run 056>/c/runs/s2/nof/stats.txt
+missing | mean_acceleration_mm_s2
+missing | mean_acceleration_mm_s2
+missing | mean_acceleration_mm_s2
+missing | mean_acceleration_mm_s2
+missing | mean_acceleration_mm_s2
+missing | mean_acceleration_mm_s2
+missing | mean_acceleration_mm_s2
+missing | mean_acceleration_mm_s2
+missing | <local copy of run 056>/c/runs/items/stats.txt
+missing | <local copy of run 056>/c/runs/items/stats.txt
+missing | tip_drop_nm
+missing | tip_drop_nm
+missing | tip_drop_nm
+missing | tip_drop_nm
+missing | tip_drop_nm
+missing | tip_drop_nm
+missing | tip_drop_nm
+missing | tip_drop_nm
+missing | tip_drop_nm
+missing | <local copy of run 056>/c/runs/items/stats.txt
+missing | <local copy of run 056>/c/runs/items/stats.txt
+missing | kinetic_end_per_million_of_start
+missing | momentum_drift_ppm
+missing | momentum_largest_drift_ppm
+missing | energy_lost_ppm_of_most_kinetic
+missing | kinetic_end_per_million_of_start
+missing | momentum_drift_ppm
+missing | momentum_largest_drift_ppm
+missing | energy_lost_ppm_of_most_kinetic
+missing | kinetic_end_per_million_of_start
+missing | momentum_drift_ppm
+missing | momentum_largest_drift_ppm
+missing | energy_lost_ppm_of_most_kinetic
+missing | kinetic_end_per_million_of_start
+missing | momentum_drift_ppm
+missing | momentum_largest_drift_ppm
+missing | energy_lost_ppm_of_most_kinetic
+missing | kinetic_end_per_million_of_start
+missing | momentum_drift_ppm
+missing | momentum_largest_drift_ppm
+missing | energy_lost_ppm_of_most_kinetic
+missing | kinetic_end_per_million_of_start
+missing | momentum_drift_ppm
+missing | momentum_largest_drift_ppm
+missing | energy_lost_ppm_of_most_kinetic
+missing | kinetic_end_per_million_of_start
+missing | momentum_drift_ppm
+missing | momentum_largest_drift_ppm
+missing | energy_lost_ppm_of_most_kinetic
+missing | kinetic_end_per_million_of_start
+missing | momentum_drift_ppm
+missing | momentum_largest_drift_ppm
+missing | energy_lost_ppm_of_most_kinetic
+missing | kinetic_end_per_million_of_start
+missing | momentum_drift_ppm
+missing | momentum_largest_drift_ppm
+missing | energy_lost_ppm_of_most_kinetic
+missing | kinetic_end_per_million_of_start
+missing | momentum_drift_ppm
+missing | momentum_largest_drift_ppm
+missing | energy_lost_ppm_of_most_kinetic
+missing | kinetic_end_per_million_of_start
+missing | momentum_drift_ppm
+missing | momentum_largest_drift_ppm
+missing | energy_lost_ppm_of_most_kinetic
+missing | kinetic_end_per_million_of_start
+missing | momentum_drift_ppm
+missing | momentum_largest_drift_ppm
+missing | energy_lost_ppm_of_most_kinetic
+missing | momentum_drift_ppm
+missing | energy_largest_drift_ppm
+missing | momentum_drift_ppm
+missing | energy_largest_drift_ppm
+missing | momentum_drift_ppm
+missing | energy_largest_drift_ppm
+missing | <local copy of run 056>/c/runs/chain_final/stats.txt
+missing | <local copy of run 056>/c/runs/chain_final/stats.txt
+missing | <local copy of run 056>/c/runs/chain_tight/stats.txt
+missing | angle_urad
+missing | angle_urad
+missing | angle_urad
+missing | angle_urad
+missing | speed_at_leaving_urads
+missing | final_angle_urad
+missing | final_speed_urads
+missing | final_angle_urad
+missing | final_speed_urads
+missing | speed_at_leaving_urads
+missing | final_angle_urad
+missing | final_speed_urads
+missing | final_angle_urad
+missing | final_speed_urads
+missing | rsmall
+missing | rlarge
+missing | order half_cheetah folds_in_order
+missing | order ant folds_in_order
+missing | <local copy of run 056>/c/runs/order/stats_half_cheetah.txt o1 diverged
+missing | <local copy of run 056>/c/runs/order/stats_half_cheetah.txt o1 stopped
+missing | <local copy of run 056>/c/runs/order/stops/half_cheetah_o1.txt
+missing | <local copy of run 056>/c/runs/order/stats_half_cheetah.txt o1 solver_steps
+missing | <local copy of run 056>/c/runs/order/stats_half_cheetah.txt o1 stopped
+missing | <local copy of run 056>/c/runs/order/stats_half_cheetah.txt o1 diverged
+missing | <local copy of run 056>/c/runs/order/stats_half_cheetah.txt o1 most_iterations
+missing | <local copy of run 056>/c/runs/order/stats_half_cheetah.txt o1 wall_s
+missing | <local copy of run 056>/c/runs/order/stats_half_cheetah.txt o2 diverged
+missing | <local copy of run 056>/c/runs/order/stats_half_cheetah.txt o2 stopped
+missing | <local copy of run 056>/c/runs/order/stops/half_cheetah_o2.txt
+missing | <local copy of run 056>/c/runs/order/stats_half_cheetah.txt o2 solver_steps
+missing | <local copy of run 056>/c/runs/order/stats_half_cheetah.txt o2 stopped
+missing | <local copy of run 056>/c/runs/order/stats_half_cheetah.txt o2 diverged
+missing | <local copy of run 056>/c/runs/order/stats_half_cheetah.txt o2 most_iterations
+missing | <local copy of run 056>/c/runs/order/stats_half_cheetah.txt o2 wall_s
+missing | <local copy of run 056>/c/runs/order/stats_half_cheetah.txt o4 diverged
+missing | <local copy of run 056>/c/runs/order/stats_half_cheetah.txt o4 stopped
+missing | <local copy of run 056>/c/runs/order/stops/half_cheetah_o4.txt
+missing | <local copy of run 056>/c/runs/order/stats_half_cheetah.txt o4 solver_steps
+missing | <local copy of run 056>/c/runs/order/stats_half_cheetah.txt o4 stopped
+missing | <local copy of run 056>/c/runs/order/stats_half_cheetah.txt o4 diverged
+missing | <local copy of run 056>/c/runs/order/stats_half_cheetah.txt o4 most_iterations
+missing | <local copy of run 056>/c/runs/order/stats_half_cheetah.txt o4 wall_s
+missing | <local copy of run 056>/c/runs/order/stats_half_cheetah.txt o8 diverged
+missing | <local copy of run 056>/c/runs/order/stats_half_cheetah.txt o8 stopped
+missing | <local copy of run 056>/c/runs/order/stops/half_cheetah_o8.txt
+missing | <local copy of run 056>/c/runs/order/stats_half_cheetah.txt o8 solver_steps
+missing | <local copy of run 056>/c/runs/order/stats_half_cheetah.txt o8 stopped
+missing | <local copy of run 056>/c/runs/order/stats_half_cheetah.txt o8 diverged
+missing | <local copy of run 056>/c/runs/order/stats_half_cheetah.txt o8 most_iterations
+missing | <local copy of run 056>/c/runs/order/stats_half_cheetah.txt o8 wall_s
+missing | <local copy of run 056>/c/runs/order/stats_half_cheetah.txt o16 diverged
+missing | <local copy of run 056>/c/runs/order/stats_half_cheetah.txt o16 stopped
+missing | <local copy of run 056>/c/runs/order/stops/half_cheetah_o16.txt
+missing | <local copy of run 056>/c/runs/order/stats_half_cheetah.txt o16 solver_steps
+missing | <local copy of run 056>/c/runs/order/stats_half_cheetah.txt o16 stopped
+missing | <local copy of run 056>/c/runs/order/stats_half_cheetah.txt o16 diverged
+missing | <local copy of run 056>/c/runs/order/stats_half_cheetah.txt o16 most_iterations
+missing | <local copy of run 056>/c/runs/order/stats_half_cheetah.txt o16 wall_s
+missing | <local copy of run 056>/c/runs/order/stats_ant.txt o1 diverged
+missing | <local copy of run 056>/c/runs/order/stats_ant.txt o1 stopped
+missing | <local copy of run 056>/c/runs/order/stops/ant_o1.txt
+missing | <local copy of run 056>/c/runs/order/stats_ant.txt o1 solver_steps
+missing | <local copy of run 056>/c/runs/order/stats_ant.txt o1 stopped
+missing | <local copy of run 056>/c/runs/order/stats_ant.txt o1 diverged
+missing | <local copy of run 056>/c/runs/order/stats_ant.txt o1 most_iterations
+missing | <local copy of run 056>/c/runs/order/stats_ant.txt o1 wall_s
+missing | <local copy of run 056>/c/runs/order/stats_ant.txt o2 diverged
+missing | <local copy of run 056>/c/runs/order/stats_ant.txt o2 stopped
+missing | <local copy of run 056>/c/runs/order/stops/ant_o2.txt
+missing | <local copy of run 056>/c/runs/order/stats_ant.txt o2 solver_steps
+missing | <local copy of run 056>/c/runs/order/stats_ant.txt o2 stopped
+missing | <local copy of run 056>/c/runs/order/stats_ant.txt o2 diverged
+missing | <local copy of run 056>/c/runs/order/stats_ant.txt o2 most_iterations
+missing | <local copy of run 056>/c/runs/order/stats_ant.txt o2 wall_s
+missing | <local copy of run 056>/c/runs/order/stats_ant.txt o4 diverged
+missing | <local copy of run 056>/c/runs/order/stats_ant.txt o4 stopped
+missing | <local copy of run 056>/c/runs/order/stops/ant_o4.txt
+missing | <local copy of run 056>/c/runs/order/stats_ant.txt o4 solver_steps
+missing | <local copy of run 056>/c/runs/order/stats_ant.txt o4 stopped
+missing | <local copy of run 056>/c/runs/order/stats_ant.txt o4 diverged
+missing | <local copy of run 056>/c/runs/order/stats_ant.txt o4 most_iterations
+missing | <local copy of run 056>/c/runs/order/stats_ant.txt o4 wall_s
+missing | <local copy of run 056>/c/runs/order/stats_ant.txt o8 diverged
+missing | <local copy of run 056>/c/runs/order/stats_ant.txt o8 stopped
+missing | <local copy of run 056>/c/runs/order/stops/ant_o8.txt
+missing | <local copy of run 056>/c/runs/order/stats_ant.txt o8 solver_steps
+missing | <local copy of run 056>/c/runs/order/stats_ant.txt o8 stopped
+missing | <local copy of run 056>/c/runs/order/stats_ant.txt o8 diverged
+missing | <local copy of run 056>/c/runs/order/stats_ant.txt o8 most_iterations
+missing | <local copy of run 056>/c/runs/order/stats_ant.txt o8 wall_s
+missing | <local copy of run 056>/c/runs/order/stats_ant.txt o16 diverged
+missing | <local copy of run 056>/c/runs/order/stats_ant.txt o16 stopped
+missing | <local copy of run 056>/c/runs/order/stops/ant_o16.txt
+missing | <local copy of run 056>/c/runs/order/stats_ant.txt o16 solver_steps
+missing | <local copy of run 056>/c/runs/order/stats_ant.txt o16 stopped
+missing | <local copy of run 056>/c/runs/order/stats_ant.txt o16 diverged
+missing | <local copy of run 056>/c/runs/order/stats_ant.txt o16 most_iterations
+missing | <local copy of run 056>/c/runs/order/stats_ant.txt o16 wall_s
+missing | <local copy of run 056>/c/runs/limits_final/stats.txt
+missing | <local copy of run 056>/c/runs/limits_final/stats.txt

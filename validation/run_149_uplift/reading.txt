@@ -1,0 +1,16 @@
+check rc 0
+apply rc 0
+patch names 62 files; 62 differ from v1.1.0
+U1 files: SAME
+paths leaving Meta's tree: 0
+U2 no switch set, against L: tests 4937, the same verdict on P2 4937; tests not in the reference: mochi_core_test/ContactPenalties.SenuaC7FrictionOnTheNormalForceOfANonUnitGradient mochi_physics_test/NewtonEulerTest.EvolvedCoriolisDoesNoWork mochi_physics_test/StaticActor.EvolvedSetSpinIsTheRateTurned 
+U4 SUPERDEX_UPLIFT=1, against run 142's P at its defaults: tests 4939, the same verdict on P2 4939; tests not in the reference: mochi_core_test/ContactPenalties.SenuaC7FrictionOnTheNormalForceOfANonUnitGradient 
+U5 the uplift without C1 and C2, against L: tests 4937, the same verdict on P2 4936; tests not in the reference: mochi_core_test/ContactPenalties.SenuaC7FrictionOnTheNormalForceOfANonUnitGradient mochi_physics_test/NewtonEulerTest.EvolvedCoriolisDoesNoWork mochi_physics_test/StaticActor.EvolvedSetSpinIsTheRateTurned 
+  reference had: mochi_physics_test/FrictionAnchors.SoftActorAnchorsAdvance OK
+U3 play files 358: the same bytes 323, differing only by the rigs' line or wall-clock 31, otherwise 4
+RULE U1_the_patch_applies_to_stock_v110 : HELD
+RULE U2_no_switch_set_Metas_tests_as_v110 : HELD
+RULE U3_no_switch_set_plays_as_v110 : FAILED
+RULE U4_the_uplift_as_the_former_defaults : HELD
+RULE U5_the_uplift_without_C1_C2_as_v110 : FAILED
+READ 2026-12-07T01:10:03Z

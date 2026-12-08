@@ -1,0 +1,14 @@
+STATS run oblique_1 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 0 of_stopped 0
+STATS run oblique_1 contact dt 0.01 h0 0.063 vx0 3.12 mu 0.412 lock 1 mass 1.061 radius 0.0308 steps 30 converged 30 stopped 0 diverged 0 most_iterations 14 real_bits 64 extra floor=cloud cloudwid=0.16 ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 smooth=0.001
+STATS run oblique_4 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 0 of_stopped 0
+STATS run oblique_4 contact dt 0.0025 h0 0.063 vx0 3.12 mu 0.412 lock 1 mass 1.061 radius 0.0308 steps 120 converged 120 stopped 0 diverged 0 most_iterations 10 real_bits 64 extra floor=cloud cloudwid=0.16 ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 smooth=0.001
+STATS run slide_1 stop_reasons iteration_limit 0 step_floor 1 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 0 of_stopped 1
+STATS run slide_1 contact dt 0.01 h0 0 vx0 3.65 mu 0.412 lock 1 mass 1.061 radius 0.0308 steps 50 converged 49 stopped 1 diverged 0 most_iterations 23 real_bits 64 extra floor=cloud cloudwid=0.16 ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 smooth=0.001
+STATS run rest_1 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 0 of_stopped 0
+STATS run rest_1 contact dt 0.01 h0 0 vx0 0 mu 0 lock 1 mass 1.061 radius 0.0308 steps 200 converged 200 stopped 0 diverged 0 most_iterations 14 real_bits 64 extra floor=cloud cloudwid=0.16 ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 smooth=0.001
+STATS run hold_1 stop_reasons iteration_limit 0 step_floor 1 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 0 of_stopped 1
+STATS run hold_1 contact dt 0.01 h0 0 vx0 0 mu 0.401 lock 1 mass 1.061 radius 0.0308 steps 200 converged 199 stopped 1 diverged 0 most_iterations 23 real_bits 64 extra push=2.50171068 pushat=0.5 floor=cloud cloudwid=0.16 ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 smooth=0.001
+STATS run slip_1 stop_reasons iteration_limit 0 step_floor 1 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 0 of_stopped 1
+STATS run slip_1 contact dt 0.01 h0 0 vx0 0 mu 0.401 lock 1 mass 1.061 radius 0.0308 steps 200 converged 199 stopped 1 diverged 0 most_iterations 35 real_bits 64 extra push=5.00342136 pushat=0.5 floor=cloud cloudwid=0.16 ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 smooth=0.001
+STATS run lift_1 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 0 of_stopped 0
+STATS run lift_1 contact dt 0.01 h0 0 vx0 0 mu 0 lock 1 mass 1.061 radius 0.0308 steps 40 converged 40 stopped 0 diverged 0 most_iterations 14 real_bits 64 extra lift=31.1934 liftat=0.3 floor=cloud cloudwid=0.16 ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 smooth=0.001

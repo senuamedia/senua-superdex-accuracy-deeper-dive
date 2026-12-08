@@ -1,0 +1,1611 @@
+C0 ctl s1/final plays 39 differ from L 0 : HELD
+C0 ctl s1/nof plays 39 differ from L 0 : HELD
+C0 ctl s2/final plays 28 differ from L 0 : HELD
+C0 ctl s2/nof plays 28 differ from L 0 : HELD
+C0 ldctl limits_final plays 10 differ from L 0 : HELD
+== G0 contact fold 0
+COLUMN 1000 level 413 of 37903 HELD
+COLUMN 1001 level 531 of 37903 HELD
+COLUMN 1002 level 271 of 37903 HELD
+COLUMN 1003 level 251 of 37903 HELD
+COLUMN 1004 level 690 of 37903 HELD
+COLUMN 2000 not read (no usable normal)
+COLUMN 2001 not read (no usable normal)
+COLUMN 2002 not read (no usable normal)
+COLUMN 2003 not read (no usable normal)
+COLUMN 2004 not read (no usable normal)
+COLUMN 2005 not read (no usable normal)
+COLUMN 2006 not read (no usable normal)
+COLUMN 2007 not read (no usable normal)
+COLUMN 2008 not read (no usable normal)
+COLUMN 2009 not read (no usable normal)
+VERDICT bound items 5 skipped_plays 0 HELD
+rc 42
+== F0 contact fold 0
+COLUMN 1000 level 413 of 37903 HELD
+COLUMN 1001 level 531 of 37903 HELD
+COLUMN 1002 level 271 of 37903 HELD
+COLUMN 1003 level 251 of 37903 HELD
+COLUMN 1004 level 690 of 37903 HELD
+COLUMN 2000 not read (no usable normal)
+COLUMN 2001 not read (no usable normal)
+COLUMN 2002 not read (no usable normal)
+COLUMN 2003 not read (no usable normal)
+COLUMN 2004 not read (no usable normal)
+COLUMN 2005 not read (no usable normal)
+COLUMN 2006 not read (no usable normal)
+COLUMN 2007 not read (no usable normal)
+COLUMN 2008 not read (no usable normal)
+COLUMN 2009 not read (no usable normal)
+VERDICT bound items 5 skipped_plays 0 HELD
+rc 42
+== G0 joint fold 0
+COLUMN 1000 level 326 of 23833 HELD
+COLUMN 1001 level 329 of 23833 HELD
+COLUMN 1002 level 139 of 23833 HELD
+COLUMN 1003 level 308 of 23833 HELD
+COLUMN 1004 level 225 of 23833 HELD
+VERDICT bound items 5 skipped_plays 0 HELD
+rc 42
+== F0 joint fold 0
+COLUMN 1000 level 326 of 23833 HELD
+COLUMN 1001 level 329 of 23833 HELD
+COLUMN 1002 level 139 of 23833 HELD
+COLUMN 1003 level 308 of 23833 HELD
+COLUMN 1004 level 225 of 23833 HELD
+VERDICT bound items 5 skipped_plays 0 HELD
+rc 42
+== G0 deform fold 0
+COLUMN 1000 level 0 of 7428 HELD
+COLUMN 1001 level 29 of 7428 HELD
+COLUMN 1002 level 122 of 7428 HELD
+COLUMN 1003 level 0 of 7428 HELD
+COLUMN 1004 level 297 of 7428 FAILED
+COLUMN 1005 level 94 of 7428 HELD
+COLUMN 1006 level 121 of 7428 HELD
+COLUMN 1007 level 145 of 7428 HELD
+COLUMN 1008 level 82 of 7428 HELD
+COLUMN 1009 level 170 of 7428 FAILED
+VERDICT bound items 10 skipped_plays 0 FAILED
+rc 42
+== F0 deform fold 0
+COLUMN 1000 level 0 of 7428 HELD
+COLUMN 1001 level 29 of 7428 HELD
+COLUMN 1002 level 193 of 7428 FAILED
+COLUMN 1003 level 62 of 7428 HELD
+COLUMN 1004 level 316 of 7428 FAILED
+COLUMN 1005 level 241 of 7428 FAILED
+COLUMN 1006 level 121 of 7428 HELD
+COLUMN 1007 level 145 of 7428 HELD
+COLUMN 1008 level 82 of 7428 HELD
+COLUMN 1009 level 190 of 7428 FAILED
+VERDICT bound items 10 skipped_plays 0 FAILED
+rc 42
+== G0 bench fold 0
+COLUMN 1000 level 929 of 86276 HELD
+VERDICT bound items 1 skipped_plays 0 HELD
+rc 42
+== F0 bench fold 0
+COLUMN 1000 level 929 of 86276 HELD
+VERDICT bound items 1 skipped_plays 0 HELD
+rc 42
+== F1 friction fold 0
+PLAY s1/final/slide_1.txt flagged in some column HELD
+PLAY s1/final/slip_16.txt flagged in some column HELD
+PLAY s2/final/slip_16_b.txt flagged in some column HELD
+VERDICT detect items 3 skipped_plays 0 HELD
+rc 42
+== F1 penalty fold 0
+PLAY s2/final/rest_16_a.txt flagged in some column HELD
+PLAY s2/final/rest_1_b.txt flagged in some column HELD
+VERDICT detect items 2 skipped_plays 0 HELD
+rc 42
+== F1 limit damping fold 0
+PLAY limits_final/rel1_1.txt flagged in some column HELD
+PLAY limits_final/rel2_1.txt flagged in some column HELD
+VERDICT detect items 2 skipped_plays 0 HELD
+rc 42
+== F2 friction fold 0
+COLUMN 1000 flagged 24 of 1098 FAILED
+COLUMN 1001 flagged 12 of 1098 HELD
+COLUMN 1002 flagged 6 of 1098 HELD
+COLUMN 1003 flagged 62 of 1098 FAILED
+COLUMN 1004 flagged 15 of 1098 HELD
+VERDICT place items 5 skipped_plays 0 FAILED
+rc 42
+== F3 mu fold 0
+PLAY s2/final/slip_16_b.txt column 1000 magnitudes 3900 10876 23703 49944 HELD
+PLAY s1/final/slide_1.txt column 1001 magnitudes 1538550 3077311 6154587 12309294 HELD
+PLAY s1/final/slip_16.txt column 1001 magnitudes 688373209 1376744911 2753485961 5506957496 HELD
+PLAY s2/final/slip_16_b.txt column 1001 magnitudes 33473108 66945704 133889743 267773651 HELD
+PLAY s1/final/slip_16.txt column 1003 magnitudes 1171 1171 1171 1171 FAILED
+PLAY s1/final/slide_1.txt column 1004 magnitudes 11755 23299 45817 91376 HELD
+PLAY s1/final/slip_16.txt column 1004 magnitudes 1676804 3351076 6701772 13472394 HELD
+PLAY s2/final/slip_16_b.txt column 1004 magnitudes 99461 197864 377056 753804 HELD
+VERDICT order items 8 skipped_plays 0 FAILED
+rc 42
+== F3 pen fold 0
+PLAY s2/final/rest_16_a.txt column 1000 magnitudes 23326438 46562216 92794552 184519215 HELD
+PLAY s2/final/rest_1_b.txt column 1000 magnitudes 1534498 3064924 6112556 12152583 HELD
+PLAY s2/final/rest_16_a.txt column 1002 magnitudes 20352 42905 87756 176963 HELD
+PLAY s2/final/rest_16_a.txt column 1003 magnitudes 9062 20337 40755 82123 HELD
+PLAY s2/final/rest_1_b.txt column 1003 magnitudes 283 283 283 283 FAILED
+VERDICT order items 5 skipped_plays 0 FAILED
+rc 42
+== F3 ld fold 0
+PLAY limits_final/rel1_1.txt column 1000 magnitudes 21894 43776 87685 175402 HELD
+PLAY limits_final/rel2_1.txt column 1000 magnitudes 4949 9947 20019 40037 HELD
+PLAY limits_final/rel1_1.txt column 1001 magnitudes 58635 117263 234860 471338 HELD
+PLAY limits_final/rel2_1.txt column 1001 magnitudes 26497 52881 105412 209677 HELD
+VERDICT order items 4 skipped_plays 0 HELD
+rc 42
+== F4 friction fold 0
+COLUMN 1000 flagged 31 of 4007 HELD
+COLUMN 1001 flagged 8 of 4007 HELD
+COLUMN 1002 flagged 44 of 4007 HELD
+COLUMN 1003 flagged 86 of 4007 FAILED
+COLUMN 1004 flagged 38 of 4007 HELD
+VERDICT silence items 5 skipped_plays 0 FAILED
+rc 42
+== G0 contact fold 1
+COLUMN 1000 level 305 of 34721 HELD
+COLUMN 1001 level 361 of 34721 HELD
+COLUMN 1002 level 240 of 34721 HELD
+COLUMN 1003 level 596 of 34721 HELD
+COLUMN 1004 level 392 of 34721 HELD
+COLUMN 2000 not read (no usable normal)
+COLUMN 2001 not read (no usable normal)
+COLUMN 2002 not read (no usable normal)
+COLUMN 2003 not read (no usable normal)
+COLUMN 2004 not read (no usable normal)
+COLUMN 2005 not read (no usable normal)
+COLUMN 2006 not read (no usable normal)
+COLUMN 2007 not read (no usable normal)
+COLUMN 2008 not read (no usable normal)
+COLUMN 2009 not read (no usable normal)
+VERDICT bound items 5 skipped_plays 0 HELD
+rc 42
+== F0 contact fold 1
+COLUMN 1000 level 305 of 34721 HELD
+COLUMN 1001 level 361 of 34721 HELD
+COLUMN 1002 level 240 of 34721 HELD
+COLUMN 1003 level 596 of 34721 HELD
+COLUMN 1004 level 392 of 34721 HELD
+COLUMN 2000 not read (no usable normal)
+COLUMN 2001 not read (no usable normal)
+COLUMN 2002 not read (no usable normal)
+COLUMN 2003 not read (no usable normal)
+COLUMN 2004 not read (no usable normal)
+COLUMN 2005 not read (no usable normal)
+COLUMN 2006 not read (no usable normal)
+COLUMN 2007 not read (no usable normal)
+COLUMN 2008 not read (no usable normal)
+COLUMN 2009 not read (no usable normal)
+VERDICT bound items 5 skipped_plays 0 HELD
+rc 42
+== G0 joint fold 1
+COLUMN 1000 level 551 of 52333 HELD
+COLUMN 1001 level 582 of 52333 HELD
+COLUMN 1002 level 593 of 52333 HELD
+COLUMN 1003 level 689 of 52333 HELD
+COLUMN 1004 level 345 of 52333 HELD
+VERDICT bound items 5 skipped_plays 0 HELD
+rc 42
+== F0 joint fold 1
+COLUMN 1000 level 551 of 52333 HELD
+COLUMN 1001 level 582 of 52333 HELD
+COLUMN 1002 level 593 of 52333 HELD
+COLUMN 1003 level 689 of 52333 HELD
+COLUMN 1004 level 345 of 52333 HELD
+VERDICT bound items 5 skipped_plays 0 HELD
+rc 42
+== G0 deform fold 1
+COLUMN 1000 level 17 of 8828 HELD
+COLUMN 1001 level 96 of 8828 HELD
+COLUMN 1002 level 52 of 8828 HELD
+COLUMN 1003 level 0 of 8828 HELD
+COLUMN 1004 level 0 of 8828 HELD
+COLUMN 1005 level 0 of 8828 HELD
+COLUMN 1006 level 89 of 8828 HELD
+COLUMN 1007 level 93 of 8828 HELD
+COLUMN 1008 level 39 of 8828 HELD
+COLUMN 1009 level 24 of 8828 HELD
+VERDICT bound items 10 skipped_plays 0 HELD
+rc 42
+== F0 deform fold 1
+COLUMN 1000 level 17 of 8828 HELD
+COLUMN 1001 level 96 of 8828 HELD
+COLUMN 1002 level 52 of 8828 HELD
+COLUMN 1003 level 0 of 8828 HELD
+COLUMN 1004 level 0 of 8828 HELD
+COLUMN 1005 level 0 of 8828 HELD
+COLUMN 1006 level 89 of 8828 HELD
+COLUMN 1007 level 93 of 8828 HELD
+COLUMN 1008 level 39 of 8828 HELD
+COLUMN 1009 level 24 of 8828 HELD
+VERDICT bound items 10 skipped_plays 0 HELD
+rc 42
+== G0 bench fold 1
+COLUMN 1000 level 752 of 86276 HELD
+VERDICT bound items 1 skipped_plays 0 HELD
+rc 42
+== F0 bench fold 1
+COLUMN 1000 level 752 of 86276 HELD
+VERDICT bound items 1 skipped_plays 0 HELD
+rc 42
+== F1 friction fold 1
+PLAY s1/final/hold_1.txt flagged in some column HELD
+PLAY s1/final/slide_16.txt flagged in some column HELD
+PLAY s2/final/slip_1_a.txt flagged in some column HELD
+VERDICT detect items 3 skipped_plays 0 HELD
+rc 42
+== F1 penalty fold 1
+PLAY s1/final/rest_1.txt flagged in some column HELD
+PLAY s2/final/rest_16_b.txt flagged in some column HELD
+VERDICT detect items 2 skipped_plays 0 HELD
+rc 42
+== F1 limit damping fold 1
+COLUMN 1000 not read (no usable normal)
+COLUMN 1001 not read (no usable normal)
+COLUMN 1002 not read (no usable normal)
+COLUMN 1003 not read (no usable normal)
+COLUMN 1004 not read (no usable normal)
+VERDICT detect items 0 skipped_plays 0 UNREAD
+rc 42
+== F2 friction fold 1
+COLUMN 1000 flagged 0 of 19 HELD
+COLUMN 1001 flagged 0 of 19 HELD
+COLUMN 1002 flagged 0 of 19 HELD
+COLUMN 1003 flagged 0 of 19 HELD
+COLUMN 1004 flagged 0 of 19 HELD
+VERDICT place items 5 skipped_plays 0 HELD
+rc 42
+== F3 mu fold 1
+PLAY s1/final/hold_1.txt column 1000 magnitudes 367 367 367 367 FAILED
+PLAY s1/final/slide_16.txt column 1000 magnitudes 628 628 628 628 FAILED
+PLAY s1/final/slide_16.txt column 1001 magnitudes 63103408 126198632 252407122 504824485 HELD
+PLAY s2/final/slip_1_a.txt column 1001 magnitudes 192285 384191 768921 1536780 HELD
+PLAY s1/final/slide_16.txt column 1004 magnitudes 467623 934956 1861534 3722248 HELD
+PLAY s2/final/slip_1_a.txt column 1004 magnitudes 3229 6606 12735 25636 HELD
+VERDICT order items 6 skipped_plays 0 FAILED
+rc 42
+== F3 pen fold 1
+PLAY s1/final/rest_1.txt column 1000 magnitudes 4570443 9135006 18210172 36203585 HELD
+PLAY s2/final/rest_16_b.txt column 1000 magnitudes 35008280 69880849 139327508 277009182 HELD
+PLAY s1/final/rest_1.txt column 1002 magnitudes 60 62 64 67 HELD
+PLAY s2/final/rest_16_b.txt column 1002 magnitudes 127221 256191 512518 1019301 HELD
+PLAY s2/final/rest_16_b.txt column 1003 magnitudes 9434 20167 41919 85732 HELD
+PLAY s1/final/rest_1.txt column 1004 magnitudes 119 119 119 119 FAILED
+VERDICT order items 6 skipped_plays 0 FAILED
+rc 42
+== F3 ld fold 1
+COLUMN 1000 not read (no usable normal)
+COLUMN 1001 not read (no usable normal)
+COLUMN 1002 not read (no usable normal)
+COLUMN 1003 not read (no usable normal)
+COLUMN 1004 not read (no usable normal)
+VERDICT order items 0 skipped_plays 0 UNREAD
+rc 42
+== F4 friction fold 1
+COLUMN 1000 flagged 30 of 1938 HELD
+COLUMN 1001 flagged 11 of 1938 HELD
+COLUMN 1002 flagged 4 of 1938 HELD
+COLUMN 1003 flagged 4 of 1938 HELD
+COLUMN 1004 flagged 11 of 1938 HELD
+VERDICT silence items 5 skipped_plays 0 HELD
+rc 42
+== G0 contact fold 2
+COLUMN 1000 level 276 of 26070 HELD
+COLUMN 1001 level 372 of 26070 HELD
+COLUMN 1002 level 246 of 26070 HELD
+COLUMN 1003 level 411 of 26070 HELD
+COLUMN 1004 level 98 of 26070 HELD
+COLUMN 2000 not read (no usable normal)
+COLUMN 2001 not read (no usable normal)
+COLUMN 2002 not read (no usable normal)
+COLUMN 2003 not read (no usable normal)
+COLUMN 2004 not read (no usable normal)
+COLUMN 2005 not read (no usable normal)
+COLUMN 2006 not read (no usable normal)
+COLUMN 2007 not read (no usable normal)
+COLUMN 2008 not read (no usable normal)
+COLUMN 2009 not read (no usable normal)
+VERDICT bound items 5 skipped_plays 0 HELD
+rc 42
+== F0 contact fold 2
+COLUMN 1000 level 276 of 26070 HELD
+COLUMN 1001 level 372 of 26070 HELD
+COLUMN 1002 level 246 of 26070 HELD
+COLUMN 1003 level 411 of 26070 HELD
+COLUMN 1004 level 98 of 26070 HELD
+COLUMN 2000 not read (no usable normal)
+COLUMN 2001 not read (no usable normal)
+COLUMN 2002 not read (no usable normal)
+COLUMN 2003 not read (no usable normal)
+COLUMN 2004 not read (no usable normal)
+COLUMN 2005 not read (no usable normal)
+COLUMN 2006 not read (no usable normal)
+COLUMN 2007 not read (no usable normal)
+COLUMN 2008 not read (no usable normal)
+COLUMN 2009 not read (no usable normal)
+VERDICT bound items 5 skipped_plays 0 HELD
+rc 42
+== G0 joint fold 2
+COLUMN 1000 level 229 of 37573 HELD
+COLUMN 1001 level 303 of 37573 HELD
+COLUMN 1002 level 299 of 37573 HELD
+COLUMN 1003 level 391 of 37573 HELD
+COLUMN 1004 level 324 of 37573 HELD
+VERDICT bound items 5 skipped_plays 0 HELD
+rc 42
+== F0 joint fold 2
+COLUMN 1000 level 229 of 37573 HELD
+COLUMN 1001 level 303 of 37573 HELD
+COLUMN 1002 level 299 of 37573 HELD
+COLUMN 1003 level 391 of 37573 HELD
+COLUMN 1004 level 324 of 37573 HELD
+VERDICT bound items 5 skipped_plays 0 HELD
+rc 42
+== G0 deform fold 2
+COLUMN 1000 level 77 of 8478 HELD
+COLUMN 1001 level 173 of 8478 FAILED
+COLUMN 1002 level 74 of 8478 HELD
+COLUMN 1003 level 158 of 8478 HELD
+COLUMN 1004 level 68 of 8478 HELD
+COLUMN 1005 level 91 of 8478 HELD
+COLUMN 1006 level 59 of 8478 HELD
+COLUMN 1007 level 247 of 8478 FAILED
+COLUMN 1008 level 48 of 8478 HELD
+COLUMN 1009 level 107 of 8478 HELD
+VERDICT bound items 10 skipped_plays 0 FAILED
+rc 42
+== F0 deform fold 2
+COLUMN 1000 level 77 of 8478 HELD
+COLUMN 1001 level 173 of 8478 FAILED
+COLUMN 1002 level 74 of 8478 HELD
+COLUMN 1003 level 168 of 8478 HELD
+COLUMN 1004 level 68 of 8478 HELD
+COLUMN 1005 level 91 of 8478 HELD
+COLUMN 1006 level 59 of 8478 HELD
+COLUMN 1007 level 247 of 8478 FAILED
+COLUMN 1008 level 48 of 8478 HELD
+COLUMN 1009 level 108 of 8478 HELD
+VERDICT bound items 10 skipped_plays 0 FAILED
+rc 42
+== G0 bench fold 2
+COLUMN 1000 level 837 of 86276 HELD
+VERDICT bound items 1 skipped_plays 0 HELD
+rc 42
+== F0 bench fold 2
+COLUMN 1000 level 837 of 86276 HELD
+VERDICT bound items 1 skipped_plays 0 HELD
+rc 42
+== F1 friction fold 2
+PLAY s1/final/hold_16.txt flagged in some column HELD
+PLAY s1/final/slip_1.txt flagged in some column HELD
+PLAY s2/final/slip_16_a.txt flagged in some column HELD
+PLAY s2/final/slip_1_b.txt flagged in some column HELD
+VERDICT detect items 4 skipped_plays 0 HELD
+rc 42
+== F1 penalty fold 2
+PLAY s1/final/rest_16.txt flagged in some column HELD
+PLAY s2/final/rest_1_a.txt flagged in some column HELD
+VERDICT detect items 2 skipped_plays 0 HELD
+rc 42
+== F1 limit damping fold 2
+PLAY limits_final/rel1_64.txt flagged in some column HELD
+PLAY limits_final/rel2_64.txt flagged in some column HELD
+VERDICT detect items 2 skipped_plays 0 HELD
+rc 42
+== F2 friction fold 2
+COLUMN 1000 flagged 20 of 1117 HELD
+COLUMN 1001 flagged 26 of 1117 FAILED
+COLUMN 1002 flagged 13 of 1117 HELD
+COLUMN 1003 flagged 43 of 1117 FAILED
+COLUMN 1004 flagged 3 of 1117 HELD
+VERDICT place items 5 skipped_plays 0 FAILED
+rc 42
+== F3 mu fold 2
+PLAY s2/final/slip_1_b.txt column 1000 magnitudes 0 27 275 644 HELD
+PLAY s1/final/hold_16.txt column 1001 magnitudes 150149 297626 584920 1116196 HELD
+PLAY s1/final/slip_1.txt column 1001 magnitudes 35372090 70727687 141387928 282575655 HELD
+PLAY s2/final/slip_16_a.txt column 1001 magnitudes 6923806 13846513 27692404 55382042 HELD
+PLAY s2/final/slip_1_b.txt column 1001 magnitudes 986507 1970167 3942857 7879251 HELD
+PLAY s2/final/slip_16_a.txt column 1002 magnitudes 607 607 607 607 FAILED
+PLAY s1/final/hold_16.txt column 1004 magnitudes 62176 124982 245661 470384 HELD
+PLAY s1/final/slip_1.txt column 1004 magnitudes 91608 183554 367455 739125 HELD
+PLAY s2/final/slip_16_a.txt column 1004 magnitudes 98469 196515 375104 750774 HELD
+PLAY s2/final/slip_1_b.txt column 1004 magnitudes 3656 7445 14338 28835 HELD
+VERDICT order items 10 skipped_plays 0 FAILED
+rc 42
+== F3 pen fold 2
+PLAY s1/final/rest_16.txt column 1000 magnitudes 85653482 171099367 341278111 678416094 HELD
+PLAY s2/final/rest_1_a.txt column 1000 magnitudes 1022519 2042636 4074020 8099282 HELD
+PLAY s1/final/rest_16.txt column 1002 magnitudes 115258 230610 460622 915481 HELD
+PLAY s1/final/rest_16.txt column 1003 magnitudes 27275 56199 112802 226435 HELD
+VERDICT order items 4 skipped_plays 0 HELD
+rc 42
+== F3 ld fold 2
+PLAY limits_final/rel1_64.txt column 1000 magnitudes 157303361 173725160 206418634 547508511 HELD
+PLAY limits_final/rel2_64.txt column 1000 magnitudes 829470 1678853 3378856 6757965 HELD
+PLAY limits_final/rel1_64.txt column 1001 magnitudes 669055261 734125104 863625001 2305406892 HELD
+PLAY limits_final/rel2_64.txt column 1001 magnitudes 8790275 17549946 34998722 69605662 HELD
+PLAY limits_final/rel2_64.txt column 1003 magnitudes 1908 1908 1908 1908 FAILED
+VERDICT order items 5 skipped_plays 0 FAILED
+rc 42
+== F4 friction fold 2
+COLUMN 1000 flagged 29 of 6538 HELD
+COLUMN 1001 flagged 131 of 6538 FAILED
+COLUMN 1002 flagged 26 of 6538 HELD
+COLUMN 1003 flagged 59 of 6538 HELD
+COLUMN 1004 flagged 109 of 6538 HELD
+VERDICT silence items 5 skipped_plays 0 FAILED
+rc 42
+== the rules read; reported, not ruled: each port's gate reading, and the chain and gripper in sample
+== PORT P_C1 contact fold 0
+COLUMN 1000 level 2511 of 37903 FAILED
+COLUMN 1001 level 12265 of 37903 FAILED
+COLUMN 1002 level 289 of 37903 HELD
+COLUMN 1003 level 252 of 37903 HELD
+COLUMN 1004 level 11692 of 37903 FAILED
+COLUMN 2000 not read (no usable normal)
+COLUMN 2001 not read (no usable normal)
+COLUMN 2002 not read (no usable normal)
+COLUMN 2003 not read (no usable normal)
+COLUMN 2004 not read (no usable normal)
+COLUMN 2005 not read (no usable normal)
+COLUMN 2006 not read (no usable normal)
+COLUMN 2007 not read (no usable normal)
+COLUMN 2008 not read (no usable normal)
+COLUMN 2009 not read (no usable normal)
+VERDICT bound items 5 skipped_plays 0 FAILED
+rc 42
+== PORT P_C1 joint fold 0
+COLUMN 1000 level 326 of 23833 HELD
+COLUMN 1001 level 329 of 23833 HELD
+COLUMN 1002 level 139 of 23833 HELD
+COLUMN 1003 level 308 of 23833 HELD
+COLUMN 1004 level 225 of 23833 HELD
+VERDICT bound items 5 skipped_plays 0 HELD
+rc 42
+== PORT P_C1 deform fold 0
+COLUMN 1000 level 135 of 7428 HELD
+COLUMN 1001 level 62 of 7428 HELD
+COLUMN 1002 level 122 of 7428 HELD
+COLUMN 1003 level 138 of 7428 HELD
+COLUMN 1004 level 498 of 7428 FAILED
+COLUMN 1005 level 361 of 7428 FAILED
+COLUMN 1006 level 168 of 7428 FAILED
+COLUMN 1007 level 145 of 7428 HELD
+COLUMN 1008 level 82 of 7428 HELD
+COLUMN 1009 level 412 of 7428 FAILED
+VERDICT bound items 10 skipped_plays 0 FAILED
+rc 42
+== PORT P_C1 bench fold 0
+COLUMN 1000 level 33670 of 86276 FAILED
+VERDICT bound items 1 skipped_plays 0 FAILED
+rc 42
+== PORT P_C1 contact fold 1
+COLUMN 1000 level 518 of 34721 HELD
+COLUMN 1001 level 17960 of 34721 FAILED
+COLUMN 1002 level 433 of 34721 HELD
+COLUMN 1003 level 785 of 34721 FAILED
+COLUMN 1004 level 16148 of 34721 FAILED
+COLUMN 2000 not read (no usable normal)
+COLUMN 2001 not read (no usable normal)
+COLUMN 2002 not read (no usable normal)
+COLUMN 2003 not read (no usable normal)
+COLUMN 2004 not read (no usable normal)
+COLUMN 2005 not read (no usable normal)
+COLUMN 2006 not read (no usable normal)
+COLUMN 2007 not read (no usable normal)
+COLUMN 2008 not read (no usable normal)
+COLUMN 2009 not read (no usable normal)
+VERDICT bound items 5 skipped_plays 0 FAILED
+rc 42
+== PORT P_C1 joint fold 1
+COLUMN 1000 level 551 of 52333 HELD
+COLUMN 1001 level 582 of 52333 HELD
+COLUMN 1002 level 593 of 52333 HELD
+COLUMN 1003 level 689 of 52333 HELD
+COLUMN 1004 level 345 of 52333 HELD
+VERDICT bound items 5 skipped_plays 0 HELD
+rc 42
+== PORT P_C1 deform fold 1
+COLUMN 1000 level 1201 of 8828 FAILED
+COLUMN 1001 level 1074 of 8828 FAILED
+COLUMN 1002 level 52 of 8828 HELD
+COLUMN 1003 level 832 of 8828 FAILED
+COLUMN 1004 level 1494 of 8828 FAILED
+COLUMN 1005 level 70 of 8828 HELD
+COLUMN 1006 level 1179 of 8828 FAILED
+COLUMN 1007 level 981 of 8828 FAILED
+COLUMN 1008 level 39 of 8828 HELD
+COLUMN 1009 level 1030 of 8828 FAILED
+VERDICT bound items 10 skipped_plays 0 FAILED
+rc 42
+== PORT P_C1 bench fold 1
+COLUMN 1000 level 13499 of 86276 FAILED
+VERDICT bound items 1 skipped_plays 0 FAILED
+rc 42
+== PORT P_C1 contact fold 2
+COLUMN 1000 level 452 of 26070 HELD
+COLUMN 1001 level 8047 of 26070 FAILED
+COLUMN 1002 level 271 of 26070 HELD
+COLUMN 1003 level 430 of 26070 HELD
+COLUMN 1004 level 6223 of 26070 FAILED
+COLUMN 2000 not read (no usable normal)
+COLUMN 2001 not read (no usable normal)
+COLUMN 2002 not read (no usable normal)
+COLUMN 2003 not read (no usable normal)
+COLUMN 2004 not read (no usable normal)
+COLUMN 2005 not read (no usable normal)
+COLUMN 2006 not read (no usable normal)
+COLUMN 2007 not read (no usable normal)
+COLUMN 2008 not read (no usable normal)
+COLUMN 2009 not read (no usable normal)
+VERDICT bound items 5 skipped_plays 0 FAILED
+rc 42
+== PORT P_C1 joint fold 2
+COLUMN 1000 level 229 of 37573 HELD
+COLUMN 1001 level 303 of 37573 HELD
+COLUMN 1002 level 299 of 37573 HELD
+COLUMN 1003 level 391 of 37573 HELD
+COLUMN 1004 level 324 of 37573 HELD
+VERDICT bound items 5 skipped_plays 0 HELD
+rc 42
+== PORT P_C1 deform fold 2
+COLUMN 1000 level 2184 of 8478 FAILED
+COLUMN 1001 level 1187 of 8478 FAILED
+COLUMN 1002 level 155 of 8478 HELD
+COLUMN 1003 level 2273 of 8478 FAILED
+COLUMN 1004 level 1172 of 8478 FAILED
+COLUMN 1005 level 1224 of 8478 FAILED
+COLUMN 1006 level 1071 of 8478 FAILED
+COLUMN 1007 level 919 of 8478 FAILED
+COLUMN 1008 level 48 of 8478 HELD
+COLUMN 1009 level 1316 of 8478 FAILED
+VERDICT bound items 10 skipped_plays 0 FAILED
+rc 42
+== PORT P_C1 bench fold 2
+COLUMN 1000 level 20694 of 86276 FAILED
+VERDICT bound items 1 skipped_plays 0 FAILED
+rc 42
+== PORT P_C2 contact fold 0
+COLUMN 1000 level 1169 of 37903 FAILED
+COLUMN 1001 level 1276 of 37903 FAILED
+COLUMN 1002 level 271 of 37903 HELD
+COLUMN 1003 level 252 of 37903 HELD
+COLUMN 1004 level 715 of 37903 HELD
+COLUMN 2000 not read (no usable normal)
+COLUMN 2001 not read (no usable normal)
+COLUMN 2002 not read (no usable normal)
+COLUMN 2003 not read (no usable normal)
+COLUMN 2004 not read (no usable normal)
+COLUMN 2005 not read (no usable normal)
+COLUMN 2006 not read (no usable normal)
+COLUMN 2007 not read (no usable normal)
+COLUMN 2008 not read (no usable normal)
+COLUMN 2009 not read (no usable normal)
+VERDICT bound items 5 skipped_plays 0 FAILED
+rc 42
+== PORT P_C2 joint fold 0
+COLUMN 1000 level 326 of 23833 HELD
+COLUMN 1001 level 329 of 23833 HELD
+COLUMN 1002 level 139 of 23833 HELD
+COLUMN 1003 level 308 of 23833 HELD
+COLUMN 1004 level 225 of 23833 HELD
+VERDICT bound items 5 skipped_plays 0 HELD
+rc 42
+== PORT P_C2 deform fold 0
+COLUMN 1000 level 67 of 7428 HELD
+COLUMN 1001 level 957 of 7428 FAILED
+COLUMN 1002 level 122 of 7428 HELD
+COLUMN 1003 level 63 of 7428 HELD
+COLUMN 1004 level 1209 of 7428 FAILED
+COLUMN 1005 level 227 of 7428 FAILED
+COLUMN 1006 level 121 of 7428 HELD
+COLUMN 1007 level 471 of 7428 FAILED
+COLUMN 1008 level 82 of 7428 HELD
+COLUMN 1009 level 1047 of 7428 FAILED
+VERDICT bound items 10 skipped_plays 0 FAILED
+rc 42
+== PORT P_C2 bench fold 0
+COLUMN 1000 level 19115 of 86276 FAILED
+VERDICT bound items 1 skipped_plays 0 FAILED
+rc 42
+== PORT P_C2 contact fold 1
+COLUMN 1000 level 537 of 34721 HELD
+COLUMN 1001 level 611 of 34721 HELD
+COLUMN 1002 level 431 of 34721 HELD
+COLUMN 1003 level 779 of 34721 FAILED
+COLUMN 1004 level 608 of 34721 HELD
+COLUMN 2000 not read (no usable normal)
+COLUMN 2001 not read (no usable normal)
+COLUMN 2002 not read (no usable normal)
+COLUMN 2003 not read (no usable normal)
+COLUMN 2004 not read (no usable normal)
+COLUMN 2005 not read (no usable normal)
+COLUMN 2006 not read (no usable normal)
+COLUMN 2007 not read (no usable normal)
+COLUMN 2008 not read (no usable normal)
+COLUMN 2009 not read (no usable normal)
+VERDICT bound items 5 skipped_plays 0 FAILED
+rc 42
+== PORT P_C2 joint fold 1
+COLUMN 1000 level 551 of 52333 HELD
+COLUMN 1001 level 582 of 52333 HELD
+COLUMN 1002 level 593 of 52333 HELD
+COLUMN 1003 level 689 of 52333 HELD
+COLUMN 1004 level 345 of 52333 HELD
+VERDICT bound items 5 skipped_plays 0 HELD
+rc 42
+== PORT P_C2 deform fold 1
+COLUMN 1000 level 17 of 8828 HELD
+COLUMN 1001 level 96 of 8828 HELD
+COLUMN 1002 level 52 of 8828 HELD
+COLUMN 1003 level 0 of 8828 HELD
+COLUMN 1004 level 0 of 8828 HELD
+COLUMN 1005 level 0 of 8828 HELD
+COLUMN 1006 level 89 of 8828 HELD
+COLUMN 1007 level 93 of 8828 HELD
+COLUMN 1008 level 39 of 8828 HELD
+COLUMN 1009 level 24 of 8828 HELD
+VERDICT bound items 10 skipped_plays 0 HELD
+rc 42
+== PORT P_C2 bench fold 1
+COLUMN 1000 level 19413 of 86276 FAILED
+VERDICT bound items 1 skipped_plays 0 FAILED
+rc 42
+== PORT P_C2 contact fold 2
+COLUMN 1000 level 1226 of 26070 FAILED
+COLUMN 1001 level 1158 of 26070 FAILED
+COLUMN 1002 level 425 of 26070 HELD
+COLUMN 1003 level 423 of 26070 HELD
+COLUMN 1004 level 139 of 26070 HELD
+COLUMN 2000 not read (no usable normal)
+COLUMN 2001 not read (no usable normal)
+COLUMN 2002 not read (no usable normal)
+COLUMN 2003 not read (no usable normal)
+COLUMN 2004 not read (no usable normal)
+COLUMN 2005 not read (no usable normal)
+COLUMN 2006 not read (no usable normal)
+COLUMN 2007 not read (no usable normal)
+COLUMN 2008 not read (no usable normal)
+COLUMN 2009 not read (no usable normal)
+VERDICT bound items 5 skipped_plays 0 FAILED
+rc 42
+== PORT P_C2 joint fold 2
+COLUMN 1000 level 229 of 37573 HELD
+COLUMN 1001 level 303 of 37573 HELD
+COLUMN 1002 level 299 of 37573 HELD
+COLUMN 1003 level 391 of 37573 HELD
+COLUMN 1004 level 324 of 37573 HELD
+VERDICT bound items 5 skipped_plays 0 HELD
+rc 42
+== PORT P_C2 deform fold 2
+COLUMN 1000 level 212 of 8478 FAILED
+COLUMN 1001 level 173 of 8478 FAILED
+COLUMN 1002 level 74 of 8478 HELD
+COLUMN 1003 level 242 of 8478 FAILED
+COLUMN 1004 level 68 of 8478 HELD
+COLUMN 1005 level 91 of 8478 HELD
+COLUMN 1006 level 59 of 8478 HELD
+COLUMN 1007 level 247 of 8478 FAILED
+COLUMN 1008 level 48 of 8478 HELD
+COLUMN 1009 level 106 of 8478 HELD
+VERDICT bound items 10 skipped_plays 0 FAILED
+rc 42
+== PORT P_C2 bench fold 2
+COLUMN 1000 level 19363 of 86276 FAILED
+VERDICT bound items 1 skipped_plays 0 FAILED
+rc 42
+== PORT P_C5 contact fold 0
+COLUMN 1000 level 2471 of 37903 FAILED
+COLUMN 1001 level 11943 of 37903 FAILED
+COLUMN 1002 level 271 of 37903 HELD
+COLUMN 1003 level 252 of 37903 HELD
+COLUMN 1004 level 11501 of 37903 FAILED
+COLUMN 2000 not read (no usable normal)
+COLUMN 2001 not read (no usable normal)
+COLUMN 2002 not read (no usable normal)
+COLUMN 2003 not read (no usable normal)
+COLUMN 2004 not read (no usable normal)
+COLUMN 2005 not read (no usable normal)
+COLUMN 2006 not read (no usable normal)
+COLUMN 2007 not read (no usable normal)
+COLUMN 2008 not read (no usable normal)
+COLUMN 2009 not read (no usable normal)
+VERDICT bound items 5 skipped_plays 0 FAILED
+rc 42
+== PORT P_C5 joint fold 0
+COLUMN 1000 level 326 of 23833 HELD
+COLUMN 1001 level 329 of 23833 HELD
+COLUMN 1002 level 139 of 23833 HELD
+COLUMN 1003 level 308 of 23833 HELD
+COLUMN 1004 level 225 of 23833 HELD
+VERDICT bound items 5 skipped_plays 0 HELD
+rc 42
+== PORT P_C5 deform fold 0
+COLUMN 1000 level 125 of 7428 HELD
+COLUMN 1001 level 45 of 7428 HELD
+COLUMN 1002 level 116 of 7428 HELD
+COLUMN 1003 level 128 of 7428 HELD
+COLUMN 1004 level 459 of 7428 FAILED
+COLUMN 1005 level 235 of 7428 FAILED
+COLUMN 1006 level 150 of 7428 FAILED
+COLUMN 1007 level 145 of 7428 HELD
+COLUMN 1008 level 82 of 7428 HELD
+COLUMN 1009 level 364 of 7428 FAILED
+VERDICT bound items 10 skipped_plays 0 FAILED
+rc 42
+== PORT P_C5 bench fold 0
+COLUMN 1000 level 29528 of 86276 FAILED
+VERDICT bound items 1 skipped_plays 0 FAILED
+rc 42
+== PORT P_C5 contact fold 1
+COLUMN 1000 level 518 of 34721 HELD
+COLUMN 1001 level 17847 of 34721 FAILED
+COLUMN 1002 level 397 of 34721 HELD
+COLUMN 1003 level 746 of 34721 FAILED
+COLUMN 1004 level 16105 of 34721 FAILED
+COLUMN 2000 not read (no usable normal)
+COLUMN 2001 not read (no usable normal)
+COLUMN 2002 not read (no usable normal)
+COLUMN 2003 not read (no usable normal)
+COLUMN 2004 not read (no usable normal)
+COLUMN 2005 not read (no usable normal)
+COLUMN 2006 not read (no usable normal)
+COLUMN 2007 not read (no usable normal)
+COLUMN 2008 not read (no usable normal)
+COLUMN 2009 not read (no usable normal)
+VERDICT bound items 5 skipped_plays 0 FAILED
+rc 42
+== PORT P_C5 joint fold 1
+COLUMN 1000 level 551 of 52333 HELD
+COLUMN 1001 level 582 of 52333 HELD
+COLUMN 1002 level 593 of 52333 HELD
+COLUMN 1003 level 689 of 52333 HELD
+COLUMN 1004 level 345 of 52333 HELD
+VERDICT bound items 5 skipped_plays 0 HELD
+rc 42
+== PORT P_C5 deform fold 1
+COLUMN 1000 level 1190 of 8828 FAILED
+COLUMN 1001 level 1070 of 8828 FAILED
+COLUMN 1002 level 60 of 8828 HELD
+COLUMN 1003 level 828 of 8828 FAILED
+COLUMN 1004 level 776 of 8828 FAILED
+COLUMN 1005 level 27 of 8828 HELD
+COLUMN 1006 level 1098 of 8828 FAILED
+COLUMN 1007 level 892 of 8828 FAILED
+COLUMN 1008 level 39 of 8828 HELD
+COLUMN 1009 level 1005 of 8828 FAILED
+VERDICT bound items 10 skipped_plays 0 FAILED
+rc 42
+== PORT P_C5 bench fold 1
+COLUMN 1000 level 29868 of 86276 FAILED
+VERDICT bound items 1 skipped_plays 0 FAILED
+rc 42
+== PORT P_C5 contact fold 2
+COLUMN 1000 level 305 of 26070 HELD
+COLUMN 1001 level 7907 of 26070 FAILED
+COLUMN 1002 level 272 of 26070 HELD
+COLUMN 1003 level 430 of 26070 HELD
+COLUMN 1004 level 6060 of 26070 FAILED
+COLUMN 2000 not read (no usable normal)
+COLUMN 2001 not read (no usable normal)
+COLUMN 2002 not read (no usable normal)
+COLUMN 2003 not read (no usable normal)
+COLUMN 2004 not read (no usable normal)
+COLUMN 2005 not read (no usable normal)
+COLUMN 2006 not read (no usable normal)
+COLUMN 2007 not read (no usable normal)
+COLUMN 2008 not read (no usable normal)
+COLUMN 2009 not read (no usable normal)
+VERDICT bound items 5 skipped_plays 0 FAILED
+rc 42
+== PORT P_C5 joint fold 2
+COLUMN 1000 level 229 of 37573 HELD
+COLUMN 1001 level 303 of 37573 HELD
+COLUMN 1002 level 299 of 37573 HELD
+COLUMN 1003 level 391 of 37573 HELD
+COLUMN 1004 level 324 of 37573 HELD
+VERDICT bound items 5 skipped_plays 0 HELD
+rc 42
+== PORT P_C5 deform fold 2
+COLUMN 1000 level 2037 of 8478 FAILED
+COLUMN 1001 level 1133 of 8478 FAILED
+COLUMN 1002 level 74 of 8478 HELD
+COLUMN 1003 level 2158 of 8478 FAILED
+COLUMN 1004 level 1066 of 8478 FAILED
+COLUMN 1005 level 1100 of 8478 FAILED
+COLUMN 1006 level 1034 of 8478 FAILED
+COLUMN 1007 level 899 of 8478 FAILED
+COLUMN 1008 level 48 of 8478 HELD
+COLUMN 1009 level 1141 of 8478 FAILED
+VERDICT bound items 10 skipped_plays 0 FAILED
+rc 42
+== PORT P_C5 bench fold 2
+COLUMN 1000 level 29644 of 86276 FAILED
+VERDICT bound items 1 skipped_plays 0 FAILED
+rc 42
+== PORT P_J2 contact fold 0
+COLUMN 1000 level 413 of 37903 HELD
+COLUMN 1001 level 531 of 37903 HELD
+COLUMN 1002 level 271 of 37903 HELD
+COLUMN 1003 level 251 of 37903 HELD
+COLUMN 1004 level 690 of 37903 HELD
+COLUMN 2000 not read (no usable normal)
+COLUMN 2001 not read (no usable normal)
+COLUMN 2002 not read (no usable normal)
+COLUMN 2003 not read (no usable normal)
+COLUMN 2004 not read (no usable normal)
+COLUMN 2005 not read (no usable normal)
+COLUMN 2006 not read (no usable normal)
+COLUMN 2007 not read (no usable normal)
+COLUMN 2008 not read (no usable normal)
+COLUMN 2009 not read (no usable normal)
+VERDICT bound items 5 skipped_plays 0 HELD
+rc 42
+== PORT P_J2 joint fold 0
+COLUMN 1000 level 1857 of 23833 FAILED
+COLUMN 1001 level 1861 of 23833 FAILED
+COLUMN 1002 level 139 of 23833 HELD
+COLUMN 1003 level 308 of 23833 HELD
+COLUMN 1004 level 225 of 23833 HELD
+VERDICT bound items 5 skipped_plays 0 FAILED
+rc 42
+== PORT P_J2 deform fold 0
+COLUMN 1000 level 0 of 7428 HELD
+COLUMN 1001 level 29 of 7428 HELD
+COLUMN 1002 level 122 of 7428 HELD
+COLUMN 1003 level 0 of 7428 HELD
+COLUMN 1004 level 297 of 7428 FAILED
+COLUMN 1005 level 94 of 7428 HELD
+COLUMN 1006 level 121 of 7428 HELD
+COLUMN 1007 level 145 of 7428 HELD
+COLUMN 1008 level 82 of 7428 HELD
+COLUMN 1009 level 170 of 7428 FAILED
+VERDICT bound items 10 skipped_plays 0 FAILED
+rc 42
+== PORT P_J2 bench fold 0
+COLUMN 1000 level 23278 of 86276 FAILED
+VERDICT bound items 1 skipped_plays 0 FAILED
+rc 42
+== PORT P_J2 contact fold 1
+COLUMN 1000 level 305 of 34721 HELD
+COLUMN 1001 level 361 of 34721 HELD
+COLUMN 1002 level 240 of 34721 HELD
+COLUMN 1003 level 596 of 34721 HELD
+COLUMN 1004 level 392 of 34721 HELD
+COLUMN 2000 not read (no usable normal)
+COLUMN 2001 not read (no usable normal)
+COLUMN 2002 not read (no usable normal)
+COLUMN 2003 not read (no usable normal)
+COLUMN 2004 not read (no usable normal)
+COLUMN 2005 not read (no usable normal)
+COLUMN 2006 not read (no usable normal)
+COLUMN 2007 not read (no usable normal)
+COLUMN 2008 not read (no usable normal)
+COLUMN 2009 not read (no usable normal)
+VERDICT bound items 5 skipped_plays 0 HELD
+rc 42
+== PORT P_J2 joint fold 1
+COLUMN 1000 level 6798 of 52333 FAILED
+COLUMN 1001 level 6911 of 52333 FAILED
+COLUMN 1002 level 593 of 52333 HELD
+COLUMN 1003 level 689 of 52333 HELD
+COLUMN 1004 level 345 of 52333 HELD
+VERDICT bound items 5 skipped_plays 0 FAILED
+rc 42
+== PORT P_J2 deform fold 1
+COLUMN 1000 level 17 of 8828 HELD
+COLUMN 1001 level 96 of 8828 HELD
+COLUMN 1002 level 52 of 8828 HELD
+COLUMN 1003 level 0 of 8828 HELD
+COLUMN 1004 level 0 of 8828 HELD
+COLUMN 1005 level 0 of 8828 HELD
+COLUMN 1006 level 89 of 8828 HELD
+COLUMN 1007 level 93 of 8828 HELD
+COLUMN 1008 level 39 of 8828 HELD
+COLUMN 1009 level 24 of 8828 HELD
+VERDICT bound items 10 skipped_plays 0 HELD
+rc 42
+== PORT P_J2 bench fold 1
+COLUMN 1000 level 23154 of 86276 FAILED
+VERDICT bound items 1 skipped_plays 0 FAILED
+rc 42
+== PORT P_J2 contact fold 2
+COLUMN 1000 level 276 of 26070 HELD
+COLUMN 1001 level 372 of 26070 HELD
+COLUMN 1002 level 246 of 26070 HELD
+COLUMN 1003 level 411 of 26070 HELD
+COLUMN 1004 level 98 of 26070 HELD
+COLUMN 2000 not read (no usable normal)
+COLUMN 2001 not read (no usable normal)
+COLUMN 2002 not read (no usable normal)
+COLUMN 2003 not read (no usable normal)
+COLUMN 2004 not read (no usable normal)
+COLUMN 2005 not read (no usable normal)
+COLUMN 2006 not read (no usable normal)
+COLUMN 2007 not read (no usable normal)
+COLUMN 2008 not read (no usable normal)
+COLUMN 2009 not read (no usable normal)
+VERDICT bound items 5 skipped_plays 0 HELD
+rc 42
+== PORT P_J2 joint fold 2
+COLUMN 1000 level 267 of 37573 HELD
+COLUMN 1001 level 341 of 37573 HELD
+COLUMN 1002 level 299 of 37573 HELD
+COLUMN 1003 level 391 of 37573 HELD
+COLUMN 1004 level 324 of 37573 HELD
+VERDICT bound items 5 skipped_plays 0 HELD
+rc 42
+== PORT P_J2 deform fold 2
+COLUMN 1000 level 77 of 8478 HELD
+COLUMN 1001 level 173 of 8478 FAILED
+COLUMN 1002 level 74 of 8478 HELD
+COLUMN 1003 level 158 of 8478 HELD
+COLUMN 1004 level 68 of 8478 HELD
+COLUMN 1005 level 91 of 8478 HELD
+COLUMN 1006 level 59 of 8478 HELD
+COLUMN 1007 level 247 of 8478 FAILED
+COLUMN 1008 level 48 of 8478 HELD
+COLUMN 1009 level 107 of 8478 HELD
+VERDICT bound items 10 skipped_plays 0 FAILED
+rc 42
+== PORT P_J2 bench fold 2
+COLUMN 1000 level 23269 of 86276 FAILED
+VERDICT bound items 1 skipped_plays 0 FAILED
+rc 42
+== PORT P_J1 contact fold 0
+COLUMN 1000 level 413 of 37903 HELD
+COLUMN 1001 level 531 of 37903 HELD
+COLUMN 1002 level 271 of 37903 HELD
+COLUMN 1003 level 251 of 37903 HELD
+COLUMN 1004 level 690 of 37903 HELD
+COLUMN 2000 not read (no usable normal)
+COLUMN 2001 not read (no usable normal)
+COLUMN 2002 not read (no usable normal)
+COLUMN 2003 not read (no usable normal)
+COLUMN 2004 not read (no usable normal)
+COLUMN 2005 not read (no usable normal)
+COLUMN 2006 not read (no usable normal)
+COLUMN 2007 not read (no usable normal)
+COLUMN 2008 not read (no usable normal)
+COLUMN 2009 not read (no usable normal)
+VERDICT bound items 5 skipped_plays 0 HELD
+rc 42
+== PORT P_J1 joint fold 0
+COLUMN 1000 level 13622 of 23833 FAILED
+COLUMN 1001 level 14853 of 23833 FAILED
+COLUMN 1002 level 139 of 23833 HELD
+COLUMN 1003 level 308 of 23833 HELD
+COLUMN 1004 level 225 of 23833 HELD
+VERDICT bound items 5 skipped_plays 0 FAILED
+rc 42
+== PORT P_J1 deform fold 0
+COLUMN 1000 level 0 of 7428 HELD
+COLUMN 1001 level 29 of 7428 HELD
+COLUMN 1002 level 122 of 7428 HELD
+COLUMN 1003 level 0 of 7428 HELD
+COLUMN 1004 level 297 of 7428 FAILED
+COLUMN 1005 level 94 of 7428 HELD
+COLUMN 1006 level 121 of 7428 HELD
+COLUMN 1007 level 145 of 7428 HELD
+COLUMN 1008 level 82 of 7428 HELD
+COLUMN 1009 level 170 of 7428 FAILED
+VERDICT bound items 10 skipped_plays 0 FAILED
+rc 42
+== PORT P_J1 bench fold 0
+COLUMN 1000 level 9547 of 86276 FAILED
+VERDICT bound items 1 skipped_plays 0 FAILED
+rc 42
+== PORT P_J1 contact fold 1
+COLUMN 1000 level 305 of 34721 HELD
+COLUMN 1001 level 361 of 34721 HELD
+COLUMN 1002 level 240 of 34721 HELD
+COLUMN 1003 level 596 of 34721 HELD
+COLUMN 1004 level 392 of 34721 HELD
+COLUMN 2000 not read (no usable normal)
+COLUMN 2001 not read (no usable normal)
+COLUMN 2002 not read (no usable normal)
+COLUMN 2003 not read (no usable normal)
+COLUMN 2004 not read (no usable normal)
+COLUMN 2005 not read (no usable normal)
+COLUMN 2006 not read (no usable normal)
+COLUMN 2007 not read (no usable normal)
+COLUMN 2008 not read (no usable normal)
+COLUMN 2009 not read (no usable normal)
+VERDICT bound items 5 skipped_plays 0 HELD
+rc 42
+== PORT P_J1 joint fold 1
+COLUMN 1000 level 41098 of 52333 FAILED
+COLUMN 1001 level 41774 of 52333 FAILED
+COLUMN 1002 level 593 of 52333 HELD
+COLUMN 1003 level 689 of 52333 HELD
+COLUMN 1004 level 345 of 52333 HELD
+VERDICT bound items 5 skipped_plays 0 FAILED
+rc 42
+== PORT P_J1 deform fold 1
+COLUMN 1000 level 17 of 8828 HELD
+COLUMN 1001 level 96 of 8828 HELD
+COLUMN 1002 level 52 of 8828 HELD
+COLUMN 1003 level 0 of 8828 HELD
+COLUMN 1004 level 0 of 8828 HELD
+COLUMN 1005 level 0 of 8828 HELD
+COLUMN 1006 level 89 of 8828 HELD
+COLUMN 1007 level 93 of 8828 HELD
+COLUMN 1008 level 39 of 8828 HELD
+COLUMN 1009 level 24 of 8828 HELD
+VERDICT bound items 10 skipped_plays 0 HELD
+rc 42
+== PORT P_J1 bench fold 1
+COLUMN 1000 level 9431 of 86276 FAILED
+VERDICT bound items 1 skipped_plays 0 FAILED
+rc 42
+== PORT P_J1 contact fold 2
+COLUMN 1000 level 276 of 26070 HELD
+COLUMN 1001 level 372 of 26070 HELD
+COLUMN 1002 level 246 of 26070 HELD
+COLUMN 1003 level 411 of 26070 HELD
+COLUMN 1004 level 98 of 26070 HELD
+COLUMN 2000 not read (no usable normal)
+COLUMN 2001 not read (no usable normal)
+COLUMN 2002 not read (no usable normal)
+COLUMN 2003 not read (no usable normal)
+COLUMN 2004 not read (no usable normal)
+COLUMN 2005 not read (no usable normal)
+COLUMN 2006 not read (no usable normal)
+COLUMN 2007 not read (no usable normal)
+COLUMN 2008 not read (no usable normal)
+COLUMN 2009 not read (no usable normal)
+VERDICT bound items 5 skipped_plays 0 HELD
+rc 42
+== PORT P_J1 joint fold 2
+COLUMN 1000 level 25458 of 37573 FAILED
+COLUMN 1001 level 25778 of 37573 FAILED
+COLUMN 1002 level 299 of 37573 HELD
+COLUMN 1003 level 391 of 37573 HELD
+COLUMN 1004 level 324 of 37573 HELD
+VERDICT bound items 5 skipped_plays 0 FAILED
+rc 42
+== PORT P_J1 deform fold 2
+COLUMN 1000 level 77 of 8478 HELD
+COLUMN 1001 level 173 of 8478 FAILED
+COLUMN 1002 level 74 of 8478 HELD
+COLUMN 1003 level 158 of 8478 HELD
+COLUMN 1004 level 68 of 8478 HELD
+COLUMN 1005 level 91 of 8478 HELD
+COLUMN 1006 level 59 of 8478 HELD
+COLUMN 1007 level 247 of 8478 FAILED
+COLUMN 1008 level 48 of 8478 HELD
+COLUMN 1009 level 107 of 8478 HELD
+VERDICT bound items 10 skipped_plays 0 FAILED
+rc 42
+== PORT P_J1 bench fold 2
+COLUMN 1000 level 9525 of 86276 FAILED
+VERDICT bound items 1 skipped_plays 0 FAILED
+rc 42
+== PORT P_all contact fold 0
+COLUMN 1000 level 3248 of 37903 FAILED
+COLUMN 1001 level 13022 of 37903 FAILED
+COLUMN 1002 level 308 of 37903 HELD
+COLUMN 1003 level 270 of 37903 HELD
+COLUMN 1004 level 11732 of 37903 FAILED
+COLUMN 2000 not read (no usable normal)
+COLUMN 2001 not read (no usable normal)
+COLUMN 2002 not read (no usable normal)
+COLUMN 2003 not read (no usable normal)
+COLUMN 2004 not read (no usable normal)
+COLUMN 2005 not read (no usable normal)
+COLUMN 2006 not read (no usable normal)
+COLUMN 2007 not read (no usable normal)
+COLUMN 2008 not read (no usable normal)
+COLUMN 2009 not read (no usable normal)
+VERDICT bound items 5 skipped_plays 0 FAILED
+rc 42
+== PORT P_all joint fold 0
+COLUMN 1000 level 15149 of 23833 FAILED
+COLUMN 1001 level 16197 of 23833 FAILED
+COLUMN 1002 level 139 of 23833 HELD
+COLUMN 1003 level 308 of 23833 HELD
+COLUMN 1004 level 225 of 23833 HELD
+VERDICT bound items 5 skipped_plays 0 FAILED
+rc 42
+== PORT P_all deform fold 0
+COLUMN 1000 level 135 of 7428 HELD
+COLUMN 1001 level 972 of 7428 FAILED
+COLUMN 1002 level 122 of 7428 HELD
+COLUMN 1003 level 138 of 7428 HELD
+COLUMN 1004 level 1281 of 7428 FAILED
+COLUMN 1005 level 336 of 7428 FAILED
+COLUMN 1006 level 168 of 7428 FAILED
+COLUMN 1007 level 471 of 7428 FAILED
+COLUMN 1008 level 82 of 7428 HELD
+COLUMN 1009 level 1208 of 7428 FAILED
+VERDICT bound items 10 skipped_plays 0 FAILED
+rc 42
+== PORT P_all bench fold 0
+COLUMN 1000 level 46378 of 86276 FAILED
+VERDICT bound items 1 skipped_plays 0 FAILED
+rc 42
+== PORT P_all contact fold 1
+COLUMN 1000 level 531 of 34721 HELD
+COLUMN 1001 level 17984 of 34721 FAILED
+COLUMN 1002 level 438 of 34721 HELD
+COLUMN 1003 level 783 of 34721 FAILED
+COLUMN 1004 level 16156 of 34721 FAILED
+COLUMN 2000 not read (no usable normal)
+COLUMN 2001 not read (no usable normal)
+COLUMN 2002 not read (no usable normal)
+COLUMN 2003 not read (no usable normal)
+COLUMN 2004 not read (no usable normal)
+COLUMN 2005 not read (no usable normal)
+COLUMN 2006 not read (no usable normal)
+COLUMN 2007 not read (no usable normal)
+COLUMN 2008 not read (no usable normal)
+COLUMN 2009 not read (no usable normal)
+VERDICT bound items 5 skipped_plays 0 FAILED
+rc 42
+== PORT P_all joint fold 1
+COLUMN 1000 level 47345 of 52333 FAILED
+COLUMN 1001 level 48057 of 52333 FAILED
+COLUMN 1002 level 593 of 52333 HELD
+COLUMN 1003 level 689 of 52333 HELD
+COLUMN 1004 level 345 of 52333 HELD
+VERDICT bound items 5 skipped_plays 0 FAILED
+rc 42
+== PORT P_all deform fold 1
+COLUMN 1000 level 1201 of 8828 FAILED
+COLUMN 1001 level 1074 of 8828 FAILED
+COLUMN 1002 level 52 of 8828 HELD
+COLUMN 1003 level 832 of 8828 FAILED
+COLUMN 1004 level 1494 of 8828 FAILED
+COLUMN 1005 level 70 of 8828 HELD
+COLUMN 1006 level 1179 of 8828 FAILED
+COLUMN 1007 level 981 of 8828 FAILED
+COLUMN 1008 level 39 of 8828 HELD
+COLUMN 1009 level 1030 of 8828 FAILED
+VERDICT bound items 10 skipped_plays 0 FAILED
+rc 42
+== PORT P_all bench fold 1
+COLUMN 1000 level 40471 of 86276 FAILED
+VERDICT bound items 1 skipped_plays 0 FAILED
+rc 42
+== PORT P_all contact fold 2
+COLUMN 1000 level 1371 of 26070 FAILED
+COLUMN 1001 level 8818 of 26070 FAILED
+COLUMN 1002 level 405 of 26070 HELD
+COLUMN 1003 level 431 of 26070 HELD
+COLUMN 1004 level 6245 of 26070 FAILED
+COLUMN 2000 not read (no usable normal)
+COLUMN 2001 not read (no usable normal)
+COLUMN 2002 not read (no usable normal)
+COLUMN 2003 not read (no usable normal)
+COLUMN 2004 not read (no usable normal)
+COLUMN 2005 not read (no usable normal)
+COLUMN 2006 not read (no usable normal)
+COLUMN 2007 not read (no usable normal)
+COLUMN 2008 not read (no usable normal)
+COLUMN 2009 not read (no usable normal)
+VERDICT bound items 5 skipped_plays 0 FAILED
+rc 42
+== PORT P_all joint fold 2
+COLUMN 1000 level 25477 of 37573 FAILED
+COLUMN 1001 level 25797 of 37573 FAILED
+COLUMN 1002 level 299 of 37573 HELD
+COLUMN 1003 level 391 of 37573 HELD
+COLUMN 1004 level 324 of 37573 HELD
+VERDICT bound items 5 skipped_plays 0 FAILED
+rc 42
+== PORT P_all deform fold 2
+COLUMN 1000 level 2184 of 8478 FAILED
+COLUMN 1001 level 1187 of 8478 FAILED
+COLUMN 1002 level 155 of 8478 HELD
+COLUMN 1003 level 2273 of 8478 FAILED
+COLUMN 1004 level 1172 of 8478 FAILED
+COLUMN 1005 level 1224 of 8478 FAILED
+COLUMN 1006 level 1071 of 8478 FAILED
+COLUMN 1007 level 919 of 8478 FAILED
+COLUMN 1008 level 48 of 8478 HELD
+COLUMN 1009 level 1316 of 8478 FAILED
+VERDICT bound items 10 skipped_plays 0 FAILED
+rc 42
+== PORT P_all bench fold 2
+COLUMN 1000 level 46368 of 86276 FAILED
+VERDICT bound items 1 skipped_plays 0 FAILED
+rc 42
+== IN-SAMPLE L chain
+COLUMN 1000 level 79 of 20550 HELD
+COLUMN 1001 level 247 of 20550 HELD
+COLUMN 1002 level 202 of 20550 HELD
+COLUMN 1003 level 377 of 20550 HELD
+COLUMN 1004 level 120 of 20550 HELD
+COLUMN 1005 level 102 of 20550 HELD
+COLUMN 1006 level 142 of 20550 HELD
+COLUMN 1007 level 284 of 20550 HELD
+COLUMN 1008 level 220 of 20550 HELD
+COLUMN 1009 level 266 of 20550 HELD
+COLUMN 1010 level 244 of 20550 HELD
+COLUMN 1011 level 182 of 20550 HELD
+COLUMN 1012 level 323 of 20550 HELD
+COLUMN 1013 level 129 of 20550 HELD
+VERDICT bound items 14 skipped_plays 0 HELD
+rc 42
+== IN-SAMPLE L grip
+COLUMN 1000 not read (no usable normal)
+COLUMN 1001 not read (no usable normal)
+COLUMN 1002 not read (no usable normal)
+COLUMN 1003 not read (no usable normal)
+COLUMN 1004 not read (no usable normal)
+COLUMN 1005 not read (no usable normal)
+COLUMN 1006 not read (no usable normal)
+COLUMN 1007 not read (no usable normal)
+COLUMN 1008 not read (no usable normal)
+COLUMN 1009 not read (no usable normal)
+COLUMN 1010 not read (no usable normal)
+COLUMN 1011 not read (no usable normal)
+COLUMN 1012 not read (no usable normal)
+COLUMN 1013 not read (no usable normal)
+COLUMN 1014 not read (no usable normal)
+COLUMN 1015 not read (no usable normal)
+COLUMN 1016 not read (no usable normal)
+COLUMN 1017 not read (no usable normal)
+COLUMN 1018 not read (no usable normal)
+COLUMN 1019 not read (no usable normal)
+COLUMN 1020 not read (no usable normal)
+COLUMN 1021 not read (no usable normal)
+COLUMN 1022 not read (no usable normal)
+COLUMN 1023 not read (no usable normal)
+COLUMN 1024 not read (no usable normal)
+COLUMN 1025 not read (no usable normal)
+COLUMN 1026 not read (no usable normal)
+COLUMN 1027 not read (no usable normal)
+COLUMN 1028 not read (no usable normal)
+VERDICT bound items 0 skipped_plays 0 UNREAD
+rc 42
+== IN-SAMPLE O chain
+COLUMN 1000 level 79 of 20550 HELD
+COLUMN 1001 level 247 of 20550 HELD
+COLUMN 1002 level 202 of 20550 HELD
+COLUMN 1003 level 377 of 20550 HELD
+COLUMN 1004 level 120 of 20550 HELD
+COLUMN 1005 level 102 of 20550 HELD
+COLUMN 1006 level 142 of 20550 HELD
+COLUMN 1007 level 284 of 20550 HELD
+COLUMN 1008 level 220 of 20550 HELD
+COLUMN 1009 level 266 of 20550 HELD
+COLUMN 1010 level 244 of 20550 HELD
+COLUMN 1011 level 182 of 20550 HELD
+COLUMN 1012 level 323 of 20550 HELD
+COLUMN 1013 level 129 of 20550 HELD
+VERDICT bound items 14 skipped_plays 0 HELD
+rc 42
+== IN-SAMPLE O grip
+COLUMN 1000 not read (no usable normal)
+COLUMN 1001 not read (no usable normal)
+COLUMN 1002 not read (no usable normal)
+COLUMN 1003 not read (no usable normal)
+COLUMN 1004 not read (no usable normal)
+COLUMN 1005 not read (no usable normal)
+COLUMN 1006 not read (no usable normal)
+COLUMN 1007 not read (no usable normal)
+COLUMN 1008 not read (no usable normal)
+COLUMN 1009 not read (no usable normal)
+COLUMN 1010 not read (no usable normal)
+COLUMN 1011 not read (no usable normal)
+COLUMN 1012 not read (no usable normal)
+COLUMN 1013 not read (no usable normal)
+COLUMN 1014 not read (no usable normal)
+COLUMN 1015 not read (no usable normal)
+COLUMN 1016 not read (no usable normal)
+COLUMN 1017 not read (no usable normal)
+COLUMN 1018 not read (no usable normal)
+COLUMN 1019 not read (no usable normal)
+COLUMN 1020 not read (no usable normal)
+COLUMN 1021 not read (no usable normal)
+COLUMN 1022 not read (no usable normal)
+COLUMN 1023 not read (no usable normal)
+COLUMN 1024 not read (no usable normal)
+COLUMN 1025 not read (no usable normal)
+COLUMN 1026 not read (no usable normal)
+COLUMN 1027 not read (no usable normal)
+COLUMN 1028 not read (no usable normal)
+VERDICT bound items 0 skipped_plays 0 UNREAD
+rc 42
+== IN-SAMPLE P_C1 chain
+COLUMN 1000 level 79 of 20550 HELD
+COLUMN 1001 level 247 of 20550 HELD
+COLUMN 1002 level 202 of 20550 HELD
+COLUMN 1003 level 377 of 20550 HELD
+COLUMN 1004 level 120 of 20550 HELD
+COLUMN 1005 level 102 of 20550 HELD
+COLUMN 1006 level 142 of 20550 HELD
+COLUMN 1007 level 284 of 20550 HELD
+COLUMN 1008 level 220 of 20550 HELD
+COLUMN 1009 level 266 of 20550 HELD
+COLUMN 1010 level 244 of 20550 HELD
+COLUMN 1011 level 182 of 20550 HELD
+COLUMN 1012 level 323 of 20550 HELD
+COLUMN 1013 level 129 of 20550 HELD
+VERDICT bound items 14 skipped_plays 0 HELD
+rc 42
+== IN-SAMPLE P_C1 grip
+COLUMN 1000 not read (no usable normal)
+COLUMN 1001 not read (no usable normal)
+COLUMN 1002 not read (no usable normal)
+COLUMN 1003 not read (no usable normal)
+COLUMN 1004 not read (no usable normal)
+COLUMN 1005 not read (no usable normal)
+COLUMN 1006 not read (no usable normal)
+COLUMN 1007 not read (no usable normal)
+COLUMN 1008 not read (no usable normal)
+COLUMN 1009 not read (no usable normal)
+COLUMN 1010 not read (no usable normal)
+COLUMN 1011 not read (no usable normal)
+COLUMN 1012 not read (no usable normal)
+COLUMN 1013 not read (no usable normal)
+COLUMN 1014 not read (no usable normal)
+COLUMN 1015 not read (no usable normal)
+COLUMN 1016 not read (no usable normal)
+COLUMN 1017 not read (no usable normal)
+COLUMN 1018 not read (no usable normal)
+COLUMN 1019 not read (no usable normal)
+COLUMN 1020 not read (no usable normal)
+COLUMN 1021 not read (no usable normal)
+COLUMN 1022 not read (no usable normal)
+COLUMN 1023 not read (no usable normal)
+COLUMN 1024 not read (no usable normal)
+COLUMN 1025 not read (no usable normal)
+COLUMN 1026 not read (no usable normal)
+COLUMN 1027 not read (no usable normal)
+COLUMN 1028 not read (no usable normal)
+VERDICT bound items 0 skipped_plays 0 UNREAD
+rc 42
+== IN-SAMPLE P_C2 chain
+COLUMN 1000 level 79 of 20550 HELD
+COLUMN 1001 level 247 of 20550 HELD
+COLUMN 1002 level 202 of 20550 HELD
+COLUMN 1003 level 377 of 20550 HELD
+COLUMN 1004 level 120 of 20550 HELD
+COLUMN 1005 level 102 of 20550 HELD
+COLUMN 1006 level 142 of 20550 HELD
+COLUMN 1007 level 284 of 20550 HELD
+COLUMN 1008 level 220 of 20550 HELD
+COLUMN 1009 level 266 of 20550 HELD
+COLUMN 1010 level 244 of 20550 HELD
+COLUMN 1011 level 182 of 20550 HELD
+COLUMN 1012 level 323 of 20550 HELD
+COLUMN 1013 level 129 of 20550 HELD
+VERDICT bound items 14 skipped_plays 0 HELD
+rc 42
+== IN-SAMPLE P_C2 grip
+COLUMN 1000 not read (no usable normal)
+COLUMN 1001 not read (no usable normal)
+COLUMN 1002 not read (no usable normal)
+COLUMN 1003 not read (no usable normal)
+COLUMN 1004 not read (no usable normal)
+COLUMN 1005 not read (no usable normal)
+COLUMN 1006 not read (no usable normal)
+COLUMN 1007 not read (no usable normal)
+COLUMN 1008 not read (no usable normal)
+COLUMN 1009 not read (no usable normal)
+COLUMN 1010 not read (no usable normal)
+COLUMN 1011 not read (no usable normal)
+COLUMN 1012 not read (no usable normal)
+COLUMN 1013 not read (no usable normal)
+COLUMN 1014 not read (no usable normal)
+COLUMN 1015 not read (no usable normal)
+COLUMN 1016 not read (no usable normal)
+COLUMN 1017 not read (no usable normal)
+COLUMN 1018 not read (no usable normal)
+COLUMN 1019 not read (no usable normal)
+COLUMN 1020 not read (no usable normal)
+COLUMN 1021 not read (no usable normal)
+COLUMN 1022 not read (no usable normal)
+COLUMN 1023 not read (no usable normal)
+COLUMN 1024 not read (no usable normal)
+COLUMN 1025 not read (no usable normal)
+COLUMN 1026 not read (no usable normal)
+COLUMN 1027 not read (no usable normal)
+COLUMN 1028 not read (no usable normal)
+VERDICT bound items 0 skipped_plays 0 UNREAD
+rc 42
+== IN-SAMPLE P_C5 chain
+COLUMN 1000 level 79 of 20550 HELD
+COLUMN 1001 level 247 of 20550 HELD
+COLUMN 1002 level 202 of 20550 HELD
+COLUMN 1003 level 377 of 20550 HELD
+COLUMN 1004 level 120 of 20550 HELD
+COLUMN 1005 level 102 of 20550 HELD
+COLUMN 1006 level 142 of 20550 HELD
+COLUMN 1007 level 284 of 20550 HELD
+COLUMN 1008 level 220 of 20550 HELD
+COLUMN 1009 level 266 of 20550 HELD
+COLUMN 1010 level 244 of 20550 HELD
+COLUMN 1011 level 182 of 20550 HELD
+COLUMN 1012 level 323 of 20550 HELD
+COLUMN 1013 level 129 of 20550 HELD
+VERDICT bound items 14 skipped_plays 0 HELD
+rc 42
+== IN-SAMPLE P_C5 grip
+COLUMN 1000 not read (no usable normal)
+COLUMN 1001 not read (no usable normal)
+COLUMN 1002 not read (no usable normal)
+COLUMN 1003 not read (no usable normal)
+COLUMN 1004 not read (no usable normal)
+COLUMN 1005 not read (no usable normal)
+COLUMN 1006 not read (no usable normal)
+COLUMN 1007 not read (no usable normal)
+COLUMN 1008 not read (no usable normal)
+COLUMN 1009 not read (no usable normal)
+COLUMN 1010 not read (no usable normal)
+COLUMN 1011 not read (no usable normal)
+COLUMN 1012 not read (no usable normal)
+COLUMN 1013 not read (no usable normal)
+COLUMN 1014 not read (no usable normal)
+COLUMN 1015 not read (no usable normal)
+COLUMN 1016 not read (no usable normal)
+COLUMN 1017 not read (no usable normal)
+COLUMN 1018 not read (no usable normal)
+COLUMN 1019 not read (no usable normal)
+COLUMN 1020 not read (no usable normal)
+COLUMN 1021 not read (no usable normal)
+COLUMN 1022 not read (no usable normal)
+COLUMN 1023 not read (no usable normal)
+COLUMN 1024 not read (no usable normal)
+COLUMN 1025 not read (no usable normal)
+COLUMN 1026 not read (no usable normal)
+COLUMN 1027 not read (no usable normal)
+COLUMN 1028 not read (no usable normal)
+VERDICT bound items 0 skipped_plays 0 UNREAD
+rc 42
+== IN-SAMPLE P_J2 chain
+COLUMN 1000 level 79 of 20550 HELD
+COLUMN 1001 level 247 of 20550 HELD
+COLUMN 1002 level 202 of 20550 HELD
+COLUMN 1003 level 377 of 20550 HELD
+COLUMN 1004 level 120 of 20550 HELD
+COLUMN 1005 level 102 of 20550 HELD
+COLUMN 1006 level 142 of 20550 HELD
+COLUMN 1007 level 284 of 20550 HELD
+COLUMN 1008 level 220 of 20550 HELD
+COLUMN 1009 level 266 of 20550 HELD
+COLUMN 1010 level 244 of 20550 HELD
+COLUMN 1011 level 182 of 20550 HELD
+COLUMN 1012 level 323 of 20550 HELD
+COLUMN 1013 level 129 of 20550 HELD
+VERDICT bound items 14 skipped_plays 0 HELD
+rc 42
+== IN-SAMPLE P_J2 grip
+COLUMN 1000 not read (no usable normal)
+COLUMN 1001 not read (no usable normal)
+COLUMN 1002 not read (no usable normal)
+COLUMN 1003 not read (no usable normal)
+COLUMN 1004 not read (no usable normal)
+COLUMN 1005 not read (no usable normal)
+COLUMN 1006 not read (no usable normal)
+COLUMN 1007 not read (no usable normal)
+COLUMN 1008 not read (no usable normal)
+COLUMN 1009 not read (no usable normal)
+COLUMN 1010 not read (no usable normal)
+COLUMN 1011 not read (no usable normal)
+COLUMN 1012 not read (no usable normal)
+COLUMN 1013 not read (no usable normal)
+COLUMN 1014 not read (no usable normal)
+COLUMN 1015 not read (no usable normal)
+COLUMN 1016 not read (no usable normal)
+COLUMN 1017 not read (no usable normal)
+COLUMN 1018 not read (no usable normal)
+COLUMN 1019 not read (no usable normal)
+COLUMN 1020 not read (no usable normal)
+COLUMN 1021 not read (no usable normal)
+COLUMN 1022 not read (no usable normal)
+COLUMN 1023 not read (no usable normal)
+COLUMN 1024 not read (no usable normal)
+COLUMN 1025 not read (no usable normal)
+COLUMN 1026 not read (no usable normal)
+COLUMN 1027 not read (no usable normal)
+COLUMN 1028 not read (no usable normal)
+VERDICT bound items 0 skipped_plays 0 UNREAD
+rc 42
+== IN-SAMPLE P_J1 chain
+COLUMN 1000 level 12014 of 20550 FAILED
+COLUMN 1001 level 12436 of 20550 FAILED
+COLUMN 1002 level 12383 of 20550 FAILED
+COLUMN 1003 level 12620 of 20550 FAILED
+COLUMN 1004 level 11724 of 20550 FAILED
+COLUMN 1005 level 11854 of 20550 FAILED
+COLUMN 1006 level 12226 of 20550 FAILED
+COLUMN 1007 level 12359 of 20550 FAILED
+COLUMN 1008 level 12369 of 20550 FAILED
+COLUMN 1009 level 12209 of 20550 FAILED
+COLUMN 1010 level 12177 of 20550 FAILED
+COLUMN 1011 level 12365 of 20550 FAILED
+COLUMN 1012 level 12404 of 20550 FAILED
+COLUMN 1013 level 12419 of 20550 FAILED
+VERDICT bound items 14 skipped_plays 0 FAILED
+rc 42
+== IN-SAMPLE P_J1 grip
+COLUMN 1000 not read (no usable normal)
+COLUMN 1001 not read (no usable normal)
+COLUMN 1002 not read (no usable normal)
+COLUMN 1003 not read (no usable normal)
+COLUMN 1004 not read (no usable normal)
+COLUMN 1005 not read (no usable normal)
+COLUMN 1006 not read (no usable normal)
+COLUMN 1007 not read (no usable normal)
+COLUMN 1008 not read (no usable normal)
+COLUMN 1009 not read (no usable normal)
+COLUMN 1010 not read (no usable normal)
+COLUMN 1011 not read (no usable normal)
+COLUMN 1012 not read (no usable normal)
+COLUMN 1013 not read (no usable normal)
+COLUMN 1014 not read (no usable normal)
+COLUMN 1015 not read (no usable normal)
+COLUMN 1016 not read (no usable normal)
+COLUMN 1017 not read (no usable normal)
+COLUMN 1018 not read (no usable normal)
+COLUMN 1019 not read (no usable normal)
+COLUMN 1020 not read (no usable normal)
+COLUMN 1021 not read (no usable normal)
+COLUMN 1022 not read (no usable normal)
+COLUMN 1023 not read (no usable normal)
+COLUMN 1024 not read (no usable normal)
+COLUMN 1025 not read (no usable normal)
+COLUMN 1026 not read (no usable normal)
+COLUMN 1027 not read (no usable normal)
+COLUMN 1028 not read (no usable normal)
+VERDICT bound items 0 skipped_plays 0 UNREAD
+rc 42
+== IN-SAMPLE P_all chain
+COLUMN 1000 level 12014 of 20550 FAILED
+COLUMN 1001 level 12436 of 20550 FAILED
+COLUMN 1002 level 12383 of 20550 FAILED
+COLUMN 1003 level 12620 of 20550 FAILED
+COLUMN 1004 level 11724 of 20550 FAILED
+COLUMN 1005 level 11854 of 20550 FAILED
+COLUMN 1006 level 12226 of 20550 FAILED
+COLUMN 1007 level 12359 of 20550 FAILED
+COLUMN 1008 level 12369 of 20550 FAILED
+COLUMN 1009 level 12209 of 20550 FAILED
+COLUMN 1010 level 12177 of 20550 FAILED
+COLUMN 1011 level 12365 of 20550 FAILED
+COLUMN 1012 level 12404 of 20550 FAILED
+COLUMN 1013 level 12419 of 20550 FAILED
+VERDICT bound items 14 skipped_plays 0 FAILED
+rc 42
+== IN-SAMPLE P_all grip
+COLUMN 1000 not read (no usable normal)
+COLUMN 1001 not read (no usable normal)
+COLUMN 1002 not read (no usable normal)
+COLUMN 1003 not read (no usable normal)
+COLUMN 1004 not read (no usable normal)
+COLUMN 1005 not read (no usable normal)
+COLUMN 1006 not read (no usable normal)
+COLUMN 1007 not read (no usable normal)
+COLUMN 1008 not read (no usable normal)
+COLUMN 1009 not read (no usable normal)
+COLUMN 1010 not read (no usable normal)
+COLUMN 1011 not read (no usable normal)
+COLUMN 1012 not read (no usable normal)
+COLUMN 1013 not read (no usable normal)
+COLUMN 1014 not read (no usable normal)
+COLUMN 1015 not read (no usable normal)
+COLUMN 1016 not read (no usable normal)
+COLUMN 1017 not read (no usable normal)
+COLUMN 1018 not read (no usable normal)
+COLUMN 1019 not read (no usable normal)
+COLUMN 1020 not read (no usable normal)
+COLUMN 1021 not read (no usable normal)
+COLUMN 1022 not read (no usable normal)
+COLUMN 1023 not read (no usable normal)
+COLUMN 1024 not read (no usable normal)
+COLUMN 1025 not read (no usable normal)
+COLUMN 1026 not read (no usable normal)
+COLUMN 1027 not read (no usable normal)
+COLUMN 1028 not read (no usable normal)
+VERDICT bound items 0 skipped_plays 0 UNREAD
+rc 42
+STUDY25 GATE READ FINISHED

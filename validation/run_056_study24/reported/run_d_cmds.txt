@@ -1,0 +1,27 @@
+for i in $(seq 1 120); do [ -f ~/work/BUILD_ALL_FINISHED ] && break; sleep 10; done
+cd ~/work/rec_D
+PATH=$HOME/work/probe/cxx:$PATH SUPERDEX_SRC=$HOME/work/src-v100 SUPERDEX_BUILD=$HOME/work/b-v100-32 SRC=sdx_player.cpp OUT=$HOME/work/rec_D/tools/sdx_player LIB=mochi_physics bash tools/build_player.sh > tools/sdx_player.buildlog 2>&1
+O=validation/run_056_study24/d; mkdir -p $O/runs/s1 $O/runs/s2 $O/runs/bench
+S1_CUBE="mass=1.783 radius=0.0394"; S1_H0=0.082; S1_VX=2.89; S1_VXCHAIN=1.17; S1_MU=0.388; S1_VSLIDE=3.05
+S1_MUHOLD=0.47; S1_HOLD=4.9274988; S1_SLIP=9.8549976; S1_LIFT=52.4202
+S2_MU=0.387; S2_VSTOP=1.26; S2_H0=0.064; S2_PAIR="massa=4.855 ra=0.306 massb=0.465 rb=0.0293"; S2_MUP=0.363
+S2_CARRY=9.462684; S2_SLIP=28.388052; S2_VSIDE=1.08; S2_VTOP=0.97
+export SUITE_CUBE="$S1_CUBE" SUITE_H0=$S1_H0 SUITE_VX=$S1_VX SUITE_VXCHAIN=$S1_VXCHAIN SUITE_MU=$S1_MU SUITE_VSLIDE=$S1_VSLIDE SUITE_MUHOLD=$S1_MUHOLD SUITE_HOLD=$S1_HOLD SUITE_SLIP=$S1_SLIP SUITE_LIFT=$S1_LIFT
+export S2_CUBE="$S1_CUBE" S2_MU S2_VSTOP S2_H0 S2_PAIR S2_MUP S2_CARRY S2_SLIP S2_VSIDE S2_VTOP
+date -u +"%FT%TZ suites started" >> $O/times.txt
+RIG="$PWD/tools/sdx_contact64" tools/contact_suite.sh s24_v110 > $O/log_suites.txt 2>&1
+RIG="$PWD/tools/sdx_contact64" RIGPAIR="$PWD/tools/sdx_pair64" tools/contact_suite2.sh s24_v110 >> $O/log_suites.txt 2>&1
+cp -R suites/1/s24_v110 $O/runs/s1/v110; cp -R suites/2/s24_v110 $O/runs/s2/v110
+date -u +"%FT%TZ bench started" >> $O/times.txt
+A=$HOME/work/src-v110/assets
+for sc in cart_pole half_cheetah ant; do
+  for p in "v110_64 sdx_player64" "v100_64 sdx_player64_stock" "v110_32 sdx_player32" "v100_32 sdx_player"; do
+    set -- $p
+    tools/$2 $sc $A actions/23/$sc.txt $O/runs/bench/${sc}_$1 < /dev/null > $O/runs/bench/${sc}_$1.out 2>&1
+    grep '^STATS' $O/runs/bench/${sc}_$1.out | while read -r l; do echo "${l/STATS/STATS source ${sc}_$1}"; done >> $O/runs/bench/stats.txt
+    rm -f $O/runs/bench/${sc}_$1_state.f32
+  done
+done
+date -u +"%FT%TZ finished" >> $O/times.txt
+sha256sum tools/sdx_contact64 tools/sdx_pair64 tools/sdx_player64 tools/sdx_player64_stock tools/sdx_player32 tools/sdx_player tools/sdx_*.cpp > $O/rigs.sha256
+touch ~/work/RUN_D_DONE

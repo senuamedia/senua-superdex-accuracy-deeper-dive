@@ -1,0 +1,18 @@
+N1 hold dirk23 step 1/1 (mean um/s over whole periods, periods found, amplitude um/s): L 15612.0 0 0 A 15612.0 0 0 B 0.0 0 0
+N1 hold dirk23 step 1/16 (mean um/s over whole periods, periods found, amplitude um/s): L 15612.0 0 0 A 15612.0 0 0 B 1.0 1 9010
+N1 hold sdirk12 step 1/1 (mean um/s over whole periods, periods found, amplitude um/s): L 15610.5 1 0 A 15610.5 1 0 B -21.2 1 9852
+N1 hold sdirk12 step 1/16 (mean um/s over whole periods, periods found, amplitude um/s): L 15612.0 0 0 A 15612.0 0 0 B 0.6 1 9216
+N1 hold sdirk22 step 1/1 (mean um/s over whole periods, periods found, amplitude um/s): L 15611.6 0 1 A 15611.6 0 1 B -0.5 1 9491
+N1 hold sdirk22 step 1/16 (mean um/s over whole periods, periods found, amplitude um/s): L 15611.0 0 0 A 15611.0 0 0 B 0.2 1 9280
+RULE R_N1b_L_some_hold_moves_more_than_1000_um_s : HELD
+RULE K_N1b_B_all_six_at_most_10_um_s_over_whole_periods : FAILED
+S N1b_B_be_bdf2_dirk22_as_A plays 6 differ 0 : HELD
+C11 dirk23 step 1/1 largest gap from 0.6 s: L 1.162207 (step 61) A 1.162207 (step 61) B 0.000087 (step 60)
+C11 dirk23 step 1/16 largest gap from 0.6 s: L 0.791232 (step 991) A 0.791232 (step 991) B 0.000005 (step 989)
+C11 sdirk12 step 1/1 largest gap from 0.6 s: L 1.163744 (step 115) A 1.163744 (step 115) B 0.001292 (step 116)
+C11 sdirk12 step 1/16 largest gap from 0.6 s: L 0.791266 (step 964) A 0.791266 (step 964) B 0.000145 (step 964)
+RULE R_C11b_L_reported_off_by_more_than_1_in_100_from_0.6_s : HELD
+RULE K_C11b_B_within_1_in_1000_every_step_from_0.6_s : FAILED
+S C11b_B_be_as_A plays 2 differ 0 : HELD
+DECISION N1 (second registration, Study 28 amendment 2) : NOT VALIDATED (K failed on one hold: symplectic DIRK12 at the shipped step, -21.2 um/s over whole periods against 10; the other five 0.0, 1.0, 0.6, -0.5 and 0.2). v1.1.0 creeps at 15,612 um/s in all six; with N1 the cube holds, oscillating on its anchors at up to 9.9 mm/s.
+DECISION C11 (second registration, Study 31 amendment 6) : NOT VALIDATED (K failed on one play: symplectic DIRK12 at the shipped step, 1.29 in 1,000 against 1 in 1,000; the others 0.087, 0.005 and 0.145 in 1,000). v1.1.0's report is 79% to 116% off the applied friction from 0.6 s.

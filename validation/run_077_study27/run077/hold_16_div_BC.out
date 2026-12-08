@@ -1,0 +1,5 @@
+~/work/src-P8/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(990): [Mochi] [WARNING] 
+	Solution explosion detected (0.001606,0.001619) rel=10000.000000 abs=0.000000.
+
+DIVERGED_AT step 1600
+STATS contact dt 0.000625 h0 0 vx0 0 mu 0.517 lock 1 mass 1.99 radius 0.0327 steps 3200 converged 3199 stopped 0 diverged 1 most_iterations 3 real_bits 64 extra push=5.04126700 pushat=0.5 ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 divat=1.0

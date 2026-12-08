@@ -1,0 +1,27 @@
+cloud step 1/1 L landing 19346 slide 0
+cloud step 1/1 A landing 14985 slide 0
+cloud step 1/1 B landing 14985 slide 0
+cloud step 1/4 L landing 9153 slide 2988
+cloud step 1/4 A landing 9078 slide 3601
+cloud step 1/4 B landing 9078 slide 3601
+RULE R_C6_A_landing_friction_above_1.01_mu_at_either_step : HELD
+RULE K_C6_B_landing_and_slide_within_1_in_100_of_mu_both_steps : FAILED
+S C6_B_plane_as_A plays 4 differ 0 : HELD
+I P20_A_as_run059_L s1 plays 78 differ 0 : HELD
+I P20_A_as_run059_L s2 plays 56 differ 0 : HELD
+I P20_A_as_run059_L items plays 8 differ 0 : HELD
+I P20_A_as_run059_L arm_stock plays 9 differ 0 : HELD
+I P20_A_as_run059_L arm_final plays 9 differ 0 : HELD
+I P20_A_as_run059_L chain_off plays 6 differ 0 : HELD
+I P20_A_as_run059_L chain_final plays 6 differ 0 : HELD
+I P20_A_as_run059_L chain_tight plays 3 differ 0 : HELD
+I P20_A_as_run059_L joints_stock plays 5 differ 0 : HELD
+I P20_A_as_run059_L joints_final plays 18 differ 0 : HELD
+I P20_A_as_run059_L limits_final plays 10 differ 0 : HELD
+I P20_A_as_run059_L cloud_stock plays 7 differ 0 : HELD
+I P20_A_as_run059_L cloud_final plays 7 differ 0 : HELD
+I P20_A_as_run059_L deform_stock plays 24 differ 0 : HELD
+I P20_A_as_run059_L deform_final plays 12 differ 0 : HELD
+I P20_A_as_run059_L grip_stock plays 4 differ 0 : HELD
+I P20_A_as_run059_L grip_final plays 4 differ 0 : HELD
+DECISION C6 (first form) : NOT VALIDATED (K failed: B byte for byte A on all four cloth plays; the fix never acted. Its fill skipped every detection result without collider integration weights, and the rigid cube's contacts on the cloth carry none.) R held on A: landing 14,985 and 9,078 per 10,000 against 4,660. S and I (17 parts) held.

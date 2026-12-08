@@ -1,0 +1,35 @@
+K on B: STUDY37 rule lines held 105 failed 13 ; patch F's (F1 to F6) held 13 failed 1 ; patch G's (G1 to G9) held 30 failed 0 ; values missing 85 ; measuring complete 0
+K on A: STUDY37 rule lines held 70 failed 48 ; patch F's (F1 to F6) held 10 failed 4 ; patch G's (G1 to G9) held 15 failed 15 ; values missing 85 ; measuring complete 0
+K on L: STUDY37 rule lines held 70 failed 48 ; patch F's (F1 to F6) held 10 failed 4 ; patch G's (G1 to G9) held 15 failed 15 ; values missing 85 ; measuring complete 0
+RULE K_study37_every_rule_on_B : FAILED
+  B failed | RULE E0_F0_G0_parts_played eq 0 11 : FAILED
+  B failed | RULE F3_K2_second_suite_all_seven eq 11111 1111111 : FAILED
+  B failed | RULE R1_every_rotation_vector_right all_eq 20 999999999 999999999 : FAILED
+  B failed | RULE P2_slide_friction_within_1_in_100 within 0 4120 100 : FAILED
+  B failed | RULE V2_arm_4.21_within_1_in_10000 all_within 4210000 10000 4211134 4210076 4210005 : FAILED
+  B failed | RULE V2_arm_5.78_within_1_in_10000 all_within 5780000 10000 5783222 5780193 5780012 : FAILED
+  B failed | RULE D5_stock_creeps_as_its_law_says all_within 4627 10 0 0 0 2744 : FAILED
+  B failed | RULE D6_stock_drifts all_ge 1000000 0 0 -792 -16356 : FAILED
+  B failed | RULE D8_no_step_stops_or_diverges all_eq 0 90 0 : FAILED
+  B failed | RULE GR3_stock_lets_it_creep all_le -10000 0 0 : FAILED
+  B failed | RULE B3_half_cheetah_in_order_3_folds_of_3 eq 999999999 3 : FAILED
+  B failed | RULE B3_ant_in_order_3_folds_of_3 eq 999999999 3 : FAILED
+  B failed | RULE B3_no_step_diverges_in_the_chains eq 9999999990 0 : FAILED
+I study37_A_as_L s1 plays 78 differ 0 : HELD
+I study37_A_as_L s2 plays 56 differ 0 : HELD
+I study37_A_as_L items plays 8 differ 0 : HELD
+I study37_A_as_L arm_stock plays 9 differ 0 : HELD
+I study37_A_as_L arm_final plays 9 differ 0 : HELD
+I study37_A_as_L chain_off plays 6 differ 0 : HELD
+I study37_A_as_L chain_final plays 6 differ 0 : HELD
+I study37_A_as_L chain_tight plays 3 differ 0 : HELD
+I study37_A_as_L joints_stock plays 5 differ 0 : HELD
+I study37_A_as_L joints_final plays 18 differ 0 : HELD
+I study37_A_as_L limits_final plays 10 differ 0 : HELD
+I study37_A_as_L cloud_stock plays 7 differ 0 : HELD
+I study37_A_as_L cloud_final plays 7 differ 0 : HELD
+I study37_A_as_L deform_stock plays 24 differ 0 : HELD
+I study37_A_as_L deform_final plays 12 differ 0 : HELD
+I study37_A_as_L grip_stock plays 4 differ 0 : HELD
+I study37_A_as_L grip_final plays 4 differ 0 : HELD
+I study37_A_as_L bench plays 12 differ 0 : HELD

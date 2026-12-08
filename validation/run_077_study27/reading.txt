@@ -1,0 +1,36 @@
+be cube_L 0 0 0 0 0 | arm_L 0 0 0 0 0 | cube_B 0 0 0 0 0 | arm_B 0 0 0 0 0 
+dirk22 cube_L 0 0 0 0 0 | arm_L 0 0 0 0 0 | cube_B 0 0 0 0 0 | arm_B 0 0 0 0 0 
+sdirk12 cube_L -1300000 -1300000 -1300000 -1300000 -1300000 | arm_L -1878007 -1879880 -1877345 -1879876 -1876682 | cube_B 0 0 0 0 0 | arm_B 0 0 0 0 0 
+sdirk22 cube_L 1300000 1300000 1300000 1300000 1300000 | arm_L 1879003 1878837 1878671 1878505 1878339 | cube_B 0 0 0 0 0 | arm_B 0 0 0 0 0 
+dirk23 cube_L -951666 -951666 -951666 -951666 -951666 | arm_L -1374925 -1375284 -1374564 -1375123 -1374391 | cube_B 0 0 0 0 0 | arm_B 0 0 0 0 0 
+dirk33 cube_L 0 0 0 0 0 | arm_L 0 0 0 0 0 | cube_B 0 0 0 0 0 | arm_B 0 0 0 0 0 
+bdf2 cube_L 0 -433333 -577778 -625926 -641975 | arm_L 0 -626056 -834711 -904230 -927377 | cube_B 0 0 0 0 0 | arm_B 0 0 0 0 0 
+bdf3 cube_L 0 -827273 -1117355 -1151540 -1120552 | arm_L 0 -1195463 -1614404 -1663671 -1618909 | cube_B 0 0 0 0 0 | arm_B 0 0 0 0 0 
+RULE R_S1S2_L_some_integrator_backwards_beyond_1_in_100 : HELD
+RULE K_S1S2_B_cube_and_arm_speed_0_at_steps_6_to_10_every_integrator : HELD
+I S1S2_C12_every_play_A_as_L plays 36 differ 0 : HELD
+S S1S2_B_no_divergence_as_A plays 18 differ 0 : HELD
+hold 1/1 displacement_um_after_divergence B 29.310 BC 0.000
+hold 1/16 displacement_um_after_divergence B 29.279 BC 0.000
+RULE R_C12_B_held_cube_moves_more_than_1_um_after_divergence : HELD
+RULE K_C12_BC_held_cube_moves_at_most_1_um : HELD
+S C12_BC_holds_no_divergence_as_B plays 2 differ 0 : HELD
+S C12_BC_play25_as_A s1 plays 78 differ 0 : HELD
+S C12_BC_play25_as_A s2 plays 56 differ 0 : HELD
+S C12_BC_play25_as_A items plays 8 differ 0 : HELD
+S C12_BC_play25_as_A arm_stock plays 9 differ 0 : HELD
+S C12_BC_play25_as_A arm_final plays 9 differ 0 : HELD
+S C12_BC_play25_as_A chain_off plays 6 differ 0 : HELD
+S C12_BC_play25_as_A chain_final plays 6 differ 0 : HELD
+S C12_BC_play25_as_A chain_tight plays 3 differ 0 : HELD
+S C12_BC_play25_as_A joints_stock plays 5 differ 0 : HELD
+S C12_BC_play25_as_A joints_final plays 18 differ 0 : HELD
+S C12_BC_play25_as_A limits_final plays 10 differ 0 : HELD
+S C12_BC_play25_as_A cloud_stock plays 7 differ 0 : HELD
+S C12_BC_play25_as_A cloud_final plays 7 differ 0 : HELD
+S C12_BC_play25_as_A deform_stock plays 24 differ 0 : HELD
+S C12_BC_play25_as_A deform_final plays 12 differ 0 : HELD
+S C12_BC_play25_as_A grip_stock plays 4 differ 0 : HELD
+S C12_BC_play25_as_A grip_final plays 4 differ 0 : HELD
+DECISION S1_S2 : VALIDATED (R, K, I, S held; G reported, not ruled)
+DECISION C12 : VALIDATED (R, K, I, S held; G reported, not ruled)

@@ -1,0 +1,6 @@
+P1 cart_pole: wall s A [ 0.60 0.60 0.59 0.59 0.59 ] B [ 0.50 0.50 0.50 0.50 0.50 ]; medians A 0.59 B 0.50, B faster by 0.1525; B slowest 0.50, A fastest 0.59
+P1 half_cheetah: wall s A [ 25.69 25.70 25.72 25.69 25.67 ] B [ 8.98 8.94 9.03 8.97 8.97 ]; medians A 25.69 B 8.97, B faster by 0.6508; B slowest 9.03, A fastest 25.67
+P1 ant: wall s A [ 8.17 8.16 8.19 8.19 8.21 ] B [ 3.83 3.82 3.84 3.85 3.83 ]; medians A 8.19 B 3.83, B faster by 0.5324; B slowest 3.85, A fastest 8.16
+RULE SAME_P1_B_encoders_as_A_every_play : HELD
+RULE K_P1_B_median_10_in_100_faster_and_slowest_below_A_fastest_on_ant_and_half_cheetah : HELD
+DECISION P1 (a setting: SuperDex's own shape file cache) : VALIDATED (same physics and K held)

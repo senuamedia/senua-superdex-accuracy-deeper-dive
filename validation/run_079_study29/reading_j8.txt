@@ -1,0 +1,29 @@
+L 80: rate 92729517 reported 79999997 | L 241: rate 229585918, warning 0
+B 80 step 0 rate 92729517 reported 92729517
+B 80 step 1 rate 92729513 reported 92729513
+B 80 step 2 rate 92729508 reported 92729508
+B 80 step 3 rate 92729504 reported 92729504
+B 80 step 4 rate 92729500 reported 92729500
+B 241 warning lines 1
+RULE R_J8_L_report_short_of_the_turned_rate_or_silent_clamp : HELD
+RULE K_J8_B_report_within_1_in_1000_and_the_clamp_named : HELD
+I J8_A_as_L plays 2 differ 0 : HELD
+I P10_A_as_run059_L s1 plays 78 differ 0 : HELD
+I P10_A_as_run059_L s2 plays 56 differ 0 : HELD
+I P10_A_as_run059_L items plays 8 differ 0 : HELD
+I P10_A_as_run059_L arm_stock plays 9 differ 0 : HELD
+I P10_A_as_run059_L arm_final plays 9 differ 0 : HELD
+I P10_A_as_run059_L chain_off plays 6 differ 0 : HELD
+I P10_A_as_run059_L chain_final plays 6 differ 0 : HELD
+I P10_A_as_run059_L chain_tight plays 3 differ 0 : HELD
+I P10_A_as_run059_L joints_stock plays 5 differ 0 : HELD
+I P10_A_as_run059_L joints_final plays 18 differ 0 : HELD
+I P10_A_as_run059_L limits_final plays 10 differ 0 : HELD
+I P10_A_as_run059_L cloud_stock plays 7 differ 0 : HELD
+I P10_A_as_run059_L cloud_final plays 7 differ 0 : HELD
+I P10_A_as_run059_L deform_stock plays 24 differ 0 : HELD
+I P10_A_as_run059_L deform_final plays 12 differ 0 : HELD
+I P10_A_as_run059_L grip_stock plays 4 differ 0 : HELD
+I P10_A_as_run059_L grip_final plays 4 differ 0 : HELD
+S J8_B_motion_as_A plays 2 differ 0 : HELD
+DECISION J8 : VALIDATED (R, K, I, S held; G reported, not ruled). Note: the warning's first text said the spin is clamped to a quarter turn a step; the plays show a spin set above 1/h is lost within a step (241 rad/s turns 2.30 rad in the first step, then 84.6 rad/s); the text is corrected in the patch set after this run (wording only).

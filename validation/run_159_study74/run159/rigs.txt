@@ -1,0 +1,3 @@
+3b8624801ecf4e5802c4a0d0dea929fb32c2e667eefb788c75cd8754646d8ec2  rec-r159/tools/sdx_contact64
+edc9a1aef514af3ec58460b671df027fa5a43d3bfcd18070fc251c5e8494945a  rec-r159/tools/sdx_player64
+3e8bf79892457d9b15b3ab0bc0e95d864ffe0ed1ba2f63a6b1c10bebfd8ed466  b-r159/bin/libmochi_physics_double.so

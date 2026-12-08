@@ -1,0 +1,45 @@
+fd52b61041ab80de8487dc314b5bb7589971f363c1ab9e33d018c0132d2179a0  tools/sdx_chain.cpp
+e7a9d9b269d83176d21cf952e22cf7c5c55c5c6a838521c0b17bfc9b4b43ad0b  tools/sdx_contact.cpp
+3ffabd73ca8c3c82cf9c023cfb1ec08b448f7d4d052d2bc3ab32ebe13ea9011a  tools/sdx_deform.cpp
+dc234ca7de6564ae82101181693d25bb90637db921a5c876dd970b9c43b6e0a7  tools/sdx_exit.cpp
+d8897b02e46501c6f51377fd5514544a34e691bc4ed69f8805facfb2182826e9  tools/sdx_grip.cpp
+4cd5a6f600f139ca33195470e7beb1a54901786f6e4d468a63f58808c0150e8c  tools/sdx_joint.cpp
+ad80834cecbaccdb4ac7f627358cdfd73dcd18de52ad69c4dfaa28a5125597d2  tools/sdx_pair.cpp
+0b0db1ac5526a47317509d91490347fca7d45a6176ecb87a369b2d9466b6c222  tools/sdx_player.cpp
+cfffbfaf9fb72b25abd6ff529617c1b9e58a6dcbccedf3220b7e4373c24f6cd9  tools/sdx_rotvec.cpp
+b6daae9c807f3a3ea15e7ca504b82944cc60b91fee8bfd2078728997e09fefa1  tools/build_player.sh
+bb1f52e8fdae023ffbe0131f9e99d6d61a7aefa6feeadf157d9d1f1fd45436bc  tools/play_identity.sh
+5c0db0f1c0e787189f5323924a7da8c215b9bd34f5e238b77cdcf49adcf7dda6  tools/contact_suite.sh
+13fb4706d780ea06b72021dc0601e8521b5806737114861a0340cff766ef3ffe  tools/contact_suite2.sh
+ffba44a09a44af7f9cc9bc31d36402610fdaaab21e13201c105b960d57091ddb  tools/sdx_chain64
+5b8adcc41b25f53185182492f22f6e8b39378474fbc3ee3349e845028de1fff8  tools/sdx_contact64
+dfae34b56067aade41cac8615da7c0a2c0722b9ed114c72f4fb4cc0b2d50963d  tools/sdx_deform64
+815402260a8366ed79387690f995d40a3c98e93a0a36227870ffdd7d4748f74f  tools/sdx_grip64
+e7a3729ae9fbcebe38c6bc16228d77444818e9ed6f4cd21fed5bc165cd3c83c1  tools/sdx_joint64
+b76510ec098645a275142a03e521309bd906bc1224bd7ef36342990e837cf33d  tools/sdx_pair64
+b241b46cbc1672cb29261d3be7147b13d41d366dca8d58f61a87c2808771d210  tools/sdx_player64
+5fb8339653b0a83266f7b5f3bdecd9857d6ac3331d87549ed2cc9a1ff0d7b668  tools/sdx_rotvec64
+bba345f211f808445dc95588751db1c77543bd961dccc800cf5ff2146edf0720  tools/sdx_contact64_stock
+959a3a1ac4a64418e00559dfa0d8b395b96e185a92dc59f3d518519e470090ef  tools/sdx_deform64_stock
+ff4062f677fa12c80668e569ab2ff40e0046b079aa4ea20a9de3122e021768a4  tools/sdx_grip64_stock
+219945f7ad4c470a81d3c6ac42eed3f526c4f356dd76645fe10a39809454a68c  tools/sdx_joint64_stock
+219322f276292b68b2c05c22133c2205c8e56ffca3c13cf4288fcc9834e37859  tools/sdx_player64_stock
+05cfa0a011a0bcf68434b9cbb1d51dbce64da1c14bf1bb2df18a2933e5c63301  patches/senua_contact.patch
+c3e1442befd6dee9538b8618e60c963f3cf515ba1b331c67ef4a0b0a2f5a259f  patches/senua_inertia_transport.patch
+6faaa83202139795289074d9b502557c59701d78aa455250350bc2c7597ff5a3  patches/senua_joint_limit.patch
+279c9510764649439d14d6245fd602662cdf9fd07dd1083078a06f1394e303b0  patches/senua_rotation_axis.patch
+4616029fa2ab8e93e8f37ad3d058a439c25a69f714d2bdf4f2a1cea70f99b3ba  ~/work/WD_A/build-stock/bin/libmochi_physics_double.so
+046e93010a091c21928b718e0971b6cd8020914fb620882be7e52635c66e7d25  ~/work/WD_A/build-patched/bin/libmochi_physics_double.so
+tools/sdx_chain64 loads: 	libmochi_physics_double.so => ~/work/WD_A/build-patched/bin/libmochi_physics_double.so
+tools/sdx_contact64 loads: 	libmochi_physics_double.so => ~/work/WD_A/build-patched/bin/libmochi_physics_double.so
+tools/sdx_deform64 loads: 	libmochi_physics_double.so => ~/work/WD_A/build-patched/bin/libmochi_physics_double.so
+tools/sdx_grip64 loads: 	libmochi_physics_double.so => ~/work/WD_A/build-patched/bin/libmochi_physics_double.so
+tools/sdx_joint64 loads: 	libmochi_physics_double.so => ~/work/WD_A/build-patched/bin/libmochi_physics_double.so
+tools/sdx_pair64 loads: 	libmochi_physics_double.so => ~/work/WD_A/build-patched/bin/libmochi_physics_double.so
+tools/sdx_player64 loads: 	libmochi_physics_double.so => ~/work/WD_A/build-patched/bin/libmochi_physics_double.so
+tools/sdx_rotvec64 loads: 	libmochi_physics_double.so => ~/work/WD_A/build-patched/bin/libmochi_physics_double.so
+tools/sdx_contact64_stock loads: 	libmochi_physics_double.so => ~/work/WD_A/build-stock/bin/libmochi_physics_double.so
+tools/sdx_deform64_stock loads: 	libmochi_physics_double.so => ~/work/WD_A/build-stock/bin/libmochi_physics_double.so
+tools/sdx_grip64_stock loads: 	libmochi_physics_double.so => ~/work/WD_A/build-stock/bin/libmochi_physics_double.so
+tools/sdx_joint64_stock loads: 	libmochi_physics_double.so => ~/work/WD_A/build-stock/bin/libmochi_physics_double.so
+tools/sdx_player64_stock loads: 	libmochi_physics_double.so => ~/work/WD_A/build-stock/bin/libmochi_physics_double.so

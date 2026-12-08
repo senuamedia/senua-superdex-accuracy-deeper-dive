@@ -1,0 +1,5 @@
+STATS scene ant integ be maxiter 4 sub 1 smooth -1 contact_actors_set 0 episodes 108 readings 21600 dofs 14 solver_steps 21600 converged 5770 stopped 15830 diverged 0 unset 0 most_iterations 4 enc_min -1917 enc_max 1979 wall_s 5.0 real_bits 64 worst_residual 1.65e+03 extra none
+STATS stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 15830 of_stopped 15830
+TIME user 4.92 sys 0.03 wall 4.95
+EXIT 0
+WALL_US 4960707

@@ -1,0 +1,1342 @@
+diff --git a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/contact/contact_utils.h b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/contact/contact_utils.h
+index 7538d90..38c8270 100644
+--- a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/contact/contact_utils.h
++++ b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/contact/contact_utils.h
+@@ -612,6 +612,8 @@ struct CollisionResponseResult : public NoCopy {
+   // Derivative of the force with respect to the anchor offset (elasto-plastic friction only, see
+   // ContactDetectionResult::anchorOffset), which is symmetric.
+   DynamicArray<VSymMatrix3x3r> dforceAnchor = {};
++  // K1 (ContactEvalConfig::senuaForwardK): dforce holds C1's block K, so it is not symmetric.
++  bool senuaForwardK = false;
+ 
+   CollisionResponseResult() = default;
+ 
+@@ -714,6 +716,12 @@ struct ContactEvalConfig {
+   // its block K = u w^T and the exact slip-direction term, whatever the forward Newton matrix takes. Set only by those
+   // products, and only with the switch on.
+   bool senuaVjp = false;
++
++  // K1 (Senua performance patch, SUPERDEX_C1_FORWARD_K): the evaluation is for the Newton matrix of a time step that
++  // settles (SUPERDEX_STEP_SETTLE), which takes C1's block K = u w^T so that Newton converges quadratically. Set from
++  // CSimulationParams::senuaStepForwardK, true only while such a step solves; every other evaluation (Meta's checks of
++  // the derivative, back-propagation) keeps C1's documented derivative, without K.
++  bool senuaForwardK = false;
+ };
+ 
+ // Whether the contact has dissipative terms: Coulomb or viscous friction, or normal viscous
+@@ -763,7 +771,7 @@ struct BatchCollisionResponse {
+   BatchDouble<kBatchSize> energy;
+   BatchReal3<kBatchSize> force;
+   BatchDForce<kBatchSize, kGradTarget> dForce;
+-  // A2 probe K1 (SenuaC1ForwardKOn, GradTarget::Current only): C1's block K = senuaKU senuaKW^T, zero where it is absent
++  // K1 (ContactEvalConfig::senuaForwardK, GradTarget::Current only): C1's block K = senuaKU senuaKW^T, zero where absent
+   BatchReal3<kBatchSize> senuaKU;
+   BatchReal3<kBatchSize> senuaKW;
+ };
+@@ -1649,6 +1657,11 @@ MOCHI_FORCE_INLINE void ComputeBatchContactDissipationForceDForce(
+   bool const computeEnergyFactor =
+       assemEnergy || outNonPotential || (kGradTarget == GradTarget::Previous && assemForce);
+ 
++  // K1 (ContactEvalConfig::senuaForwardK) only on a contact without normal damping: on Meta's sliding cube, whose
++  // contacts are damped, SuperDex's own derivative check (NewtonSolverParams::consistencyResDRes) measured the block
++  // moving the Newton matrix away from the derivative of the residual; without the damping, toward it.
++  [[maybe_unused]] bool const forwardK = config.senuaForwardK && !(params.normalViscousDampingCoefficient > 0_r);
++
+   // A2 probe K1 and C1G (kSenua, GradTarget::Current): w, the derivative of the step's normal force that C1's friction
+   // takes (and C5's viscous friction with C1): the penalty part's along the SDF gradient, less the damping part's along
+   // the normal where the damping acts unclamped; zero where the step's normal force is not positive (at the unilateral
+@@ -1761,7 +1774,7 @@ MOCHI_FORCE_INLINE void ComputeBatchContactDissipationForceDForce(
+       }
+       if constexpr (kSenua && kGradTarget == GradTarget::Current) {
+         // C1G: also in a vector-Jacobian product of the contact force (ContactEvalConfig::senuaVjp)
+-        if (stepNormalFriction && (SenuaC1ForwardKOn() || config.senuaVjp) && assemDForce) {
++        if (stepNormalFriction && (forwardK || config.senuaVjp) && assemDForce) {
+           // A2 probe K1: u, the friction force per unit of the step's normal force, and w, that normal force's
+           // derivative (senuaLoadDerivative).
+           V3 const u = (-(coulombCoefficient * dSmoother_ptNorm)) * slipT;
+@@ -1960,7 +1973,7 @@ MOCHI_FORCE_INLINE void ComputeBatchContactDissipationForceDForce(
+           // C5 with C1, A2 probe K1 and C1G (a vector-Jacobian product, ContactEvalConfig::senuaVjp): the load's
+           // derivative as C1's, the block K = u w^T with u = -viscousCoefficient pRelT, the force per unit of the step's
+           // normal force. C1's Coulomb friction takes the same load, so its block already holds w when it is there.
+-          if (viscousStepNormal && (SenuaC1ForwardKOn() || config.senuaVjp)) {
++          if (viscousStepNormal && (forwardK || config.senuaVjp)) {
+             V3 const uViscous = (-viscousCoefficient) * pRelT;
+             if (params.coulombFrictionCoefficient > 0) {
+               outResponse.senuaKU += uViscous;
+@@ -2633,7 +2646,7 @@ MOCHI_FORCE_INLINE void ComputeBatchCollisionForceDForce(
+   BatchCollisionResponse<kBatchSize, kGradTarget> nonPotential MOCHI_NO_INIT;
+   BatchSymMatrix3x3<kBatchSize> dForceAnchor MOCHI_NO_INIT;
+   // A2 probe K1, and C1G in a vector-Jacobian product (ContactEvalConfig::senuaVjp): C1's block K
+-  [[maybe_unused]] bool const senuaK = SenuaC1ForwardKOn() || config.senuaVjp;
++  [[maybe_unused]] bool const senuaK = config.senuaForwardK || config.senuaVjp;
+   if constexpr (kGradTarget == GradTarget::Current) {
+     if (senuaK) {  // A2 probe K1: zero unless the kernel writes C1's block
+       response.senuaKU = {};
+@@ -3129,7 +3142,8 @@ struct RigidContactSums {
+   VMatrix3x3r dForce = {};
+   VMatrix3x3r skewDForce = {};
+   VMatrix3x3r skewDForceSkew = {};
+-  VMatrix3x3r dForceSkew = {};  // A2 probe K1 (SenuaC1ForwardKOn): sum(w D S(s)); otherwise zero
++  VMatrix3x3r dForceSkew = {};  // K1 (ContactEvalConfig::senuaForwardK): sum(w D S(s)); otherwise zero
++  bool senuaForwardK = false;  // K1: the sums carry C1's block K (from ContactEvalConfig::senuaForwardK)
+ };
+ 
+ /**
+diff --git a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/solvers/line_search.h b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/solvers/line_search.h
+index 10e3b61..200be99 100644
+--- a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/solvers/line_search.h
++++ b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/solvers/line_search.h
+@@ -554,6 +554,9 @@ bool LineSearch<T>::ResidualNorm(
+   // Compute current residual norm
+   auto const resNorm0 = problem.GetResidual().Norm();
+   bool const finiteStart = IsFinite(resNorm0);
++  // SUPERDEX_STEP_SETTLE: the norm a trial must not exceed, the start's or, when the Newton solver sets one, the
++  // non-monotone reference (SnleProblem::senuaNonMonotoneReference), whichever is larger
++  auto const acceptNorm = Max(resNorm0, static_cast<decltype(resNorm0)>(problem.senuaNonMonotoneReference));
+   T const margin0 = problem.GetTrustMargin();
+ 
+   bool improved = false;
+@@ -582,7 +585,7 @@ bool LineSearch<T>::ResidualNorm(
+     }
+     auto const resNorm = problem.GetResidual().Norm();
+ 
+-    if (finiteStart && IsFinite(resNorm) && resNorm <= resNorm0) {
++    if (finiteStart && IsFinite(resNorm) && resNorm <= acceptNorm) {
+       improved = true;
+       break;
+     }
+diff --git a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/solvers/newton_solver.h b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/solvers/newton_solver.h
+index 6ff4a8f..c6f9de7 100644
+--- a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/solvers/newton_solver.h
++++ b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/solvers/newton_solver.h
+@@ -23,6 +23,7 @@
+ #include <mochi_core/solvers/line_search.h>
+ #include <mochi_core/solvers/linear_solver.h>
+ #include <mochi_core/solvers/newton_solver_status.h>
++#include <mochi_core/solvers/step_change.h>
+ 
+ #include <functional>
+ #include <memory>
+@@ -87,6 +88,20 @@ class NewtonSolver {
+   /** @brief Solves the specified system of non-linear equations. */
+   Status Solve(Problem& problem);
+ 
++  /**
++   * @brief SUPERDEX_STEP_SETTLE (Senua performance patch): the step changes of a time step's stage, or nullptr (the
++   * default) to solve as SuperDex v1.1.0 does.
++   *
++   * With one set, Solve records in @p stepChange->current the change it makes, and, when the last two steps' changes
++   * are known, also stops once every degree of freedom has settled to within the step's own error (see
++   * step_change::IsSettled), reporting ConvergenceStatus::Stopped with the reason "Settled". Its residual-norm line
++   * search is then non-monotone over the step's passes (SnleProblem::senuaNonMonotoneReference). The caller owns
++   * @p stepChange, which must outlive the next Solve.
++   */
++  void SetStepChange(StepChange<T>* stepChange) {
++    _stepChange = stepChange;
++  }
++
+  protected:
+   /**
+    * @brief Workspace with dynamic memory for the solve. It minimizes dynamic memory allocation
+@@ -241,6 +256,7 @@ class NewtonSolver {
+       _lineSearch;
+   Workspace _workspace = {};
+   std::shared_ptr<PreconditionerRecyclingManager<T>> _preconditionerRecyclingMgr = nullptr;
++  StepChange<T>* _stepChange = nullptr; // SUPERDEX_STEP_SETTLE: see SetStepChange
+ };
+ 
+ #if MOCHI_USE_EXTERN_TEMPLATE
+diff --git a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/solvers/newton_solver_status.h b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/solvers/newton_solver_status.h
+index 77dc28c..3dba4a4 100644
+--- a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/solvers/newton_solver_status.h
++++ b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/solvers/newton_solver_status.h
+@@ -97,7 +97,8 @@ struct NewtonSolverStatus {
+   std::string stopReasonStr;
+ 
+   /// @brief S3 (Senua): which stop criterion ended the solve: 0 none or converged, 1 the iteration limit, 2 the
+-  /// relative step floor (|dx| <= solRelTol |x|), 4 no improvement in the line search, 5 the elapsed time limit.
++  /// relative step floor (|dx| <= solRelTol |x|), 4 no improvement in the line search, 5 the elapsed time limit, 6
++  /// every degree of freedom settled to within the step's own error (SUPERDEX_STEP_SETTLE).
+   int senuaStopCriterion = 0;
+ 
+   /// @brief Convergence status after the solve.
+diff --git a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/solvers/snle_problem.h b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/solvers/snle_problem.h
+index 851d06a..e0eb455 100644
+--- a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/solvers/snle_problem.h
++++ b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/solvers/snle_problem.h
+@@ -184,6 +184,12 @@ class SnleProblem {
+   bool senuaTrialDRes = false;
+   bool senuaTrialDResPsd = false;
+ 
++  // SUPERDEX_STEP_SETTLE (Senua performance patch): the reference of a non-monotone residual-norm line search (Grippo,
++  // Lampariello and Lucidi 1986), set by the Newton solver to the largest residual norm of the time step's passes so
++  // far. A trial is accepted when its residual norm is no larger than the start's or this. Negative, as it is unless
++  // the solver sets it: the search is monotone, as shipped.
++  T senuaNonMonotoneReference = T(-1);
++
+   // Energy and residuals of the non-potential terms, whose residual has no potential. The
+   // objective and the residual include them too. The assembly callback sets them with the
+   // objective, and their rows at fixed DoFs must be zero, as in the residual. The residuals are
+diff --git a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/solvers/step_change.h b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/solvers/step_change.h
+new file mode 100644
+index 0000000..4d68830
+--- /dev/null
++++ b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/solvers/step_change.h
+@@ -0,0 +1,115 @@
++// Copyright (c) 2026 Senua AI. Licensed under the Apache License, Version 2.0.
++//
++// SUPERDEX_STEP_SETTLE (a performance patch of the SuperDex Deeper Dive): a time step's Newton solve stops when every
++// degree of freedom has settled to within the step's own error, instead of iterating to a fixed residual tolerance.
++#pragma once
++
++#include <mochi_core/utils/basic_utils.h>
++#include <mochi_core/utils/senua_switch.h>
++
++#include <algorithm>
++#include <cmath>
++#include <limits>
++#include <vector>
++
++namespace mochi {
++
++/**
++ * @brief SUPERDEX_STEP_SETTLE: on with SUPERDEX_PERFORMANCE=1 (and with SUPERDEX_UPLIFT=1 where the uplift is
++ * applied); 0 turns it off; unset, SuperDex v1.1.0's solve.
++ */
++inline bool StepSettleOn() {
++  static bool const kOn = SenuaPerfOn("SUPERDEX_STEP_SETTLE");
++  return kOn;
++}
++
++/**
++ * @brief The change a time step's Newton solve makes to each degree of freedom, and the changes of the step's last two
++ * steps, which give the step's own error.
++ *
++ * The island's time step fills @ref prev1 and @ref prev2 from its actors before a stage is solved, and passes this to
++ * NewtonSolver::SetStepChange. The solve writes @ref current: the sum of the increments it took. A solve without a
++ * StepChange, or with a history it cannot use, stops as SuperDex v1.1.0 stops.
++ */
++template <typename T>
++struct StepChange {
++  std::vector<T> prev1; ///< The last step's change, per degree of freedom; empty when unknown.
++  std::vector<T> prev2; ///< The change of the step before it; empty when unknown.
++  std::vector<T> current; ///< This step's change so far, per degree of freedom (written by the solve).
++  /// Each degree of freedom's inertial derivative: its generalised mass over the stage time step squared, the
++  /// derivative of the step's inertial term in it; empty when unknown.
++  std::vector<T> inertia;
++
++  /** @brief Whether the last two steps' changes and the inertia are known for @p numDofs degrees of freedom. */
++  [[nodiscard]] bool IsKnown(int numDofs) const {
++    return isize(prev1) == numDofs && isize(prev2) == numDofs && isize(inertia) == numDofs;
++  }
++};
++
++namespace step_change {
++
++/**
++ * @brief The step's own error in one degree of freedom, by Milne's device: half the second difference of its
++ * successive step changes, the third difference of its positions (the step's change @p change, and the last two
++ * steps' @p prev1 and @p prev2).
++ *
++ * Milne (1926); Hairer, Norsett and Wanner, Solving Ordinary Differential Equations I (1993): the difference of
++ * two consecutive solutions estimates the local error without a second solve.
++ *
++ * The estimate holds only while the motion is resolved, where each higher difference is smaller than the one below
++ * it (the asymptotic regime of the expansion the device rests on). Where the second difference of the changes is not
++ * smaller than the first, as at an impact or a sudden load, the change is not resolved and there is no own error to
++ * spend: zero, so the degree of freedom is held to its resolution.
++ */
++template <typename T>
++[[nodiscard]] inline T OwnError(T change, T prev1, T prev2) {
++  T const second = std::abs(change - T(2) * prev1 + prev2);
++  T const first = std::abs(change - prev1);
++  return second < first ? T(0.5) * second : T(0); // false (zero) for a difference that is not finite
++}
++
++/** @brief The spacing of the floating-point numbers at @p value: the smallest change the value can take. */
++template <typename T>
++[[nodiscard]] inline T Resolution(T value) {
++  T const a = std::abs(value);
++  return std::nextafter(a, std::numeric_limits<T>::infinity()) - a;
++}
++
++/**
++ * @brief The error one degree of freedom may keep: the step's own error (estimated with the @p pending change taken) or
++ * the resolution of its value, whichever is larger. A degree of freedom at rest, or moving at constant velocity or
++ * acceleration, has no own error, and keeps only its resolution.
++ */
++template <typename T>
++[[nodiscard]] inline T Allowed(T pending, T change, T prev1, T prev2, T value) {
++  return std::max(OwnError(change + pending, prev1, prev2), Resolution(value));
++}
++
++/**
++ * @brief Whether taking a Newton correction ends the step. @p now is the correction's size and @p last the size of the
++ * increment taken before it, each the largest of its entries over their degrees of freedom's allowed errors
++ * (@ref Allowed). The step ends when the correction is within every allowed error (@p now at most 1) and bounds what
++ * Newton leaves once it is taken. Their ratio is the iteration's contraction, and what is left is at most
++ * contraction / (1 - contraction) times the correction (Hairer and Wanner, Solving Ordinary Differential Equations II
++ * (1996), section IV.8; Deuflhard, Newton Methods for Nonlinear Problems (2004)), which is at most the correction when
++ * the contraction is at most one half. Newton's quadratic convergence gives that near the solution; a derivative that
++ * is not exact, or a step far from the solution, may not, and the solve goes on.
++ */
++template <typename T>
++[[nodiscard]] inline bool Settles(T now, T last) {
++  return now <= T(1) && T(2) * now <= last; // false for a size that is not finite
++}
++
++/**
++ * @brief Whether one degree of freedom's force balance has settled: the residual left in it, @p residual (its unbalanced
++ * generalised force at the step's end), is within the inertial force of its allowed error, @p inertia times @p allowed.
++ * Over the step, the momentum left unbalanced is then within the momentum the step's own error carries. A degree of
++ * freedom without inertia settles only at exact balance.
++ */
++template <typename T>
++[[nodiscard]] inline bool ForceSettled(T residual, T inertia, T allowed) {
++  return std::abs(residual) <= inertia * allowed; // false for a residual that is not finite
++}
++
++} // namespace step_change
++} // namespace mochi
+diff --git a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/eval_params.h b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/eval_params.h
+index 8d6155b..312a228 100644
+--- a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/eval_params.h
++++ b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/eval_params.h
+@@ -70,12 +70,19 @@ inline bool SenuaJ1ExactTangentOn() {
+   static bool const kOn = SenuaFixOn("SUPERDEX_J1_EXACT_TANGENT");
+   return kOn;
+ }
+-// A2 probe K1 (SUPERDEX_C1_FORWARD_K; off unless set): C1's friction-on-normal block K = u w^T (u the friction force
+-// per unit of the step's normal force, w that force's derivative) added to each contact point's force derivative for the
+-// current step, and every island then solves with LU or GMRES (K is not symmetric). superdex-evolved
+-// evolved/runs/a2_premise; contact_utils.h, ComputeBatchContactDissipationForceDForce and ComputeBatchCollisionForceDForce.
++// K1 (SUPERDEX_C1_FORWARD_K, a performance patch: on with SUPERDEX_PERFORMANCE=1 or the uplift, 0 turns it off; it acts
++// only where C1, SUPERDEX_FRICTION_STEP_NORMAL, is on): C1's friction-on-normal block K = u w^T (u the friction force
++// per unit of the step's normal force, w that force's derivative) added to each contact point's force derivative in the
++// Newton matrix of a time step that settles (SUPERDEX_STEP_SETTLE; CSimulationParams::senuaStepForwardK,
++// ContactEvalConfig::senuaForwardK), so that matrix is the exact derivative of C1's residual and the solve converges
++// quadratically; those islands solve with LU or GMRES (K is not symmetric). Every other evaluation, SuperDex's checks of
++// the derivative and back-propagation among them, keeps C1's documented derivative. The articulated body assembles its
++// joint-space matrix in full (AssembleReducedDResidual) and the rigid contact sums take the block as w u^T. Checked
++// with SuperDex's own central-difference check of the derivative (median mismatch 0.0003 with it, 0.217 without). Only
++// on contacts without normal damping: with it, the same check found the block moving the matrix away from the
++// derivative (contact_utils.h, ComputeBatchContactDissipationForceDForce).
+ inline bool SenuaC1ForwardKOn() {
+-  static bool const kOn = SenuaSwitchOn("SUPERDEX_C1_FORWARD_K");
++  static bool const kOn = SenuaPerfOn("SUPERDEX_C1_FORWARD_K") && SenuaFixOn("SUPERDEX_FRICTION_STEP_NORMAL");
+   return kOn;
+ }
+ // S18e: with SUPERDEX_EXACT_SATURATION=friction only the contact-friction Hessian defaults to exact (the constraint-
+diff --git a/superdex_physics/libraries/mochi/mochi_core/src/contact/contact_utils.cpp b/superdex_physics/libraries/mochi/mochi_core/src/contact/contact_utils.cpp
+index 1d44f55..7ba1dd0 100644
+--- a/superdex_physics/libraries/mochi/mochi_core/src/contact/contact_utils.cpp
++++ b/superdex_physics/libraries/mochi/mochi_core/src/contact/contact_utils.cpp
+@@ -107,6 +107,10 @@ void mochi::ComputeCollisionResponseRange(
+     CollisionResponseResult* outNonPotential,
+     real* outTrustMargin) {
+   MOCHI_PROFILE_SCOPE();
++  outResponse.senuaForwardK = config.senuaForwardK; // K1: dforce holds C1's block K
++  if (outNonPotential != nullptr) {
++    outNonPotential->senuaForwardK = config.senuaForwardK;
++  }
+ 
+   // Outputs should already be the correct size
+   MOCHI_ASSERT(!assemEnergy || (outResponse.energy.size() == isize(contactQuery.sampleIndices)));
+@@ -559,7 +563,8 @@ struct RigidContactLaneSums {
+       BatchReal3<kBatchSize> const& s,
+       bool assemEnergy,
+       bool assemForce,
+-      bool assemDForce) {
++      bool assemDForce,
++      bool forwardK = false) {
+     if (assemEnergy) {
+       energy += StaticCast<BatchDouble<kBatchSize>>(w) * response.energy;
+     }
+@@ -574,8 +579,10 @@ struct RigidContactLaneSums {
+     if constexpr (kGradTarget == GradTarget::Current) {
+       if (assemDForce) {
+         BatchReal3x3<kBatchSize> wd = w * SymToFull3x3(response.dForce);
+-        if (kSenua && SenuaC1ForwardKOn()) {  // A2 probe K1: C1's block K = u w^T, not symmetric
+-          wd += w * Outer(response.senuaKU, response.senuaKW);
++        if (kSenua && forwardK) {  // K1 (ContactEvalConfig::senuaForwardK): C1's block K = u w^T, not symmetric
++          // In these sums C1's block enters as w u^T: written u w^T, the assembled derivative held it transposed (found
++          // entry by entry with SuperDex's own central-difference check of the derivative, ConsistencyCheckResDRes)
++          wd += w * Outer(response.senuaKW, response.senuaKU);
+           dForceSkew += TimesSkew<kBatchSize>(wd, s);
+         }
+         BatchReal3x3<kBatchSize> const sd = SkewTimes<kBatchSize>(s, wd);
+@@ -630,7 +637,7 @@ static void AddBatchRigidContactSums(
+     real* outTrustMargin) {
+   BatchCollisionResponse<kBatchSize, kGradTarget> response MOCHI_NO_INIT;
+   if constexpr (kSenua && kGradTarget == GradTarget::Current) {
+-    if (SenuaC1ForwardKOn()) {  // A2 probe K1: zero unless the kernel writes C1's block
++    if (config.senuaForwardK) {  // K1: zero unless the kernel writes C1's block
+       response.senuaKU = {};
+       response.senuaKW = {};
+     }
+@@ -657,7 +664,7 @@ static void AddBatchRigidContactSums(
+       outNonPotentialLaneSums ? &nonPotential : nullptr,
+       outTrustMargin);
+ 
+-  outLaneSums.Add(response, w, leverArms, assemEnergy, assemForce, assemDForce);
++  outLaneSums.Add(response, w, leverArms, assemEnergy, assemForce, assemDForce, config.senuaForwardK);
+   if (outNonPotentialLaneSums) {
+     outNonPotentialLaneSums->Add(
+         nonPotential,
+@@ -846,6 +853,7 @@ static RigidContactSums RigidContactSumsT(
+ 
+ #undef MOCHI_BATCH_CASE
+   // clang-format on
++  sums.senuaForwardK = kSenua && config.senuaForwardK; // K1: the sums carry C1's block K
+   return sums;
+ }
+ 
+diff --git a/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp b/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp
+index c87a547..34c2128 100644
+--- a/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp
++++ b/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp
+@@ -769,6 +769,70 @@ NewtonSolverStatus<T> NewtonSolver<T>::Solve(Problem& problem) {
+     fittedSaturationHessian = SaturationHessianParams::All(true);
+   }
+   T linearResidualNorm = {}; // Expressed in the norm used to monitor linear solver convergence
++
++  // SUPERDEX_STEP_SETTLE (Senua performance patch; see SetStepChange): the change this solve makes, and, when the last
++  // two steps' changes are known, a stop once every degree of freedom has settled to within the step's own error.
++  StepChange<T>* const stepChange = _stepChange;
++  int const numDofs = problem.GetDofsSize();
++  bool const settleOn = stepChange != nullptr && stepChange->IsKnown(numDofs);
++  if (stepChange != nullptr) {
++    stepChange->current.assign(static_cast<size_t>(numDofs), T(0));
++  }
++  T stepMaxResNorm = T(0); // The largest residual norm of this solve's passes: the non-monotone search's reference.
++  ColumnVector<T> lastTaken; // The increment the last pass took (empty before the first): the contraction's reference.
++  // Whether taking the change -dx ends the step (step_change::Settles): its size and the last increment's, each
++  // measured against every degree of freedom's allowed error with -dx pending. A degree of freedom's value, whose
++  // resolution floors its allowed error, is its entry of the solution when the solution's coordinates are the degrees of
++  // freedom, and a unit value otherwise (a rotation kept as a quaternion has a coordinate more than its rotation).
++  auto const settles = [&](auto const& dx) {
++    if (lastTaken.Rows() != numDofs) {
++      return false; // no contraction is known before an increment has been taken
++    }
++    auto const x = problem.GetSolution();
++    bool const sameCoordinates = (x.Rows() == numDofs);
++    T now = T(0);
++    T last = T(0);
++    for (int i = 0; i < numDofs; ++i) {
++      auto const u = static_cast<size_t>(i);
++      T const pending = -dx(i);
++      T const value = sameCoordinates ? x(i) : T(1);
++      T const allowed = step_change::Allowed(
++          pending, stepChange->current[u], stepChange->prev1[u], stepChange->prev2[u], value);
++      now = std::max(now, std::abs(pending) / allowed);
++      last = std::max(last, std::abs(lastTaken(i)) / allowed);
++    }
++    return step_change::Settles(now, last);
++  };
++  // Takes the change -dx, already solved for, without a line search (as LineSearch::None does). The step then ends at
++  // the next pass, once its residual is assembled at the solution taken: every reader of the step (its contact forces,
++  // its friction anchors, a zero-length step that reproduces it) reads what was assembled last.
++  bool settledTaken = false;
++  // Whether, at the solution taken, every degree of freedom's residual is within the inertial force of its own error
++  // (step_change::ForceSettled), the change taken counted in its own error. The residual's rows are the degrees of
++  // freedom, as the derivative's are.
++  auto const forceSettled = [&]() {
++    auto const r = problem.GetResidual();
++    auto const x = problem.GetSolution();
++    bool const sameCoordinates = (x.Rows() == numDofs);
++    if (r.Rows() != numDofs) {
++      return false;
++    }
++    for (int i = 0; i < numDofs; ++i) {
++      auto const u = static_cast<size_t>(i);
++      T const value = sameCoordinates ? x(i) : T(1);
++      T const allowed =
++          step_change::Allowed(T(0), stepChange->current[u], stepChange->prev1[u], stepChange->prev2[u], value);
++      if (!step_change::ForceSettled(r(i), stepChange->inertia[u], allowed)) {
++        return false;
++      }
++    }
++    return true;
++  };
++  auto const takeSettled = [&](auto const& dx) {
++    dxStep = -dx;
++    problem.UpdateSolution();
++    settledTaken = true;
++  };
+   while (true) {
+     MOCHI_PROFILE_SCOPE_N("SolverIteration");
+     bool const isFirstIter = (status.numIterDone == 0);
+@@ -832,6 +896,7 @@ NewtonSolverStatus<T> NewtonSolver<T>::Solve(Problem& problem) {
+         }
+       }
+       status.resNorm = problem.GetResidual().Norm();
++      stepMaxResNorm = Max(stepMaxResNorm, status.resNorm); // SUPERDEX_STEP_SETTLE
+       // S18b (superdex-evolved; SUPERDEX_EXACT_STALL_FALLBACK, off unless set): an iteration taken on an exact
+       // (unfitted) saturation Hessian that did not lower the residual norm switches every pathway to fitted Hessians
+       // for the rest of this solve, as a failed line search already does: the residual monotonicity test of a
+@@ -892,6 +957,19 @@ NewtonSolverStatus<T> NewtonSolver<T>::Solve(Problem& problem) {
+     if (IsSolverDone(_stopCriteria, initialSolution, problem, status)) {
+       return status;
+     }
++    // SUPERDEX_STEP_SETTLE: the last pass took a settled correction (takeSettled), and its residual is now assembled.
++    // The step ends if, in every degree of freedom, the force left unbalanced is also within the inertial force of its
++    // own error (step_change::ForceSettled): the change has settled, and so has the momentum balance. Otherwise Newton
++    // goes on from here, as it would have.
++    if (settledTaken) {
++      settledTaken = false;
++      if (forceSettled()) {
++        status.convergence = ConvergenceStatus::Stopped;
++        status.stopReasonStr = "Settled";
++        status.senuaStopCriterion = 6;
++        return status;
++      }
++    }
+ 
+     // P3: the first DResidual, now that the step needs one. Not when the trust margin has already switched to fitted
+     // Hessians: the step loop below reassembles it then (reassembleDResidual), so assembling it here would be twice.
+@@ -910,6 +988,31 @@ NewtonSolverStatus<T> NewtonSolver<T>::Solve(Problem& problem) {
+     bool retry = false;
+     LinearSolverStatus linearResult;
+     do {
++      // SUPERDEX_STEP_SETTLE: the simplified Newton correction (Deuflhard 2004, Newton Methods for Nonlinear
++      // Problems, its natural monotonicity test). At a later pass, before the derivative is assembled again, the next
++      // correction is solved with the derivative already held (the last pass's) against this pass's residual. When
++      // it ends the step (step_change::Settles), it is taken, without assembling the derivative again.
++      if (settleOn && !isFirstIter && !retry && !reassembleDResidual && status.improvedInLastIter &&
++          status.itersSinceDResidualAssembly >= 1) {
++        ColumnVector<T> dxSimplified;
++        dxSimplified.Resize(numDofs);
++        dxSimplified.SetZero();
++        auto dxSimplifiedView = AsView(dxSimplified);
++        LinearSolverStatus const simplifiedResult = _linearSolver->Solve(
++            linOp,
++            problem.GetResidual(),
++            dxSimplifiedView,
++            /*hasOperatorChanged*/ false,
++            InitialGuessHint::Zero,
++            MakeConstSpan(_workspace.residualWeights));
++        if (IsConverged(simplifiedResult.convergence) && IsFinite(dxSimplified.Norm()) &&
++            settles(dxSimplified)) {
++          linearResult = simplifiedResult;
++          takeSettled(dxSimplified);
++          break;
++        }
++      }
++
+       // Assemble the dresidual, if needed. Skip it in the first iteration (unless it's a retry or
+       // the Hessians switched to fitted) because it was assembled above together with the residual
+       // and (possibly) the objective.
+@@ -1017,6 +1120,13 @@ NewtonSolverStatus<T> NewtonSolver<T>::Solve(Problem& problem) {
+         // - If this is NOT the last try: Discard the final LS iterate, restore the previous
+         //   Newton-Raphson iterate, and try Newton-Raphson iteration again using other tricks such
+         //   as SPD projection.
++        // SUPERDEX_STEP_SETTLE: when this correction ends the step (what Newton leaves once it is taken is within every
++        // degree of freedom's own error; step_change::Settles), it is taken without a line search, and the step ends at
++        // the next pass without assembling the derivative again.
++        if (settleOn && IsConverged(linearResult.convergence) && settles(dxSolve)) {
++          takeSettled(dxSolve);
++          break;
++        }
+         dxStep = -dxSolve;
+         if (MOCHI_ASSERT_VERBOSE_ENABLED && isLastTry &&
+             LineSearchUsesMerit(_params.lineSearch.type) &&
+@@ -1028,14 +1138,23 @@ NewtonSolverStatus<T> NewtonSolver<T>::Solve(Problem& problem) {
+         // P10: Newton's next DResidual with the first trial, unless this iteration is the last the limit allows, or the line
+         // search may try one step only (its sequence of DResidual assemblies is kept as shipped there: Meta's
+         // RegularizationLatch test records it)
+-        problem.senuaTrialDRes = kTrialDRes && _params.solverType == NonLinearSolverType::Newton &&
+-            _params.dResidualAssemblyPeriod <= 1 && status.numIterDone < _params.maxIter && _params.lineSearch.maxIter > 1;
++        // (not in a time step that settles: its simplified correction needs the last pass's derivative held)
++        problem.senuaTrialDRes = kTrialDRes && stepChange == nullptr &&
++            _params.solverType == NonLinearSolverType::Newton && _params.dResidualAssemblyPeriod <= 1 &&
++            status.numIterDone < _params.maxIter && _params.lineSearch.maxIter > 1;
+         problem.senuaTrialDResPsd = (psdMode == PsdProjectionMode::Always);
++        // SUPERDEX_STEP_SETTLE: a trial is judged against the largest residual of the step's passes so far, not
++        // only the last (Grippo, Lampariello and Lucidi 1986), so a pass may cross a contact's kink on its way to the
++        // answer.
++        if (stepChange != nullptr) {
++          problem.senuaNonMonotoneReference = stepMaxResNorm;
++        }
+         status.improvedInLastIter = TakeStep(
+             problem,
+             status,
+             /*takeFinalLsStepIfNoImprovement*/ isLastTry,
+             fittedSaturationHessian);
++        problem.senuaNonMonotoneReference = T(-1);
+         problem.senuaTrialDRes = false;
+         retry = !status.improvedInLastIter;
+       }
+@@ -1075,6 +1194,13 @@ NewtonSolverStatus<T> NewtonSolver<T>::Solve(Problem& problem) {
+         } // end if last try
+       } // end if retry
+     } while (retry);
++    if (stepChange != nullptr) { // SUPERDEX_STEP_SETTLE: the step's change, the sum of the increments taken
++      lastTaken.Resize(numDofs);
++      for (int i = 0; i < numDofs; ++i) {
++        stepChange->current[static_cast<size_t>(i)] += dxStep(i);
++        lastTaken(i) = dxStep(i);
++      }
++    }
+     status.totalNumLinearIterDone += linearResult.numIterDone;
+     status.worstLinearConvergence = Max(status.worstLinearConvergence, linearResult.convergence);
+ 
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/include/mochi_physics/cpp_api/mochi_structs.h b/superdex_physics/libraries/mochi/mochi_physics/include/mochi_physics/cpp_api/mochi_structs.h
+index c0a6b45..9bf2cf0 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/include/mochi_physics/cpp_api/mochi_structs.h
++++ b/superdex_physics/libraries/mochi/mochi_physics/include/mochi_physics/cpp_api/mochi_structs.h
+@@ -714,8 +714,9 @@ struct SolverStats {
+   // S3 (Senua; filled when SUPERDEX_STOP_REASON is set, else 0): why a Stopped step stopped, one reason per step: 1 the
+   // iteration limit, 2 the relative step floor (|dx| <= solRelTol |x|) with every linear solve usable, 3 a failed
+   // linear solve (a factorisation or Krylov breakdown, whatever criterion then fired), 4 no improvement in the line
+-  // search, 5 the elapsed time limit; 0 when the step did not stop. With several stopped stages or islands the reason
+-  // is the first of 3, 4, 2, 5, 1 that any of them has.
++  // search, 5 the elapsed time limit, 6 every degree of freedom settled to within the step's own error (the performance
++  // patch SUPERDEX_STEP_SETTLE); 0 when the step did not stop. With several stopped stages or islands the reason is the
++  // first of 3, 4, 2, 5, 1, 6 that any of them has.
+   int senuaStopReason = 0;
+ 
+ #if MOCHI_LANGUAGE_CPP20
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_actor_convergence.cpp b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_actor_convergence.cpp
+index 5ca6f63..783165b 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_actor_convergence.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_actor_convergence.cpp
+@@ -634,6 +634,106 @@ static void GetArticulatedActorResidualWeights(
+   }
+ }
+ 
++void GetActorGeneralisedMasses(entt::registry const& reg, entt::entity actor, ColumnVector<real>& outMasses) {
++  static_assert(
++      static_cast<int>(ActorType::Count) == 6,
++      "Please update this function when adding new actor types");
++  outMasses.Resize(0);
++  if (reg.any_of<TagArticulatedActor>(actor)) {
++    // The joint-space mass on each joint (the subtree's inertia about it, the other joints held), as the weights
++    // build it, and the joint's own inertia in a dynamic step.
++    auto const& groupMembers = reg.get<CGroupMembers>(actor);
++    auto const& parents = reg.get<CArticulatedParents>(actor);
++    auto const* joints = reg.get<CArticulatedBodyShape const>(actor).shape->GetJointsData();
++    auto const& jacobian = reg.get<CArticulatedJacobian>(actor).value;
++    auto const& linkTransforms = reg.get<CArticulatedLinkTransforms<TimeStep::Current>>(actor);
++    auto const& jointInertias = reg.get<CArticulatedInertiaParams const>(actor);
++    bool const isDynamicStep = IsFinite(reg.get<CTimeIntegratorState const>(actor).dtStage);
++    constexpr std::size_t kStackSizeBytes = 16 * 1024;
++    MOCHI_FILO_STACK_ALLOCATOR(allocator, kStackSizeBytes);
++    auto const subtrees = ComputeSubtreeInertias(reg, groupMembers, parents, linkTransforms, &allocator);
++    outMasses.Resize(reg.get<CActorDofInfo>(actor).dofsSize);
++    outMasses.SetZero();
++    for (int link = 0; link < jacobian.NumLinks(); ++link) {
++      auto const& joint = joints->dofInfo[link];
++      real const jointInertia = isDynamicStep ? jointInertias[link] : 0_r;
++      auto const linkBlock = jacobian.Link(link).block;
++      int const firstJointCol = linkBlock.Cols() - joint.GetSize();
++      auto fill = [&]<int kBlockSize>(int offset) {
++        auto const block =
++            ComputeMassBlock<kBlockSize>(subtrees[link], linkBlock, firstJointCol + (offset - joint.offset));
++        for (int d = 0; d < kBlockSize; ++d) {
++          outMasses(offset + d) = block(d, d) + jointInertia;
++        }
++      };
++      if (joint.transSize == 1) {
++        fill.template operator()<1>(joint.GetTransOffset());
++      } else if (joint.transSize == 3) {
++        fill.template operator()<3>(joint.GetTransOffset());
++      }
++      if (joint.rotSize == 1) {
++        fill.template operator()<1>(joint.GetRotOffset());
++      } else if (joint.rotSize == 3) {
++        fill.template operator()<3>(joint.GetRotOffset());
++      }
++    }
++  } else if (reg.any_of<TagRigidActor>(actor)) {
++    // The mass on the translations, the world-frame moments of inertia on the (world-frame) rotations.
++    auto const& inertia = reg.get<CRigidBodyInertia>(actor);
++    auto const moiWorld = RotateInertia(
++        inertia.GetMomentOfInertiaLocal(), reg.get<CRootTransform>(actor).worldFromLocal.GetRotation());
++    outMasses.Resize(RigidSize::kDAll);
++    for (int i = 0; i < RigidSize::kDTrans; ++i) {
++      outMasses(i) = inertia.GetMass();
++    }
++    for (int i = 0; i < RigidSize::kDRot; ++i) {
++      outMasses(RigidSize::kDTrans + i) = moiWorld[i][i];
++    }
++  } else if (reg.any_of<TagSoftActor>(actor)) {
++    auto const& lumpedMass = reg.get<CLumpedMassMatrix const>(actor);
++    if (reg.any_of<TagRomActor>(actor)) {
++      // A reduced actor's generalised masses, M_j = sum_i m_i J_ij^2, as its weights build them (every node).
++      auto const& J = reg.get<rom::CRomJacobian const>(actor).Get<rom::CRomJacobianTypes::DenseT>();
++      outMasses.Resize(J.Cols());
++      outMasses.SetZero();
++      for (int i = 0; i < J.Rows(); ++i) {
++        for (int j = 0; j < J.Cols(); ++j) {
++          outMasses(j) += lumpedMass.values[i] * Sqr(J(i, j));
++        }
++      }
++    } else {
++      outMasses.Resize(isize(lumpedMass.values));
++      for (int i = 0; i < isize(lumpedMass.values); ++i) {
++        outMasses(i) = lumpedMass.values[i];
++      }
++    }
++  } else if (reg.any_of<TagShellActor>(actor)) {
++    auto const& lumpedMass = reg.get<CLumpedMassMatrix const>(actor);
++    outMasses.Resize(isize(lumpedMass.values));
++    for (int i = 0; i < isize(lumpedMass.values); ++i) {
++      outMasses(i) = lumpedMass.values[i];
++    }
++  } else if (reg.any_of<TagRodActor>(actor)) {
++    // The nodal mass on each node's three displacements; the element's rotational inertia on its twist (none on the
++    // last node of an open rod, whose twist has no element).
++    auto const& nodalMasses = reg.get<CNodalMasses>(actor);
++    auto const& elementRotationalInertias = reg.get<CElementRotationalInertias>(actor);
++    bool const isClosedLoop = reg.get<CPolylineMesh>(actor).isClosedLoop;
++    int const numNodes = isize(nodalMasses.values);
++    outMasses.Resize(numNodes * fem::kNumRodFields);
++    outMasses.SetZero();
++    for (int node = 0; node < numNodes; ++node) {
++      int const base = node * fem::kNumRodFields;
++      outMasses(base + 0) = nodalMasses.values[node];
++      outMasses(base + 1) = nodalMasses.values[node];
++      outMasses(base + 2) = nodalMasses.values[node];
++      if (isClosedLoop || node + 1 < numNodes) {
++        outMasses(base + 3) = elementRotationalInertias.values[node];
++      }
++    }
++  }
++}
++
+ void UpdateActorConvergenceWeights(
+     entt::registry const& reg,
+     entt::entity actor,
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_actor_convergence.h b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_actor_convergence.h
+index 6da38a5..1478d06 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_actor_convergence.h
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_actor_convergence.h
+@@ -55,6 +55,15 @@ void UpdateActorConvergenceWeights(
+     CActorSnle const& actorSnle,
+     CActorConvergenceWeights& outWeights);
+ 
++/**
++ * @brief SUPERDEX_STEP_SETTLE: each degree of freedom's generalised mass, from the same inertia the convergence weights
++ * are built on: a rigid actor's mass and world-frame moments of inertia; an articulated actor's joint-space mass on
++ * each joint (its subtree's inertia about the joint, the other joints held) and the joint's own inertia; the lumped
++ * nodal masses of a soft (or a reduced soft actor's generalised masses), shell or rod actor, and a rod's element
++ * rotational inertias on its twists. Zero where a degree of freedom has none. Empty for any other actor.
++ */
++void GetActorGeneralisedMasses(entt::registry const& reg, entt::entity actor, ColumnVector<real>& outMasses);
++
+ /** @brief Invalidates convergence weights. Called e.g. when mass or material properties change. */
+ inline void InvalidateActorConvergenceWeights(entt::registry& reg, entt::entity actor) {
+   if (auto* weights = reg.try_get<CActorConvergenceWeights>(actor)) {
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_articulated_body.cpp b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_articulated_body.cpp
+index f20a596..29c8f0e 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_articulated_body.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_articulated_body.cpp
+@@ -2962,6 +2962,7 @@ static void AssembleReducedDResidual(
+     Span<entt::entity const> links,
+     ArticulatedJacobian const& jacobian,
+     CCompoundConstraintSnle const* constraintFullSnle,
++    bool senuaFull, // K1: the links' dresiduals carry C1's block K (CSimulationParams::senuaStepForwardK)
+     MatrixView<real> outJtDJ) {
+   MOCHI_ASSERT_VERBOSE(
+       outJtDJ.Rows() == jacobian.NumDofs() && outJtDJ.Cols() == jacobian.NumDofs(),
+@@ -2982,6 +2983,9 @@ static void AssembleReducedDResidual(
+         "CCompoundConstraintSnle should have been resized to the number of full DoFs in this articulated compound");
+   }
+ 
++  // K1 (senuaFull): C1's block makes each link's dresidual D_ii unsymmetric, and J^T * D * J with it, so every
++  // entry is assembled and nothing is mirrored. Without K1, as shipped: the upper triangle, mirrored.
++
+   // Scratch reused by every link, sized for a link that spans all reduced DoFs.
+   MOCHI_FILO_STACK_ALLOCATOR(tempAllocator, 64 * 1024);
+   int const numDofs = outJtDJ.Rows();
+@@ -3054,6 +3058,11 @@ static void AssembleReducedDResidual(
+       couplingJtDJ = Ji.Transpose() * couplingDJ;
+       for (int p = 0; p < numLinkDofs; ++p) {
+         int const dof = dofs[p];
++        if (senuaFull) { // K1: J_i^T * C_ij * J_j in full, and its transpose for C_ji = C_ij^T
++          outJtDJ.Row(dof) += couplingJtDJ.Row(p);
++          outJtDJ.Col(dof) += couplingJtDJ.Row(p).Transpose();
++          continue;
++        }
+         outJtDJ.Col(dof).TopRows(dof + 1) += couplingJtDJ.Row(p).LeftCols(dof + 1).Transpose();
+         outJtDJ.Row(dof).RightCols(numDofs - dof) += couplingJtDJ.Row(p).RightCols(numDofs - dof);
+       }
+@@ -3067,6 +3076,18 @@ static void AssembleReducedDResidual(
+     // diagonal. Narrower panels take more products, and wider ones compute more of the lower
+     // triangle.
+     constexpr int kPanelCols = 8;
++    if (senuaFull) { // K1: every row of J_i^T * D_ii * J_i, and every entry added
++      for (int q0 = 0; q0 < numLinkDofs; q0 += kPanelCols) {
++        int const q1 = Min(q0 + kPanelCols, numLinkDofs);
++        linkJtDJ.Block(0, q0, numLinkDofs, q1 - q0) = Ji.Transpose() * blockDJ.MiddleCols(q0, q1 - q0);
++      }
++      for (int q = 0; q < numLinkDofs; ++q) {
++        for (int p = 0; p < numLinkDofs; ++p) {
++          outJtDJ(dofs[p], dofs[q]) += linkJtDJ(p, q);
++        }
++      }
++      continue;
++    }
+     for (int q0 = 0; q0 < numLinkDofs; q0 += kPanelCols) {
+       int const q1 = Min(q0 + kPanelCols, numLinkDofs);
+       linkJtDJ.Block(0, q0, q1, q1 - q0) =
+@@ -3079,6 +3100,9 @@ static void AssembleReducedDResidual(
+     }
+   }
+ 
++  if (senuaFull) { // K1: nothing to mirror
++    return;
++  }
+   for (int col = 1; col < numDofs; ++col) {
+     for (int row = 0; row < col; ++row) {
+       outJtDJ(col, row) = outJtDJ(row, col);
+@@ -3243,7 +3267,8 @@ void articulated::compound::EntityAssemble(
+         std::holds_alternative<Matrix<real>>(outCompoundSnle.reducedDResidual),
+         "Expected dense storage.");
+     auto& JtDJ = std::get<Matrix<real>>(outCompoundSnle.reducedDResidual);
+-    AssembleReducedDResidual(reg, groupMembers.actors, jacobian.value, constraintFullSnle, JtDJ);
++    AssembleReducedDResidual(
++        reg, groupMembers.actors, jacobian.value, constraintFullSnle, simParams.value.senuaStepForwardK, JtDJ);
+     // J1c (SenuaAddInertiaTangent): J1's term in Newton's matrix.
+     if (SenuaJ1ExactTangentOn() && mochi::rigid::SenuaInertiaTransportOn()) {
+       SenuaAddInertiaTangent(
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_common_components.cpp b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_common_components.cpp
+index 264a77c..a91bbfc 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_common_components.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_common_components.cpp
+@@ -17,6 +17,21 @@
+ #include "mochi_common_components.h"
+ 
+ #include <mochi_core/contact/contact_utils.h> // S4: FloatingOriginOn
++#include <mochi_core/solvers/step_change.h>
++
++namespace mochi {
++namespace {
++// SUPERDEX_STEP_SETTLE: every actor with a convergence status (each solver actor, made with it) keeps a step-change
++// history from the moment it is made, so every capture of the scene holds it on the same actors and restores it
++// (a capture is restored only onto the composition it was taken from).
++void EmplaceStepChangeHistory(entt::registry& reg, entt::entity e) {
++  reg.get_or_emplace<CStepChangeHistory>(e);
++}
++void RemoveStepChangeHistory(entt::registry& reg, entt::entity e) {
++  reg.remove<CStepChangeHistory>(e);
++}
++} // namespace
++} // namespace mochi
+ 
+ namespace mochi::common_components {
+ void InitializeOnce(entt::registry& reg) {
+@@ -37,6 +52,11 @@ void InitializeOnce(entt::registry& reg) {
+   ecs::RegisterComponent<CDebugName>(reg);
+   ecs::RegisterComponent<CContactParams>(reg);
+   ecs::RegisterComponent<CConvergenceStatus>(reg);
++  if (StepSettleOn()) { // SUPERDEX_STEP_SETTLE: registered only while the patch is on, so captures are as shipped
++    ecs::RegisterComponent<CStepChangeHistory>(reg);
++    reg.on_construct<CConvergenceStatus>().connect<&EmplaceStepChangeHistory>();
++    reg.on_destroy<CConvergenceStatus>().connect<&RemoveStepChangeHistory>();
++  }
+   MOCHI_REGISTER_ALL_TIME_STEPS_PRE_POST(real, DisplacementLayer::Default, CDisplacementSlice);
+   MOCHI_REGISTER_ALL_TIME_STEPS_PRE_POST(real, DisplacementLayer::Skinned, CDisplacementSlice);
+   MOCHI_REGISTER_ALL_TIME_STEPS_PRE_POST(real, DisplacementLayer::Default, CVelocitySlice);
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_common_components.h b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_common_components.h
+index 511cfb8..241fa44 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_common_components.h
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_common_components.h
+@@ -147,6 +147,37 @@ struct CConvergenceStatus : public NoCopy {
+   MOCHI_STRUCT_END();
+ };
+ 
++/**
++ * @brief SUPERDEX_STEP_SETTLE (Senua performance patch): the change the time step's solve made to this actor's degrees
++ * of freedom in each stage of its last two steps, from which a step's own error is estimated (step_change::OwnError).
++ *
++ * @details Stage s of a step is at rows s * (its degrees of freedom). Emplaced and registered only while the patch is
++ * on. Captured, so a restored scene continues as it would have; cleared by InvalidateActorStepHistory when the actor's
++ * state is set from outside, and by a step that diverged. See StepSettleIsland in mochi_solve.cpp.
++ */
++struct CStepChangeHistory : public NoCopy {
++  ColumnVector<real> prev1; // The last step's change, stage after stage.
++  ColumnVector<real> prev2; // The change of the step before it.
++  int numSteps = 0; // Steps recorded since the history was last cleared, up to 2.
++  uint64_t lastStep = 0; // The scene's step counter at the last step recorded.
++  double dt = 0; // The time step of the steps recorded.
++
++  void Clear() {
++    prev1.Resize(0);
++    prev2.Resize(0);
++    numSteps = 0;
++  }
++
++  MOCHI_STRUCT_BEGIN(mochi::CStepChangeHistory);
++  MOCHI_ATTRIBUTE(CaptureState);
++  MOCHI_FIELD(prev1);
++  MOCHI_FIELD(prev2);
++  MOCHI_FIELD(numSteps);
++  MOCHI_FIELD(lastStep);
++  MOCHI_FIELD(dt);
++  MOCHI_STRUCT_END();
++};
++
+ // Component storing the actor's root transform at different times during the step.
+ struct CRootTransform : public NoCopy {
+   CRootTransform() = default;
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact.cpp b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact.cpp
+index b85b07c..8e39546 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact.cpp
+@@ -2653,7 +2653,7 @@ class ContactDResWriter {
+     }
+     AddOffDiagState(a, b, blockAB, contact);
+   }
+-  // superdex-evolved A2 (SenuaC1ForwardKOn; evolved/runs/a2_premise): with C1's block K the contact's derivative is not
++  // superdex-evolved A2, K1 (ContactEvalConfig::senuaForwardK): with C1's block K the contact's derivative is not
+   // symmetric. AddDiagFull adds a diagonal block as given (AddDiag's auxiliary-Jacobian path writes its product's
+   // transpose, which is the same only for a symmetric block); AddOffDiagPair adds the block between a and b and the one
+   // between b and a, each as given, in place of AddOffDiag's transpose. Ungrouped writers only.
+@@ -3027,7 +3027,7 @@ static void AssembleSyncRigidContactSums(
+     addResidual(*nonPotentialSums, outNonPotentialRes, nonPotentialLinkRes);
+   }
+ 
+-  if (assemDRes && SenuaC1ForwardKOn()) {
++  if (assemDRes && sums.senuaForwardK) {
+     // superdex-evolved A2 (evolved/runs/a2_premise): with C1's block K each point's force derivative D is not
+     // symmetric, so the four blocks are built without transposes: block XY = -J_X^T D J_Y summed over the points, with
+     // J_A = [I, -S(r_A)], J_B = [I, -S(s)], s the point about B's centre of mass and r_A = s + c, c = comB - comA,
+@@ -3297,7 +3297,7 @@ static void AssembleCollisionResponseRange(
+     DynamicArray<ContactDResAssembler> dresAssemblers(filoAllocator);
+     // superdex-evolved A2: with C1's forward K (ungrouped writers) the derivative is not symmetric, so each ordered
+     // pair gets its own assembler and writes only its own block.
+-    bool const oneSided = SenuaC1ForwardKOn() && !groupShared;
++    bool const oneSided = collisionResponse.senuaForwardK && !groupShared;
+     dresTransformers.reserve(jacs.size());
+     if (oneSided) {
+       // Every transformer first, since the assembler (i, j) reads transformer j for j > i too.
+@@ -6142,6 +6142,14 @@ static void FillActorCloudFrictionScale(entt::registry& reg, entt::entity e) {
+       result.senuaFrictionScale.clear();
+       continue;
+     }
++    // Z4 (speed; the same result): a plane, sphere, box or distance field gives each sample at most one contact, so C6
++    // has nothing to act on there and the scan for a repeated sample is skipped
++    if (auto const type = creg.get<CColliderInfo const>(collision.colliderEntity).type;
++        type == ColliderType::Plane || type == ColliderType::Sphere || type == ColliderType::Box ||
++        type == ColliderType::Sdf) {
++      result.senuaFrictionScale.clear();
++      continue;
++    }
+     if (!SenuaCloudSampleRepeated(result)) {
+       result.senuaFrictionScale.clear();  // as FillSenuaCloudFrictionScale leaves it
+       continue;
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact.h b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact.h
+index cbfb524..4cf13b9 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact.h
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact.h
+@@ -1159,6 +1159,7 @@ inline bool AnchorsAllMethods() {
+   ContactEvalConfig config = MakeContactEvalConfigForColliding(
+       static_cast<SolverParams const&>(params), reg, colliding, psdDRes, useFittedHessian);
+   config.elastoPlasticFriction = AllowsElastoPlasticFriction(params);
++  config.senuaForwardK = params.senuaStepForwardK; // K1: only while a settling step solves
+   return config;
+ }
+ 
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_linear_contact_skin.cpp b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_linear_contact_skin.cpp
+index 504616e..23d6be8 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_linear_contact_skin.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_linear_contact_skin.cpp
+@@ -673,7 +673,7 @@ void AssembleLinearContactSkinMixedBlocks(
+   // A2 (SUPERDEX_C1_FORWARD_K): with C1's block K a contact's 3x3 D is not symmetric, so the collider-skin block,
+   // J_c^T (-w D) R b^T, is not the transpose of the skin-collider block b (R^T (-w D) J_c). It is the transpose of the
+   // same product made with D^T ("mixedT"), as the generic assembler writes each ordered pair's own block (probe K4).
+-  bool const forwardK = SenuaC1ForwardKOn();
++  bool const forwardK = response.senuaForwardK;
+   DynamicArray<real> contactToStateTValues(filoAllocator);
+   DynamicArray<real> mixedTValues(filoAllocator);
+   if (forwardK) {
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rigid.cpp b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rigid.cpp
+index bc9f7d7..4ae382f 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rigid.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rigid.cpp
+@@ -427,7 +427,7 @@ template <GradTarget kGradTarget>
+       outHessianCom -= Dot3x3(rot, Dot3x3(sums.dForce, rotT));
+       outHessianRot += Dot3x3(rot, Dot3x3(sums.skewDForceSkew, rotT));
+       outHessianMix -= Dot3x3(Dot3x3(rot, sums.skewDForce), rotT);
+-      if (SenuaC1ForwardKOn()) {  // A2 probe K1: H_trans,rot = R sum(w D S(s)) R^T (its symmetric value without K)
++      if (config.senuaForwardK) {  // K1: H_trans,rot = R sum(w D S(s)) R^T (its symmetric value without K)
+         outHessianTransRot += Dot3x3(Dot3x3(rot, sums.dForceSkew), rotT);
+       }
+     }
+@@ -449,7 +449,7 @@ template <GradTarget kGradTarget>
+     StoreSubmatrix<RigidSize::kDRot, RigidSize::kDRot, RigidSize::kDAll, RigidSize::kDAll>(
+         *outHessian, Int2{RigidSize::kDTrans, RigidSize::kDTrans}, outHessianRot);
+     StoreSubmatrix<RigidSize::kDTrans, RigidSize::kDRot, RigidSize::kDAll, RigidSize::kDAll>(
+-        *outHessian, Int2{0, RigidSize::kDTrans}, SenuaC1ForwardKOn() ? outHessianTransRot : Transpose3x3(outHessianMix));
++        *outHessian, Int2{0, RigidSize::kDTrans}, config.senuaForwardK ? outHessianTransRot : Transpose3x3(outHessianMix));
+     StoreSubmatrix<RigidSize::kDRot, RigidSize::kDTrans, RigidSize::kDAll, RigidSize::kDAll>(
+         *outHessian, Int2{RigidSize::kDTrans, 0}, outHessianMix);
+   }
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_scene.cpp b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_scene.cpp
+index d4719f9..5fa7a37 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_scene.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_scene.cpp
+@@ -306,11 +306,12 @@ static void ComputeAggregateSolverSceneStats(
+   static bool const kStopReason = SenuaFixOn("SUPERDEX_STOP_REASON");
+   auto const rank = [](int reason) {
+     switch (reason) {
+-      case 3: return 5;
+-      case 4: return 4;
+-      case 2: return 3;
+-      case 5: return 2;
+-      case 1: return 1;
++      case 3: return 6;
++      case 4: return 5;
++      case 2: return 4;
++      case 5: return 3;
++      case 1: return 2;
++      case 6: return 1; // SUPERDEX_STEP_SETTLE: settled within the step's own error
+       default: return 0;
+     }
+   };
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_simulation.cpp b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_simulation.cpp
+index cda72ec..edf5b45 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_simulation.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_simulation.cpp
+@@ -108,10 +108,10 @@ void mochi::GetIslandNewtonParams(
+     // symmetric, so it solves with LU or GMRES in place of LDLT or CG. J1f: only while J1 itself is on (J1c adds its
+     // term only then); since J1e turned J1 off by default, a jointed island's matrix is symmetric again and solves with
+     // LDLT or CG, as in v1.1.0.
+-    // A2 probe K1 (SenuaC1ForwardKOn): C1's contact block K makes every island non-symmetric.
++    // K1 (CSimulationParams::senuaStepForwardK): C1's contact block K makes every island of a settling step non-symmetric.
+     bool const senuaNonSymmetric = (SenuaJ1ExactTangentOn() && rigid::SenuaInertiaTransportOn() &&
+                                     !descendants.articulatedLinkActors.empty()) ||
+-        SenuaC1ForwardKOn();
++        simParams.senuaStepForwardK;
+     if (numDofs <= 50) {
+       outNewtonParams.lParams.solverType =
+           senuaNonSymmetric ? LinearSolverType::LU : LinearSolverType::LDLT;
+@@ -167,6 +167,11 @@ void mochi::InvalidateActorStepHistory(entt::registry& reg, entt::entity actor,
+     convergence->stepStatus = ConvergenceStatus::None;
+   }
+ 
++  // SUPERDEX_STEP_SETTLE: nor are the step changes behind it.
++  if (auto* stepChanges = reg.try_get<CStepChangeHistory>(actor)) {
++    stepChanges->Clear();
++  }
++
+   // Clear friction preload (anchors) on the next step.
+   if (releaseAnchors) {
+     RequestFrictionAnchorClear(reg, actor);
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_simulation.h b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_simulation.h
+index 12ee39b..2a7a276 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_simulation.h
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_simulation.h
+@@ -47,6 +47,10 @@ struct CSimulationParams final : public SolverParams, public NoCopy {
+   // C11 (Senua): set only while UpdateQueries assembles a step of a method that does not allow elasto-plastic friction
+   // under backward Euler (SUPERDEX_QUERY_FRICTION_MODEL), so the assembly keeps that method's friction model.
+   bool senuaQueryRegularizedFriction = false;
++  // K1 (Senua performance patch, SUPERDEX_C1_FORWARD_K): set only while the islands of a time step that settles
++  // (SUPERDEX_STEP_SETTLE) solve, so their Newton matrices take C1's block K (ContactEvalConfig::senuaForwardK) and
++  // nothing else does: Meta's checks of the derivative and back-propagation keep C1's documented derivative.
++  bool senuaStepForwardK = false;
+ };
+ 
+ /*
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_solve.cpp b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_solve.cpp
+index a888a07..7fc1e56 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_solve.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_solve.cpp
+@@ -47,6 +47,7 @@
+ #include "mochi_soft_skinned.h"
+ #include "mochi_step.h"
+ 
++#include <mochi_core/contact/contact_utils.h> // SUPERDEX_STEP_SETTLE: FrictionOnStepNormalForce (C1)
+ #include <mochi_core/integration/integration_utils.h>
+ #include <mochi_core/linear_algebra/block_sparse_matrix.h>
+ #include <mochi_core/linear_algebra/block_sparse_matrix_utils.h>
+@@ -1731,6 +1732,179 @@ static void SenuaPredictStageFirstIterate(entt::registry& reg, CIslandDescendant
+         std::monostate{}, -intState->dtStage, startPose->value, startVel->value, currPose->value);
+   }
+ }
++namespace {
++// The order of each time integration method, as IntegrationMethod documents it.
++int IntegrationOrder(IntegrationMethod method) {
++  switch (method) {
++    case IntegrationMethod::BackwardEuler:
++      return 1;
++    case IntegrationMethod::BDF2:
++    case IntegrationMethod::DIRK22:
++    case IntegrationMethod::SymplecticDIRK12:
++    case IntegrationMethod::SymplecticDIRK22:
++      return 2;
++    case IntegrationMethod::BDF3:
++    case IntegrationMethod::DIRK23:
++    case IntegrationMethod::DIRK33:
++    case IntegrationMethod::Count:
++      break;
++  }
++  return 3;
++}
++
++/**
++ * SUPERDEX_STEP_SETTLE (Senua performance patch): an island's step changes. Its solver-participating actors, each with
++ * the rows of its degrees of freedom in the island's vectors, keep the change of each stage of their last two steps
++ * (CStepChangeHistory); before a stage is solved they give the solver those changes, and after the step they keep the
++ * new one. A history is used only when it is the island's last step (the scene's step counter one behind), at the
++ * same time step, with the same degrees of freedom and stages; a diverged step clears it.
++ */
++struct StepSettleIsland {
++  struct Actor {
++    entt::entity e = entt::null;
++    int offset = 0; // the first row of its degrees of freedom in the island's vectors
++    int size = 0; // its number of degrees of freedom
++  };
++  std::vector<Actor> actors; // Empty when they do not cover the island's rows once each: solved as shipped.
++  int numStages = 0;
++  uint64_t step = 0;
++  double dt = 0;
++  std::vector<std::vector<real>> stageChanges; // this step's change, per stage
++  bool diverged = false;
++};
++
++StepSettleIsland StepSettleBegin(
++    entt::registry const& reg,
++    Span<entt::entity const> actors,
++    int numDofs,
++    int numStages) {
++  StepSettleIsland island;
++  island.numStages = numStages;
++  island.step = reg.ctx<CSceneStepCounter const>().value;
++  island.dt = reg.ctx<CSceneTime const>().DeltaTime();
++  island.stageChanges.resize(static_cast<size_t>(numStages));
++  for (auto e : actors) {
++    auto const* dofOffset = reg.try_get<CDofOffset const>(e);
++    auto const* dofInfo = reg.try_get<CActorDofInfo const>(e);
++    auto const* snle = reg.try_get<CActorSnle const>(e);
++    if (dofOffset && dofInfo && snle && snle->useInSolver && dofInfo->dofsSize > 0) {
++      island.actors.push_back({e, dofOffset->dofsOffset, dofInfo->dofsSize});
++    }
++  }
++  std::sort(island.actors.begin(), island.actors.end(), [](auto const& a, auto const& b) {
++    return a.offset < b.offset;
++  });
++  int next = 0;
++  for (auto const& a : island.actors) {
++    if (a.offset != next) {
++      island.actors.clear();
++      return island;
++    }
++    next += a.size;
++  }
++  if (next != numDofs) {
++    island.actors.clear();
++  }
++  return island;
++}
++
++// The last two steps' changes of stage iStage, or none when any actor's history is not usable.
++void StepSettleLoad(
++    entt::registry const& reg,
++    StepSettleIsland const& island,
++    int iStage,
++    int numDofs,
++    StepChange<real>& out) {
++  out.prev1.clear();
++  out.prev2.clear();
++  out.inertia.clear();
++  if (island.actors.empty()) {
++    return;
++  }
++  std::vector<real> prev1(static_cast<size_t>(numDofs));
++  std::vector<real> prev2(static_cast<size_t>(numDofs));
++  std::vector<real> inertia(static_cast<size_t>(numDofs));
++  ColumnVector<real> masses;
++  for (auto const& a : island.actors) {
++    auto const* h = reg.try_get<CStepChangeHistory const>(a.e);
++    int const rows = island.numStages * a.size;
++    if (h == nullptr || h->numSteps < 2 || h->lastStep + 1 != island.step || h->dt != island.dt ||
++        h->prev1.Rows() != rows || h->prev2.Rows() != rows) {
++      return;
++    }
++    // Each degree of freedom's inertial derivative: its generalised mass over the stage time step squared, as the
++    // actor's inertia term scales it (zero in a quasi-static stage, whose time step is infinite)
++    GetActorGeneralisedMasses(reg, a.e, masses);
++    if (masses.Rows() != a.size) {
++      return;
++    }
++    double const dtStage = reg.get<CTimeIntegratorState const>(a.e).dtStage;
++    real const perDtSqr = IsFinite(dtStage) && dtStage > 0.0 ? static_cast<real>(1.0 / (dtStage * dtStage)) : 0_r;
++    for (int i = 0; i < a.size; ++i) {
++      prev1[static_cast<size_t>(a.offset + i)] = h->prev1(iStage * a.size + i);
++      prev2[static_cast<size_t>(a.offset + i)] = h->prev2(iStage * a.size + i);
++      inertia[static_cast<size_t>(a.offset + i)] = masses(i) * perDtSqr;
++    }
++  }
++  out.prev1 = std::move(prev1);
++  out.prev2 = std::move(prev2);
++  out.inertia = std::move(inertia);
++}
++
++// After the step: each actor keeps its change, the previous one moved back; a diverged step clears every history.
++void StepSettleStore(entt::registry& reg, StepSettleIsland& island) {
++  for (auto const& a : island.actors) {
++    auto* hp = reg.try_get<CStepChangeHistory>(a.e); // made with the actor (see common_components::InitializeOnce)
++    if (hp == nullptr) {
++      continue;
++    }
++    auto& h = *hp;
++    int const rows = island.numStages * a.size;
++    bool complete = !island.diverged;
++    for (auto const& change : island.stageChanges) {
++      complete = complete && isize(change) >= a.offset + a.size;
++    }
++    if (!complete) {
++      h.Clear();
++      continue;
++    }
++    bool const continues = h.numSteps > 0 && h.lastStep + 1 == island.step && h.dt == island.dt &&
++        h.prev1.Rows() == rows;
++    std::swap(h.prev1, h.prev2);
++    h.prev1.Resize(rows);
++    for (int s = 0; s < island.numStages; ++s) {
++      auto const& change = island.stageChanges[static_cast<size_t>(s)];
++      for (int i = 0; i < a.size; ++i) {
++        h.prev1(s * a.size + i) = change[static_cast<size_t>(a.offset + i)];
++      }
++    }
++    h.numSteps = continues ? Min(h.numSteps + 1, 2) : 1;
++    h.lastStep = island.step;
++    h.dt = island.dt;
++  }
++}
++} // namespace
++
++bool mochi::solver::StepSettleThisStep(entt::registry const& reg) {
++  // Not in a differentiable scene: a gradient through a step is exact only at the solution of the step's equations
++  // (the implicit function theorem), and a settled step leaves a residual within the step's own error
++  if (!StepSettleOn() || !SenuaConvergedDefaultOn() || reg.try_ctx<TagIKScene const>() != nullptr ||
++      reg.try_ctx<TagDifferentiableScene const>() != nullptr ||
++      reg.try_ctx<TagAssemblyPreserveHistory const>() != nullptr || !(reg.ctx<CSceneTime const>().DeltaTime() > 0.0)) {
++    return false;
++  }
++  // Only with an integrator of order one or two: the step's own error (step_change::OwnError) is the third difference
++  // of the positions, the local error of a second-order step; a third-order step's own error is of a higher order
++  if (IntegrationOrder(reg.ctx<CSimulationParams const>().integrationMethod) > 2) {
++    return false;
++  }
++  // Only in place of the converged configuration's own iteration limit and tolerances: a scene that sets its own keeps
++  // them (as every explicitly set parameter wins over the converged configuration's defaults)
++  auto const& own = reg.ctx<CSimulationParams const>().nonLinearSolver;
++  NonLinearSolverParams const defaults = SenuaSceneNonLinearDefaults();
++  return own.maxIter == defaults.maxIter && own.absTol == defaults.absTol && own.relTol == defaults.relTol;
++}
++
+ bool mochi::solver::StepIslandNewtonAsync(
+     entt::registry& reg,
+     entt::entity island,
+@@ -1757,6 +1931,27 @@ bool mochi::solver::StepIslandNewtonAsync(
+   auto const& simParams = reg.ctx<CSimulationParams const>();
+   NewtonSolverParams newtonParams;
+   GetIslandNewtonParams(reg, island, newtonParams);
++  auto const& integrationParams =
++      GetIslandTimeIntegratorParams(reg, descendants, simParams.integrationMethod);
++
++  // SUPERDEX_STEP_SETTLE (Senua performance patch; see StepSettleIsland): with the converged configuration
++  // (SUPERDEX_CONVERGED_DEFAULT, whose fixed residual tolerance it replaces), in a step that advances time, outside a
++  // scene owned by an IK solver (which solves for a pose, not a motion), each stage stops once every degree of freedom
++  // has settled to within the step's own error. Not with v1.1.0's own stop at 4 iterations, which already ends most
++  // steps before they converge: settling earlier than that costs accuracy (measured). Where C1 is on, friction takes
++  // the step's own normal force, the residual is not the gradient of the energy the merit searches test, and the line
++  // search judges the residual's norm instead, non-monotone over the step's passes (a scene set to no line search keeps
++  // none). An island whose actors do not cover its degrees of freedom once each is solved as shipped.
++  int const numIslandDofs = reg.get<CIslandDofInfo const>(island).dofsSize;
++  StepSettleIsland settleIsland;
++  if (StepSettleThisStep(reg)) {
++    settleIsland = StepSettleBegin(reg, descendants.actors, numIslandDofs, integrationParams.numStages);
++  }
++  bool const settle = !settleIsland.actors.empty();
++  if (settle && FrictionOnStepNormalForce() && newtonParams.lineSearch.type != LineSearchType::None) {
++    newtonParams.lineSearch.type = LineSearchType::ResidualNorm;
++  }
++  StepChange<real> stepChange;
+ 
+   auto& actorPreconditionerPolicy = reg.get<CIslandActorPreconditionerPolicy>(island);
+   ConfigureIslandActorPreconditionerPolicy(
+@@ -1772,8 +1967,6 @@ bool mochi::solver::StepIslandNewtonAsync(
+   // Perform time integration.
+   bool success = true;
+   real restValue = 1_r;
+-  auto const& integrationParams =
+-      GetIslandTimeIntegratorParams(reg, descendants, simParams.integrationMethod);
+ 
+   for (int iStage = 0; iStage < integrationParams.numStages; ++iStage) {
+     bool const isImplicitStage = (integrationParams.A(iStage, iStage) != 0_r);
+@@ -1798,7 +1991,15 @@ bool mochi::solver::StepIslandNewtonAsync(
+ 
+     // Stage solve: the non-linear problem is solved. Islands have no knowledge on the physical
+     // problem being solved here, they only serve as a brigde between solver and actors.
++    if (settle) { // SUPERDEX_STEP_SETTLE: the stage's last two step changes, and its change recorded
++      StepSettleLoad(reg, settleIsland, iStage, problem.GetDofsSize(), stepChange);
++      snleSolver.SetStepChange(&stepChange);
++    }
+     NewtonSolverStatus<real> result = snleSolver.Solve(problem);
++    if (settle) {
++      settleIsland.stageChanges[static_cast<size_t>(iStage)] = stepChange.current;
++      settleIsland.diverged = settleIsland.diverged || (result.convergence == ConvergenceStatus::Diverged);
++    }
+     if (auto* stats = reg.try_get<CIslandStats>(island)) {
+       stats->solveSec += result.linearSolveSec;
+     }
+@@ -1824,6 +2025,9 @@ bool mochi::solver::StepIslandNewtonAsync(
+       SenuaAccumulateStageContactForces(reg, descendants, iStage, integrationParams.b(iStage));
+     }
+   }
++  if (settle) {
++    StepSettleStore(reg, settleIsland); // SUPERDEX_STEP_SETTLE: each actor keeps this step's change
++  }
+ 
+   // S4: back to the world frame before the queries, which users read in it; the bodies keep their
+   // solved positions for the next solve.
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_solve.h b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_solve.h
+index 8d14f9c..7d19fe2 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_solve.h
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_solve.h
+@@ -145,6 +145,11 @@ bool StepIslandNewtonAsync(
+     entt::entity island,
+     CIslandDescendants const& descendants);
+ 
++// SUPERDEX_STEP_SETTLE (Senua performance patch): whether this step's islands settle each stage once every degree of
++// freedom has settled to within the step's own error (see StepIslandNewtonAsync): with the uplift's converged
++// configuration and the scene's solver at its defaults, in a step that advances time, outside an IK solver's scene.
++bool StepSettleThisStep(entt::registry const& reg);
++
+ /*
+  * Pipeline to assemble the objective, residual and/or residual derivative. Note:
+  * - The solution vector of the non-linear problem and the position components of the state (aka
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_step.cpp b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_step.cpp
+index aa33d20..21504b6 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_step.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_step.cpp
+@@ -43,6 +43,7 @@
+ #include "mochi_soft_skinned.h"
+ #include "mochi_solve.h"
+ 
++#include <mochi_core/utils/eval_params.h> // K1: SenuaC1ForwardKOn
+ #include <mochi_core/utils/profile.h>
+ #include <mochi_core/utils/task_scheduler.h>
+ 
+@@ -632,6 +633,9 @@ static void PostStepIslandAsync(entt::registry& reg, CIslandDescendants const& d
+ void mochi::StepEcs(entt::registry& reg) {
+   MOCHI_PROFILE_SCOPE();
+   TaskSemaphore eachTask;
++  // K1 (SUPERDEX_C1_FORWARD_K): set before the islands solve in parallel and cleared after, so only a settling step's
++  // Newton matrices take C1's block K (CSimulationParams::senuaStepForwardK)
++  reg.ctx<CSimulationParams>().senuaStepForwardK = SenuaC1ForwardKOn() && solver::StepSettleThisStep(reg);
+ 
+   reg.view<CIslandDescendants const, TagIslandIsAwake const>().each(
+       [&](entt::entity island, CIslandDescendants const& descendants) {
+@@ -652,6 +656,7 @@ void mochi::StepEcs(entt::registry& reg) {
+       });
+ 
+   eachTask.Wait();
++  reg.ctx<CSimulationParams>().senuaStepForwardK = false;
+ }
+ 
+ void mochi::PostStepEcs(entt::registry& reg) {

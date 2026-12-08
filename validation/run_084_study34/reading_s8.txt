@@ -1,0 +1,28 @@
+s8=1 L: S8 mode 1 restore_error 1 start_y_nm 830500000 before_y_nm 776600000 before_x_nm 105000000 before_vx_ums 1050000 after_y_nm 776600000 after_x_nm 105000000 after_vx_ums 1050000 message ~/work/src-L/superdex_physics/libraries/mochi/
+s8=1 A: S8 mode 1 restore_error 1 start_y_nm 830500000 before_y_nm 776600000 before_x_nm 105000000 before_vx_ums 1050000 after_y_nm 776600000 after_x_nm 105000000 after_vx_ums 1050000 message ~/work/src-P12/superdex_physics/libraries/moch
+s8=1 B: S8 mode 1 restore_error 1 start_y_nm 830500000 before_y_nm 776600000 before_x_nm 105000000 before_vx_ums 1050000 after_y_nm 776600000 after_x_nm 105000000 after_vx_ums 1050000 message ~/work/src-P12/superdex_physics/libraries/moch
+s8=2 L: S8 mode 2 restore_error 0 start_y_nm 830500000 before_y_nm 776600000 before_x_nm 105000000 before_vx_ums 1050000 after_y_nm 830500000 after_x_nm 0 after_vx_ums 1050000 message none
+s8=2 A: S8 mode 2 restore_error 0 start_y_nm 830500000 before_y_nm 776600000 before_x_nm 105000000 before_vx_ums 1050000 after_y_nm 830500000 after_x_nm 0 after_vx_ums 1050000 message none
+s8=2 B: S8 mode 2 restore_error 0 start_y_nm 830500000 before_y_nm 776600000 before_x_nm 105000000 before_vx_ums 1050000 after_y_nm 830500000 after_x_nm 0 after_vx_ums 1050000 message none
+RULE R_S8_L_failed_restore_moves_the_cube : FAILED
+RULE K_S8_B_failed_restore_leaves_the_cube_and_a_matching_one_puts_it_back : HELD
+RULE S_S8_B_matching_restore_as_A : HELD
+RULE I_S8_A_as_L : FAILED
+I P12_A_as_run059_L s1 plays 78 differ 0 : HELD
+I P12_A_as_run059_L s2 plays 56 differ 0 : HELD
+I P12_A_as_run059_L items plays 8 differ 0 : HELD
+I P12_A_as_run059_L arm_stock plays 9 differ 0 : HELD
+I P12_A_as_run059_L arm_final plays 9 differ 0 : HELD
+I P12_A_as_run059_L chain_off plays 6 differ 0 : HELD
+I P12_A_as_run059_L chain_final plays 6 differ 0 : HELD
+I P12_A_as_run059_L chain_tight plays 3 differ 0 : HELD
+I P12_A_as_run059_L joints_stock plays 5 differ 0 : HELD
+I P12_A_as_run059_L joints_final plays 18 differ 0 : HELD
+I P12_A_as_run059_L limits_final plays 10 differ 0 : HELD
+I P12_A_as_run059_L cloud_stock plays 7 differ 0 : HELD
+I P12_A_as_run059_L cloud_final plays 7 differ 0 : HELD
+I P12_A_as_run059_L deform_stock plays 24 differ 0 : HELD
+I P12_A_as_run059_L deform_final plays 12 differ 0 : HELD
+I P12_A_as_run059_L grip_stock plays 4 differ 0 : HELD
+I P12_A_as_run059_L grip_final plays 4 differ 0 : HELD
+DECISION S8 : NOT READ (R failed: v1.1.0 rejects this mismatched restore, a scene with a second cube, before it writes anything; the cube's position and speed are unchanged, so this play shows no half-overwritten scene. A play whose mismatch is found part way through the write is needed.) The I line as read failed only on the error message's text, which names the build's source folder (src-L against src-P12); every number of the S8 lines on A equals L's, and P12's 17 parts held.

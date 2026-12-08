@@ -1,0 +1,9 @@
+1/16 C1: 0.143494 (answer 0.3)
+1/16 C15: 0.289646 (answer 0.3)
+1/64 C1: 0.118401 (answer 0.3)
+1/64 C15: 0.296782 (answer 0.3)
+RULE K66b_C15_within_1_in_100 : FAILED
+RULE R66b_C1_alone_more_than_1_in_100_off : HELD
+RULE S66b1_no_viscous_C15_as_C1 : HELD
+RULE S66b2_no_Meta_test_lost : FAILED (LOST 23 GAINED 0 COMPLETE yes)
+READ 2026-12-08T03:31:54Z

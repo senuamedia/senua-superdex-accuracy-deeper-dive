@@ -1,0 +1,22 @@
+S6LIN body soft dofs 192 linsolve auto psdmode default psdstrat default dt 0.01 steps 20
+STEP 0 status 1 iters 2 res 9.385489e-07 reason 0 finite 1 q 9.800000357e-04
+STEP 1 status 1 iters 2 res 1.300851e-06 reason 0 finite 1 q 1.960000049e-03
+STEP 2 status 1 iters 2 res 1.008324e-06 reason 0 finite 1 q 2.940000038e-03
+STEP 3 status 1 iters 2 res 1.371137e-06 reason 0 finite 1 q 3.920000037e-03
+STEP 4 status 1 iters 2 res 3.419936e-06 reason 0 finite 1 q 4.900000050e-03
+STEP 5 status 1 iters 2 res 1.141641e-05 reason 0 finite 1 q 5.880000108e-03
+STEP 6 status 1 iters 2 res 1.416200e-05 reason 0 finite 1 q 6.860000131e-03
+STEP 7 status 1 iters 2 res 1.603550e-05 reason 0 finite 1 q 7.840000114e-03
+STEP 8 status 1 iters 2 res 1.744749e-05 reason 0 finite 1 q 8.820000055e-03
+STEP 9 status 1 iters 2 res 1.993892e-05 reason 0 finite 1 q 9.800000060e-03
+STEP 10 status 1 iters 2 res 2.153233e-05 reason 0 finite 1 q 1.077999999e-02
+STEP 11 status 1 iters 2 res 2.381744e-05 reason 0 finite 1 q 1.175999998e-02
+STEP 12 status 1 iters 2 res 4.462203e-05 reason 0 finite 1 q 1.274000010e-02
+STEP 13 status 1 iters 2 res 2.082286e-05 reason 0 finite 1 q 1.371999900e-02
+STEP 14 status 1 iters 2 res 3.040322e-05 reason 0 finite 1 q 1.469999853e-02
+STEP 15 status 1 iters 2 res 2.742880e-05 reason 0 finite 1 q 1.567999849e-02
+STEP 16 status 1 iters 2 res 3.380595e-05 reason 0 finite 1 q 1.665999842e-02
+STEP 17 status 1 iters 2 res 3.411396e-05 reason 0 finite 1 q 1.763999843e-02
+STEP 18 status 1 iters 2 res 3.848198e-05 reason 0 finite 1 q 1.861999831e-02
+STEP 19 status 1 iters 2 res 3.914330e-05 reason 0 finite 1 q 1.959999827e-02
+STATS steps none 0 converged 20 stopped 0 diverged 0 nonfinite none 0 converged 0 stopped 0 diverged 0 first_nonfinite -1

@@ -1,0 +1,5 @@
+~/work/src-L/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(990): [Mochi] [WARNING] 
+	Solution explosion detected (81.503874,82.145751) rel=10000.000000 abs=0.000000.
+
+DIVERGED_AT step 6
+STATS joint dt 0.01 mass 2.198 radius 0.0416 arm 0.445 angle0 0 gravity 0 dofs 1 steps 20 converged 19 stopped 0 diverged 1 most_iterations 2 real_bits 64 extra integ=be divat=0.06

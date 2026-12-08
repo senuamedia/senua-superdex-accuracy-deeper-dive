@@ -1,0 +1,4 @@
+~/work/src-P11/superdex_physics/libraries/mochi/mochi_physics/src/mochi_prefab_export.cpp(951): [Mochi] Exported articulated actor 'actor'
+~/work/src-P11/superdex_physics/libraries/mochi/mochi_physics/src/mochi_prefab_export.cpp(1116): [Mochi] Export directory: /tmp/mochi_actor_clone_18ee00b6bacb1c8f00/actor
+NETERMS ndof 2 M 0.651859948 0.136887199 0.136887199 0.0365211 C 2.84217094e-14 1.42108547e-14 JtF 0 0
+STATS chain dt 0.01 mass1 1.225 mass2 0.85 radius 0.045 arm1 0.322 len1 0.58 arm2 0.204 gravity 0 dofs 2 steps 1 converged 1 stopped 0 diverged 0 most_iterations 2 real_bits 64 extra neterms=1 arms_by=order

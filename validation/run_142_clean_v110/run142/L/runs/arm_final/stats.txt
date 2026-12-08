@@ -1,0 +1,9 @@
+STATS run spin1.75_1 joint dt 0.01 mass 2.367 radius 0.049 arm 0.382 angle0 0 gravity 0 dofs 1 steps 100 converged 100 stopped 0 diverged 0 most_iterations 2 real_bits 64 extra newtoneuler=1 abstol=1e-4 reltol=1e-8
+STATS run spin1.75_4 joint dt 0.0025 mass 2.367 radius 0.049 arm 0.382 angle0 0 gravity 0 dofs 1 steps 400 converged 400 stopped 0 diverged 0 most_iterations 2 real_bits 64 extra newtoneuler=1 abstol=1e-4 reltol=1e-8
+STATS run spin1.75_16 joint dt 0.000625 mass 2.367 radius 0.049 arm 0.382 angle0 0 gravity 0 dofs 1 steps 1600 converged 1600 stopped 0 diverged 0 most_iterations 2 real_bits 64 extra newtoneuler=1 abstol=1e-4 reltol=1e-8
+STATS run spin4.21_1 joint dt 0.01 mass 2.367 radius 0.049 arm 0.382 angle0 0 gravity 0 dofs 1 steps 100 converged 100 stopped 0 diverged 0 most_iterations 3 real_bits 64 extra newtoneuler=1 abstol=1e-4 reltol=1e-8
+STATS run spin4.21_4 joint dt 0.0025 mass 2.367 radius 0.049 arm 0.382 angle0 0 gravity 0 dofs 1 steps 400 converged 400 stopped 0 diverged 0 most_iterations 2 real_bits 64 extra newtoneuler=1 abstol=1e-4 reltol=1e-8
+STATS run spin4.21_16 joint dt 0.000625 mass 2.367 radius 0.049 arm 0.382 angle0 0 gravity 0 dofs 1 steps 1600 converged 1600 stopped 0 diverged 0 most_iterations 2 real_bits 64 extra newtoneuler=1 abstol=1e-4 reltol=1e-8
+STATS run spin5.78_1 joint dt 0.01 mass 2.367 radius 0.049 arm 0.382 angle0 0 gravity 0 dofs 1 steps 100 converged 100 stopped 0 diverged 0 most_iterations 3 real_bits 64 extra newtoneuler=1 abstol=1e-4 reltol=1e-8
+STATS run spin5.78_4 joint dt 0.0025 mass 2.367 radius 0.049 arm 0.382 angle0 0 gravity 0 dofs 1 steps 400 converged 400 stopped 0 diverged 0 most_iterations 2 real_bits 64 extra newtoneuler=1 abstol=1e-4 reltol=1e-8
+STATS run spin5.78_16 joint dt 0.000625 mass 2.367 radius 0.049 arm 0.382 angle0 0 gravity 0 dofs 1 steps 1600 converged 1600 stopped 0 diverged 0 most_iterations 2 real_bits 64 extra newtoneuler=1 abstol=1e-4 reltol=1e-8

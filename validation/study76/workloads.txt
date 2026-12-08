@@ -1,0 +1,12 @@
+cart_pole player 1 cart_pole
+half_cheetah player 1 half_cheetah
+ant player 1 ant
+cloud_slide contact 1 dt=0.01 mass=1.061 radius=0.0308 h0=0 secs=0.5 vx0=3.65 mu=0.412 floor=cloud cloudwid=0.16
+plane_slide contact 100 dt=0.000625 mass=0.815 radius=0.0438 h0=0 secs=0.5 vx0=3.38 mu=0.414
+soft_slide deform 6 dt=0.001 case=soft_slide mu=0.51 size=0.101 rho=1033 v0=0.82
+shell_slide deform 10 dt=0.001 case=shell_slide mu=0.51 size=0.213 rhoa=0.85 v0=0.82
+rod_groove deform 1 case=rod_slide dt=0.001 mu=0.385 v0=0.61 settle=0.3 cpsample=1 secs=0.65 len=0.2 n=32 floor=cloth floorsize=0.6 clothh=0.01 rodz=0.005 h0=0.0102 pcradius=0.0001
+grip_fr3 grip 10 gripper=fr3 assets=@AP@ mass=0.137 half=0.0135 mu=0.49 grip=0.99 dt=0.01
+grip_built grip 200 gripper=built assets=@AP@ mass=0.137 half=0.0135 mu=0.49 grip=7.5 dt=0.01
+diff_artic diffprobe 10 artic 0.5 50
+diff_cube diffprobe 10 cube 0.9 50

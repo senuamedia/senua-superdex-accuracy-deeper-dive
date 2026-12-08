@@ -1,0 +1,33 @@
+S6LIN body soft dofs 81 linsolve ldlt psdmode default psdstrat default dt 0.01 steps 30
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/solvers/linear_solver.h(431): [Mochi] [WARNING] Direct solvers don't support preconditioning. The requested preconditioner will be ignored.
+STEP 0 status 1 iters 1 res 4.733766e-15 reason 0 finite 1 q 9.800000000e-04
+STEP 1 status 1 iters 1 res 3.629817e-14 reason 0 finite 1 q 1.960000000e-03
+STEP 2 status 1 iters 1 res 4.705330e-14 reason 0 finite 1 q 2.940000000e-03
+STEP 3 status 1 iters 1 res 6.559246e-14 reason 0 finite 1 q 3.920000000e-03
+STEP 4 status 1 iters 1 res 1.333036e-13 reason 0 finite 1 q 4.900000000e-03
+STEP 5 status 1 iters 1 res 9.143398e-14 reason 0 finite 1 q 5.880000000e-03
+STEP 6 status 1 iters 1 res 1.072202e-13 reason 0 finite 1 q 6.860000000e-03
+STEP 7 status 1 iters 1 res 7.716670e-14 reason 0 finite 1 q 7.840000000e-03
+STEP 8 status 1 iters 1 res 1.155746e-13 reason 0 finite 1 q 8.820000000e-03
+STEP 9 status 1 iters 1 res 1.320751e-13 reason 0 finite 1 q 9.800000000e-03
+STEP 10 status 1 iters 1 res 1.544573e-13 reason 0 finite 1 q 1.078000000e-02
+STEP 11 status 1 iters 1 res 1.507712e-13 reason 0 finite 1 q 1.176000000e-02
+STEP 12 status 1 iters 1 res 1.821093e-13 reason 0 finite 1 q 1.274000000e-02
+STEP 13 status 1 iters 1 res 1.702023e-13 reason 0 finite 1 q 1.372000000e-02
+STEP 14 status 1 iters 1 res 1.925940e-13 reason 0 finite 1 q 1.470000000e-02
+STEP 15 status 1 iters 1 res 1.982728e-13 reason 0 finite 1 q 1.568000000e-02
+STEP 16 status 1 iters 1 res 1.905767e-13 reason 0 finite 1 q 1.666000000e-02
+STEP 17 status 1 iters 1 res 1.881581e-13 reason 0 finite 1 q 1.764000000e-02
+STEP 18 status 1 iters 1 res 1.973915e-13 reason 0 finite 1 q 1.862000000e-02
+STEP 19 status 1 iters 1 res 2.486092e-13 reason 0 finite 1 q 1.960000000e-02
+STEP 20 status 1 iters 1 res 1.854471e-13 reason 0 finite 1 q 2.058000000e-02
+STEP 21 status 1 iters 1 res 2.038190e-13 reason 0 finite 1 q 2.156000000e-02
+STEP 22 status 1 iters 1 res 2.006789e-13 reason 0 finite 1 q 2.254000000e-02
+STEP 23 status 1 iters 1 res 2.735935e-13 reason 0 finite 1 q 2.352000000e-02
+STEP 24 status 1 iters 1 res 2.768024e-13 reason 0 finite 1 q 2.450000000e-02
+STEP 25 status 1 iters 1 res 2.469817e-13 reason 0 finite 1 q 2.548000000e-02
+STEP 26 status 1 iters 1 res 2.346066e-13 reason 0 finite 1 q 2.646000000e-02
+STEP 27 status 1 iters 1 res 2.375041e-13 reason 0 finite 1 q 2.744000000e-02
+STEP 28 status 1 iters 1 res 3.815401e-13 reason 0 finite 1 q 2.842000000e-02
+STEP 29 status 1 iters 1 res 2.736801e-13 reason 0 finite 1 q 2.940000000e-02
+STATS steps none 0 converged 30 stopped 0 diverged 0 nonfinite none 0 converged 0 stopped 0 diverged 0 first_nonfinite -1

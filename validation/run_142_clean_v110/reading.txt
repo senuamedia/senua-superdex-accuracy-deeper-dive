@@ -1,0 +1,40 @@
+check rc 0
+apply rc 0
+patch names 60 files; 60 differ from v1.1.0
+R1 files: SAME
+paths leaving Meta's tree: 0
+R2 flags: SAME
+rigs built: 14 (seven a build, each also kept as _stock where the plays ask)
+R3 the same files on L and A: yes
+R3 files 327, the same bytes 307, differing 20 (each listed in identity_differs.txt)
+R4 L against P, every switch at 0: LOST 0 GAINED 0 COMPLETE no
+R4 Meta's tests     4937, the same verdict on P (every switch at 0)     4937; tests the patch adds        2: mochi_physics_test/NewtonEulerTest.EvolvedCoriolisDoesNoWork SKIPPED;mochi_physics_test/StaticActor.EvolvedSetSpinIsTheRateTurned SKIPPED;
+R4 every one of Meta's tests has L's verdict on P: yes
+R6 L against P at its defaults: LOST 51 GAINED 2 COMPLETE no
+R5 K on L: STUDY37 rule lines held 70 failed 48 ; patch F's (F1 to F6) held 10 failed 4 ; patch G's (G1 to G9) held 15 failed 15 ; values missing 85 ; measuring complete 0
+R5 K on A: STUDY37 rule lines held 70 failed 48 ; patch F's (F1 to F6) held 10 failed 4 ; patch G's (G1 to G9) held 15 failed 15 ; values missing 85 ; measuring complete 0
+R5 K on B: STUDY37 rule lines held 105 failed 13 ; patch F's (F1 to F6) held 13 failed 1 ; patch G's (G1 to G9) held 30 failed 0 ; values missing 85 ; measuring complete 0
+R5 rules failed on B 13, missing on B 85
+  B failed | E0_F0_G0_parts_played | on A: FAILED | on L: FAILED | run 102b's B: FAILED
+  B failed | F3_K2_second_suite_all_seven | on A: FAILED | on L: FAILED | run 102b's B: FAILED
+  B failed | R1_every_rotation_vector_right | on A: FAILED | on L: FAILED | run 102b's B: HELD
+  B failed | P2_slide_friction_within_1_in_100 | on A: FAILED | on L: FAILED | run 102b's B: FAILED
+  B failed | V2_arm_4.21_within_1_in_10000 | on A: FAILED | on L: FAILED | run 102b's B: FAILED
+  B failed | V2_arm_5.78_within_1_in_10000 | on A: FAILED | on L: FAILED | run 102b's B: FAILED
+  B failed | D5_stock_creeps_as_its_law_says | on A: FAILED | on L: FAILED | run 102b's B: FAILED
+  B failed | D6_stock_drifts | on A: FAILED | on L: FAILED | run 102b's B: FAILED
+  B failed | D8_no_step_stops_or_diverges | on A: HELD | on L: HELD | run 102b's B: FAILED
+  B failed | GR3_stock_lets_it_creep | on A: FAILED | on L: FAILED | run 102b's B: FAILED
+  B failed | B3_half_cheetah_in_order_3_folds_of_3 | on A: FAILED | on L: FAILED | run 102b's B: HELD
+  B failed | B3_ant_in_order_3_folds_of_3 | on A: FAILED | on L: FAILED | run 102b's B: HELD
+  B failed | B3_no_step_diverges_in_the_chains | on A: FAILED | on L: FAILED | run 102b's B: HELD
+R5 rules whose verdict on B differs from run 102b's B:
+  < B3_ant_in_order_3_folds_of_3 HELD
+  < B3_half_cheetah_in_order_3_folds_of_3 HELD
+  < B3_no_step_diverges_in_the_chains HELD
+  > B3_ant_in_order_3_folds_of_3 FAILED
+  > B3_half_cheetah_in_order_3_folds_of_3 FAILED
+  > B3_no_step_diverges_in_the_chains FAILED
+  < R1_every_rotation_vector_right HELD
+  > R1_every_rotation_vector_right FAILED
+READ 2026-12-06T23:40:35Z

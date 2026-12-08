@@ -1,0 +1,27 @@
+cart_pole A: STATS stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 21 of_stopped 21 | stopped 21
+cart_pole B: STATS stop_reasons iteration_limit 21 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 0 of_stopped 21 | stopped 21
+half_cheetah A: STATS stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 18593 of_stopped 18593 | stopped 18593
+half_cheetah B: STATS stop_reasons iteration_limit 18593 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 0 of_stopped 18593 | stopped 18593
+ant A: STATS stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 16009 of_stopped 16009 | stopped 16009
+ant B: STATS stop_reasons iteration_limit 16009 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 0 of_stopped 16009 | stopped 16009
+RULE K_S3r_B_every_stopped_step_named_none_unnamed : HELD
+RULE S_S3r_B_scenes_as_A : HELD
+RULE I_S3r_A_scenes_as_L : HELD
+I P18_A_as_run059_L s1 plays 78 differ 0 : HELD
+I P18_A_as_run059_L s2 plays 56 differ 0 : HELD
+I P18_A_as_run059_L items plays 8 differ 0 : HELD
+I P18_A_as_run059_L arm_stock plays 9 differ 0 : HELD
+I P18_A_as_run059_L arm_final plays 9 differ 0 : HELD
+I P18_A_as_run059_L chain_off plays 6 differ 0 : HELD
+I P18_A_as_run059_L chain_final plays 6 differ 0 : HELD
+I P18_A_as_run059_L chain_tight plays 3 differ 0 : HELD
+I P18_A_as_run059_L joints_stock plays 5 differ 0 : HELD
+I P18_A_as_run059_L joints_final plays 18 differ 0 : HELD
+I P18_A_as_run059_L limits_final plays 10 differ 0 : HELD
+I P18_A_as_run059_L cloud_stock plays 7 differ 0 : HELD
+I P18_A_as_run059_L cloud_final plays 7 differ 0 : HELD
+I P18_A_as_run059_L deform_stock plays 24 differ 0 : HELD
+I P18_A_as_run059_L deform_final plays 12 differ 0 : HELD
+I P18_A_as_run059_L grip_stock plays 4 differ 0 : HELD
+I P18_A_as_run059_L grip_final plays 4 differ 0 : HELD
+DECISION S3 (the stop reason, amendment 4) : VALIDATED (K, S, I held; R from run 088; G reported, not ruled)

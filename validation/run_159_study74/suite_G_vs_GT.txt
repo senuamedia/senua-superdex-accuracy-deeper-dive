@@ -1,0 +1,2 @@
+  gained: mochi_physics_test/FrictionVariations/MochiArticulatedArticulatedContact.ContactAssembly/CoulombPreload
+LOST 0 GAINED 1 COMPLETE yes

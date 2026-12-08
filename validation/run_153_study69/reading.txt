@@ -1,0 +1,8 @@
+RULE I69_rig_unset_plays_run_143_L : HELD
+sudden dt 0.001: extrema 36 period 0.1354 s last-second centre drift 0.74 um/s (from 14 half-cycles), last centre 514.1 um, last p2p -72.2 um, registered statistic (x[n-1]-x[n-1-int((n-1)/3)])/1000 119.0, travel over the true last second 120.8 um/s
+ramped dt 0.001: travel over the last second 0.0 um/s
+sudden dt 0.00025: extrema 36 period 0.1350 s last-second centre drift 0.18 um/s (from 14 half-cycles), last centre 913.1 um, last p2p -445.2 um, registered statistic (x[n-1]-x[n-1-int((n-1)/3)])/1000 474.9, travel over the true last second 476.2 um/s
+ramped dt 0.00025: travel over the last second -0.2 um/s
+RULE R69a_sudden_sway_centre_moves_more_than_10_um_s : FAILED
+RULE R69b_ramped_travels_more_than_10_um_s : FAILED
+READ 2026-12-07T01:58:48Z

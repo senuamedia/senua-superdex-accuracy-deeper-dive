@@ -1,0 +1,19 @@
+R3 (rotvec, order) the same files on L and A: yes
+R3 (rotvec, order) files 35, the same bytes 22, differing only by the rigs' line or wall-clock 12, differing otherwise 1
+R5 K on L: STUDY37 rule lines held 74 failed 44 ; patch F's (F1 to F6) held 10 failed 4 ; patch G's (G1 to G9) held 15 failed 15 ; values missing 1 ; measuring complete 1
+R5 K on A: STUDY37 rule lines held 74 failed 44 ; patch F's (F1 to F6) held 10 failed 4 ; patch G's (G1 to G9) held 15 failed 15 ; values missing 1 ; measuring complete 1
+R5 K on B: STUDY37 rule lines held 109 failed 9 ; patch F's (F1 to F6) held 13 failed 1 ; patch G's (G1 to G9) held 30 failed 0 ; values missing 1 ; measuring complete 1
+R5 rules failed on B 9, values missing on B 1
+  missing | <run142+142b>/B/identity.txt
+  B failed | E0_F0_G0_parts_played | on A: FAILED | on L: FAILED | run 102b's B: FAILED
+  B failed | F3_K2_second_suite_all_seven | on A: FAILED | on L: FAILED | run 102b's B: FAILED
+  B failed | P2_slide_friction_within_1_in_100 | on A: FAILED | on L: FAILED | run 102b's B: FAILED
+  B failed | V2_arm_4.21_within_1_in_10000 | on A: FAILED | on L: FAILED | run 102b's B: FAILED
+  B failed | V2_arm_5.78_within_1_in_10000 | on A: FAILED | on L: FAILED | run 102b's B: FAILED
+  B failed | D5_stock_creeps_as_its_law_says | on A: FAILED | on L: FAILED | run 102b's B: FAILED
+  B failed | D6_stock_drifts | on A: FAILED | on L: FAILED | run 102b's B: FAILED
+  B failed | D8_no_step_stops_or_diverges | on A: HELD | on L: HELD | run 102b's B: FAILED
+  B failed | GR3_stock_lets_it_creep | on A: FAILED | on L: FAILED | run 102b's B: FAILED
+R5 rules whose verdict on B differs from run 102b's B:
+R5 rules whose verdict on A differs from L's: 0
+READ 2026-12-07T00:06:51Z

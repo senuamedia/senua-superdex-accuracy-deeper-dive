@@ -1,0 +1,1 @@
+STATS deform case soft_hold dt 0.001 steps 3000 settle_steps 500 nodes 125 elements 320 clamped_dofs 0 mass 0.810089 converged 3000 stopped 0 diverged 0 most_iterations 3 real_bits 64 extra size=0.091 rho=1075 young=60000 mu=0.436 tilt=0.175 secs=3 settle=0.5

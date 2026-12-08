@@ -1,0 +1,44 @@
+S6LIN body soft dofs 81 linsolve auto psdmode default psdstrat none dt 0.01 steps 30
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 5 iterations: |r|=5.17570e-04, |r|/|r0|=1.17931e-02
+
+STEP 0 status 2 iters 4 res 9.247213e+00 reason 1 finite 1 q 6.590112333e-02
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 1 iterations: |r|=1.18238e-01, |r|/|r0|=1.00000e+00
+
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 1 iterations: |r|=9.62576e-02, |r|/|r0|=1.00000e+00
+
+STEP 1 status 2 iters 4 res 2.514445e+02 reason 1 finite 1 q 8.788723406e-02
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp(961): [Mochi] [WARNING] 
+	Linear solver didn't converge after 2 iterations: |r|=3.23136e-01, |r|/|r0|=3.20836e+00
+
+STEP 2 status 2 iters 4 res 1.646137e-03 reason 1 finite 1 q 5.395209278e-03
+STEP 3 status 1 iters 2 res 1.474236e-03 reason 0 finite 1 q 4.794289451e-03
+STEP 4 status 1 iters 2 res 1.342463e-03 reason 0 finite 1 q 5.229503314e-03
+STEP 5 status 1 iters 2 res 3.092422e-06 reason 0 finite 1 q 5.776100199e-03
+STEP 6 status 1 iters 2 res 6.056550e-06 reason 0 finite 1 q 6.742893952e-03
+STEP 7 status 1 iters 2 res 2.493352e-06 reason 0 finite 1 q 7.704764984e-03
+STEP 8 status 1 iters 2 res 2.631011e-06 reason 0 finite 1 q 8.683818083e-03
+STEP 9 status 1 iters 2 res 4.883408e-06 reason 0 finite 1 q 9.663376439e-03
+STEP 10 status 1 iters 2 res 5.007713e-06 reason 0 finite 1 q 1.064326561e-02
+STEP 11 status 1 iters 2 res 4.681745e-06 reason 0 finite 1 q 1.162323990e-02
+STEP 12 status 1 iters 2 res 5.439866e-06 reason 0 finite 1 q 1.260323710e-02
+STEP 13 status 1 iters 2 res 6.331633e-06 reason 0 finite 1 q 1.358323813e-02
+STEP 14 status 1 iters 2 res 7.288214e-06 reason 0 finite 1 q 1.456323811e-02
+STEP 15 status 1 iters 2 res 8.302957e-06 reason 0 finite 1 q 1.554323809e-02
+STEP 16 status 1 iters 2 res 9.381995e-06 reason 0 finite 1 q 1.652323814e-02
+STEP 17 status 1 iters 2 res 1.052769e-05 reason 0 finite 1 q 1.750323821e-02
+STEP 18 status 1 iters 2 res 1.173972e-05 reason 0 finite 1 q 1.848323828e-02
+STEP 19 status 1 iters 2 res 1.301778e-05 reason 0 finite 1 q 1.946323835e-02
+STEP 20 status 1 iters 2 res 1.436183e-05 reason 0 finite 1 q 2.044323843e-02
+STEP 21 status 1 iters 2 res 1.577191e-05 reason 0 finite 1 q 2.142323851e-02
+STEP 22 status 1 iters 2 res 1.724803e-05 reason 0 finite 1 q 2.240323859e-02
+STEP 23 status 1 iters 2 res 1.879019e-05 reason 0 finite 1 q 2.338323867e-02
+STEP 24 status 1 iters 2 res 2.039838e-05 reason 0 finite 1 q 2.436323876e-02
+STEP 25 status 1 iters 2 res 2.207262e-05 reason 0 finite 1 q 2.534323885e-02
+STEP 26 status 1 iters 2 res 2.381290e-05 reason 0 finite 1 q 2.632323894e-02
+STEP 27 status 1 iters 2 res 2.561923e-05 reason 0 finite 1 q 2.730323904e-02
+STEP 28 status 1 iters 2 res 2.749161e-05 reason 0 finite 1 q 2.828323913e-02
+STEP 29 status 1 iters 2 res 2.943005e-05 reason 0 finite 1 q 2.926323923e-02
+STATS steps none 0 converged 27 stopped 3 diverged 0 nonfinite none 0 converged 0 stopped 0 diverged 0 first_nonfinite -1

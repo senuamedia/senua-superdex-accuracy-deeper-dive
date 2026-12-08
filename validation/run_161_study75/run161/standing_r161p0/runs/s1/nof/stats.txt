@@ -1,0 +1,78 @@
+STATS run free_1 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 100 of_stopped 100
+STATS run free_1 contact dt 0.01 h0 10 vx0 1.44 mu 0.421 lock 1 mass 1.816 radius 0.0401 steps 100 converged 0 stopped 100 diverged 0 most_iterations 2 real_bits 32 extra ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run drop_1 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 0 of_stopped 0
+STATS run drop_1 contact dt 0.01 h0 0.075 vx0 0 mu 0 lock 1 mass 1.816 radius 0.0401 steps 50 converged 50 stopped 0 diverged 0 most_iterations 6 real_bits 32 extra ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run oblique_1 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 0 of_stopped 0
+STATS run oblique_1 contact dt 0.01 h0 0.075 vx0 2.25 mu 0.421 lock 1 mass 1.816 radius 0.0401 steps 30 converged 30 stopped 0 diverged 0 most_iterations 10 real_bits 32 extra ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run chain_1 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 16 of_stopped 16
+STATS run chain_1 contact dt 0.01 h0 0.075 vx0 1.44 mu 0.421 lock 1 mass 1.816 radius 0.0401 steps 100 converged 84 stopped 16 diverged 0 most_iterations 12 real_bits 32 extra ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run free_2 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 200 of_stopped 200
+STATS run free_2 contact dt 0.005 h0 10 vx0 1.44 mu 0.421 lock 1 mass 1.816 radius 0.0401 steps 200 converged 0 stopped 200 diverged 0 most_iterations 2 real_bits 32 extra ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run drop_2 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 0 of_stopped 0
+STATS run drop_2 contact dt 0.005 h0 0.075 vx0 0 mu 0 lock 1 mass 1.816 radius 0.0401 steps 100 converged 100 stopped 0 diverged 0 most_iterations 4 real_bits 32 extra ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run oblique_2 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 5 of_stopped 5
+STATS run oblique_2 contact dt 0.005 h0 0.075 vx0 2.25 mu 0.421 lock 1 mass 1.816 radius 0.0401 steps 60 converged 55 stopped 5 diverged 0 most_iterations 8 real_bits 32 extra ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run chain_2 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 34 of_stopped 34
+STATS run chain_2 contact dt 0.005 h0 0.075 vx0 1.44 mu 0.421 lock 1 mass 1.816 radius 0.0401 steps 200 converged 166 stopped 34 diverged 0 most_iterations 9 real_bits 32 extra ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run free_4 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 400 of_stopped 400
+STATS run free_4 contact dt 0.0025 h0 10 vx0 1.44 mu 0.421 lock 1 mass 1.816 radius 0.0401 steps 400 converged 0 stopped 400 diverged 0 most_iterations 2 real_bits 32 extra ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run drop_4 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 2 of_stopped 2
+STATS run drop_4 contact dt 0.0025 h0 0.075 vx0 0 mu 0 lock 1 mass 1.816 radius 0.0401 steps 200 converged 198 stopped 2 diverged 0 most_iterations 5 real_bits 32 extra ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run oblique_4 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 47 of_stopped 47
+STATS run oblique_4 contact dt 0.0025 h0 0.075 vx0 2.25 mu 0.421 lock 1 mass 1.816 radius 0.0401 steps 120 converged 73 stopped 47 diverged 0 most_iterations 7 real_bits 32 extra ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run chain_4 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 333 of_stopped 333
+STATS run chain_4 contact dt 0.0025 h0 0.075 vx0 1.44 mu 0.421 lock 1 mass 1.816 radius 0.0401 steps 400 converged 67 stopped 333 diverged 0 most_iterations 8 real_bits 32 extra ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run free_8 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 800 of_stopped 800
+STATS run free_8 contact dt 0.00125 h0 10 vx0 1.44 mu 0.421 lock 1 mass 1.816 radius 0.0401 steps 800 converged 0 stopped 800 diverged 0 most_iterations 2 real_bits 32 extra ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run drop_8 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 233 of_stopped 233
+STATS run drop_8 contact dt 0.00125 h0 0.075 vx0 0 mu 0 lock 1 mass 1.816 radius 0.0401 steps 400 converged 167 stopped 233 diverged 0 most_iterations 4 real_bits 32 extra ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run oblique_8 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 228 of_stopped 228
+STATS run oblique_8 contact dt 0.00125 h0 0.075 vx0 2.25 mu 0.421 lock 1 mass 1.816 radius 0.0401 steps 240 converged 12 stopped 228 diverged 0 most_iterations 6 real_bits 32 extra ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run chain_8 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 781 of_stopped 781
+STATS run chain_8 contact dt 0.00125 h0 0.075 vx0 1.44 mu 0.421 lock 1 mass 1.816 radius 0.0401 steps 800 converged 19 stopped 781 diverged 0 most_iterations 7 real_bits 32 extra ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run free_16 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 1600 of_stopped 1600
+STATS run free_16 contact dt 0.000625 h0 10 vx0 1.44 mu 0.421 lock 1 mass 1.816 radius 0.0401 steps 1600 converged 0 stopped 1600 diverged 0 most_iterations 2 real_bits 32 extra ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run drop_16 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 709 of_stopped 709
+STATS run drop_16 contact dt 0.000625 h0 0.075 vx0 0 mu 0 lock 1 mass 1.816 radius 0.0401 steps 800 converged 91 stopped 709 diverged 0 most_iterations 3 real_bits 32 extra ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run oblique_16 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 479 of_stopped 479
+STATS run oblique_16 contact dt 0.000625 h0 0.075 vx0 2.25 mu 0.421 lock 1 mass 1.816 radius 0.0401 steps 480 converged 1 stopped 479 diverged 0 most_iterations 5 real_bits 32 extra ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run chain_16 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 1599 of_stopped 1599
+STATS run chain_16 contact dt 0.000625 h0 0.075 vx0 1.44 mu 0.421 lock 1 mass 1.816 radius 0.0401 steps 1600 converged 1 stopped 1599 diverged 0 most_iterations 6 real_bits 32 extra ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run free_32 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 3200 of_stopped 3200
+STATS run free_32 contact dt 0.0003125 h0 10 vx0 1.44 mu 0.421 lock 1 mass 1.816 radius 0.0401 steps 3200 converged 0 stopped 3200 diverged 0 most_iterations 2 real_bits 32 extra ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run drop_32 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 1543 of_stopped 1543
+STATS run drop_32 contact dt 0.0003125 h0 0.075 vx0 0 mu 0 lock 1 mass 1.816 radius 0.0401 steps 1600 converged 57 stopped 1543 diverged 0 most_iterations 2 real_bits 32 extra ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run oblique_32 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 960 of_stopped 960
+STATS run oblique_32 contact dt 0.0003125 h0 0.075 vx0 2.25 mu 0.421 lock 1 mass 1.816 radius 0.0401 steps 960 converged 0 stopped 960 diverged 0 most_iterations 4 real_bits 32 extra ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run chain_32 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 3200 of_stopped 3200
+STATS run chain_32 contact dt 0.0003125 h0 0.075 vx0 1.44 mu 0.421 lock 1 mass 1.816 radius 0.0401 steps 3200 converged 0 stopped 3200 diverged 0 most_iterations 5 real_bits 32 extra ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run free_64 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 6400 of_stopped 6400
+STATS run free_64 contact dt 0.00015625 h0 10 vx0 1.44 mu 0.421 lock 1 mass 1.816 radius 0.0401 steps 6400 converged 0 stopped 6400 diverged 0 most_iterations 2 real_bits 32 extra ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run drop_64 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 3178 of_stopped 3178
+STATS run drop_64 contact dt 0.00015625 h0 0.075 vx0 0 mu 0 lock 1 mass 1.816 radius 0.0401 steps 3200 converged 22 stopped 3178 diverged 0 most_iterations 2 real_bits 32 extra ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run oblique_64 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 1920 of_stopped 1920
+STATS run oblique_64 contact dt 0.00015625 h0 0.075 vx0 2.25 mu 0.421 lock 1 mass 1.816 radius 0.0401 steps 1920 converged 0 stopped 1920 diverged 0 most_iterations 4 real_bits 32 extra ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run chain_64 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 6400 of_stopped 6400
+STATS run chain_64 contact dt 0.00015625 h0 0.075 vx0 1.44 mu 0.421 lock 1 mass 1.816 radius 0.0401 steps 6400 converged 0 stopped 6400 diverged 0 most_iterations 4 real_bits 32 extra ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run slide_1 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 0 of_stopped 0
+STATS run slide_1 contact dt 0.01 h0 0 vx0 3.73 mu 0.421 lock 1 mass 1.816 radius 0.0401 steps 50 converged 50 stopped 0 diverged 0 most_iterations 5 real_bits 32 extra ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run rest_1 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 0 of_stopped 0
+STATS run rest_1 contact dt 0.01 h0 0 vx0 0 mu 0 lock 1 mass 1.816 radius 0.0401 steps 200 converged 200 stopped 0 diverged 0 most_iterations 4 real_bits 32 extra ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run hold_1 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 7 of_stopped 7
+STATS run hold_1 contact dt 0.01 h0 0 vx0 0 mu 0.496 lock 1 mass 1.816 radius 0.0401 steps 200 converged 193 stopped 7 diverged 0 most_iterations 4 real_bits 32 extra push=5.29632768 pushat=0.5 ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run slip_1 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 41 of_stopped 41
+STATS run slip_1 contact dt 0.01 h0 0 vx0 0 mu 0.496 lock 1 mass 1.816 radius 0.0401 steps 200 converged 159 stopped 41 diverged 0 most_iterations 14 real_bits 32 extra push=10.59265536 pushat=0.5 ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run lift_1 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 0 of_stopped 0
+STATS run lift_1 contact dt 0.01 h0 0 vx0 0 mu 0 lock 1 mass 1.816 radius 0.0401 steps 40 converged 40 stopped 0 diverged 0 most_iterations 4 real_bits 32 extra lift=53.3904 liftat=0.3 ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run slide_16 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 795 of_stopped 795
+STATS run slide_16 contact dt 0.000625 h0 0 vx0 3.73 mu 0.421 lock 1 mass 1.816 radius 0.0401 steps 800 converged 5 stopped 795 diverged 0 most_iterations 3 real_bits 32 extra ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run rest_16 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 3118 of_stopped 3118
+STATS run rest_16 contact dt 0.000625 h0 0 vx0 0 mu 0 lock 1 mass 1.816 radius 0.0401 steps 3200 converged 82 stopped 3118 diverged 0 most_iterations 2 real_bits 32 extra ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run hold_16 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 3118 of_stopped 3118
+STATS run hold_16 contact dt 0.000625 h0 0 vx0 0 mu 0.496 lock 1 mass 1.816 radius 0.0401 steps 3200 converged 82 stopped 3118 diverged 0 most_iterations 2 real_bits 32 extra push=5.29632768 pushat=0.5 ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run slip_16 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 3118 of_stopped 3118
+STATS run slip_16 contact dt 0.000625 h0 0 vx0 0 mu 0.496 lock 1 mass 1.816 radius 0.0401 steps 3200 converged 82 stopped 3118 diverged 0 most_iterations 3 real_bits 32 extra push=10.59265536 pushat=0.5 ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run lift_16 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 557 of_stopped 557
+STATS run lift_16 contact dt 0.000625 h0 0 vx0 0 mu 0 lock 1 mass 1.816 radius 0.0401 steps 640 converged 83 stopped 557 diverged 0 most_iterations 2 real_bits 32 extra lift=53.3904 liftat=0.3 ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be
+STATS run rebound_16 stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 736 of_stopped 736
+STATS run rebound_16 contact dt 0.000625 h0 0.3 vx0 0 mu 0 lock 1 mass 1.816 radius 0.0401 steps 800 converged 64 stopped 736 diverged 0 most_iterations 3 real_bits 32 extra integ=bdf2 ndamp=5 falloff=0.03 abstol=1e-4 reltol=1e-8 sdfdiv=32 integ=be

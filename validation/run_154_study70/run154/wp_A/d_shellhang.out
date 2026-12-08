@@ -1,0 +1,1 @@
+STATS deform case shell_hang dt 0.005 steps 100 settle_steps 0 nodes 105 elements 160 clamped_dofs 15 mass 0.05 converged 100 stopped 0 diverged 0 most_iterations 2 real_bits 64 extra secs=0.5

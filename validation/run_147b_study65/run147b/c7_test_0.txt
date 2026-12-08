@@ -1,0 +1,14 @@
+Note: Google Test filter = ContactPenalties.SenuaC7*
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ContactPenalties
+[ RUN      ] ContactPenalties.SenuaC7FrictionOnTheNormalForceOfANonUnitGradient
+SENUA_C7 force 3744 0 5241.6
+SENUA_C7 switch 0 friction_over_normal 0.714285714 mu 0.500000000
+[       OK ] ContactPenalties.SenuaC7FrictionOnTheNormalForceOfANonUnitGradient (0 ms)
+[----------] 1 test from ContactPenalties (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+rc 0

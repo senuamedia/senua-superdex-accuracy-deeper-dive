@@ -1,0 +1,3550 @@
+Test project /home/ubuntu/work/b-v110-full
+    Start 1: mochi_core_test
+    Start 2: mochi_physics_test
+    Start 3: mochi_physics_differentiable_test
+    Start 4: superdex_robotics_test
+    Start 5: superdex_asset_tuner_test
+1/5 Test #3: mochi_physics_differentiable_test ...   Passed    0.03 sec
+2/5 Test #2: mochi_physics_test ..................***Exception: Illegal  2.14 sec
+[==========] Running 2125 tests from 282 test suites.
+[----------] Global test environment set-up.
+[----------] 14 tests from MochiDiscretization
+[ RUN      ] MochiDiscretization.ActiveVolumeElements0
+/home/ubuntu/work/src-v110/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/test/mochi_test_helpers.h:89: Failure
+Value of: (_error).IsOK()
+  Actual: false
+Expected: true
+UNEXPECTED ERROR:
+/home/ubuntu/work/src-v110/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/path.h(60): Not found
+
+/home/ubuntu/work/src-v110/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/test/mochi_test_helpers.hpp:244: Failure
+Value of: std::filesystem::is_directory(fullPath)
+  Actual: false
+Expected: true
+Failed to find "assests" directory. Expected to find it at: 
+
+/home/ubuntu/work/src-v110/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/test/mochi_test_helpers.hpp:251: Failure
+Value of: std::filesystem::exists(fullPath)
+  Actual: false
+Expected: true
+File "duck/duck_730.mochi.h5" not found.
+
+
+*****************************************************************************
+MOCHI ASSERTION FAILURE:
+    Message:   File not found
+    Expected:  (error.IsOK())
+    Location:  /home/ubuntu/work/src-v110/superdex_physics/libraries/mochi/mochi_core/src/utils/hdf5_utils.cpp(79)
+*****************************************************************************
+
+/home/ubuntu/work/src-v110/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/debug_inl.h:101: Failure
+Failed
+Unexpected logging to mochi::LogChannel::Error
+
+
+3/5 Test #5: superdex_asset_tuner_test ...........   Passed    3.07 sec
+4/5 Test #4: superdex_robotics_test ..............   Passed   38.80 sec
+5/5 Test #1: mochi_core_test .....................***Exception: SegFault 57.55 sec
+[==========] Running 2465 tests from 267 test suites.
+[----------] Global test environment set-up.
+[----------] 7 tests from Activations
+[ RUN      ] Activations.SoftPlus
+[       OK ] Activations.SoftPlus (0 ms)
+[ RUN      ] Activations.SoftClamp
+[       OK ] Activations.SoftClamp (1 ms)
+[ RUN      ] Activations.PolyReLU
+[       OK ] Activations.PolyReLU (0 ms)
+[ RUN      ] Activations.IPCStepC1
+[       OK ] Activations.IPCStepC1 (0 ms)
+[ RUN      ] Activations.StribeckActivation_DerivativeConsistency_AboveThreshold
+[       OK ] Activations.StribeckActivation_DerivativeConsistency_AboveThreshold (0 ms)
+[ RUN      ] Activations.StribeckActivation_EquivalentToIPCStepC1_BelowThreshold
+[       OK ] Activations.StribeckActivation_EquivalentToIPCStepC1_BelowThreshold (0 ms)
+[ RUN      ] Activations.StribeckActivation_ContinuityAtThreshold
+[       OK ] Activations.StribeckActivation_ContinuityAtThreshold (0 ms)
+[----------] 7 tests from Activations (2 ms total)
+
+[----------] 4 tests from ActorPreconditionerTest
+[ RUN      ] ActorPreconditionerTest.ActorPreconditioner
+[       OK ] ActorPreconditionerTest.ActorPreconditioner (36 ms)
+[ RUN      ] ActorPreconditionerTest.MissingInteractionEntryPolicies
+[       OK ] ActorPreconditionerTest.MissingInteractionEntryPolicies (0 ms)
+[ RUN      ] ActorPreconditionerTest.RefreshBlockSparseCopyAcrossWorkers
+[       OK ] ActorPreconditionerTest.RefreshBlockSparseCopyAcrossWorkers (13 ms)
+[ RUN      ] ActorPreconditionerTest.AMGUsesNodePositions
+[       OK ] ActorPreconditionerTest.AMGUsesNodePositions (2 ms)
+[----------] 4 tests from ActorPreconditionerTest (52 ms total)
+
+[----------] 1 test from AMGActorPreconditionerTest/0, where TypeParam = mochi::AMGActorPrec<float,3>
+[ RUN      ] AMGActorPreconditionerTest/0.CompensatesMissingInteractionEntriesAndUpdatesLikeConstruction
+[       OK ] AMGActorPreconditionerTest/0.CompensatesMissingInteractionEntriesAndUpdatesLikeConstruction (0 ms)
+[----------] 1 test from AMGActorPreconditionerTest/0 (0 ms total)
+
+[----------] 1 test from AMGActorPreconditionerTest/1, where TypeParam = mochi::RigidBodyModesAMGActorPrec<float>
+[ RUN      ] AMGActorPreconditionerTest/1.CompensatesMissingInteractionEntriesAndUpdatesLikeConstruction
+[       OK ] AMGActorPreconditionerTest/1.CompensatesMissingInteractionEntriesAndUpdatesLikeConstruction (0 ms)
+[----------] 1 test from AMGActorPreconditionerTest/1 (0 ms total)
+
+[----------] 10 tests from ActorPseudoMatrix
+[ RUN      ] ActorPseudoMatrix.Empty
+[       OK ] ActorPseudoMatrix.Empty (0 ms)
+[ RUN      ] ActorPseudoMatrix.DenseActor
+[       OK ] ActorPseudoMatrix.DenseActor (0 ms)
+[ RUN      ] ActorPseudoMatrix.SparseActor
+[       OK ] ActorPseudoMatrix.SparseActor (0 ms)
+[ RUN      ] ActorPseudoMatrix.BlockSparseActor
+[       OK ] ActorPseudoMatrix.BlockSparseActor (0 ms)
+[ RUN      ] ActorPseudoMatrix.BlockSparseActorToBlockSparseMatrix
+[       OK ] ActorPseudoMatrix.BlockSparseActorToBlockSparseMatrix (0 ms)
+[ RUN      ] ActorPseudoMatrix.ActorWithContact
+[       OK ] ActorPseudoMatrix.ActorWithContact (1 ms)
+[ RUN      ] ActorPseudoMatrix.ActorBlockSparseWithContactBlockSparseToBlockSparseMatrix
+[       OK ] ActorPseudoMatrix.ActorBlockSparseWithContactBlockSparseToBlockSparseMatrix (0 ms)
+[ RUN      ] ActorPseudoMatrix.OffDiagonalInteractionOutsideActorDoesNotChangeBlockSparseActor
+[       OK ] ActorPseudoMatrix.OffDiagonalInteractionOutsideActorDoesNotChangeBlockSparseActor (0 ms)
+[ RUN      ] ActorPseudoMatrix.ActorBlockSparseWithContactSparseToBlockSparseMatrix
+[       OK ] ActorPseudoMatrix.ActorBlockSparseWithContactSparseToBlockSparseMatrix (0 ms)
+[ RUN      ] ActorPseudoMatrix.MultipleInteractionMatrices
+[       OK ] ActorPseudoMatrix.MultipleInteractionMatrices (31 ms)
+[----------] 10 tests from ActorPseudoMatrix (32 ms total)
+
+[----------] 1 test from Algorithms
+[ RUN      ] Algorithms.PriorityQueue
+[       OK ] Algorithms.PriorityQueue (0 ms)
+[----------] 1 test from Algorithms (0 ms total)
+
+[----------] 6 tests from AlignedAllocator
+[ RUN      ] AlignedAllocator.DefaultInnerAllocator
+[       OK ] AlignedAllocator.DefaultInnerAllocator (0 ms)
+[ RUN      ] AlignedAllocator.ExplicitInnerAllocator
+[       OK ] AlignedAllocator.ExplicitInnerAllocator (0 ms)
+[ RUN      ] AlignedAllocator.AlignmentGuarantee
+[       OK ] AlignedAllocator.AlignmentGuarantee (0 ms)
+[ RUN      ] AlignedAllocator.Equality
+[       OK ] AlignedAllocator.Equality (0 ms)
+[ RUN      ] AlignedAllocator.MultipleAllocations
+[       OK ] AlignedAllocator.MultipleAllocations (0 ms)
+[ RUN      ] AlignedAllocator.GetCacheAlignedAllocator
+[       OK ] AlignedAllocator.GetCacheAlignedAllocator (0 ms)
+[----------] 6 tests from AlignedAllocator (0 ms total)
+
+[----------] 2 tests from Allocator
+[ RUN      ] Allocator.DefaultAllocator
+[       OK ] Allocator.DefaultAllocator (7 ms)
+[ RUN      ] Allocator.NewDelete
+[       OK ] Allocator.NewDelete (0 ms)
+[----------] 2 tests from Allocator (7 ms total)
+
+[----------] 1 test from AltSmithNeoHookeanMaterial
+[ RUN      ] AltSmithNeoHookeanMaterial.MatchesBatchedResponse
+[       OK ] AltSmithNeoHookeanMaterial.MatchesBatchedResponse (0 ms)
+[----------] 1 test from AltSmithNeoHookeanMaterial (0 ms total)
+
+[----------] 4 tests from Amd
+[ RUN      ] Amd.OrdersGridsBetterThanExactMinimumDegree
+[       OK ] Amd.OrdersGridsBetterThanExactMinimumDegree (66 ms)
+[ RUN      ] Amd.MatchesExactMinimumDegreeFill
+[       OK ] Amd.MatchesExactMinimumDegreeFill (2 ms)
+[ RUN      ] Amd.ProducesValidPermutations
+[       OK ] Amd.ProducesValidPermutations (0 ms)
+[ RUN      ] Amd.IgnoresDuplicateEntries
+[       OK ] Amd.IgnoresDuplicateEntries (0 ms)
+[----------] 4 tests from Amd (68 ms total)
+
+[----------] 28 tests from AMG
+[ RUN      ] AMG.ConcurrentSolveBarriersReflectOptions
+[       OK ] AMG.ConcurrentSolveBarriersReflectOptions (0 ms)
+[ RUN      ] AMG.FusedFineCycleMatchesGenericVCycle
+[       OK ] AMG.FusedFineCycleMatchesGenericVCycle (2 ms)
+[ RUN      ] AMG.ConcurrentSolveForEachCycle
+[       OK ] AMG.ConcurrentSolveForEachCycle (11 ms)
+[ RUN      ] AMG.RigidModesAcceptanceTransitions
+[       OK ] AMG.RigidModesAcceptanceTransitions (6 ms)
+[ RUN      ] AMG.RigidModesParallelSetup
+[       OK ] AMG.RigidModesParallelSetup (144 ms)
+[ RUN      ] AMG.RigidModeMargin
+[       OK ] AMG.RigidModeMargin (6 ms)
+[ RUN      ] AMG.RigidModesRoundingBound
+[       OK ] AMG.RigidModesRoundingBound (0 ms)
+[ RUN      ] AMG.RigidModesFactorChecks
+[       OK ] AMG.RigidModesFactorChecks (1 ms)
+[ RUN      ] AMG.Partition1D
+[       OK ] AMG.Partition1D (0 ms)
+[ RUN      ] AMG.Partition2D
+[       OK ] AMG.Partition2D (23 ms)
+[ RUN      ] AMG.Laplace2DRates
+[       OK ] AMG.Laplace2DRates (351 ms)
+[ RUN      ] AMG.MatMatProduct
+[       OK ] AMG.MatMatProduct (2 ms)
+[ RUN      ] AMG.EstimateSpectralRadiusPowerMethod1D
+[       OK ] AMG.EstimateSpectralRadiusPowerMethod1D (0 ms)
+[ RUN      ] AMG.EstimateSpectralRadiusPCGExactResidualZero
+[       OK ] AMG.EstimateSpectralRadiusPCGExactResidualZero (0 ms)
+[ RUN      ] AMG.EstimateSpectralRadiusPCGRejectsZeroQuadraticWithNonzeroResidual
+[       OK ] AMG.EstimateSpectralRadiusPCGRejectsZeroQuadraticWithNonzeroResidual (0 ms)
+[ RUN      ] AMG.EstimateSpectralRadiusPCGRejectsNonFiniteBeta
+[       OK ] AMG.EstimateSpectralRadiusPCGRejectsNonFiniteBeta (0 ms)
+[ RUN      ] AMG.EstimateSpectralRadiusPCGRejectsInvalidRitzMatrix
+[       OK ] AMG.EstimateSpectralRadiusPCGRejectsInvalidRitzMatrix (0 ms)
+[ RUN      ] AMG.EstimateSpectralRadiusPCG1D
+[       OK ] AMG.EstimateSpectralRadiusPCG1D (0 ms)
+[ RUN      ] AMG.EstimateSpectralRadiusPCGBlockSize2_1D
+[       OK ] AMG.EstimateSpectralRadiusPCGBlockSize2_1D (0 ms)
+[ RUN      ] AMG.RelaxationFactorAutoCompute
+[       OK ] AMG.RelaxationFactorAutoCompute (0 ms)
+[ RUN      ] AMG.ConstructorOptionsAutoRelaxationFactorComputedPerLevel
+[       OK ] AMG.ConstructorOptionsAutoRelaxationFactorComputedPerLevel (0 ms)
+[ RUN      ] AMG.ConstructorOptionsFixedRelaxationFactor
+[       OK ] AMG.ConstructorOptionsFixedRelaxationFactor (0 ms)
+[ RUN      ] AMG.ConstructorOptionsSpectralRadiusMaxItersAffectInitialRelaxationFactor
+[       OK ] AMG.ConstructorOptionsSpectralRadiusMaxItersAffectInitialRelaxationFactor (0 ms)
+[ RUN      ] AMG.ConstructorOptionsSpectralRadiusSafetyFactorAffectsInitialRelaxationFactor
+[       OK ] AMG.ConstructorOptionsSpectralRadiusSafetyFactorAffectsInitialRelaxationFactor (0 ms)
+[ RUN      ] AMG.UpdateRecomputesAutoRelaxationFactor
+[       OK ] AMG.UpdateRecomputesAutoRelaxationFactor (0 ms)
+[ RUN      ] AMG.AutoRelaxationFallbackUsesDefaultFactor
+[       OK ] AMG.AutoRelaxationFallbackUsesDefaultFactor (0 ms)
+[ RUN      ] AMG.UpdatePreservesExplicitRelaxationFactor
+[       OK ] AMG.UpdatePreservesExplicitRelaxationFactor (0 ms)
+[ RUN      ] AMG.ConstructorOptionsNonJacobiUsesDefaultRelaxationFactor
+[       OK ] AMG.ConstructorOptionsNonJacobiUsesDefaultRelaxationFactor (0 ms)
+[----------] 28 tests from AMG (549 ms total)
+
+[----------] 3 tests from AnyMatrix
+[ RUN      ] AnyMatrix.GetNumRowsCols
+[       OK ] AnyMatrix.GetNumRowsCols (0 ms)
+[ RUN      ] AnyMatrix.AsView
+[       OK ] AnyMatrix.AsView (0 ms)
+[ RUN      ] AnyMatrix.SetZero
+[       OK ] AnyMatrix.SetZero (0 ms)
+[----------] 3 tests from AnyMatrix (0 ms total)
+
+[----------] 1 test from AnyMatrixView
+[ RUN      ] AnyMatrixView.GetBlockDiagonal
+[       OK ] AnyMatrixView.GetBlockDiagonal (0 ms)
+[----------] 1 test from AnyMatrixView (0 ms total)
+
+[----------] 1 test from Array
+[ RUN      ] Array.Array
+[       OK ] Array.Array (0 ms)
+[----------] 1 test from Array (0 ms total)
+
+[----------] 21 tests from ArrayUtils
+[ RUN      ] ArrayUtils.ArrayPlusEquals
+[       OK ] ArrayUtils.ArrayPlusEquals (1 ms)
+[ RUN      ] ArrayUtils.ArrayMinusEquals
+[       OK ] ArrayUtils.ArrayMinusEquals (1 ms)
+[ RUN      ] ArrayUtils.ArrayAdd
+[       OK ] ArrayUtils.ArrayAdd (0 ms)
+[ RUN      ] ArrayUtils.ArraySub
+[       OK ] ArrayUtils.ArraySub (0 ms)
+[ RUN      ] ArrayUtils.ArrayMul
+[       OK ] ArrayUtils.ArrayMul (0 ms)
+[ RUN      ] ArrayUtils.ArrayInverts
+[       OK ] ArrayUtils.ArrayInverts (0 ms)
+[ RUN      ] ArrayUtils.ArrayScales
+[       OK ] ArrayUtils.ArrayScales (0 ms)
+[ RUN      ] ArrayUtils.ArrayTransformPoints
+[       OK ] ArrayUtils.ArrayTransformPoints (0 ms)
+[ RUN      ] ArrayUtils.ArrayTransformDisplacements
+[       OK ] ArrayUtils.ArrayTransformDisplacements (0 ms)
+[ RUN      ] ArrayUtils.ArrayRotateVectors
+[       OK ] ArrayUtils.ArrayRotateVectors (0 ms)
+[ RUN      ] ArrayUtils.ArrayTransformsIndependentOfPosition
+[       OK ] ArrayUtils.ArrayTransformsIndependentOfPosition (11 ms)
+[ RUN      ] ArrayUtils.ArrayTransformsMatchFusedReference
+[       OK ] ArrayUtils.ArrayTransformsMatchFusedReference (0 ms)
+[ RUN      ] ArrayUtils.MinMax
+[       OK ] ArrayUtils.MinMax (0 ms)
+[ RUN      ] ArrayUtils.MaxAbs
+[       OK ] ArrayUtils.MaxAbs (0 ms)
+[ RUN      ] ArrayUtils.MaxPackedVector3Norm
+[       OK ] ArrayUtils.MaxPackedVector3Norm (7 ms)
+[ RUN      ] ArrayUtils.HSum
+[       OK ] ArrayUtils.HSum (0 ms)
+[ RUN      ] ArrayUtils.ArgSort
+[       OK ] ArrayUtils.ArgSort (14 ms)
+[ RUN      ] ArrayUtils.InversePermutation
+[       OK ] ArrayUtils.InversePermutation (0 ms)
+[ RUN      ] ArrayUtils.SortAndRemoveDuplicates
+[       OK ] ArrayUtils.SortAndRemoveDuplicates (0 ms)
+[ RUN      ] ArrayUtils.IsFinite
+[       OK ] ArrayUtils.IsFinite (0 ms)
+[ RUN      ] ArrayUtils.Fill
+[       OK ] ArrayUtils.Fill (0 ms)
+[----------] 21 tests from ArrayUtils (41 ms total)
+
+[----------] 39 tests from ArticulatedBody
+[ RUN      ] ArticulatedBody.FlatJacobian_Consistency
+[       OK ] ArticulatedBody.FlatJacobian_Consistency (0 ms)
+[ RUN      ] ArticulatedBody.FlatJacobian_Zero
+[       OK ] ArticulatedBody.FlatJacobian_Zero (0 ms)
+[ RUN      ] ArticulatedBody.Hessian_Consistency
+[       OK ] ArticulatedBody.Hessian_Consistency (0 ms)
+[ RUN      ] ArticulatedBody.Hessian_Contract
+[       OK ] ArticulatedBody.Hessian_Contract (0 ms)
+[ RUN      ] ArticulatedBody.JacobianDerivative_DoubleContract
+[       OK ] ArticulatedBody.JacobianDerivative_DoubleContract (0 ms)
+[ RUN      ] ArticulatedBody.JacobianDerivative_DoubleContract_FiniteDifference
+[       OK ] ArticulatedBody.JacobianDerivative_DoubleContract_FiniteDifference (0 ms)
+[ RUN      ] ArticulatedBody.Jacobian_TransposeContract
+[       OK ] ArticulatedBody.Jacobian_TransposeContract (0 ms)
+[ RUN      ] ArticulatedBody.Jacobian_TransposeContract_SubtreeGradient
+[       OK ] ArticulatedBody.Jacobian_TransposeContract_SubtreeGradient (0 ms)
+[ RUN      ] ArticulatedBody.JointTransformFromJointDofs_FreeJoint
+[       OK ] ArticulatedBody.JointTransformFromJointDofs_FreeJoint (0 ms)
+[ RUN      ] ArticulatedBody.JointTransformFromJointDofs_SphericalJoint
+[       OK ] ArticulatedBody.JointTransformFromJointDofs_SphericalJoint (0 ms)
+[ RUN      ] ArticulatedBody.JointTransformFromJointDofs_PrismaticJoint
+[       OK ] ArticulatedBody.JointTransformFromJointDofs_PrismaticJoint (0 ms)
+[ RUN      ] ArticulatedBody.JointTransformFromJointDofs_RevoluteJoint
+[       OK ] ArticulatedBody.JointTransformFromJointDofs_RevoluteJoint (0 ms)
+[ RUN      ] ArticulatedBody.ComputeJointTransformsFromReducedDofs
+[       OK ] ArticulatedBody.ComputeJointTransformsFromReducedDofs (0 ms)
+[ RUN      ] ArticulatedBody.JointDofsFromJointTransform_FreeJoint
+[       OK ] ArticulatedBody.JointDofsFromJointTransform_FreeJoint (0 ms)
+[ RUN      ] ArticulatedBody.JointDofsFromJointTransform_SphericalJoint
+[       OK ] ArticulatedBody.JointDofsFromJointTransform_SphericalJoint (0 ms)
+[ RUN      ] ArticulatedBody.JointDofsFromJointTransform_PrismaticJoint
+[       OK ] ArticulatedBody.JointDofsFromJointTransform_PrismaticJoint (0 ms)
+[ RUN      ] ArticulatedBody.JointDofsFromJointTransform_RevoluteJoint
+[       OK ] ArticulatedBody.JointDofsFromJointTransform_RevoluteJoint (0 ms)
+[ RUN      ] ArticulatedBody.ComputeReducedDofsFromJointTransforms
+[       OK ] ArticulatedBody.ComputeReducedDofsFromJointTransforms (0 ms)
+[ RUN      ] ArticulatedBody.ComputeParentFromBoneFromJointTransforms
+[       OK ] ArticulatedBody.ComputeParentFromBoneFromJointTransforms (0 ms)
+[ RUN      ] ArticulatedBody.ComputeJointTransformsFromParentFromBone
+[       OK ] ArticulatedBody.ComputeJointTransformsFromParentFromBone (0 ms)
+[ RUN      ] ArticulatedBody.ComputeWorldFromBoneFromParentFromBone
+[       OK ] ArticulatedBody.ComputeWorldFromBoneFromParentFromBone (0 ms)
+[ RUN      ] ArticulatedBody.ComputeParentFromBoneWorldFromBone
+[       OK ] ArticulatedBody.ComputeParentFromBoneWorldFromBone (0 ms)
+[ RUN      ] ArticulatedBody.ComputeFullDofsFromTransform
+[       OK ] ArticulatedBody.ComputeFullDofsFromTransform (0 ms)
+[ RUN      ] ArticulatedBody.ComputeWorldFromBoneTransformFromFullDofs
+[       OK ] ArticulatedBody.ComputeWorldFromBoneTransformFromFullDofs (0 ms)
+[ RUN      ] ArticulatedBody.ComputeFullDofsFromWorldFromBone
+[       OK ] ArticulatedBody.ComputeFullDofsFromWorldFromBone (0 ms)
+[ RUN      ] ArticulatedBody.ComputeWorldFromBoneFromFullDofs
+[       OK ] ArticulatedBody.ComputeWorldFromBoneFromFullDofs (0 ms)
+[ RUN      ] ArticulatedBody.ComputeFullDofsFromReducedDofs
+[       OK ] ArticulatedBody.ComputeFullDofsFromReducedDofs (0 ms)
+[ RUN      ] ArticulatedBody.ComputeReducedDofsFromFullDofs
+[       OK ] ArticulatedBody.ComputeReducedDofsFromFullDofs (0 ms)
+[ RUN      ] ArticulatedBody.ComputeReducedPoseFromTransforms
+[       OK ] ArticulatedBody.ComputeReducedPoseFromTransforms (0 ms)
+[ RUN      ] ArticulatedBody.Jacobian_OneLink
+[       OK ] ArticulatedBody.Jacobian_OneLink (0 ms)
+[ RUN      ] ArticulatedBody.Jacobian_TwoLink
+[       OK ] ArticulatedBody.Jacobian_TwoLink (0 ms)
+[ RUN      ] ArticulatedBody.Jacobian_TwoLink_RevoluteJoint
+[       OK ] ArticulatedBody.Jacobian_TwoLink_RevoluteJoint (0 ms)
+[ RUN      ] ArticulatedBody.Jacobian_ThreeLink
+[       OK ] ArticulatedBody.Jacobian_ThreeLink (0 ms)
+[ RUN      ] ArticulatedBody.Jacobian_ThreeLink_Parallel
+[       OK ] ArticulatedBody.Jacobian_ThreeLink_Parallel (0 ms)
+[ RUN      ] ArticulatedBody.JacobianLinkDofs
+[       OK ] ArticulatedBody.JacobianLinkDofs (0 ms)
+[ RUN      ] ArticulatedBody.ReducedPoseDistance
+[       OK ] ArticulatedBody.ReducedPoseDistance (0 ms)
+[ RUN      ] ArticulatedBody.CreateRestTransforms
+[       OK ] ArticulatedBody.CreateRestTransforms (0 ms)
+[ RUN      ] ArticulatedBody.InverseTransportInputProductIdentity
+[       OK ] ArticulatedBody.InverseTransportInputProductIdentity (0 ms)
+[ RUN      ] ArticulatedBody.InverseTransportInputDuality
+[       OK ] ArticulatedBody.InverseTransportInputDuality (0 ms)
+[----------] 39 tests from ArticulatedBody (2 ms total)
+
+[----------] 18 tests from KrylovSolver
+[ RUN      ] KrylovSolver.AugmentedCG
+[       OK ] KrylovSolver.AugmentedCG (0 ms)
+[ RUN      ] KrylovSolver.GMRes
+[       OK ] KrylovSolver.GMRes (3 ms)
+[ RUN      ] KrylovSolver.GMRes_InitialGuessHint
+[       OK ] KrylovSolver.GMRes_InitialGuessHint (0 ms)
+[ RUN      ] KrylovSolver.IsCudaSolver
+[       OK ] KrylovSolver.IsCudaSolver (0 ms)
+[ RUN      ] KrylovSolver.IsIterativeSolver
+[       OK ] KrylovSolver.IsIterativeSolver (0 ms)
+[ RUN      ] KrylovSolver.EffectiveConvergenceNorm
+[       OK ] KrylovSolver.EffectiveConvergenceNorm (0 ms)
+[ RUN      ] KrylovSolver.IsIterationStatusConverged
+[       OK ] KrylovSolver.IsIterationStatusConverged (0 ms)
+[ RUN      ] KrylovSolver.IsLinearSolverConverged
+[       OK ] KrylovSolver.IsLinearSolverConverged (0 ms)
+[ RUN      ] KrylovSolver.LinearSolve_Preconditioner_None
+[       OK ] KrylovSolver.LinearSolve_Preconditioner_None (1 ms)
+[ RUN      ] KrylovSolver.LinearSolve_Preconditioner_Jacobi
+[       OK ] KrylovSolver.LinearSolve_Preconditioner_Jacobi (0 ms)
+[ RUN      ] KrylovSolver.LinearSolve_Preconditioner_SSOR
+[       OK ] KrylovSolver.LinearSolve_Preconditioner_SSOR (1 ms)
+[ RUN      ] KrylovSolver.MinRes
+[       OK ] KrylovSolver.MinRes (1 ms)
+[ RUN      ] KrylovSolver.MinRes_LuckyBreakdown
+[       OK ] KrylovSolver.MinRes_LuckyBreakdown (0 ms)
+[ RUN      ] KrylovSolver.MinRes_InitialGuessHint
+[       OK ] KrylovSolver.MinRes_InitialGuessHint (0 ms)
+[ RUN      ] KrylovSolver.MinRes_NonSpdPreconditioner
+[       OK ] KrylovSolver.MinRes_NonSpdPreconditioner (0 ms)
+[ RUN      ] KrylovSolver.Pcg
+[       OK ] KrylovSolver.Pcg (25 ms)
+[ RUN      ] KrylovSolver.Pcg_InitialGuessHint
+[       OK ] KrylovSolver.Pcg_InitialGuessHint (0 ms)
+[ RUN      ] KrylovSolver.Pcg_ZeroRhsWithKnownZeroHint
+[       OK ] KrylovSolver.Pcg_ZeroRhsWithKnownZeroHint (0 ms)
+[----------] 18 tests from KrylovSolver (34 ms total)
+
+[----------] 39 tests from BasicUtils
+[ RUN      ] BasicUtils.Abs
+[       OK ] BasicUtils.Abs (0 ms)
+[ RUN      ] BasicUtils.AllTrue
+[       OK ] BasicUtils.AllTrue (0 ms)
+[ RUN      ] BasicUtils.AnyTrue
+[       OK ] BasicUtils.AnyTrue (0 ms)
+[ RUN      ] BasicUtils.StaticCast
+[       OK ] BasicUtils.StaticCast (0 ms)
+[ RUN      ] BasicUtils.ReinterpretCast
+[       OK ] BasicUtils.ReinterpretCast (0 ms)
+[ RUN      ] BasicUtils.MulAdd
+[       OK ] BasicUtils.MulAdd (0 ms)
+[ RUN      ] BasicUtils.IsFinite
+[       OK ] BasicUtils.IsFinite (0 ms)
+[ RUN      ] BasicUtils.Min
+[       OK ] BasicUtils.Min (0 ms)
+[ RUN      ] BasicUtils.Max
+[       OK ] BasicUtils.Max (0 ms)
+[ RUN      ] BasicUtils.Clamp
+[       OK ] BasicUtils.Clamp (0 ms)
+[ RUN      ] BasicUtils.Equal
+[       OK ] BasicUtils.Equal (0 ms)
+[ RUN      ] BasicUtils.NotEqual
+[       OK ] BasicUtils.NotEqual (0 ms)
+[ RUN      ] BasicUtils.NearEqual
+[       OK ] BasicUtils.NearEqual (0 ms)
+[ RUN      ] BasicUtils.NearEqualRel
+[       OK ] BasicUtils.NearEqualRel (0 ms)
+[ RUN      ] BasicUtils.NearZero
+[       OK ] BasicUtils.NearZero (0 ms)
+[ RUN      ] BasicUtils.isize
+[       OK ] BasicUtils.isize (0 ms)
+[ RUN      ] BasicUtils.Lerp
+[       OK ] BasicUtils.Lerp (0 ms)
+[ RUN      ] BasicUtils.Remap
+[       OK ] BasicUtils.Remap (0 ms)
+[ RUN      ] BasicUtils.RemapAndClamp
+[       OK ] BasicUtils.RemapAndClamp (0 ms)
+[ RUN      ] BasicUtils.Pow
+[       OK ] BasicUtils.Pow (0 ms)
+[ RUN      ] BasicUtils.Sqr
+[       OK ] BasicUtils.Sqr (0 ms)
+[ RUN      ] BasicUtils.SignedSqr
+[       OK ] BasicUtils.SignedSqr (0 ms)
+[ RUN      ] BasicUtils.Sqrt
+[       OK ] BasicUtils.Sqrt (0 ms)
+[ RUN      ] BasicUtils.SignedSqrt
+[       OK ] BasicUtils.SignedSqrt (0 ms)
+[ RUN      ] BasicUtils.IntegralSqrt
+[       OK ] BasicUtils.IntegralSqrt (0 ms)
+[ RUN      ] BasicUtils.IsPowerOfTwo
+[       OK ] BasicUtils.IsPowerOfTwo (0 ms)
+[ RUN      ] BasicUtils.NextPowerOfTwo
+[       OK ] BasicUtils.NextPowerOfTwo (0 ms)
+[ RUN      ] BasicUtils.Rcp
+[       OK ] BasicUtils.Rcp (0 ms)
+[ RUN      ] BasicUtils.RcpApprox
+[       OK ] BasicUtils.RcpApprox (0 ms)
+[ RUN      ] BasicUtils.Floor
+[       OK ] BasicUtils.Floor (0 ms)
+[ RUN      ] BasicUtils.Ceil
+[       OK ] BasicUtils.Ceil (0 ms)
+[ RUN      ] BasicUtils.Round
+[       OK ] BasicUtils.Round (0 ms)
+[ RUN      ] BasicUtils.RoundUp
+[       OK ] BasicUtils.RoundUp (0 ms)
+[ RUN      ] BasicUtils.RoundDown
+[       OK ] BasicUtils.RoundDown (0 ms)
+[ RUN      ] BasicUtils.Select
+[       OK ] BasicUtils.Select (0 ms)
+[ RUN      ] BasicUtils.Sign
+[       OK ] BasicUtils.Sign (0 ms)
+[ RUN      ] BasicUtils.Sin_Cos_Tan_ATan
+[       OK ] BasicUtils.Sin_Cos_Tan_ATan (0 ms)
+[ RUN      ] BasicUtils.Sinc
+[       OK ] BasicUtils.Sinc (0 ms)
+[ RUN      ] BasicUtils.ASin_ACos
+[       OK ] BasicUtils.ASin_ACos (0 ms)
+[----------] 39 tests from BasicUtils (0 ms total)
+
+[----------] 1 test from BatchTypes
+[ RUN      ] BatchTypes.Properties
+[       OK ] BatchTypes.Properties (0 ms)
+[----------] 1 test from BatchTypes (0 ms total)
+
+[----------] 15 tests from BatchedMaterials
+[ RUN      ] BatchedMaterials.LinearElastic
+[       OK ] BatchedMaterials.LinearElastic (1688 ms)
+[ RUN      ] BatchedMaterials.StVenantKirchhoff
+[       OK ] BatchedMaterials.StVenantKirchhoff (1171 ms)
+[ RUN      ] BatchedMaterials.SmithNeoHookean
+[       OK ] BatchedMaterials.SmithNeoHookean (4785 ms)
+[ RUN      ] BatchedMaterials.SmithNeoHookeanCorrectOracleDecisions
+[       OK ] BatchedMaterials.SmithNeoHookeanCorrectOracleDecisions (76 ms)
+[ RUN      ] BatchedMaterials.KimNeoHookean
+[       OK ] BatchedMaterials.KimNeoHookean (862 ms)
+[ RUN      ] BatchedMaterials.Arap
+[       OK ] BatchedMaterials.Arap (671 ms)
+[ RUN      ] BatchedMaterials.ActiveAnisoArap
+[       OK ] BatchedMaterials.ActiveAnisoArap (751 ms)
+[ RUN      ] BatchedMaterials.ActiveShapeTargetingArap
+[       OK ] BatchedMaterials.ActiveShapeTargetingArap (960 ms)
+[ RUN      ] BatchedMaterials.ActiveNeoHookean
+[       OK ] BatchedMaterials.ActiveNeoHookean (1179 ms)
+[ RUN      ] BatchedMaterials.StVenantKirchhoffGoldenData
+[       OK ] BatchedMaterials.StVenantKirchhoffGoldenData (0 ms)
+[ RUN      ] BatchedMaterials.SmithNeoHookeanGoldenData
+[       OK ] BatchedMaterials.SmithNeoHookeanGoldenData (0 ms)
+[ RUN      ] BatchedMaterials.ActiveNeoHookeanComposite
+[       OK ] BatchedMaterials.ActiveNeoHookeanComposite (4 ms)
+[ RUN      ] BatchedMaterials.ActiveAnisoArapDegenerateLane
+[       OK ] BatchedMaterials.ActiveAnisoArapDegenerateLane (0 ms)
+[ RUN      ] BatchedMaterials.BuildPerElementLameParamsFromArrays
+[       OK ] BatchedMaterials.BuildPerElementLameParamsFromArrays (0 ms)
+[ RUN      ] BatchedMaterials.PerElementGatherUsesPermutedAndRepeatedIndices
+[       OK ] BatchedMaterials.PerElementGatherUsesPermutedAndRepeatedIndices (38 ms)
+[----------] 15 tests from BatchedMaterials (12189 ms total)
+
+[----------] 5 tests from BernsteinPolynomials
+[ RUN      ] BernsteinPolynomials.SumOfCombination
+[       OK ] BernsteinPolynomials.SumOfCombination (0 ms)
+[ RUN      ] BernsteinPolynomials.SumToOne
+[       OK ] BernsteinPolynomials.SumToOne (0 ms)
+[ RUN      ] BernsteinPolynomials.Shift
+[       OK ] BernsteinPolynomials.Shift (0 ms)
+[ RUN      ] BernsteinPolynomials.SpecialCase
+[       OK ] BernsteinPolynomials.SpecialCase (0 ms)
+[ RUN      ] BernsteinPolynomials.Groundtruth
+[       OK ] BernsteinPolynomials.Groundtruth (0 ms)
+[----------] 5 tests from BernsteinPolynomials (0 ms total)
+
+[----------] 1 test from BlockJacobiPrec
+[ RUN      ] BlockJacobiPrec.BlockJacobiPrec
+[       OK ] BlockJacobiPrec.BlockJacobiPrec (1 ms)
+[----------] 1 test from BlockJacobiPrec (1 ms total)
+
+[----------] 2 tests from RowMultiplier
+[ RUN      ] RowMultiplier.ApplyToRowMajor
+[       OK ] RowMultiplier.ApplyToRowMajor (1 ms)
+[ RUN      ] RowMultiplier.ApplyToColVector
+[       OK ] RowMultiplier.ApplyToColVector (0 ms)
+[----------] 2 tests from RowMultiplier (2 ms total)
+
+[----------] 24 tests from BlockSparseMatrix
+[ RUN      ] BlockSparseMatrix.DefaultConstructor
+[       OK ] BlockSparseMatrix.DefaultConstructor (0 ms)
+[ RUN      ] BlockSparseMatrix.ConstructFromArrays
+[       OK ] BlockSparseMatrix.ConstructFromArrays (0 ms)
+[ RUN      ] BlockSparseMatrix.MoveConstructor
+[       OK ] BlockSparseMatrix.MoveConstructor (0 ms)
+[ RUN      ] BlockSparseMatrix.CopyConstructor
+[       OK ] BlockSparseMatrix.CopyConstructor (0 ms)
+[ RUN      ] BlockSparseMatrix.ConstructFromOther
+[       OK ] BlockSparseMatrix.ConstructFromOther (0 ms)
+[ RUN      ] BlockSparseMatrix.ConstructFromGraph
+[       OK ] BlockSparseMatrix.ConstructFromGraph (0 ms)
+[ RUN      ] BlockSparseMatrix.BlockedStructure
+[       OK ] BlockSparseMatrix.BlockedStructure (0 ms)
+[ RUN      ] BlockSparseMatrix.BlockedMove
+[       OK ] BlockSparseMatrix.BlockedMove (0 ms)
+[ RUN      ] BlockSparseMatrix.AsView
+[       OK ] BlockSparseMatrix.AsView (0 ms)
+[ RUN      ] BlockSparseMatrix.OtherSizes
+[       OK ] BlockSparseMatrix.OtherSizes (0 ms)
+[ RUN      ] BlockSparseMatrix.PlusEquals
+[       OK ] BlockSparseMatrix.PlusEquals (0 ms)
+[ RUN      ] BlockSparseMatrix.MatrixVectorProduct
+[       OK ] BlockSparseMatrix.MatrixVectorProduct (128 ms)
+[ RUN      ] BlockSparseMatrix.MatrixVectorProductWithLargeBlockSize
+[       OK ] BlockSparseMatrix.MatrixVectorProductWithLargeBlockSize (0 ms)
+[ RUN      ] BlockSparseMatrix.Empty
+[       OK ] BlockSparseMatrix.Empty (0 ms)
+[ RUN      ] BlockSparseMatrix.SetZero
+[       OK ] BlockSparseMatrix.SetZero (0 ms)
+[ RUN      ] BlockSparseMatrix.Duplicate
+[       OK ] BlockSparseMatrix.Duplicate (0 ms)
+[ RUN      ] BlockSparseMatrix.IsBlockRowEmpty
+[       OK ] BlockSparseMatrix.IsBlockRowEmpty (0 ms)
+[ RUN      ] BlockSparseMatrix.Norm
+[       OK ] BlockSparseMatrix.Norm (0 ms)
+[ RUN      ] BlockSparseMatrix.SparseMatProduct1
+[       OK ] BlockSparseMatrix.SparseMatProduct1 (0 ms)
+[ RUN      ] BlockSparseMatrix.SparseMatProduct2
+[       OK ] BlockSparseMatrix.SparseMatProduct2 (0 ms)
+[ RUN      ] BlockSparseMatrix.TransposeEx1
+[       OK ] BlockSparseMatrix.TransposeEx1 (0 ms)
+[ RUN      ] BlockSparseMatrix.TransposeEx2
+[       OK ] BlockSparseMatrix.TransposeEx2 (0 ms)
+[ RUN      ] BlockSparseMatrix.Reset
+[       OK ] BlockSparseMatrix.Reset (0 ms)
+[ RUN      ] BlockSparseMatrix.IndicesAndValuesPerBlockRow
+[       OK ] BlockSparseMatrix.IndicesAndValuesPerBlockRow (0 ms)
+[----------] 24 tests from BlockSparseMatrix (128 ms total)
+
+[----------] 2 tests from BlockRowView
+[ RUN      ] BlockRowView.Dimensions
+[       OK ] BlockRowView.Dimensions (0 ms)
+[ RUN      ] BlockRowView.Values
+[       OK ] BlockRowView.Values (0 ms)
+[----------] 2 tests from BlockRowView (0 ms total)
+
+[----------] 1 test from BlockRowColView
+[ RUN      ] BlockRowColView.Values
+[       OK ] BlockRowColView.Values (0 ms)
+[----------] 1 test from BlockRowColView (0 ms total)
+
+[----------] 2 tests from BlockViewVector
+[ RUN      ] BlockViewVector.Dimension
+[       OK ] BlockViewVector.Dimension (0 ms)
+[ RUN      ] BlockViewVector.Values
+[       OK ] BlockViewVector.Values (0 ms)
+[----------] 2 tests from BlockViewVector (0 ms total)
+
+[----------] 6 tests from BvhTree
+[ RUN      ] BvhTree.SphereCloud_Intersect
+[       OK ] BvhTree.SphereCloud_Intersect (0 ms)
+[ RUN      ] BvhTree.SphereCloud_FindClosest
+[       OK ] BvhTree.SphereCloud_FindClosest (0 ms)
+[ RUN      ] BvhTree.TetMesh_AABBTree
+[       OK ] BvhTree.TetMesh_AABBTree (1 ms)
+[ RUN      ] BvhTree.PointSet_AABBTree
+[       OK ] BvhTree.PointSet_AABBTree (1 ms)
+[ RUN      ] BvhTree.PointSet_vs_TetMesh_AABBTree
+[       OK ] BvhTree.PointSet_vs_TetMesh_AABBTree (0 ms)
+[ RUN      ] BvhTree.FindClosest_Stats
+[       OK ] BvhTree.FindClosest_Stats (0 ms)
+[ DISABLED ] BvhTree.DISABLED_FindClosest_MatchesBruteForceOnMesh
+[ DISABLED ] BvhTree.DISABLED_MeshCollider_MatchesBruteForceOnMeshes
+[----------] 6 tests from BvhTree (4 ms total)
+
+[----------] 2 tests from CacheLineInfo
+[ RUN      ] CacheLineInfo.Default
+[       OK ] CacheLineInfo.Default (0 ms)
+[ RUN      ] CacheLineInfo.GetCacheLineInfo
+[       OK ] CacheLineInfo.GetCacheLineInfo (0 ms)
+[----------] 2 tests from CacheLineInfo (0 ms total)
+
+[----------] 2 tests from Color
+[ RUN      ] Color.FromRGBA
+[       OK ] Color.FromRGBA (0 ms)
+[ RUN      ] Color.FromUint32
+[       OK ] Color.FromUint32 (0 ms)
+[----------] 2 tests from Color (0 ms total)
+
+[----------] 1 test from ColoredSSORPrecTest
+[ RUN      ] ColoredSSORPrecTest.Example1
+[       OK ] ColoredSSORPrecTest.Example1 (0 ms)
+[----------] 1 test from ColoredSSORPrecTest (0 ms total)
+
+[----------] 3 tests from ColoredSSORPrec
+[ RUN      ] ColoredSSORPrec.Example2
+[       OK ] ColoredSSORPrec.Example2 (0 ms)
+[ RUN      ] ColoredSSORPrec.Example3
+[       OK ] ColoredSSORPrec.Example3 (5 ms)
+[ RUN      ] ColoredSSORPrec.Example4
+[       OK ] ColoredSSORPrec.Example4 (563 ms)
+[----------] 3 tests from ColoredSSORPrec (568 ms total)
+
+[----------] 37 tests from Constraints
+[ RUN      ] Constraints.DeformableNodeValue
+[       OK ] Constraints.DeformableNodeValue (0 ms)
+[ RUN      ] Constraints.DeformableNodeJacobian
+[       OK ] Constraints.DeformableNodeJacobian (1 ms)
+[ RUN      ] Constraints.DeformableNodeJacobianTarget
+[       OK ] Constraints.DeformableNodeJacobianTarget (0 ms)
+[ RUN      ] Constraints.RotationValue
+[       OK ] Constraints.RotationValue (0 ms)
+[ RUN      ] Constraints.RotationJacobian
+[       OK ] Constraints.RotationJacobian (3 ms)
+[ RUN      ] Constraints.RotationJacobianTarget
+[       OK ] Constraints.RotationJacobianTarget (3 ms)
+[ RUN      ] Constraints.RigidSphericalJointValue
+[       OK ] Constraints.RigidSphericalJointValue (0 ms)
+[ RUN      ] Constraints.RigidSphericalJointJacobian
+[       OK ] Constraints.RigidSphericalJointJacobian (1 ms)
+[ RUN      ] Constraints.RigidPrismaticJointValue
+[       OK ] Constraints.RigidPrismaticJointValue (0 ms)
+[ RUN      ] Constraints.RigidPrismaticJointJacobian
+[       OK ] Constraints.RigidPrismaticJointJacobian (0 ms)
+[ RUN      ] Constraints.DeformableNodeToDeformableNodeValue
+[       OK ] Constraints.DeformableNodeToDeformableNodeValue (0 ms)
+[ RUN      ] Constraints.DeformableNodeToDeformableNodeJacobian
+[       OK ] Constraints.DeformableNodeToDeformableNodeJacobian (4 ms)
+[ RUN      ] Constraints.JointRotationRangeValue
+[       OK ] Constraints.JointRotationRangeValue (0 ms)
+[ RUN      ] Constraints.JointRotationRangeJacobian
+[       OK ] Constraints.JointRotationRangeJacobian (1 ms)
+[ RUN      ] Constraints.JointRotationTargetValue
+[       OK ] Constraints.JointRotationTargetValue (0 ms)
+[ RUN      ] Constraints.JointRotationTargetJacobian
+[       OK ] Constraints.JointRotationTargetJacobian (1 ms)
+[ RUN      ] Constraints.JointRotationTargetJacobianTarget
+[       OK ] Constraints.JointRotationTargetJacobianTarget (0 ms)
+[ RUN      ] Constraints.RigidPositionValue
+[       OK ] Constraints.RigidPositionValue (0 ms)
+[ RUN      ] Constraints.RigidPositionJacobian
+[       OK ] Constraints.RigidPositionJacobian (0 ms)
+[ RUN      ] Constraints.RigidPositionJacobianTarget
+[       OK ] Constraints.RigidPositionJacobianTarget (0 ms)
+[ RUN      ] Constraints.RigidPositionToRigidTargetValue
+[       OK ] Constraints.RigidPositionToRigidTargetValue (0 ms)
+[ RUN      ] Constraints.RigidPositionToRigidTargetJacobian
+[       OK ] Constraints.RigidPositionToRigidTargetJacobian (0 ms)
+[ RUN      ] Constraints.RigidPositionToRigidTargetJacobianTarget
+[       OK ] Constraints.RigidPositionToRigidTargetJacobianTarget (0 ms)
+[ RUN      ] Constraints.DeformableNodeToRigidValue
+[       OK ] Constraints.DeformableNodeToRigidValue (0 ms)
+[ RUN      ] Constraints.DeformableNodeToRigidJacobian
+[       OK ] Constraints.DeformableNodeToRigidJacobian (1 ms)
+[ RUN      ] Constraints.PositionValueAccuracy
+[       OK ] Constraints.PositionValueAccuracy (0 ms)
+[ RUN      ] Constraints.SingleDofTargetValue
+[       OK ] Constraints.SingleDofTargetValue (0 ms)
+[ RUN      ] Constraints.SingleDofTargetJacobian
+[       OK ] Constraints.SingleDofTargetJacobian (0 ms)
+[ RUN      ] Constraints.SingleDofTargetJacobianTarget
+[       OK ] Constraints.SingleDofTargetJacobianTarget (0 ms)
+[ RUN      ] Constraints.SingleDofRangeValue
+[       OK ] Constraints.SingleDofRangeValue (0 ms)
+[ RUN      ] Constraints.SingleDofRangeJacobian
+[       OK ] Constraints.SingleDofRangeJacobian (0 ms)
+[ RUN      ] Constraints.RotationRangeJacobian
+[       OK ] Constraints.RotationRangeJacobian (0 ms)
+[ RUN      ] Constraints.RodElementRotationToRigidValue
+[       OK ] Constraints.RodElementRotationToRigidValue (2 ms)
+[ RUN      ] Constraints.RodElementRotationToRigidJacobian
+[       OK ] Constraints.RodElementRotationToRigidJacobian (0 ms)
+[ RUN      ] Constraints.RodElementRotationToRigidJacobianTarget
+[       OK ] Constraints.RodElementRotationToRigidJacobianTarget (0 ms)
+[ RUN      ] Constraints.RodElementRotationValue
+[       OK ] Constraints.RodElementRotationValue (0 ms)
+[ RUN      ] Constraints.RodElementRotationMatchesRodToRigidWithIdentityRigid
+[       OK ] Constraints.RodElementRotationMatchesRodToRigidWithIdentityRigid (0 ms)
+[----------] 37 tests from Constraints (26 ms total)
+
+[----------] 18 tests from ContactCorrespondence
+[ RUN      ] ContactCorrespondence.NoFeaturesEmptySrcAndDst
+[       OK ] ContactCorrespondence.NoFeaturesEmptySrcAndDst (0 ms)
+[ RUN      ] ContactCorrespondence.NoFeaturesEmptySrc
+[       OK ] ContactCorrespondence.NoFeaturesEmptySrc (0 ms)
+[ RUN      ] ContactCorrespondence.NoFeaturesEmptyDst
+[       OK ] ContactCorrespondence.NoFeaturesEmptyDst (0 ms)
+[ RUN      ] ContactCorrespondence.NoFeaturesAllSamplesMatch
+[       OK ] ContactCorrespondence.NoFeaturesAllSamplesMatch (0 ms)
+[ RUN      ] ContactCorrespondence.NoFeaturesAllSamplesMissing
+[       OK ] ContactCorrespondence.NoFeaturesAllSamplesMissing (0 ms)
+[ RUN      ] ContactCorrespondence.NoFeaturesSomeSamplesMissing
+[       OK ] ContactCorrespondence.NoFeaturesSomeSamplesMissing (0 ms)
+[ RUN      ] ContactCorrespondence.NoFeaturesDstSupersetOfSrc
+[       OK ] ContactCorrespondence.NoFeaturesDstSupersetOfSrc (0 ms)
+[ RUN      ] ContactCorrespondence.NoFeaturesDuplicateSamplesInSrc
+[       OK ] ContactCorrespondence.NoFeaturesDuplicateSamplesInSrc (0 ms)
+[ RUN      ] ContactCorrespondence.NoFeaturesManyEpochs
+[       OK ] ContactCorrespondence.NoFeaturesManyEpochs (0 ms)
+[ RUN      ] ContactCorrespondence.WithFeaturesEmptySrcAndDst
+[       OK ] ContactCorrespondence.WithFeaturesEmptySrcAndDst (0 ms)
+[ RUN      ] ContactCorrespondence.WithFeaturesEmptySrc
+[       OK ] ContactCorrespondence.WithFeaturesEmptySrc (0 ms)
+[ RUN      ] ContactCorrespondence.WithFeaturesEmptyDst
+[       OK ] ContactCorrespondence.WithFeaturesEmptyDst (0 ms)
+[ RUN      ] ContactCorrespondence.WithFeaturesAllPairsMatch
+[       OK ] ContactCorrespondence.WithFeaturesAllPairsMatch (0 ms)
+[ RUN      ] ContactCorrespondence.WithFeaturesAllPairsMissing
+[       OK ] ContactCorrespondence.WithFeaturesAllPairsMissing (0 ms)
+[ RUN      ] ContactCorrespondence.WithFeaturesSampleMatchesButFeatureDiffers
+[       OK ] ContactCorrespondence.WithFeaturesSampleMatchesButFeatureDiffers (0 ms)
+[ RUN      ] ContactCorrespondence.WithFeaturesMultipleFeaturesPerSample
+[       OK ] ContactCorrespondence.WithFeaturesMultipleFeaturesPerSample (0 ms)
+[ RUN      ] ContactCorrespondence.WithFeaturesDstSupersetOfSrc
+[       OK ] ContactCorrespondence.WithFeaturesDstSupersetOfSrc (0 ms)
+[ RUN      ] ContactCorrespondence.WithFeaturesManyEpochs
+[       OK ] ContactCorrespondence.WithFeaturesManyEpochs (0 ms)
+[----------] 18 tests from ContactCorrespondence (0 ms total)
+
+[----------] 3 tests from ContactPartition
+[ RUN      ] ContactPartition.Ids
+[       OK ] ContactPartition.Ids (0 ms)
+[ RUN      ] ContactPartition.BoneIds
+[       OK ] ContactPartition.BoneIds (0 ms)
+[ RUN      ] ContactPartition.Combined
+[       OK ] ContactPartition.Combined (0 ms)
+[----------] 3 tests from ContactPartition (0 ms total)
+
+[----------] 4 tests from ContactSamplesBsh
+[ RUN      ] ContactSamplesBsh.NumSamples
+[       OK ] ContactSamplesBsh.NumSamples (0 ms)
+[ RUN      ] ContactSamplesBsh.SampleIdxToNodeIdx
+[       OK ] ContactSamplesBsh.SampleIdxToNodeIdx (0 ms)
+[ RUN      ] ContactSamplesBsh.Positions
+[       OK ] ContactSamplesBsh.Positions (0 ms)
+[ RUN      ] ContactSamplesBsh.Radii
+[       OK ] ContactSamplesBsh.Radii (0 ms)
+[----------] 4 tests from ContactSamplesBsh (0 ms total)
+
+[----------] 20 tests from ContactPenalties
+[ RUN      ] ContactPenalties.ConsistencyTests
+[       OK ] ContactPenalties.ConsistencyTests (469 ms)
+[ RUN      ] ContactPenalties.Friction_DegenerateNormalsKeepFullStrength
+[       OK ] ContactPenalties.Friction_DegenerateNormalsKeepFullStrength (0 ms)
+[ RUN      ] ContactPenalties.PenaltyOnsetAtThreshold
+[       OK ] ContactPenalties.PenaltyOnsetAtThreshold (0 ms)
+[ RUN      ] ContactPenalties.AlignmentGate_SmoothstepOfAlignment
+[       OK ] ContactPenalties.AlignmentGate_SmoothstepOfAlignment (0 ms)
+[ RUN      ] ContactPenalties.AlignmentGate_FrictionFadesToTheTopOfTheBand
+[       OK ] ContactPenalties.AlignmentGate_FrictionFadesToTheTopOfTheBand (0 ms)
+[ RUN      ] ContactPenalties.AlignmentGate_ReportsRemovedPenaltyAsNonPotential
+[       OK ] ContactPenalties.AlignmentGate_ReportsRemovedPenaltyAsNonPotential (0 ms)
+[ RUN      ] ContactPenalties.ElastoPlasticFriction_HoldsLoadWithoutSlip
+[       OK ] ContactPenalties.ElastoPlasticFriction_HoldsLoadWithoutSlip (0 ms)
+[ RUN      ] ContactPenalties.AdvanceAnchorOffsets_RadialReturn
+[       OK ] ContactPenalties.AdvanceAnchorOffsets_RadialReturn (0 ms)
+[ RUN      ] ContactPenalties.AdvanceAnchorOffsets_FrictionNormal
+[       OK ] ContactPenalties.AdvanceAnchorOffsets_FrictionNormal (0 ms)
+[ RUN      ] ContactPenalties.AdvanceAnchorOffsets_EveryBatchSize
+[       OK ] ContactPenalties.AdvanceAnchorOffsets_EveryBatchSize (0 ms)
+[ RUN      ] ContactPenalties.AdvanceAnchorOffsets_WithoutFriction
+[       OK ] ContactPenalties.AdvanceAnchorOffsets_WithoutFriction (0 ms)
+[ RUN      ] ContactPenalties.AdvanceAnchorOffsets_NormalAlignment
+[       OK ] ContactPenalties.AdvanceAnchorOffsets_NormalAlignment (0 ms)
+[ RUN      ] ContactPenalties.AdvanceAnchorOffsets_SmoothAlignmentGate
+[       OK ] ContactPenalties.AdvanceAnchorOffsets_SmoothAlignmentGate (0 ms)
+[ RUN      ] ContactPenalties.AdvanceAnchorOffsetsVjp_MatchesFiniteDifferences
+[       OK ] ContactPenalties.AdvanceAnchorOffsetsVjp_MatchesFiniteDifferences (0 ms)
+[ RUN      ] ContactPenalties.AdvanceAnchorOffsetsVjp_WithoutFriction
+[       OK ] ContactPenalties.AdvanceAnchorOffsetsVjp_WithoutFriction (0 ms)
+[ RUN      ] ContactPenalties.ElastoPlasticFriction_DForceAnchorIsCoulombBlockOfDForce
+[       OK ] ContactPenalties.ElastoPlasticFriction_DForceAnchorIsCoulombBlockOfDForce (0 ms)
+[ RUN      ] ContactPenalties.ElastoPlasticFriction_FollowsConfig
+[       OK ] ContactPenalties.ElastoPlasticFriction_FollowsConfig (0 ms)
+[ RUN      ] ContactPenalties.TrustMargin_MinimumOverContacts
+[       OK ] ContactPenalties.TrustMargin_MinimumOverContacts (0 ms)
+[ RUN      ] ContactPenalties.TrustMargin_Eligibility
+[       OK ] ContactPenalties.TrustMargin_Eligibility (0 ms)
+[ RUN      ] ContactPenalties.TrustMargin_SameForContactSums
+[       OK ] ContactPenalties.TrustMargin_SameForContactSums (0 ms)
+[----------] 20 tests from ContactPenalties (470 ms total)
+
+[----------] 14 tests from MochiContact
+[ RUN      ] MochiContact.FindPointContacts_PlaneEveryTailSize
+[       OK ] MochiContact.FindPointContacts_PlaneEveryTailSize (0 ms)
+[ RUN      ] MochiContact.FindPointContacts_SphereEveryTailSize
+[       OK ] MochiContact.FindPointContacts_SphereEveryTailSize (0 ms)
+[ RUN      ] MochiContact.FindPointContacts_ObbEveryTailSize
+[       OK ] MochiContact.FindPointContacts_ObbEveryTailSize (0 ms)
+[ RUN      ] MochiContact.FindPointContacts_Obb
+[       OK ] MochiContact.FindPointContacts_Obb (0 ms)
+[ RUN      ] MochiContact.FindPointContacts_BoxMesh
+[       OK ] MochiContact.FindPointContacts_BoxMesh (8 ms)
+[ RUN      ] MochiContact.FindPointContacts_ConeMesh
+[       OK ] MochiContact.FindPointContacts_ConeMesh (0 ms)
+[ DISABLED ] MochiContact.DISABLED_FindPointContacts_DuckMesh
+[ RUN      ] MochiContact.FindPointContacts_GridSdf
+[       OK ] MochiContact.FindPointContacts_GridSdf (1 ms)
+[ RUN      ] MochiContact.FindPointContacts_PlaneIndependentOfBatchPosition
+[       OK ] MochiContact.FindPointContacts_PlaneIndependentOfBatchPosition (0 ms)
+[ RUN      ] MochiContact.FindPointContacts_SphereIndependentOfBatchPosition
+[       OK ] MochiContact.FindPointContacts_SphereIndependentOfBatchPosition (0 ms)
+[ RUN      ] MochiContact.FindPointContacts_ObbIndependentOfBatchPosition
+[       OK ] MochiContact.FindPointContacts_ObbIndependentOfBatchPosition (0 ms)
+[ RUN      ] MochiContact.FindPointContacts_MeshIndependentOfBatchPosition
+[       OK ] MochiContact.FindPointContacts_MeshIndependentOfBatchPosition (0 ms)
+[ RUN      ] MochiContact.FindPointContacts_GridSdfIndependentOfBatchPosition
+[       OK ] MochiContact.FindPointContacts_GridSdfIndependentOfBatchPosition (8 ms)
+[ RUN      ] MochiContact.FindPointContacts_Sphere
+[       OK ] MochiContact.FindPointContacts_Sphere (0 ms)
+[ RUN      ] MochiContact.FindPointContactsParallel
+[       OK ] MochiContact.FindPointContactsParallel (3 ms)
+[----------] 14 tests from MochiContact (24 ms total)
+
+[----------] 1 test from MeshCollider
+[ RUN      ] MeshCollider.MeshCollider_Remesh
+[       OK ] MeshCollider.MeshCollider_Remesh (0 ms)
+[----------] 1 test from MeshCollider (0 ms total)
+
+[----------] 5 tests from ContactJac
+[ RUN      ] ContactJac.CoalesceColumnsByCachedMapping
+[       OK ] ContactJac.CoalesceColumnsByCachedMapping (0 ms)
+[ RUN      ] ContactJac.CompressIndicesOfRepeatedRows
+[       OK ] ContactJac.CompressIndicesOfRepeatedRows (0 ms)
+[ RUN      ] ContactJac.CoalesceColumnsByCachedMappingWithNoContacts
+[       OK ] ContactJac.CoalesceColumnsByCachedMappingWithNoContacts (0 ms)
+[ RUN      ] ContactJac.Move
+[       OK ] ContactJac.Move (0 ms)
+[ RUN      ] ContactJac.SetJacAux
+[       OK ] ContactJac.SetJacAux (0 ms)
+[----------] 5 tests from ContactJac (0 ms total)
+
+[----------] 6 tests from ContainerUtils
+[ RUN      ] ContainerUtils.Append
+[       OK ] ContainerUtils.Append (0 ms)
+[ RUN      ] ContainerUtils.AppendSum
+[       OK ] ContainerUtils.AppendSum (0 ms)
+[ RUN      ] ContainerUtils.EraseIndexUnordered
+[       OK ] ContainerUtils.EraseIndexUnordered (0 ms)
+[ RUN      ] ContainerUtils.Contains
+[       OK ] ContainerUtils.Contains (0 ms)
+[ RUN      ] ContainerUtils.PairHash
+[       OK ] ContainerUtils.PairHash (0 ms)
+[ RUN      ] ContainerUtils.RandomSubset
+[       OK ] ContainerUtils.RandomSubset (0 ms)
+[----------] 6 tests from ContainerUtils (0 ms total)
+
+[----------] 10 tests from CoordinateSpaceConverter
+[ RUN      ] CoordinateSpaceConverter.DefaultConstructedConverterIsIdentity
+[       OK ] CoordinateSpaceConverter.DefaultConstructedConverterIsIdentity (0 ms)
+[ RUN      ] CoordinateSpaceConverter.MapsBasisVectorsAndHandednessForAllPairs
+[       OK ] CoordinateSpaceConverter.MapsBasisVectorsAndHandednessForAllPairs (0 ms)
+[ RUN      ] CoordinateSpaceConverter.ScaleAppliesToTranslationsButNotDirections
+[       OK ] CoordinateSpaceConverter.ScaleAppliesToTranslationsButNotDirections (0 ms)
+[ RUN      ] CoordinateSpaceConverter.ConvertsVectorsInFloatAndDouble
+[       OK ] CoordinateSpaceConverter.ConvertsVectorsInFloatAndDouble (0 ms)
+[ RUN      ] CoordinateSpaceConverter.ConvertsFlatSpansInFloatAndDouble
+[       OK ] CoordinateSpaceConverter.ConvertsFlatSpansInFloatAndDouble (0 ms)
+[ RUN      ] CoordinateSpaceConverter.FlatSpanConversionRejectsBadSizeWithoutMutating
+[       OK ] CoordinateSpaceConverter.FlatSpanConversionRejectsBadSizeWithoutMutating (0 ms)
+[ RUN      ] CoordinateSpaceConverter.FlatSpanConversionHonorsPreexistingError
+[       OK ] CoordinateSpaceConverter.FlatSpanConversionHonorsPreexistingError (0 ms)
+[ RUN      ] CoordinateSpaceConverter.RotationConversionPreservesTheRotationForAllPairs
+[       OK ] CoordinateSpaceConverter.RotationConversionPreservesTheRotationForAllPairs (0 ms)
+[ RUN      ] CoordinateSpaceConverter.TransformRTConversionPreservesTheTransform
+[       OK ] CoordinateSpaceConverter.TransformRTConversionPreservesTheTransform (0 ms)
+[ RUN      ] CoordinateSpaceConverter.HomogeneousTransformMatchesPointConversion
+[       OK ] CoordinateSpaceConverter.HomogeneousTransformMatchesPointConversion (0 ms)
+[----------] 10 tests from CoordinateSpaceConverter (0 ms total)
+
+[----------] 5 tests from CoordinateSpace
+[ RUN      ] CoordinateSpace.Default
+[       OK ] CoordinateSpace.Default (0 ms)
+[ RUN      ] CoordinateSpace.ValidateAxes
+[       OK ] CoordinateSpace.ValidateAxes (0 ms)
+[ RUN      ] CoordinateSpace.ValidateScale
+[       OK ] CoordinateSpace.ValidateScale (0 ms)
+[ RUN      ] CoordinateSpace.SemanticAxesMatchTheConventionName
+[       OK ] CoordinateSpace.SemanticAxesMatchTheConventionName (0 ms)
+[ RUN      ] CoordinateSpace.SemanticAxesOfCommonConventions
+[       OK ] CoordinateSpace.SemanticAxesOfCommonConventions (0 ms)
+[----------] 5 tests from CoordinateSpace (0 ms total)
+
+[----------] 1 test from StridedAlgebra
+[ RUN      ] StridedAlgebra.StridedMatrixHost
+[       OK ] StridedAlgebra.StridedMatrixHost (0 ms)
+[----------] 1 test from StridedAlgebra (0 ms total)
+
+[----------] 1 test from AssertCast
+[ RUN      ] AssertCast.BasicUse
+[       OK ] AssertCast.BasicUse (0 ms)
+[----------] 1 test from AssertCast (0 ms total)
+
+[----------] 24 tests from DecompositionUtils
+[ RUN      ] DecompositionUtils.AnalyticalEigendecompSym2x2_Scalar
+[       OK ] DecompositionUtils.AnalyticalEigendecompSym2x2_Scalar (0 ms)
+[ RUN      ] DecompositionUtils.AnalyticalEigendecompSym2x2_SIMD
+[       OK ] DecompositionUtils.AnalyticalEigendecompSym2x2_SIMD (0 ms)
+[ RUN      ] DecompositionUtils.AnalyticalEigendecompSym3x3_Scalar
+[       OK ] DecompositionUtils.AnalyticalEigendecompSym3x3_Scalar (0 ms)
+[ RUN      ] DecompositionUtils.AnalyticalEigendecompSym3x3_SIMD
+[       OK ] DecompositionUtils.AnalyticalEigendecompSym3x3_SIMD (0 ms)
+[ RUN      ] DecompositionUtils.EigendecompSym_TransposeFlag
+[       OK ] DecompositionUtils.EigendecompSym_TransposeFlag (0 ms)
+[ RUN      ] DecompositionUtils.RotationVariantSvd3x3_Scalar
+[       OK ] DecompositionUtils.RotationVariantSvd3x3_Scalar (0 ms)
+[ RUN      ] DecompositionUtils.RotationVariantSvd3x3_SIMD
+[       OK ] DecompositionUtils.RotationVariantSvd3x3_SIMD (0 ms)
+[ RUN      ] DecompositionUtils.LeftPolarDecomposition3x3
+[       OK ] DecompositionUtils.LeftPolarDecomposition3x3 (0 ms)
+[ RUN      ] DecompositionUtils.IsSpd
+[       OK ] DecompositionUtils.IsSpd (0 ms)
+[ RUN      ] DecompositionUtils.ProjectSymPsd2x2
+[       OK ] DecompositionUtils.ProjectSymPsd2x2 (0 ms)
+[ RUN      ] DecompositionUtils.ProjectSymPsd3x3
+[       OK ] DecompositionUtils.ProjectSymPsd3x3 (0 ms)
+[ RUN      ] DecompositionUtils.CholeskySym2x2
+[       OK ] DecompositionUtils.CholeskySym2x2 (0 ms)
+[ RUN      ] DecompositionUtils.ProjectPsdWithMetric
+[       OK ] DecompositionUtils.ProjectPsdWithMetric (0 ms)
+[ RUN      ] DecompositionUtils.ProjectSymAbove
+[       OK ] DecompositionUtils.ProjectSymAbove (2 ms)
+[ RUN      ] DecompositionUtils.BatchedEigendecompSym3x3
+[       OK ] DecompositionUtils.BatchedEigendecompSym3x3 (1 ms)
+[ RUN      ] DecompositionUtils.BatchedEigendecompSym3x3_MixedLane
+[       OK ] DecompositionUtils.BatchedEigendecompSym3x3_MixedLane (0 ms)
+[ RUN      ] DecompositionUtils.BatchedSvd3x3
+[       OK ] DecompositionUtils.BatchedSvd3x3 (0 ms)
+[ RUN      ] DecompositionUtils.BatchedSvd3x3_MixedLane
+[       OK ] DecompositionUtils.BatchedSvd3x3_MixedLane (0 ms)
+[ RUN      ] DecompositionUtils.BatchedProjectSymPsd
+[       OK ] DecompositionUtils.BatchedProjectSymPsd (6 ms)
+[ RUN      ] DecompositionUtils.BatchedProjectPsdWithMetric
+[       OK ] DecompositionUtils.BatchedProjectPsdWithMetric (0 ms)
+[ RUN      ] DecompositionUtils.BatchedEigendecompSym3x3_CrossValidation
+[       OK ] DecompositionUtils.BatchedEigendecompSym3x3_CrossValidation (0 ms)
+[ RUN      ] DecompositionUtils.BatchedSvd3x3_CrossValidation
+[       OK ] DecompositionUtils.BatchedSvd3x3_CrossValidation (0 ms)
+[ RUN      ] DecompositionUtils.BatchedProjectSymPsd_CrossValidation
+[       OK ] DecompositionUtils.BatchedProjectSymPsd_CrossValidation (0 ms)
+[ RUN      ] DecompositionUtils.BatchedProjectPsdWithMetric_CrossValidation
+[       OK ] DecompositionUtils.BatchedProjectPsdWithMetric_CrossValidation (0 ms)
+[----------] 24 tests from DecompositionUtils (12 ms total)
+
+[----------] 1 test from Defer
+[ RUN      ] Defer.Macro
+[       OK ] Defer.Macro (0 ms)
+[----------] 1 test from Defer (0 ms total)
+
+[----------] 34 tests from DissectGraphTest
+[ RUN      ] DissectGraphTest.TwoComponents
+[       OK ] DissectGraphTest.TwoComponents (0 ms)
+[ RUN      ] DissectGraphTest.PathGraph
+[       OK ] DissectGraphTest.PathGraph (0 ms)
+[ RUN      ] DissectGraphTest.CompleteGraphK4
+[       OK ] DissectGraphTest.CompleteGraphK4 (0 ms)
+[ RUN      ] DissectGraphTest.WeightedStarGraph
+[       OK ] DissectGraphTest.WeightedStarGraph (0 ms)
+[ RUN      ] DissectGraphTest.TwoVertices
+[       OK ] DissectGraphTest.TwoVertices (0 ms)
+[ RUN      ] DissectGraphTest.UnequalMassBalance
+[       OK ] DissectGraphTest.UnequalMassBalance (0 ms)
+[ RUN      ] DissectGraphTest.GridGraph2x3
+[       OK ] DissectGraphTest.GridGraph2x3 (0 ms)
+[ RUN      ] DissectGraphTest.SingleVertex
+[       OK ] DissectGraphTest.SingleVertex (0 ms)
+[ RUN      ] DissectGraphTest.EmptyGraph
+[       OK ] DissectGraphTest.EmptyGraph (0 ms)
+[ RUN      ] DissectGraphTest.ImpossibleBalance
+[       OK ] DissectGraphTest.ImpossibleBalance (0 ms)
+[ RUN      ] DissectGraphTest.OptimizeSeparatorPath
+[       OK ] DissectGraphTest.OptimizeSeparatorPath (0 ms)
+[ RUN      ] DissectGraphTest.OptimizeSeparatorGrid
+[       OK ] DissectGraphTest.OptimizeSeparatorGrid (0 ms)
+[ RUN      ] DissectGraphTest.OptimizeSeparatorThinsFromUnbalancedStart
+[       OK ] DissectGraphTest.OptimizeSeparatorThinsFromUnbalancedStart (0 ms)
+[ RUN      ] DissectGraphTest.MarkTrivialSeparatorBothSidesPathBoundaryOnly
+[       OK ] DissectGraphTest.MarkTrivialSeparatorBothSidesPathBoundaryOnly (0 ms)
+[ RUN      ] DissectGraphTest.MarkTrivialSeparatorBothSidesPromotesBothSides
+[       OK ] DissectGraphTest.MarkTrivialSeparatorBothSidesPromotesBothSides (0 ms)
+[ RUN      ] DissectGraphTest.MarkTrivialSeparatorBothSidesDisconnected
+[       OK ] DissectGraphTest.MarkTrivialSeparatorBothSidesDisconnected (0 ms)
+[ RUN      ] DissectGraphTest.MarkTrivialSeparatorOneSidePromotesSide0Boundary
+[       OK ] DissectGraphTest.MarkTrivialSeparatorOneSidePromotesSide0Boundary (0 ms)
+[ RUN      ] DissectGraphTest.MarkTrivialSeparatorOneSidePromotesSide1Boundary
+[       OK ] DissectGraphTest.MarkTrivialSeparatorOneSidePromotesSide1Boundary (0 ms)
+[ RUN      ] DissectGraphTest.BuildOptimizedSeparatorPath
+[       OK ] DissectGraphTest.BuildOptimizedSeparatorPath (0 ms)
+[ RUN      ] DissectGraphTest.BuildOptimizedSeparatorGrid
+[       OK ] DissectGraphTest.BuildOptimizedSeparatorGrid (0 ms)
+[ RUN      ] DissectGraphTest.BuildOptimizedSeparatorPicksMinStrategy
+[       OK ] DissectGraphTest.BuildOptimizedSeparatorPicksMinStrategy (0 ms)
+[ RUN      ] DissectGraphTest.TrisectSmallPath
+[       OK ] DissectGraphTest.TrisectSmallPath (0 ms)
+[ RUN      ] DissectGraphTest.TrisectLargeGridTriggersCoarsening
+[       OK ] DissectGraphTest.TrisectLargeGridTriggersCoarsening (0 ms)
+[ RUN      ] DissectGraphTest.TrisectSingleVertex
+[       OK ] DissectGraphTest.TrisectSingleVertex (0 ms)
+[ RUN      ] DissectGraphTest.TrisectEmptyGraph
+[       OK ] DissectGraphTest.TrisectEmptyGraph (0 ms)
+[ RUN      ] DissectGraphTest.ExtractSideSubgraphsPath
+[       OK ] DissectGraphTest.ExtractSideSubgraphsPath (0 ms)
+[ RUN      ] DissectGraphTest.ExtractSideSubgraphsEmptySide
+[       OK ] DissectGraphTest.ExtractSideSubgraphsEmptySide (0 ms)
+[ RUN      ] DissectGraphTest.ExtractSideSubgraphsAfterTrisect
+[       OK ] DissectGraphTest.ExtractSideSubgraphsAfterTrisect (0 ms)
+[ RUN      ] DissectGraphTest.RenumberByDissectionSmallGraphIdentity
+[       OK ] DissectGraphTest.RenumberByDissectionSmallGraphIdentity (0 ms)
+[ RUN      ] DissectGraphTest.RenumberByDissectionOneLevel
+[       OK ] DissectGraphTest.RenumberByDissectionOneLevel (0 ms)
+[ RUN      ] DissectGraphTest.RenumberByDissectionMultiLevel
+[       OK ] DissectGraphTest.RenumberByDissectionMultiLevel (0 ms)
+[ RUN      ] DissectGraphTest.RenumberByDissectionNonUniformMass
+[       OK ] DissectGraphTest.RenumberByDissectionNonUniformMass (0 ms)
+[ RUN      ] DissectGraphTest.RenumberByDissectionAllZeroMassNonEmpty
+[       OK ] DissectGraphTest.RenumberByDissectionAllZeroMassNonEmpty (0 ms)
+[ RUN      ] DissectGraphTest.RenumberByDissectionEmptyGraph
+[       OK ] DissectGraphTest.RenumberByDissectionEmptyGraph (0 ms)
+[----------] 34 tests from DissectGraphTest (0 ms total)
+
+[----------] 22 tests from DMapTest
+[ RUN      ] DMapTest.RigidCollider
+[       OK ] DMapTest.RigidCollider (0 ms)
+[ RUN      ] DMapTest.RigidColliding
+[       OK ] DMapTest.RigidColliding (0 ms)
+[ RUN      ] DMapTest.LinkCollider
+[       OK ] DMapTest.LinkCollider (0 ms)
+[ RUN      ] DMapTest.LinkColliding
+[       OK ] DMapTest.LinkColliding (0 ms)
+[ RUN      ] DMapTest.Rom
+[       OK ] DMapTest.Rom (0 ms)
+[ RUN      ] DMapTest.TransformRom
+[       OK ] DMapTest.TransformRom (0 ms)
+[ RUN      ] DMapTest.QuadratureRom
+[       OK ] DMapTest.QuadratureRom (0 ms)
+[ RUN      ] DMapTest.QuadratureTransformRom
+[       OK ] DMapTest.QuadratureTransformRom (0 ms)
+[ RUN      ] DMapTest.QuadratureSkinning
+[       OK ] DMapTest.QuadratureSkinning (0 ms)
+[ RUN      ] DMapTest.QuadratureSkinningRom
+[       OK ] DMapTest.QuadratureSkinningRom (0 ms)
+[ RUN      ] DMapTest.Soft
+[       OK ] DMapTest.Soft (0 ms)
+[ RUN      ] DMapTest.TransformSoft
+[       OK ] DMapTest.TransformSoft (0 ms)
+[ RUN      ] DMapTest.QuadratureSoft
+[       OK ] DMapTest.QuadratureSoft (0 ms)
+[ RUN      ] DMapTest.QuadratureTransformSoft
+[       OK ] DMapTest.QuadratureTransformSoft (0 ms)
+[ RUN      ] DMapTest.QuadratureSkinningSoft
+[       OK ] DMapTest.QuadratureSkinningSoft (0 ms)
+[ RUN      ] DMapTest.BlendingSoft
+[       OK ] DMapTest.BlendingSoft (0 ms)
+[ RUN      ] DMapTest.BlendingRom
+[       OK ] DMapTest.BlendingRom (0 ms)
+[ RUN      ] DMapTest.QuadratureSkinningBlendingSoft
+[       OK ] DMapTest.QuadratureSkinningBlendingSoft (0 ms)
+[ RUN      ] DMapTest.QuadratureSkinningBlendingRom
+[       OK ] DMapTest.QuadratureSkinningBlendingRom (0 ms)
+[ RUN      ] DMapTest.InverseRom
+[       OK ] DMapTest.InverseRom (0 ms)
+[ RUN      ] DMapTest.InverseSoft
+[       OK ] DMapTest.InverseSoft (0 ms)
+[ RUN      ] DMapTest.SparseSkinning
+[       OK ] DMapTest.SparseSkinning (0 ms)
+[----------] 22 tests from DMapTest (1 ms total)
+
+[----------] 10 tests from DSkinning
+[ RUN      ] DSkinning.ConstructorMergesDuplicateBonesAndDropsZeroWeights
+[       OK ] DSkinning.ConstructorMergesDuplicateBonesAndDropsZeroWeights (0 ms)
+[ RUN      ] DSkinning.CompareTransformToDRT
+[       OK ] DSkinning.CompareTransformToDRT (0 ms)
+[ RUN      ] DSkinning.ConsistencyTestDInput
+[       OK ] DSkinning.ConsistencyTestDInput (0 ms)
+[ RUN      ] DSkinning.VectorDTransformMatchesMatrixAndFiniteDifference
+[       OK ] DSkinning.VectorDTransformMatchesMatrixAndFiniteDifference (0 ms)
+[ RUN      ] DSkinning.VectorDTransformSupportsActiveVerticesAndAliasing
+[       OK ] DSkinning.VectorDTransformSupportsActiveVerticesAndAliasing (0 ms)
+[ RUN      ] DSkinning.ValidateDBones
+[       OK ] DSkinning.ValidateDBones (0 ms)
+[ RUN      ] DSkinning.ConsistencyTestDBones
+[       OK ] DSkinning.ConsistencyTestDBones (0 ms)
+[ RUN      ] DSkinning.DTransformDBonesTangent
+[       OK ] DSkinning.DTransformDBonesTangent (0 ms)
+[ RUN      ] DSkinning.DTransformDBonesSupportsActiveVertices
+[       OK ] DSkinning.DTransformDBonesSupportsActiveVertices (0 ms)
+[ RUN      ] DSkinning.DTransformDBonesFinite
+[       OK ] DSkinning.DTransformDBonesFinite (0 ms)
+[----------] 10 tests from DSkinning (0 ms total)
+
+[----------] 42 tests from DynamicArray
+[ RUN      ] DynamicArray.FillNdArray
+[       OK ] DynamicArray.FillNdArray (0 ms)
+[ RUN      ] DynamicArray.Default
+[       OK ] DynamicArray.Default (0 ms)
+[ RUN      ] DynamicArray.TestAllocator
+[       OK ] DynamicArray.TestAllocator (0 ms)
+[ RUN      ] DynamicArray.FiloAllocator
+[       OK ] DynamicArray.FiloAllocator (0 ms)
+[ RUN      ] DynamicArray.InitialSize
+[       OK ] DynamicArray.InitialSize (0 ms)
+[ RUN      ] DynamicArray.ConstructFromRange
+[       OK ] DynamicArray.ConstructFromRange (0 ms)
+[ RUN      ] DynamicArray.InitializerList
+[       OK ] DynamicArray.InitializerList (0 ms)
+[ RUN      ] DynamicArray.BeginEnd
+[       OK ] DynamicArray.BeginEnd (0 ms)
+[ RUN      ] DynamicArray.FrontBack
+[       OK ] DynamicArray.FrontBack (0 ms)
+[ RUN      ] DynamicArray.Reserve
+[       OK ] DynamicArray.Reserve (0 ms)
+[ RUN      ] DynamicArray.Resize
+[       OK ] DynamicArray.Resize (0 ms)
+[ RUN      ] DynamicArray.ResizeNoInit
+[       OK ] DynamicArray.ResizeNoInit (0 ms)
+[ RUN      ] DynamicArray.Clear
+[       OK ] DynamicArray.Clear (0 ms)
+[ RUN      ] DynamicArray.PushPopEmplace
+[       OK ] DynamicArray.PushPopEmplace (0 ms)
+[ RUN      ] DynamicArray.CapacityGrowthByEmplaceBack
+[       OK ] DynamicArray.CapacityGrowthByEmplaceBack (0 ms)
+[ RUN      ] DynamicArray.CapacityGrowthByAppend
+[       OK ] DynamicArray.CapacityGrowthByAppend (0 ms)
+[ RUN      ] DynamicArray.CapacityGrowthByResize
+[       OK ] DynamicArray.CapacityGrowthByResize (0 ms)
+[ RUN      ] DynamicArray.ArrayOperator
+[       OK ] DynamicArray.ArrayOperator (0 ms)
+[ RUN      ] DynamicArray.CopyConstruct
+[       OK ] DynamicArray.CopyConstruct (0 ms)
+[ RUN      ] DynamicArray.CopyConstructFromOtherArray
+[       OK ] DynamicArray.CopyConstructFromOtherArray (0 ms)
+[ RUN      ] DynamicArray.MoveConstruct
+[       OK ] DynamicArray.MoveConstruct (0 ms)
+[ RUN      ] DynamicArray.CopyAssign
+[       OK ] DynamicArray.CopyAssign (0 ms)
+[ RUN      ] DynamicArray.CopyAssignFromOtherArray
+[       OK ] DynamicArray.CopyAssignFromOtherArray (0 ms)
+[ RUN      ] DynamicArray.CopyAssignRange
+[       OK ] DynamicArray.CopyAssignRange (0 ms)
+[ RUN      ] DynamicArray.MoveAssign
+[       OK ] DynamicArray.MoveAssign (0 ms)
+[ RUN      ] DynamicArray.AppendRange
+[       OK ] DynamicArray.AppendRange (0 ms)
+[ RUN      ] DynamicArray.AppendSum
+[       OK ] DynamicArray.AppendSum (0 ms)
+[ RUN      ] DynamicArray.Comparison
+[       OK ] DynamicArray.Comparison (0 ms)
+[ RUN      ] DynamicArray.NonCopyableType
+[       OK ] DynamicArray.NonCopyableType (0 ms)
+[ RUN      ] DynamicArray.Reset
+[       OK ] DynamicArray.Reset (0 ms)
+[ RUN      ] DynamicArray.Erase
+[       OK ] DynamicArray.Erase (0 ms)
+[ RUN      ] DynamicArray.EraseRange
+[       OK ] DynamicArray.EraseRange (0 ms)
+[ RUN      ] DynamicArray.EraseUnordered
+[       OK ] DynamicArray.EraseUnordered (0 ms)
+[ RUN      ] DynamicArray.ShrinkToFit
+[       OK ] DynamicArray.ShrinkToFit (0 ms)
+[ RUN      ] DynamicArray.IsDynamicArray
+[       OK ] DynamicArray.IsDynamicArray (0 ms)
+[ RUN      ] DynamicArray.Reflection
+[       OK ] DynamicArray.Reflection (0 ms)
+[ RUN      ] DynamicArray.ReflectionBytesBulkMatchesPerElement
+[       OK ] DynamicArray.ReflectionBytesBulkMatchesPerElement (0 ms)
+[ RUN      ] DynamicArray.ReflectionBytesBulkFixedSizeElements
+[       OK ] DynamicArray.ReflectionBytesBulkFixedSizeElements (0 ms)
+[ RUN      ] DynamicArray.ReflectionBytesNonTriviallyCopyableElements
+[       OK ] DynamicArray.ReflectionBytesNonTriviallyCopyableElements (0 ms)
+[ RUN      ] DynamicArray.ReflectionBytesNotMemCopySafeElements
+[       OK ] DynamicArray.ReflectionBytesNotMemCopySafeElements (0 ms)
+[ RUN      ] DynamicArray.ReflectionBytesOverflowingCount
+[       OK ] DynamicArray.ReflectionBytesOverflowingCount (0 ms)
+[ RUN      ] DynamicArray.ReflectionBytesTruncated
+[       OK ] DynamicArray.ReflectionBytesTruncated (0 ms)
+[----------] 42 tests from DynamicArray (0 ms total)
+
+[----------] 4 tests from DynamicSampleMeshBshManager
+[ RUN      ] DynamicSampleMeshBshManager.UpdatesFiniteSamplesAndSkipsMissingSamples
+[       OK ] DynamicSampleMeshBshManager.UpdatesFiniteSamplesAndSkipsMissingSamples (0 ms)
+[ RUN      ] DynamicSampleMeshBshManager.MissingMeasurementsAccumulateVelocityPenalty
+[       OK ] DynamicSampleMeshBshManager.MissingMeasurementsAccumulateVelocityPenalty (0 ms)
+[ RUN      ] DynamicSampleMeshBshManager.KeepsKnownLowerBoundWhenCurrentDistanceIsMissing
+[       OK ] DynamicSampleMeshBshManager.KeepsKnownLowerBoundWhenCurrentDistanceIsMissing (0 ms)
+[ RUN      ] DynamicSampleMeshBshManager.CanReturnNoActiveSamplesWhenAllKnownBoundsAreFar
+[       OK ] DynamicSampleMeshBshManager.CanReturnNoActiveSamplesWhenAllKnownBoundsAreFar (0 ms)
+[----------] 4 tests from DynamicSampleMeshBshManager (0 ms total)
+
+[----------] 7 tests from DynamicString
+[ RUN      ] DynamicString.Empty
+[       OK ] DynamicString.Empty (0 ms)
+[ RUN      ] DynamicString.Copy
+[       OK ] DynamicString.Copy (0 ms)
+[ RUN      ] DynamicString.Move
+[       OK ] DynamicString.Move (0 ms)
+[ RUN      ] DynamicString.CopyAssign
+[       OK ] DynamicString.CopyAssign (0 ms)
+[ RUN      ] DynamicString.MoveAssign
+[       OK ] DynamicString.MoveAssign (0 ms)
+[ RUN      ] DynamicString.UnorderedContainers
+[       OK ] DynamicString.UnorderedContainers (0 ms)
+[ RUN      ] DynamicString.Reflection
+[       OK ] DynamicString.Reflection (0 ms)
+[----------] 7 tests from DynamicString (0 ms total)
+
+[----------] 10 tests from ElementAssembler
+[ RUN      ] ElementAssembler.SyntheticSingleTet
+[       OK ] ElementAssembler.SyntheticSingleTet (2 ms)
+[ RUN      ] ElementAssembler.SyntheticCube
+[       OK ] ElementAssembler.SyntheticCube (3 ms)
+[ RUN      ] ElementAssembler.SyntheticTwoTetsShareNode
+[       OK ] ElementAssembler.SyntheticTwoTetsShareNode (2 ms)
+[ RUN      ] ElementAssembler.SyntheticTwoTetsShareEdge
+[       OK ] ElementAssembler.SyntheticTwoTetsShareEdge (2 ms)
+[ RUN      ] ElementAssembler.SyntheticTwoTetsShareFace
+[       OK ] ElementAssembler.SyntheticTwoTetsShareFace (2 ms)
+[ RUN      ] ElementAssembler.SyntheticGrid
+[       OK ] ElementAssembler.SyntheticGrid (19 ms)
+[ RUN      ] ElementAssembler.SyntheticPaddedStencil
+[       OK ] ElementAssembler.SyntheticPaddedStencil (183 ms)
+[ RUN      ] ElementAssembler.SyntheticDeterminism
+[       OK ] ElementAssembler.SyntheticDeterminism (1 ms)
+[ RUN      ] ElementAssembler.NoSolutionOverloadMatchesZeroSolution
+[       OK ] ElementAssembler.NoSolutionOverloadMatchesZeroSolution (0 ms)
+[ RUN      ] ElementAssembler.PhysicalInvariantsAndPsd
+[       OK ] ElementAssembler.PhysicalInvariantsAndPsd (0 ms)
+[----------] 10 tests from ElementAssembler (219 ms total)
+
+[----------] 3 tests from ProjectedElementAssembler
+[ RUN      ] ProjectedElementAssembler.SyntheticCube
+[       OK ] ProjectedElementAssembler.SyntheticCube (27 ms)
+[ RUN      ] ProjectedElementAssembler.SyntheticGrid
+[       OK ] ProjectedElementAssembler.SyntheticGrid (223 ms)
+[ RUN      ] ProjectedElementAssembler.NoSolutionOverloadMatchesZeroSolution
+[       OK ] ProjectedElementAssembler.NoSolutionOverloadMatchesZeroSolution (4 ms)
+[----------] 3 tests from ProjectedElementAssembler (255 ms total)
+
+[----------] 1 test from ElementalIntegration
+[ RUN      ] ElementalIntegration.SmithNeoHookeanTetMatchesStressWork
+[       OK ] ElementalIntegration.SmithNeoHookeanTetMatchesStressWork (0 ms)
+[----------] 1 test from ElementalIntegration (0 ms total)
+
+[----------] 4 tests from Gravity
+[ RUN      ] Gravity.Analytic
+[       OK ] Gravity.Analytic (6 ms)
+[ RUN      ] Gravity.OutputFlags
+[       OK ] Gravity.OutputFlags (0 ms)
+[ RUN      ] Gravity.ZeroGravity
+[       OK ] Gravity.ZeroGravity (0 ms)
+[ RUN      ] Gravity.NoOutputs
+[       OK ] Gravity.NoOutputs (0 ms)
+[----------] 4 tests from Gravity (7 ms total)
+
+[----------] 1 test from Inertia
+[ RUN      ] Inertia.MatchesReference
+[       OK ] Inertia.MatchesReference (29 ms)
+[----------] 1 test from Inertia (29 ms total)
+
+[----------] 7 tests from FemRodTest
+[ RUN      ] FemRodTest.IntegratedCurvatureBinormal_RightAngle
+[       OK ] FemRodTest.IntegratedCurvatureBinormal_RightAngle (0 ms)
+[ RUN      ] FemRodTest.IntegratedCurvatureBinormal_Straight
+[       OK ] FemRodTest.IntegratedCurvatureBinormal_Straight (0 ms)
+[ RUN      ] FemRodTest.ComputeRodElementRotationLocal_JacobianConsistency
+[       OK ] FemRodTest.ComputeRodElementRotationLocal_JacobianConsistency (0 ms)
+[ RUN      ] FemRodTest.TransportFrameAxis_Identity
+[       OK ] FemRodTest.TransportFrameAxis_Identity (0 ms)
+[ RUN      ] FemRodTest.TransportFrameAxis_OrthogonalityPreservation
+[       OK ] FemRodTest.TransportFrameAxis_OrthogonalityPreservation (0 ms)
+[ RUN      ] FemRodTest.TransportFrameAxis_TwistPi
+[       OK ] FemRodTest.TransportFrameAxis_TwistPi (0 ms)
+[ RUN      ] FemRodTest.TransportFrameAxis_GeneralCase
+[       OK ] FemRodTest.TransportFrameAxis_GeneralCase (0 ms)
+[----------] 7 tests from FemRodTest (0 ms total)
+
+[----------] 9 tests from Rod
+[ RUN      ] Rod.DParallelTransportedVecFiniteDifference
+[       OK ] Rod.DParallelTransportedVecFiniteDifference (0 ms)
+[ RUN      ] Rod.AllOpsFd
+[       OK ] Rod.AllOpsFd (3 ms)
+[ RUN      ] Rod.PeriodicWrappedGatherFd
+[       OK ] Rod.PeriodicWrappedGatherFd (0 ms)
+[ RUN      ] Rod.BoundaryMasking
+[       OK ] Rod.BoundaryMasking (0 ms)
+[ RUN      ] Rod.OpenRodBoundarySentinels
+[       OK ] Rod.OpenRodBoundarySentinels (0 ms)
+[ RUN      ] Rod.OutputModes
+[       OK ] Rod.OutputModes (0 ms)
+[ RUN      ] Rod.RestState
+[       OK ] Rod.RestState (0 ms)
+[ RUN      ] Rod.AxialPsd
+[       OK ] Rod.AxialPsd (1 ms)
+[ RUN      ] Rod.AxialCollapseBarrierNearCollapse
+[       OK ] Rod.AxialCollapseBarrierNearCollapse (0 ms)
+[----------] 9 tests from Rod (6 ms total)
+
+[----------] 1 test from FemRodEmbeddingTest
+[ RUN      ] FemRodEmbeddingTest.ComputeEmbeddedPointElementJacobian_FiniteDifferenceConsistency
+[       OK ] FemRodEmbeddingTest.ComputeEmbeddedPointElementJacobian_FiniteDifferenceConsistency (0 ms)
+[----------] 1 test from FemRodEmbeddingTest (0 ms total)
+
+[----------] 10 tests from ShellHelpers
+[ RUN      ] ShellHelpers.MetricAndStrain
+[       OK ] ShellHelpers.MetricAndStrain (0 ms)
+[ RUN      ] ShellHelpers.BendingEdgeGeometry
+[       OK ] ShellHelpers.BendingEdgeGeometry (0 ms)
+[ RUN      ] ShellHelpers.BendingPositionGeometry
+[       OK ] ShellHelpers.BendingPositionGeometry (0 ms)
+[ RUN      ] ShellHelpers.DSecondFundamentalFormDxMixedLane
+[       OK ] ShellHelpers.DSecondFundamentalFormDxMixedLane (0 ms)
+[ RUN      ] ShellHelpers.SvkDerivatives
+[       OK ] ShellHelpers.SvkDerivatives (0 ms)
+[ RUN      ] ShellHelpers.PositivePart
+[       OK ] ShellHelpers.PositivePart (0 ms)
+[ RUN      ] ShellHelpers.StrainStiffeningDerivatives
+[       OK ] ShellHelpers.StrainStiffeningDerivatives (0 ms)
+[ RUN      ] ShellHelpers.KelvinInversion
+[       OK ] ShellHelpers.KelvinInversion (0 ms)
+[ RUN      ] ShellHelpers.MembraneResiduals
+[       OK ] ShellHelpers.MembraneResiduals (0 ms)
+[ RUN      ] ShellHelpers.BendingResiduals
+[       OK ] ShellHelpers.BendingResiduals (0 ms)
+[----------] 10 tests from ShellHelpers (0 ms total)
+
+[----------] 28 tests from ShellWork
+[ RUN      ] ShellWork.MembraneMatchesClosedForm
+[       OK ] ShellWork.MembraneMatchesClosedForm (0 ms)
+[ RUN      ] ShellWork.BendingEnergyInvariantUnderCentralNodePermutationsAndTranslation
+[       OK ] ShellWork.BendingEnergyInvariantUnderCentralNodePermutationsAndTranslation (0 ms)
+[ RUN      ] ShellWork.EnergyResidualFd
+[       OK ] ShellWork.EnergyResidualFd (0 ms)
+[ RUN      ] ShellWork.ResidualDResidualFdAtRest
+[       OK ] ShellWork.ResidualDResidualFdAtRest (0 ms)
+[ RUN      ] ShellWork.ResidualDResidualFdMembraneOnly
+[       OK ] ShellWork.ResidualDResidualFdMembraneOnly (0 ms)
+[ RUN      ] ShellWork.PsdProjection
+[       OK ] ShellWork.PsdProjection (2 ms)
+[ RUN      ] ShellWork.RestState
+[       OK ] ShellWork.RestState (0 ms)
+[ RUN      ] ShellWork.OutputModes
+[       OK ] ShellWork.OutputModes (0 ms)
+[ RUN      ] ShellWork.EnergyResidualFdWithStiffnessDamping
+[       OK ] ShellWork.EnergyResidualFdWithStiffnessDamping (0 ms)
+[ RUN      ] ShellWork.ResidualDResidualFdAtRestWithStiffnessDamping
+[       OK ] ShellWork.ResidualDResidualFdAtRestWithStiffnessDamping (0 ms)
+[ RUN      ] ShellWork.EnergyResidualFdWithStiffnessDampingMembraneOnly
+[       OK ] ShellWork.EnergyResidualFdWithStiffnessDampingMembraneOnly (0 ms)
+[ RUN      ] ShellWork.ResidualDResidualFdWithStiffnessDampingMembraneOnly
+[       OK ] ShellWork.ResidualDResidualFdWithStiffnessDampingMembraneOnly (0 ms)
+[ RUN      ] ShellWork.EnergyResidualFdWithStiffnessDampingBendingOnly
+[       OK ] ShellWork.EnergyResidualFdWithStiffnessDampingBendingOnly (0 ms)
+[ RUN      ] ShellWork.CollapseBarrierEnergyClosedForm
+[       OK ] ShellWork.CollapseBarrierEnergyClosedForm (0 ms)
+[ RUN      ] ShellWork.CollapseBarrierOutputModes
+[       OK ] ShellWork.CollapseBarrierOutputModes (0 ms)
+[ RUN      ] ShellWork.CollapseBarrierInactiveUnderTensionBesideCompressedLanes
+[       OK ] ShellWork.CollapseBarrierInactiveUnderTensionBesideCompressedLanes (0 ms)
+[ RUN      ] ShellWork.CollapseBarrierEnergyResidualFd
+[       OK ] ShellWork.CollapseBarrierEnergyResidualFd (0 ms)
+[ RUN      ] ShellWork.CollapseBarrierGaussNewtonDResidual
+[       OK ] ShellWork.CollapseBarrierGaussNewtonDResidual (0 ms)
+[ RUN      ] ShellWork.CollapseBarrierNearCollapse
+[       OK ] ShellWork.CollapseBarrierNearCollapse (0 ms)
+[ RUN      ] ShellWork.CollapseBarrierIndependentOfStiffnessDamping
+[       OK ] ShellWork.CollapseBarrierIndependentOfStiffnessDamping (0 ms)
+[ RUN      ] ShellWork.StrainStiffeningEnergyClosedForm
+[       OK ] ShellWork.StrainStiffeningEnergyClosedForm (0 ms)
+[ RUN      ] ShellWork.StrainStiffeningEnergyInvariantUnderCentralNodePermutations
+[       OK ] ShellWork.StrainStiffeningEnergyInvariantUnderCentralNodePermutations (0 ms)
+[ RUN      ] ShellWork.StrainStiffeningOutputModes
+[       OK ] ShellWork.StrainStiffeningOutputModes (0 ms)
+[ RUN      ] ShellWork.StrainStiffeningInactiveUnderCompressionBesideStretchedLanes
+[       OK ] ShellWork.StrainStiffeningInactiveUnderCompressionBesideStretchedLanes (0 ms)
+[ RUN      ] ShellWork.StrainStiffeningFd
+[       OK ] ShellWork.StrainStiffeningFd (1 ms)
+[ RUN      ] ShellWork.StrainStiffeningWithCollapseBarrierEnergyResidualFd
+[       OK ] ShellWork.StrainStiffeningWithCollapseBarrierEnergyResidualFd (0 ms)
+[ RUN      ] ShellWork.StrainStiffeningIndependentOfStiffnessDamping
+[       OK ] ShellWork.StrainStiffeningIndependentOfStiffnessDamping (0 ms)
+[ RUN      ] ShellWork.StrainStiffeningDResidualPsd
+[       OK ] ShellWork.StrainStiffeningDResidualPsd (0 ms)
+[----------] 28 tests from ShellWork (9 ms total)
+
+[----------] 11 tests from StressDampingWork
+[ RUN      ] StressDampingWork.StaticState
+[       OK ] StressDampingWork.StaticState (0 ms)
+[ RUN      ] StressDampingWork.EnergyResidualOraclePassive
+[       OK ] StressDampingWork.EnergyResidualOraclePassive (0 ms)
+[ RUN      ] StressDampingWork.EnergyResidualOracleRestStress
+[       OK ] StressDampingWork.EnergyResidualOracleRestStress (0 ms)
+[ RUN      ] StressDampingWork.TangentFdSynthetic
+[       OK ] StressDampingWork.TangentFdSynthetic (1 ms)
+[ RUN      ] StressDampingWork.TangentFdRealMaterials
+[       OK ] StressDampingWork.TangentFdRealMaterials (2 ms)
+[ RUN      ] StressDampingWork.PsdProjection
+[       OK ] StressDampingWork.PsdProjection (1 ms)
+[ RUN      ] StressDampingWork.DResSymmetryWithRestStress
+[       OK ] StressDampingWork.DResSymmetryWithRestStress (0 ms)
+[ RUN      ] StressDampingWork.StVenantKirchhoffEquivalence
+[       OK ] StressDampingWork.StVenantKirchhoffEquivalence (0 ms)
+[ RUN      ] StressDampingWork.GeometricTermGating
+[       OK ] StressDampingWork.GeometricTermGating (1 ms)
+[ RUN      ] StressDampingWork.IsotropicDenseEquivalence
+[       OK ] StressDampingWork.IsotropicDenseEquivalence (56 ms)
+[ RUN      ] StressDampingWork.AssemblySubsetConsistency
+[       OK ] StressDampingWork.AssemblySubsetConsistency (0 ms)
+[----------] 11 tests from StressDampingWork (66 ms total)
+
+[----------] 4 tests from StressWork
+[ RUN      ] StressWork.TetFd
+[       OK ] StressWork.TetFd (0 ms)
+[ RUN      ] StressWork.EnergyMagnitude
+[       OK ] StressWork.EnergyMagnitude (0 ms)
+[ RUN      ] StressWork.OutputModesAndWeights
+[       OK ] StressWork.OutputModesAndWeights (3 ms)
+[ RUN      ] StressWork.PsdStrategies
+[       OK ] StressWork.PsdStrategies (2 ms)
+[----------] 4 tests from StressWork (6 ms total)
+
+[----------] 1 test from Traction
+[ RUN      ] Traction.MatchesReference
+[       OK ] Traction.MatchesReference (7 ms)
+[----------] 1 test from Traction (7 ms total)
+
+[----------] 6 tests from FileUtils
+[ RUN      ] FileUtils.CreateTempDirectory
+[       OK ] FileUtils.CreateTempDirectory (0 ms)
+[ RUN      ] FileUtils.CreateTempDirectoryConcurrent
+[       OK ] FileUtils.CreateTempDirectoryConcurrent (123 ms)
+[ RUN      ] FileUtils.CreateTempFile
+[       OK ] FileUtils.CreateTempFile (1 ms)
+[ RUN      ] FileUtils.CreateTempFileConcurrent
+[       OK ] FileUtils.CreateTempFileConcurrent (58 ms)
+[ RUN      ] FileUtils.WriteFile
+[       OK ] FileUtils.WriteFile (4 ms)
+[ RUN      ] FileUtils.ReadFile
+[       OK ] FileUtils.ReadFile (1 ms)
+[----------] 6 tests from FileUtils (190 ms total)
+
+[----------] 4 tests from FiloAllocator
+[ RUN      ] FiloAllocator.Default
+[       OK ] FiloAllocator.Default (0 ms)
+[ RUN      ] FiloAllocator.PageSizes
+[       OK ] FiloAllocator.PageSizes (2 ms)
+[ RUN      ] FiloAllocator.UserMemory
+[       OK ] FiloAllocator.UserMemory (2 ms)
+[ RUN      ] FiloAllocator.StackMemory
+[       OK ] FiloAllocator.StackMemory (1 ms)
+[----------] 4 tests from FiloAllocator (6 ms total)
+
+[----------] 1 test from TetrahedralFiniteElementTrace
+[ RUN      ] TetrahedralFiniteElementTrace.QuadraturePointEvaluate
+[       OK ] TetrahedralFiniteElementTrace.QuadraturePointEvaluate (0 ms)
+[----------] 1 test from TetrahedralFiniteElementTrace (0 ms total)
+
+[----------] 16 tests from Aabb
+[ RUN      ] Aabb.Class
+[       OK ] Aabb.Class (0 ms)
+[ RUN      ] Aabb.Equal
+[       OK ] Aabb.Equal (0 ms)
+[ RUN      ] Aabb.NearEqual
+[       OK ] Aabb.NearEqual (0 ms)
+[ RUN      ] Aabb.CalcAabb
+[       OK ] Aabb.CalcAabb (0 ms)
+[ RUN      ] Aabb.CalcAabbWithSortedIndices
+[       OK ] Aabb.CalcAabbWithSortedIndices (0 ms)
+[ RUN      ] Aabb.CalcAabbWithDisplacements
+[       OK ] Aabb.CalcAabbWithDisplacements (0 ms)
+[ RUN      ] Aabb.CalcAabbWithDisplacementsAndSortedIndices
+[       OK ] Aabb.CalcAabbWithDisplacementsAndSortedIndices (0 ms)
+[ RUN      ] Aabb.GetAabb
+[       OK ] Aabb.GetAabb (0 ms)
+[ RUN      ] Aabb.TransformShape
+[       OK ] Aabb.TransformShape (0 ms)
+[ RUN      ] Aabb.GetBoundingSphere
+[       OK ] Aabb.GetBoundingSphere (0 ms)
+[ RUN      ] Aabb.ContainsPoint
+[       OK ] Aabb.ContainsPoint (0 ms)
+[ RUN      ] Aabb.HasOverlap
+[       OK ] Aabb.HasOverlap (0 ms)
+[ RUN      ] Aabb.ExpandShape
+[       OK ] Aabb.ExpandShape (0 ms)
+[ RUN      ] Aabb.SetMinMax
+[       OK ] Aabb.SetMinMax (0 ms)
+[ RUN      ] Aabb.Reflection
+[       OK ] Aabb.Reflection (0 ms)
+[ RUN      ] Aabb.GetVolume
+[       OK ] Aabb.GetVolume (0 ms)
+[----------] 16 tests from Aabb (1 ms total)
+
+[----------] 3 tests from Capsule
+[ RUN      ] Capsule.Class
+[       OK ] Capsule.Class (0 ms)
+[ RUN      ] Capsule.NearEqual
+[       OK ] Capsule.NearEqual (0 ms)
+[ RUN      ] Capsule.TransformShape
+[       OK ] Capsule.TransformShape (0 ms)
+[----------] 3 tests from Capsule (0 ms total)
+
+[----------] 10 tests from Obb
+[ RUN      ] Obb.NearEqual
+[       OK ] Obb.NearEqual (0 ms)
+[ RUN      ] Obb.CalcObb
+[       OK ] Obb.CalcObb (0 ms)
+[ RUN      ] Obb.ContainsPoint
+[       OK ] Obb.ContainsPoint (0 ms)
+[ RUN      ] Obb.EncloseShapes
+[       OK ] Obb.EncloseShapes (0 ms)
+[ RUN      ] Obb.HasOverlap_Obb
+[       OK ] Obb.HasOverlap_Obb (0 ms)
+[ RUN      ] Obb.GetAabb
+[       OK ] Obb.GetAabb (0 ms)
+[ RUN      ] Obb.GetBoundingSphere
+[       OK ] Obb.GetBoundingSphere (0 ms)
+[ RUN      ] Obb.TransformShape
+[       OK ] Obb.TransformShape (0 ms)
+[ RUN      ] Obb.ExpandShape
+[       OK ] Obb.ExpandShape (0 ms)
+[ RUN      ] Obb.GetVolume
+[       OK ] Obb.GetVolume (0 ms)
+[----------] 10 tests from Obb (0 ms total)
+
+[----------] 9 tests from Plane
+[ RUN      ] Plane.Class
+[       OK ] Plane.Class (0 ms)
+[ RUN      ] Plane.NearEqual
+[       OK ] Plane.NearEqual (0 ms)
+[ RUN      ] Plane.TransformShape
+[       OK ] Plane.TransformShape (0 ms)
+[ RUN      ] Plane.GetAabb
+[       OK ] Plane.GetAabb (0 ms)
+[ RUN      ] Plane.HasOverlap_Aabb
+[       OK ] Plane.HasOverlap_Aabb (0 ms)
+[ RUN      ] Plane.ExpandShape
+[       OK ] Plane.ExpandShape (0 ms)
+[ RUN      ] Plane.ContainsPoint
+[       OK ] Plane.ContainsPoint (0 ms)
+[ RUN      ] Plane.HasOverlap
+[       OK ] Plane.HasOverlap (0 ms)
+[ RUN      ] Plane.GetVolume
+[       OK ] Plane.GetVolume (0 ms)
+[----------] 9 tests from Plane (0 ms total)
+
+[----------] 11 tests from Sphere
+[ RUN      ] Sphere.Class
+[       OK ] Sphere.Class (0 ms)
+[ RUN      ] Sphere.NearEqual
+[       OK ] Sphere.NearEqual (0 ms)
+[ RUN      ] Sphere.TransformShape
+[       OK ] Sphere.TransformShape (0 ms)
+[ RUN      ] Sphere.GetBoundingSphere
+[       OK ] Sphere.GetBoundingSphere (0 ms)
+[ RUN      ] Sphere.GetAabb
+[       OK ] Sphere.GetAabb (0 ms)
+[ RUN      ] Sphere.ContainsPoint
+[       OK ] Sphere.ContainsPoint (0 ms)
+[ RUN      ] Sphere.HasOverlap_Aabb
+[       OK ] Sphere.HasOverlap_Aabb (0 ms)
+[ RUN      ] Sphere.HasOverlap_Obb
+[       OK ] Sphere.HasOverlap_Obb (0 ms)
+[ RUN      ] Sphere.ExpandShape
+[       OK ] Sphere.ExpandShape (0 ms)
+[ RUN      ] Sphere.EncloseShapes
+[       OK ] Sphere.EncloseShapes (0 ms)
+[ RUN      ] Sphere.GetVolume
+[       OK ] Sphere.GetVolume (0 ms)
+[----------] 11 tests from Sphere (0 ms total)
+
+[----------] 8 tests from GeometryUtils
+[ RUN      ] GeometryUtils.CalcBoundingSpherePreservesExtremeSingletons
+[       OK ] GeometryUtils.CalcBoundingSpherePreservesExtremeSingletons (0 ms)
+[ RUN      ] GeometryUtils.CalcBoundingSphereFastestContainsAdjacentValues
+[       OK ] GeometryUtils.CalcBoundingSphereFastestContainsAdjacentValues (0 ms)
+[ RUN      ] GeometryUtils.CalcBoundingSphereBestKnownSolutions
+[       OK ] GeometryUtils.CalcBoundingSphereBestKnownSolutions (0 ms)
+[ RUN      ] GeometryUtils.CalcBoundingSphereIndexedBestUsesOnlySelectedPoints
+[       OK ] GeometryUtils.CalcBoundingSphereIndexedBestUsesOnlySelectedPoints (0 ms)
+[ RUN      ] GeometryUtils.CalcBoundingSphereBestIsDeterministic
+[       OK ] GeometryUtils.CalcBoundingSphereBestIsDeterministic (0 ms)
+[ RUN      ] GeometryUtils.CalcBoundingSphereAllAlgorithmsContainPoints
+[       OK ] GeometryUtils.CalcBoundingSphereAllAlgorithmsContainPoints (11 ms)
+[ RUN      ] GeometryUtils.CalcBoundingSphereBestIsNoLargerThanOtherAlgorithms
+[       OK ] GeometryUtils.CalcBoundingSphereBestIsNoLargerThanOtherAlgorithms (0 ms)
+[ RUN      ] GeometryUtils.BarycentricCoords4StaysAccurateAwayFromTheOrigin
+[       OK ] GeometryUtils.BarycentricCoords4StaysAccurateAwayFromTheOrigin (0 ms)
+[----------] 8 tests from GeometryUtils (11 ms total)
+
+[----------] 5 tests from BatchSphere
+[ RUN      ] BatchSphere.HasOverlap_Sphere
+[       OK ] BatchSphere.HasOverlap_Sphere (0 ms)
+[ RUN      ] BatchSphere.HasOverlap_Aabb
+[       OK ] BatchSphere.HasOverlap_Aabb (0 ms)
+[ RUN      ] BatchSphere.HasOverlap_Plane
+[       OK ] BatchSphere.HasOverlap_Plane (0 ms)
+[ RUN      ] BatchSphere.HasOverlap_Obb
+[       OK ] BatchSphere.HasOverlap_Obb (0 ms)
+[ RUN      ] BatchSphere.HasOverlap_SdfBv
+[       OK ] BatchSphere.HasOverlap_SdfBv (0 ms)
+[----------] 5 tests from BatchSphere (0 ms total)
+
+[----------] 2 tests from AnyShape
+[ RUN      ] AnyShape.Class
+[       OK ] AnyShape.Class (0 ms)
+[ RUN      ] AnyShape.GetVolume
+[       OK ] AnyShape.GetVolume (0 ms)
+[----------] 2 tests from AnyShape (0 ms total)
+
+[----------] 7 tests from Distances
+[ RUN      ] Distances.DistancePointSphere
+[       OK ] Distances.DistancePointSphere (0 ms)
+[ RUN      ] Distances.DistancePointAabb
+[       OK ] Distances.DistancePointAabb (0 ms)
+[ RUN      ] Distances.DistancePointObb
+[       OK ] Distances.DistancePointObb (0 ms)
+[ RUN      ] Distances.VDistancePointSegmentSqr
+[       OK ] Distances.VDistancePointSegmentSqr (0 ms)
+[ RUN      ] Distances.VDistancePointTriangle
+[       OK ] Distances.VDistancePointTriangle (0 ms)
+[ RUN      ] Distances.VDistancePointTriangle_Obtuse
+[       OK ] Distances.VDistancePointTriangle_Obtuse (0 ms)
+[ RUN      ] Distances.VDistancePointTetrahedron
+[       OK ] Distances.VDistancePointTetrahedron (1 ms)
+[----------] 7 tests from Distances (1 ms total)
+
+[----------] 1 test from GlobalConsistency
+[ RUN      ] GlobalConsistency.cube
+[       OK ] GlobalConsistency.cube (0 ms)
+[----------] 1 test from GlobalConsistency (0 ms total)
+
+[----------] 3 tests from Graph
+[ RUN      ] Graph.Reverse
+[       OK ] Graph.Reverse (0 ms)
+[ RUN      ] Graph.Traverse
+[       OK ] Graph.Traverse (0 ms)
+[ RUN      ] Graph.SortTargetsMovesStorage
+[       OK ] Graph.SortTargetsMovesStorage (0 ms)
+[----------] 3 tests from Graph (0 ms total)
+
+[----------] 2 tests from GraphUtils
+[ RUN      ] GraphUtils.RedBlack2D
+[       OK ] GraphUtils.RedBlack2D (0 ms)
+[ RUN      ] GraphUtils.Color9pt
+[       OK ] GraphUtils.Color9pt (0 ms)
+[----------] 2 tests from GraphUtils (0 ms total)
+
+[----------] 12 tests from GridSdf
+[ RUN      ] GridSdf.Resolution_LargestAxis
+[       OK ] GridSdf.Resolution_LargestAxis (0 ms)
+[ RUN      ] GridSdf.Resolution_SmallestAxis
+[       OK ] GridSdf.Resolution_SmallestAxis (0 ms)
+[ RUN      ] GridSdf.Resolution_MeanAxis
+[       OK ] GridSdf.Resolution_MeanAxis (0 ms)
+[ RUN      ] GridSdf.Resolution_LargestEdge
+[       OK ] GridSdf.Resolution_LargestEdge (0 ms)
+[ RUN      ] GridSdf.Resolution_SmallestEdge
+[       OK ] GridSdf.Resolution_SmallestEdge (0 ms)
+[ RUN      ] GridSdf.Resolution_MeanEdge
+[       OK ] GridSdf.Resolution_MeanEdge (0 ms)
+[ RUN      ] GridSdf.Resolution_Explicit
+[       OK ] GridSdf.Resolution_Explicit (0 ms)
+[ RUN      ] GridSdf.BoundaryPadding
+[       OK ] GridSdf.BoundaryPadding (0 ms)
+[ RUN      ] GridSdf.ValidateMatchesConstructor
+[       OK ] GridSdf.ValidateMatchesConstructor (0 ms)
+[ RUN      ] GridSdf.FindPointContactsMatchesReference
+[       OK ] GridSdf.FindPointContactsMatchesReference (4 ms)
+[ RUN      ] GridSdf.FindPointContactsExtrapolates
+[       OK ] GridSdf.FindPointContactsExtrapolates (0 ms)
+[ RUN      ] GridSdf.FindPointContactsExtrapolatesAtRoundedGridBoundary
+[       OK ] GridSdf.FindPointContactsExtrapolatesAtRoundedGridBoundary (0 ms)
+[----------] 12 tests from GridSdf (5 ms total)
+
+[----------] 3 tests from GroupReaderWriter
+[ RUN      ] GroupReaderWriter.H5File
+[       OK ] GroupReaderWriter.H5File (2 ms)
+[ RUN      ] GroupReaderWriter.H5FileCompression
+[       OK ] GroupReaderWriter.H5FileCompression (22 ms)
+[ RUN      ] GroupReaderWriter.H5Bytes
+[       OK ] GroupReaderWriter.H5Bytes (1 ms)
+[----------] 3 tests from GroupReaderWriter (27 ms total)
+
+[----------] 15 tests from Guarded
+[ RUN      ] Guarded.ConstructLoadStoreExchange
+[       OK ] Guarded.ConstructLoadStoreExchange (0 ms)
+[ RUN      ] Guarded.ForwardingConstructorBuildsValueInPlace
+[       OK ] Guarded.ForwardingConstructorBuildsValueInPlace (0 ms)
+[ RUN      ] Guarded.CopyDeletedMoveAllowed
+[       OK ] Guarded.CopyDeletedMoveAllowed (0 ms)
+[ RUN      ] Guarded.SupportsNonDefaultConstructibleValue
+[       OK ] Guarded.SupportsNonDefaultConstructibleValue (0 ms)
+[ RUN      ] Guarded.ReadAndMutateReturnValuesByValue
+[       OK ] Guarded.ReadAndMutateReturnValuesByValue (0 ms)
+[ RUN      ] Guarded.WithLockVariantsHoldLockDuringCallback
+[       OK ] Guarded.WithLockVariantsHoldLockDuringCallback (0 ms)
+[ RUN      ] Guarded.MemberPointerAccess
+[       OK ] Guarded.MemberPointerAccess (0 ms)
+[ RUN      ] Guarded.ConstObjectReadPaths
+[       OK ] Guarded.ConstObjectReadPaths (0 ms)
+[ RUN      ] Guarded.MemberPointerReturnsAreDecayedCopies
+[       OK ] Guarded.MemberPointerReturnsAreDecayedCopies (0 ms)
+[ RUN      ] Guarded.TryMutateRunsWhenUncontended
+[       OK ] Guarded.TryMutateRunsWhenUncontended (0 ms)
+[ RUN      ] Guarded.TryMutateFailsWhenLockHeld
+[       OK ] Guarded.TryMutateFailsWhenLockHeld (0 ms)
+[ RUN      ] Guarded.ConcurrentMutationsHaveNoLostUpdates
+[       OK ] Guarded.ConcurrentMutationsHaveNoLostUpdates (3 ms)
+[ RUN      ] Guarded.ConcurrentContainerInsertionsPreserveAllElements
+[       OK ] Guarded.ConcurrentContainerInsertionsPreserveAllElements (1 ms)
+[ RUN      ] Guarded.CrossTraitsMoveTransfersValue
+[       OK ] Guarded.CrossTraitsMoveTransfersValue (0 ms)
+[ RUN      ] Guarded.CrossTraitsMoveIsDeadlockFreeUnderContention
+[       OK ] Guarded.CrossTraitsMoveIsDeadlockFreeUnderContention (0 ms)
+[----------] 15 tests from Guarded (6 ms total)
+
+[----------] 2 tests from SharedGuarded
+[ RUN      ] SharedGuarded.ConcurrentReadersNeverSeeTornWrites
+[       OK ] SharedGuarded.ConcurrentReadersNeverSeeTornWrites (23 ms)
+[ RUN      ] SharedGuarded.AllowsConcurrentReaders
+[       OK ] SharedGuarded.AllowsConcurrentReaders (0 ms)
+[----------] 2 tests from SharedGuarded (23 ms total)
+
+[----------] 1 test from RecursiveGuarded
+[ RUN      ] RecursiveGuarded.ReentrantMutateOnSameThread
+[       OK ] RecursiveGuarded.ReentrantMutateOnSameThread (0 ms)
+[----------] 1 test from RecursiveGuarded (0 ms total)
+
+[----------] 12 tests from Half
+[ RUN      ] Half.DefaultConstruct
+[       OK ] Half.DefaultConstruct (0 ms)
+[ RUN      ] Half.CopyConstruct
+[       OK ] Half.CopyConstruct (0 ms)
+[ RUN      ] Half.Equality
+[       OK ] Half.Equality (0 ms)
+[ RUN      ] Half.ImplicitConversions
+[       OK ] Half.ImplicitConversions (0 ms)
+[ RUN      ] Half.ExplicitConversions
+[       OK ] Half.ExplicitConversions (0 ms)
+[ RUN      ] Half.StaticCast
+[       OK ] Half.StaticCast (0 ms)
+[ RUN      ] Half.ReinterpretCast
+[       OK ] Half.ReinterpretCast (0 ms)
+[ RUN      ] Half.HalfBitsToFloat
+[       OK ] Half.HalfBitsToFloat (0 ms)
+[ RUN      ] Half.FloatToHalfBits
+[       OK ] Half.FloatToHalfBits (0 ms)
+[ RUN      ] Half.Constants
+[       OK ] Half.Constants (0 ms)
+[ RUN      ] Half.Exhaustive_HalfToFloat
+[       OK ] Half.Exhaustive_HalfToFloat (0 ms)
+[ RUN      ] Half.Exhaustive_FloatToHalf
+[       OK ] Half.Exhaustive_FloatToHalf (7541 ms)
+[----------] 12 tests from Half (7541 ms total)
+
+[----------] 2 tests from HashUtils
+[ RUN      ] HashUtils.MixBits
+[       OK ] HashUtils.MixBits (0 ms)
+[ RUN      ] HashUtils.HashUnordered
+[       OK ] HashUtils.HashUnordered (0 ms)
+[----------] 2 tests from HashUtils (0 ms total)
+
+[----------] 2 tests from Hdf5Utils
+[ RUN      ] Hdf5Utils.WriteReadFile
+[       OK ] Hdf5Utils.WriteReadFile (1 ms)
+[ RUN      ] Hdf5Utils.OpenFileForRead
+/home/ubuntu/work/src-v110/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/test/mochi_test_helpers.h:89: Failure
+Value of: (_error).IsOK()
+  Actual: false
+Expected: true
+UNEXPECTED ERROR:
+/home/ubuntu/work/src-v110/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/path.h(60): Not found
+
+/home/ubuntu/work/src-v110/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/test/mochi_test_helpers.hpp:244: Failure
+Value of: std::filesystem::is_directory(fullPath)
+  Actual: false
+Expected: true
+Failed to find "assests" directory. Expected to find it at: 
+
+/home/ubuntu/work/src-v110/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/test/mochi_test_helpers.hpp:251: Failure
+Value of: std::filesystem::exists(fullPath)
+  Actual: false
+Expected: true
+File "/cube/cube_mesh.mochi.h5" not found.
+
+/home/ubuntu/work/src-v110/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/test/mochi_test_helpers.h:89: Failure
+Value of: (_error).IsOK()
+  Actual: false
+Expected: true
+UNEXPECTED ERROR:
+/home/ubuntu/work/src-v110/superdex_physics/libraries/mochi/mochi_core/src/utils/hdf5_utils.cpp(79): File not found
+
+HDF5-DIAG: Error detected in HDF5 (1.14.4-3) thread 0:
+  #000: /home/ubuntu/work/src-v110/superdex_physics/libraries/mochi/third_party/hdf5/src/H5L.c line 1207 in H5Lexists(): unable to synchronously check link existence
+    major: Links
+    minor: Can't get value
+  #001: /home/ubuntu/work/src-v110/superdex_physics/libraries/mochi/third_party/hdf5/src/H5L.c line 1172 in H5L__exists_api_common(): can't set object access arguments
+    major: Links
+    minor: Can't set value
+  #002: /home/ubuntu/work/src-v110/superdex_physics/libraries/mochi/third_party/hdf5/src/H5VLint.c line 2677 in H5VL_setup_name_args(): invalid location identifier
+    major: Invalid arguments to routine
+    minor: Inappropriate type
+  #003: /home/ubuntu/work/src-v110/superdex_physics/libraries/mochi/third_party/hdf5/src/H5VLint.c line 1741 in H5VL_vol_object(): invalid identifier type to function
+    major: Invalid arguments to routine
+    minor: Inappropriate type
+unknown file: Failure
+Unknown C++ exception thrown in the test body.
+
+[  FAILED  ] Hdf5Utils.OpenFileForRead (0 ms)
+[----------] 2 tests from Hdf5Utils (1 ms total)
+
+[----------] 1 test from HyperReduction
+[ RUN      ] HyperReduction.SubsamplingWeightConsistencyCube
+[       OK ] HyperReduction.SubsamplingWeightConsistencyCube (1 ms)
+[----------] 1 test from HyperReduction (1 ms total)
+
+[----------] 1 test from IdentityPrec
+[ RUN      ] IdentityPrec.IdentityPrec
+[       OK ] IdentityPrec.IdentityPrec (0 ms)
+[----------] 1 test from IdentityPrec (0 ms total)
+
+[----------] 4 tests from IncompleteCholeskyPrec
+[ RUN      ] IncompleteCholeskyPrec.NaturalOrderCompletionConstructAndUpdate
+[       OK ] IncompleteCholeskyPrec.NaturalOrderCompletionConstructAndUpdate (0 ms)
+[ RUN      ] IncompleteCholeskyPrec.BlockMultiRhs
+[       OK ] IncompleteCholeskyPrec.BlockMultiRhs (0 ms)
+[ RUN      ] IncompleteCholeskyPrec.BlockFillAndUpdateAreExact
+[       OK ] IncompleteCholeskyPrec.BlockFillAndUpdateAreExact (0 ms)
+[ RUN      ] IncompleteCholeskyPrec.Update
+[       OK ] IncompleteCholeskyPrec.Update (0 ms)
+[ DISABLED ] IncompleteCholeskyPrec.DISABLED_ConcurrentSolve
+[----------] 4 tests from IncompleteCholeskyPrec (0 ms total)
+
+[----------] 1 test from IC0B1SpMTest
+[ RUN      ] IC0B1SpMTest.Example1
+[       OK ] IC0B1SpMTest.Example1 (0 ms)
+[----------] 1 test from IC0B1SpMTest (0 ms total)
+
+[----------] 1 test from IC0B2SpMTest
+[ RUN      ] IC0B2SpMTest.Example1
+[       OK ] IC0B2SpMTest.Example1 (0 ms)
+[----------] 1 test from IC0B2SpMTest (0 ms total)
+
+[----------] 1 test from IC0B3SpMTest
+[ RUN      ] IC0B3SpMTest.Example1
+[       OK ] IC0B3SpMTest.Example1 (0 ms)
+[----------] 1 test from IC0B3SpMTest (0 ms total)
+
+[----------] 1 test from IC0MatTest
+[ RUN      ] IC0MatTest.Example1
+[       OK ] IC0MatTest.Example1 (0 ms)
+[----------] 1 test from IC0MatTest (0 ms total)
+
+[----------] 1 test from IC0SpMTest1
+[ RUN      ] IC0SpMTest1.Example
+[       OK ] IC0SpMTest1.Example (0 ms)
+[----------] 1 test from IC0SpMTest1 (0 ms total)
+
+[----------] 1 test from IC1SpMTest1
+[ RUN      ] IC1SpMTest1.Example
+[       OK ] IC1SpMTest1.Example (0 ms)
+[----------] 1 test from IC1SpMTest1 (0 ms total)
+
+[----------] 1 test from IC2SpMTest1
+[ RUN      ] IC2SpMTest1.Example
+[       OK ] IC2SpMTest1.Example (0 ms)
+[----------] 1 test from IC2SpMTest1 (0 ms total)
+
+[----------] 23 tests from IndexedHeapTest
+[ RUN      ] IndexedHeapTest.EmptyHeap
+[       OK ] IndexedHeapTest.EmptyHeap (0 ms)
+[ RUN      ] IndexedHeapTest.SingleInsertAndExtract
+[       OK ] IndexedHeapTest.SingleInsertAndExtract (0 ms)
+[ RUN      ] IndexedHeapTest.MultipleInserts
+[       OK ] IndexedHeapTest.MultipleInserts (0 ms)
+[ RUN      ] IndexedHeapTest.ExtractMinOrdering
+[       OK ] IndexedHeapTest.ExtractMinOrdering (0 ms)
+[ RUN      ] IndexedHeapTest.UpdateCostDecrease
+[       OK ] IndexedHeapTest.UpdateCostDecrease (0 ms)
+[ RUN      ] IndexedHeapTest.UpdateCostIncrease
+[       OK ] IndexedHeapTest.UpdateCostIncrease (0 ms)
+[ RUN      ] IndexedHeapTest.UpdateCostNoChange
+[       OK ] IndexedHeapTest.UpdateCostNoChange (0 ms)
+[ RUN      ] IndexedHeapTest.DeleteMiddleElement
+[       OK ] IndexedHeapTest.DeleteMiddleElement (0 ms)
+[ RUN      ] IndexedHeapTest.DeleteMinElement
+[       OK ] IndexedHeapTest.DeleteMinElement (0 ms)
+[ RUN      ] IndexedHeapTest.DeleteLastElement
+[       OK ] IndexedHeapTest.DeleteLastElement (0 ms)
+[ RUN      ] IndexedHeapTest.DeleteTriggersBubbleUp
+[       OK ] IndexedHeapTest.DeleteTriggersBubbleUp (0 ms)
+[ RUN      ] IndexedHeapTest.ReinsertAfterDelete
+[       OK ] IndexedHeapTest.ReinsertAfterDelete (0 ms)
+[ RUN      ] IndexedHeapTest.ReinsertAfterExtract
+[       OK ] IndexedHeapTest.ReinsertAfterExtract (0 ms)
+[ RUN      ] IndexedHeapTest.EqualCosts
+[       OK ] IndexedHeapTest.EqualCosts (0 ms)
+[ RUN      ] IndexedHeapTest.FloatCosts
+[       OK ] IndexedHeapTest.FloatCosts (0 ms)
+[ RUN      ] IndexedHeapTest.DoubleCosts
+[       OK ] IndexedHeapTest.DoubleCosts (0 ms)
+[ RUN      ] IndexedHeapTest.CustomVertexType
+[       OK ] IndexedHeapTest.CustomVertexType (0 ms)
+[ RUN      ] IndexedHeapTest.MaxGuessZeroNoReserve
+[       OK ] IndexedHeapTest.MaxGuessZeroNoReserve (0 ms)
+[ RUN      ] IndexedHeapTest.MaxGuessCustomCapacity
+[       OK ] IndexedHeapTest.MaxGuessCustomCapacity (0 ms)
+[ RUN      ] IndexedHeapTest.LargeSequentialInsertExtract
+[       OK ] IndexedHeapTest.LargeSequentialInsertExtract (0 ms)
+[ RUN      ] IndexedHeapTest.LargeRandomWorkload
+[       OK ] IndexedHeapTest.LargeRandomWorkload (0 ms)
+[ RUN      ] IndexedHeapTest.Contains
+[       OK ] IndexedHeapTest.Contains (0 ms)
+[ RUN      ] IndexedHeapTest.StressInsertDeleteReinsert
+[       OK ] IndexedHeapTest.StressInsertDeleteReinsert (0 ms)
+[----------] 23 tests from IndexedHeapTest (0 ms total)
+
+[----------] 7 tests from IntegrationUtils
+[ RUN      ] IntegrationUtils.Coefficients
+[       OK ] IntegrationUtils.Coefficients (0 ms)
+[ RUN      ] IntegrationUtils.TimeIntegratorStateFromParams
+[       OK ] IntegrationUtils.TimeIntegratorStateFromParams (0 ms)
+[ RUN      ] IntegrationUtils.GetNumSteps
+[       OK ] IntegrationUtils.GetNumSteps (0 ms)
+[ RUN      ] IntegrationUtils.IsReproducibleFromHistory
+[       OK ] IntegrationUtils.IsReproducibleFromHistory (0 ms)
+[ RUN      ] IntegrationUtils.GetNumStages
+[       OK ] IntegrationUtils.GetNumStages (0 ms)
+[ RUN      ] IntegrationUtils.GetMethodEndingAtLastStage
+[       OK ] IntegrationUtils.GetMethodEndingAtLastStage (0 ms)
+[ RUN      ] IntegrationUtils.EndsAtLastStageMatchesTableau
+[       OK ] IntegrationUtils.EndsAtLastStageMatchesTableau (0 ms)
+[----------] 7 tests from IntegrationUtils (0 ms total)
+
+[----------] 9 tests from BasicTypes
+[ RUN      ] BasicTypes.Interval
+[       OK ] BasicTypes.Interval (0 ms)
+[ RUN      ] BasicTypes.Int2
+[       OK ] BasicTypes.Int2 (0 ms)
+[ RUN      ] BasicTypes.Real3
+[       OK ] BasicTypes.Real3 (0 ms)
+[ RUN      ] BasicTypes.Matrix2x3r
+[       OK ] BasicTypes.Matrix2x3r (0 ms)
+[ RUN      ] BasicTypes.Span
+[       OK ] BasicTypes.Span (0 ms)
+[ RUN      ] BasicTypes.ConstSpan
+[       OK ] BasicTypes.ConstSpan (0 ms)
+[ RUN      ] BasicTypes.LoadMatrix
+[       OK ] BasicTypes.LoadMatrix (0 ms)
+[ RUN      ] BasicTypes.StoreMatrix
+[       OK ] BasicTypes.StoreMatrix (0 ms)
+[ RUN      ] BasicTypes.SimdSymToFull
+[       OK ] BasicTypes.SimdSymToFull (0 ms)
+[----------] 9 tests from BasicTypes (0 ms total)
+
+[----------] 9 tests from IslandOperators
+[ RUN      ] IslandOperators.kIsIslandOperators
+[       OK ] IslandOperators.kIsIslandOperators (0 ms)
+[ RUN      ] IslandOperators.kIsLinearOperator
+[       OK ] IslandOperators.kIsLinearOperator (0 ms)
+[ RUN      ] IslandOperators.Empty
+[       OK ] IslandOperators.Empty (0 ms)
+[ RUN      ] IslandOperators.SingleDenseActor
+[       OK ] IslandOperators.SingleDenseActor (0 ms)
+[ RUN      ] IslandOperators.SingleSparseActor
+[       OK ] IslandOperators.SingleSparseActor (0 ms)
+[ RUN      ] IslandOperators.SingleBlockSparseActor
+[       OK ] IslandOperators.SingleBlockSparseActor (0 ms)
+[ RUN      ] IslandOperators.MixedActors
+[       OK ] IslandOperators.MixedActors (0 ms)
+[ RUN      ] IslandOperators.ActorsInContact
+[       OK ] IslandOperators.ActorsInContact (7 ms)
+[ RUN      ] IslandOperators.MultipleInteractionMatrices
+[       OK ] IslandOperators.MultipleInteractionMatrices (419 ms)
+[----------] 9 tests from IslandOperators (427 ms total)
+
+[----------] 12 tests from JointFriction
+[ RUN      ] JointFriction.SingleDofDerivatives
+[       OK ] JointFriction.SingleDofDerivatives (0 ms)
+[ RUN      ] JointFriction.SingleDofApproximateHessians
+[       OK ] JointFriction.SingleDofApproximateHessians (0 ms)
+[ RUN      ] JointFriction.SingleDofForce
+[       OK ] JointFriction.SingleDofForce (0 ms)
+[ RUN      ] JointFriction.QuasistaticStepKeepsStaticPeak
+[       OK ] JointFriction.QuasistaticStepKeepsStaticPeak (0 ms)
+[ RUN      ] JointFriction.AdvanceSingleDofAnchor
+[       OK ] JointFriction.AdvanceSingleDofAnchor (0 ms)
+[ RUN      ] JointFriction.RotationDerivatives
+[       OK ] JointFriction.RotationDerivatives (0 ms)
+[ RUN      ] JointFriction.RotationApproximateHessians
+[       OK ] JointFriction.RotationApproximateHessians (0 ms)
+[ RUN      ] JointFriction.RotationForce
+[       OK ] JointFriction.RotationForce (0 ms)
+[ RUN      ] JointFriction.AdvanceRotationAnchor
+[       OK ] JointFriction.AdvanceRotationAnchor (0 ms)
+[ RUN      ] JointFriction.SingleDofTrustMargin
+[       OK ] JointFriction.SingleDofTrustMargin (0 ms)
+[ RUN      ] JointFriction.RotationTrustMargin
+[       OK ] JointFriction.RotationTrustMargin (0 ms)
+[ RUN      ] JointFriction.SerializesFalloffVelOnlyWhenSet
+[       OK ] JointFriction.SerializesFalloffVelOnlyWhenSet (0 ms)
+[----------] 12 tests from JointFriction (0 ms total)
+
+[----------] 1 test from JsonUtilsTest
+[ RUN      ] JsonUtilsTest.NumericOverflowReturnsErrorInsteadOfThrowing
+[       OK ] JsonUtilsTest.NumericOverflowReturnsErrorInsteadOfThrowing (0 ms)
+[----------] 1 test from JsonUtilsTest (0 ms total)
+
+[----------] 6 tests from Krylov
+[ RUN      ] Krylov.SizesMemory
+[       OK ] Krylov.SizesMemory (0 ms)
+[ RUN      ] Krylov.FixedSizeBaseMatrixMemory
+[       OK ] Krylov.FixedSizeBaseMatrixMemory (0 ms)
+[ RUN      ] Krylov.IntOrEmpty
+[       OK ] Krylov.IntOrEmpty (0 ms)
+[ RUN      ] Krylov.AsMatrixView
+[       OK ] Krylov.AsMatrixView (0 ms)
+[ RUN      ] Krylov.AsColumnVectorView
+[       OK ] Krylov.AsColumnVectorView (0 ms)
+[ RUN      ] Krylov.TransformToRawPose
+[       OK ] Krylov.TransformToRawPose (0 ms)
+[----------] 6 tests from Krylov (0 ms total)
+
+[----------] 1 test from LDLtPrec
+[ RUN      ] LDLtPrec.ExactPreconditioner
+[       OK ] LDLtPrec.ExactPreconditioner (0 ms)
+[----------] 1 test from LDLtPrec (0 ms total)
+
+[----------] 12 tests from LDLt
+[ RUN      ] LDLt.TriangularSolves
+[       OK ] LDLt.TriangularSolves (0 ms)
+[ RUN      ] LDLt.BlockedTriangularSolves
+[       OK ] LDLt.BlockedTriangularSolves (3 ms)
+[ RUN      ] LDLt.BlockFactor
+[       OK ] LDLt.BlockFactor (0 ms)
+[ RUN      ] LDLt.Determinant
+[       OK ] LDLt.Determinant (9 ms)
+[ RUN      ] LDLt.SymInverse
+[       OK ] LDLt.SymInverse (401 ms)
+[ RUN      ] LDLt.SymInverse3x3ScaleAndPermutation
+[       OK ] LDLt.SymInverse3x3ScaleAndPermutation (0 ms)
+[ RUN      ] LDLt.SymInverse3x3PivotHandling
+[       OK ] LDLt.SymInverse3x3PivotHandling (0 ms)
+[ RUN      ] LDLt.SymInverse4x4ScaleAndPermutation
+[       OK ] LDLt.SymInverse4x4ScaleAndPermutation (0 ms)
+[ RUN      ] LDLt.SymInverse4x4PivotHandling
+[       OK ] LDLt.SymInverse4x4PivotHandling (0 ms)
+[ RUN      ] LDLt.EquilibrationConsistency
+[       OK ] LDLt.EquilibrationConsistency (1 ms)
+[ RUN      ] LDLt.SolveInPlace
+[       OK ] LDLt.SolveInPlace (1460 ms)
+[ RUN      ] LDLt.RoundToPowerOfTwo
+[       OK ] LDLt.RoundToPowerOfTwo (0 ms)
+[----------] 12 tests from LDLt (1876 ms total)
+
+[----------] 20 tests from Lie
+[ RUN      ] Lie.DMultRotVecDRot
+[       OK ] Lie.DMultRotVecDRot (0 ms)
+[ RUN      ] Lie.DMultRotTVecDRot
+[       OK ] Lie.DMultRotTVecDRot (0 ms)
+[ RUN      ] Lie.MultVecaTDMultRotVecbDRot
+[       OK ] Lie.MultVecaTDMultRotVecbDRot (0 ms)
+[ RUN      ] Lie.DMultMatRotVecDRot
+[       OK ] Lie.DMultMatRotVecDRot (0 ms)
+[ RUN      ] Lie.DMultMatRotTVecDRot
+[       OK ] Lie.DMultMatRotTVecDRot (0 ms)
+[ RUN      ] Lie.DMultRotaRotRotbDRot
+[       OK ] Lie.DMultRotaRotRotbDRot (0 ms)
+[ RUN      ] Lie.DMultRotaRotTRotbDRot
+[       OK ] Lie.DMultRotaRotTRotbDRot (0 ms)
+[ RUN      ] Lie.DTrMultRotMatDRot
+[       OK ] Lie.DTrMultRotMatDRot (0 ms)
+[ RUN      ] Lie.D2TrMultRotMatDRot2
+[       OK ] Lie.D2TrMultRotMatDRot2 (0 ms)
+[ RUN      ] Lie.D2TrMultRotMatDRot2Transport
+[       OK ] Lie.D2TrMultRotMatDRot2Transport (0 ms)
+[ RUN      ] Lie.D2TrMultRotaMatRotbTDRotbDRota
+[       OK ] Lie.D2TrMultRotaMatRotbTDRotbDRota (0 ms)
+[ RUN      ] Lie.MultVecbTD2MultRotVecaDRot2MultVecc
+[       OK ] Lie.MultVecbTD2MultRotVecaDRot2MultVecc (0 ms)
+[ RUN      ] Lie.MultAxisaTD2MultRotVecDRot2MultAxisb
+[       OK ] Lie.MultAxisaTD2MultRotVecDRot2MultAxisb (0 ms)
+[ RUN      ] Lie.DQuatDRot
+[       OK ] Lie.DQuatDRot (0 ms)
+[ RUN      ] Lie.DRotDQuat
+[       OK ] Lie.DRotDQuat (0 ms)
+[ RUN      ] Lie.WeightedRotationDifferenceMerit
+[       OK ] Lie.WeightedRotationDifferenceMerit (0 ms)
+[ RUN      ] Lie.WeightedRotationDifferenceGradient
+[       OK ] Lie.WeightedRotationDifferenceGradient (0 ms)
+[ RUN      ] Lie.WeightedRotationDifferenceHessian
+[       OK ] Lie.WeightedRotationDifferenceHessian (0 ms)
+[ RUN      ] Lie.WeightedRotationDifferenceHessianMixed
+[       OK ] Lie.WeightedRotationDifferenceHessianMixed (0 ms)
+[ RUN      ] Lie.WeightedRotationDifferenceOverloads
+[       OK ] Lie.WeightedRotationDifferenceOverloads (0 ms)
+[----------] 20 tests from Lie (0 ms total)
+
+[----------] 3 tests from AssemblyTest
+[ RUN      ] AssemblyTest.BuildPaddedConnectivity
+[       OK ] AssemblyTest.BuildPaddedConnectivity (0 ms)
+[ RUN      ] AssemblyTest.BuildPaddedNodalBasedStructure
+[       OK ] AssemblyTest.BuildPaddedNodalBasedStructure (0 ms)
+[ RUN      ] AssemblyTest.PaddedConnectivityMatchesPaddedLocalToGlobalMap
+[       OK ] AssemblyTest.PaddedConnectivityMatchesPaddedLocalToGlobalMap (0 ms)
+[----------] 3 tests from AssemblyTest (0 ms total)
+
+[----------] 1 test from Local2GlobalMapTest
+[ RUN      ] Local2GlobalMapTest.PaddedIndices
+[       OK ] Local2GlobalMapTest.PaddedIndices (0 ms)
+[----------] 1 test from Local2GlobalMapTest (0 ms total)
+
+[----------] 2 tests from SuppressLog
+[ RUN      ] SuppressLog.Error
+[       OK ] SuppressLog.Error (0 ms)
+[ RUN      ] SuppressLog.Warning
+[       OK ] SuppressLog.Warning (0 ms)
+[----------] 2 tests from SuppressLog (0 ms total)
+
+[----------] 2 tests from Log
+[ RUN      ] Log.SetLogCallback
+[       OK ] Log.SetLogCallback (0 ms)
+[ RUN      ] Log.EnableLogChannel
+[       OK ] Log.EnableLogChannel (0 ms)
+[----------] 2 tests from Log (0 ms total)
+
+[----------] 6 tests from LowRankAugmentedMatrix
+[ RUN      ] LowRankAugmentedMatrix.kIsLowRankAugmentedMatrix
+[       OK ] LowRankAugmentedMatrix.kIsLowRankAugmentedMatrix (0 ms)
+[ RUN      ] LowRankAugmentedMatrix.kIsLinearOperator
+[       OK ] LowRankAugmentedMatrix.kIsLinearOperator (0 ms)
+[ RUN      ] LowRankAugmentedMatrix.FromMatrix
+[       OK ] LowRankAugmentedMatrix.FromMatrix (1 ms)
+[ RUN      ] LowRankAugmentedMatrix.FromSparseMatrix
+[       OK ] LowRankAugmentedMatrix.FromSparseMatrix (0 ms)
+[ RUN      ] LowRankAugmentedMatrix.FromBlockSparseMatrix
+[       OK ] LowRankAugmentedMatrix.FromBlockSparseMatrix (0 ms)
+[ RUN      ] LowRankAugmentedMatrix.FromIslandOperators
+[       OK ] LowRankAugmentedMatrix.FromIslandOperators (0 ms)
+[----------] 6 tests from LowRankAugmentedMatrix (3 ms total)
+
+[----------] 1 test from LUPrec
+[ RUN      ] LUPrec.LUPrec
+[       OK ] LUPrec.LUPrec (0 ms)
+[----------] 1 test from LUPrec (0 ms total)
+
+[----------] 5 tests from LU
+[ RUN      ] LU.BackSubstitutionInPlace
+[       OK ] LU.BackSubstitutionInPlace (6 ms)
+[ RUN      ] LU.Determinant
+[       OK ] LU.Determinant (9 ms)
+[ RUN      ] LU.Inverse
+[       OK ] LU.Inverse (919 ms)
+[ RUN      ] LU.PivotingConsistency
+[       OK ] LU.PivotingConsistency (2 ms)
+[ RUN      ] LU.SolveInPlace
+[       OK ] LU.SolveInPlace (1901 ms)
+[----------] 5 tests from LU (2839 ms total)
+
+[----------] 1 test from ActiveAnisoArapMaterialParams
+[ RUN      ] ActiveAnisoArapMaterialParams.AnisoDirectionRoundTrip
+[       OK ] ActiveAnisoArapMaterialParams.AnisoDirectionRoundTrip (2 ms)
+[----------] 1 test from ActiveAnisoArapMaterialParams (2 ms total)
+
+[----------] 23 tests from MathUtils
+[ RUN      ] MathUtils.kFourthOrderEye
+[       OK ] MathUtils.kFourthOrderEye (0 ms)
+[ RUN      ] MathUtils.kFourthOrderEyeSym
+[       OK ] MathUtils.kFourthOrderEyeSym (0 ms)
+[ RUN      ] MathUtils.kIouterI
+[       OK ] MathUtils.kIouterI (0 ms)
+[ RUN      ] MathUtils.ArgMinMax
+[       OK ] MathUtils.ArgMinMax (0 ms)
+[ RUN      ] MathUtils.Lerp
+[       OK ] MathUtils.Lerp (0 ms)
+[ RUN      ] MathUtils.NearEqual
+[       OK ] MathUtils.NearEqual (0 ms)
+[ RUN      ] MathUtils.Dot
+[       OK ] MathUtils.Dot (0 ms)
+[ RUN      ] MathUtils.DotDynamic
+[       OK ] MathUtils.DotDynamic (0 ms)
+[ RUN      ] MathUtils.Cross
+[       OK ] MathUtils.Cross (0 ms)
+[ RUN      ] MathUtils.Norm
+[       OK ] MathUtils.Norm (0 ms)
+[ RUN      ] MathUtils.VNorm
+[       OK ] MathUtils.VNorm (0 ms)
+[ RUN      ] MathUtils.Normalize
+[       OK ] MathUtils.Normalize (0 ms)
+[ RUN      ] MathUtils.Mean
+[       OK ] MathUtils.Mean (0 ms)
+[ RUN      ] MathUtils.Sum
+[       OK ] MathUtils.Sum (0 ms)
+[ RUN      ] MathUtils.Prod
+[       OK ] MathUtils.Prod (0 ms)
+[ RUN      ] MathUtils.BasisVector
+[       OK ] MathUtils.BasisVector (0 ms)
+[ RUN      ] MathUtils.OrthogonalVector3
+[       OK ] MathUtils.OrthogonalVector3 (0 ms)
+[ RUN      ] MathUtils.Skew
+[       OK ] MathUtils.Skew (0 ms)
+[ RUN      ] MathUtils.InvSkew
+[       OK ] MathUtils.InvSkew (0 ms)
+[ RUN      ] MathUtils.IsFinite
+[       OK ] MathUtils.IsFinite (0 ms)
+[ RUN      ] MathUtils.Dot3x3
+[       OK ] MathUtils.Dot3x3 (0 ms)
+[ RUN      ] MathUtils.Dot2x2
+[       OK ] MathUtils.Dot2x2 (0 ms)
+[ RUN      ] MathUtils.Outer2
+[       OK ] MathUtils.Outer2 (0 ms)
+[----------] 23 tests from MathUtils (0 ms total)
+
+[----------] 9 tests from MatrixConcepts
+[ RUN      ] MatrixConcepts.ScalarType
+[       OK ] MatrixConcepts.ScalarType (0 ms)
+[ RUN      ] MatrixConcepts.IsMatrixLike
+[       OK ] MatrixConcepts.IsMatrixLike (0 ms)
+[ RUN      ] MatrixConcepts.IsSparseMatrix
+[       OK ] MatrixConcepts.IsSparseMatrix (0 ms)
+[ RUN      ] MatrixConcepts.IsBlockSparseMatrix
+[       OK ] MatrixConcepts.IsBlockSparseMatrix (0 ms)
+[ RUN      ] MatrixConcepts.IsMatrixExpr
+[       OK ] MatrixConcepts.IsMatrixExpr (0 ms)
+[ RUN      ] MatrixConcepts.IsMatrix
+[       OK ] MatrixConcepts.IsMatrix (0 ms)
+[ RUN      ] MatrixConcepts.IsCuda
+[       OK ] MatrixConcepts.IsCuda (0 ms)
+[ RUN      ] MatrixConcepts.IsLinearOperator
+[       OK ] MatrixConcepts.IsLinearOperator (0 ms)
+[ RUN      ] MatrixConcepts.IsStridedMatrix
+[       OK ] MatrixConcepts.IsStridedMatrix (0 ms)
+[----------] 9 tests from MatrixConcepts (0 ms total)
+
+[----------] 3 tests from MatrixConversion
+[ RUN      ] MatrixConversion.FromMatrix
+[       OK ] MatrixConversion.FromMatrix (0 ms)
+[ RUN      ] MatrixConversion.FromBlockSparseMatrix
+[       OK ] MatrixConversion.FromBlockSparseMatrix (0 ms)
+[ RUN      ] MatrixConversion.AsBlockSparseMatrixConstView
+[       OK ] MatrixConversion.AsBlockSparseMatrixConstView (0 ms)
+[----------] 3 tests from MatrixConversion (0 ms total)
+
+[----------] 1 test from MatrixConversions
+[ RUN      ] MatrixConversions.FromSparseMatrix
+[       OK ] MatrixConversions.FromSparseMatrix (0 ms)
+[----------] 1 test from MatrixConversions (0 ms total)
+
+[----------] 6 tests from StaticCast
+[ RUN      ] StaticCast.BlockSparseMatrix
+[       OK ] StaticCast.BlockSparseMatrix (0 ms)
+[ RUN      ] StaticCast.Matrix
+[       OK ] StaticCast.Matrix (0 ms)
+[ RUN      ] StaticCast.SparseMatrix
+[       OK ] StaticCast.SparseMatrix (0 ms)
+[ RUN      ] StaticCast.AnyMatrix
+[       OK ] StaticCast.AnyMatrix (0 ms)
+[ RUN      ] StaticCast.AnyMatrixView
+[       OK ] StaticCast.AnyMatrixView (0 ms)
+[ RUN      ] StaticCast.IslandOperators
+[       OK ] StaticCast.IslandOperators (0 ms)
+[----------] 6 tests from StaticCast (0 ms total)
+
+[----------] 2 tests from MatrixDirectProduct
+[ RUN      ] MatrixDirectProduct.ColMajor
+[       OK ] MatrixDirectProduct.ColMajor (12338 ms)
+[ RUN      ] MatrixDirectProduct.RowMajor
+[       OK ] MatrixDirectProduct.RowMajor (12301 ms)
+[----------] 2 tests from MatrixDirectProduct (24640 ms total)
+
+[----------] 8 tests from MatrixExpression
+[ RUN      ] MatrixExpression.FixedSizeMatrixScaling
+[       OK ] MatrixExpression.FixedSizeMatrixScaling (0 ms)
+[ RUN      ] MatrixExpression.FixedSizeMatrixLinearCombination
+[       OK ] MatrixExpression.FixedSizeMatrixLinearCombination (0 ms)
+[ RUN      ] MatrixExpression.NamedSubExpressions
+[       OK ] MatrixExpression.NamedSubExpressions (0 ms)
+[ RUN      ] MatrixExpression.LargeProduct
+[       OK ] MatrixExpression.LargeProduct (3028 ms)
+[ RUN      ] MatrixExpression.TripleMatrixProduct
+[       OK ] MatrixExpression.TripleMatrixProduct (3 ms)
+[ RUN      ] MatrixExpression.MatrixScaling
+[       OK ] MatrixExpression.MatrixScaling (2 ms)
+[ RUN      ] MatrixExpression.ViewAssign
+[       OK ] MatrixExpression.ViewAssign (0 ms)
+[ RUN      ] MatrixExpression.OneRunAssignment
+[       OK ] MatrixExpression.OneRunAssignment (0 ms)
+[----------] 8 tests from MatrixExpression (3035 ms total)
+
+[----------] 47 tests from Matrix
+[ RUN      ] Matrix.MatrixMove
+[       OK ] Matrix.MatrixMove (0 ms)
+[ RUN      ] Matrix.Swap
+[       OK ] Matrix.Swap (0 ms)
+[ RUN      ] Matrix.FixedSizeMatrixMemory
+[       OK ] Matrix.FixedSizeMatrixMemory (0 ms)
+[ RUN      ] Matrix.Constructors
+[       OK ] Matrix.Constructors (0 ms)
+[ RUN      ] Matrix.VectorNormalized
+[       OK ] Matrix.VectorNormalized (0 ms)
+[ RUN      ] Matrix.CrossProduct
+[       OK ] Matrix.CrossProduct (0 ms)
+[ RUN      ] Matrix.Resize
+[       OK ] Matrix.Resize (0 ms)
+[ RUN      ] Matrix.Reset
+[       OK ] Matrix.Reset (0 ms)
+[ RUN      ] Matrix.MatrixHoldsData
+[       OK ] Matrix.MatrixHoldsData (0 ms)
+[ RUN      ] Matrix.SetIdentity
+[       OK ] Matrix.SetIdentity (0 ms)
+[ RUN      ] Matrix.Zero
+[       OK ] Matrix.Zero (0 ms)
+[ RUN      ] Matrix.Ones
+[       OK ] Matrix.Ones (0 ms)
+[ RUN      ] Matrix.Random
+[       OK ] Matrix.Random (0 ms)
+[ RUN      ] Matrix.SetConstant
+[       OK ] Matrix.SetConstant (0 ms)
+[ RUN      ] Matrix.InitializerList
+[       OK ] Matrix.InitializerList (0 ms)
+[ RUN      ] Matrix.Int_ColMajor_1xM
+[       OK ] Matrix.Int_ColMajor_1xM (0 ms)
+[ RUN      ] Matrix.Int_ColMajor_8xM_A
+[       OK ] Matrix.Int_ColMajor_8xM_A (0 ms)
+[ RUN      ] Matrix.Int_ColMajor_8xM_B
+[       OK ] Matrix.Int_ColMajor_8xM_B (0 ms)
+[ RUN      ] Matrix.Int_ColMajor_Nx1
+[       OK ] Matrix.Int_ColMajor_Nx1 (0 ms)
+[ RUN      ] Matrix.Int_ColMajor_Nx8_A
+[       OK ] Matrix.Int_ColMajor_Nx8_A (0 ms)
+[ RUN      ] Matrix.Int_ColMajor_Nx8_B
+[       OK ] Matrix.Int_ColMajor_Nx8_B (0 ms)
+[ RUN      ] Matrix.Int_ColMajor_SetZero
+[       OK ] Matrix.Int_ColMajor_SetZero (0 ms)
+[ RUN      ] Matrix.Int_ColMajor_Small
+[       OK ] Matrix.Int_ColMajor_Small (0 ms)
+[ RUN      ] Matrix.Int_RowMajor_1xM
+[       OK ] Matrix.Int_RowMajor_1xM (0 ms)
+[ RUN      ] Matrix.Int_RowMajor_8xM_A
+[       OK ] Matrix.Int_RowMajor_8xM_A (0 ms)
+[ RUN      ] Matrix.Int_RowMajor_8xM_B
+[       OK ] Matrix.Int_RowMajor_8xM_B (0 ms)
+[ RUN      ] Matrix.Int_RowMajor_Nx1
+[       OK ] Matrix.Int_RowMajor_Nx1 (0 ms)
+[ RUN      ] Matrix.Int_RowMajor_Nx8_A
+[       OK ] Matrix.Int_RowMajor_Nx8_A (0 ms)
+[ RUN      ] Matrix.Int_RowMajor_Nx8_B
+[       OK ] Matrix.Int_RowMajor_Nx8_B (0 ms)
+[ RUN      ] Matrix.Int_RowMajor_SetZero
+[       OK ] Matrix.Int_RowMajor_SetZero (0 ms)
+[ RUN      ] Matrix.Int_RowMajor_Small
+[       OK ] Matrix.Int_RowMajor_Small (0 ms)
+[ RUN      ] Matrix.Real_ColMajor_1xM
+[       OK ] Matrix.Real_ColMajor_1xM (0 ms)
+[ RUN      ] Matrix.Real_ColMajor_8xM_A
+[       OK ] Matrix.Real_ColMajor_8xM_A (0 ms)
+[ RUN      ] Matrix.Real_ColMajor_8xM_B
+[       OK ] Matrix.Real_ColMajor_8xM_B (1 ms)
+[ RUN      ] Matrix.Real_ColMajor_Nx1
+[       OK ] Matrix.Real_ColMajor_Nx1 (0 ms)
+[ RUN      ] Matrix.Real_ColMajor_Nx8_A
+[       OK ] Matrix.Real_ColMajor_Nx8_A (0 ms)
+[ RUN      ] Matrix.Real_ColMajor_Nx8_B
+[       OK ] Matrix.Real_ColMajor_Nx8_B (1 ms)
+[ RUN      ] Matrix.Real_ColMajor_SetZero
+[       OK ] Matrix.Real_ColMajor_SetZero (0 ms)
+[ RUN      ] Matrix.Real_ColMajor_Small
+[       OK ] Matrix.Real_ColMajor_Small (0 ms)
+[ RUN      ] Matrix.Real_RowMajor_1xM
+[       OK ] Matrix.Real_RowMajor_1xM (0 ms)
+[ RUN      ] Matrix.Real_RowMajor_8xM_A
+[       OK ] Matrix.Real_RowMajor_8xM_A (0 ms)
+[ RUN      ] Matrix.Real_RowMajor_8xM_B
+[       OK ] Matrix.Real_RowMajor_8xM_B (1 ms)
+[ RUN      ] Matrix.Real_RowMajor_Nx1
+[       OK ] Matrix.Real_RowMajor_Nx1 (0 ms)
+[ RUN      ] Matrix.Real_RowMajor_Nx8_A
+[       OK ] Matrix.Real_RowMajor_Nx8_A (0 ms)
+[ RUN      ] Matrix.Real_RowMajor_Nx8_B
+[       OK ] Matrix.Real_RowMajor_Nx8_B (1 ms)
+[ RUN      ] Matrix.Real_RowMajor_SetZero
+[       OK ] Matrix.Real_RowMajor_SetZero (0 ms)
+[ RUN      ] Matrix.Real_RowMajor_Small
+[       OK ] Matrix.Real_RowMajor_Small (0 ms)
+[----------] 47 tests from Matrix (13 ms total)
+
+[----------] 2 tests from MatrixMemory
+[ RUN      ] MatrixMemory.NewDelete
+[       OK ] MatrixMemory.NewDelete (0 ms)
+[ RUN      ] MatrixMemory.MonotonicBuffer
+[       OK ] MatrixMemory.MonotonicBuffer (0 ms)
+[----------] 2 tests from MatrixMemory (0 ms total)
+
+[----------] 4 tests from MatrixOperations
+[ RUN      ] MatrixOperations.Dot
+[       OK ] MatrixOperations.Dot (0 ms)
+[ RUN      ] MatrixOperations.ParallelMatMatAlongK
+[       OK ] MatrixOperations.ParallelMatMatAlongK (9 ms)
+[ RUN      ] MatrixOperations.HasOverlap
+[       OK ] MatrixOperations.HasOverlap (0 ms)
+[ RUN      ] MatrixOperations.Trace
+[       OK ] MatrixOperations.Trace (0 ms)
+[----------] 4 tests from MatrixOperations (10 ms total)
+
+[----------] 4 tests from MatrixReflection
+[ RUN      ] MatrixReflection.TypeInfo
+[       OK ] MatrixReflection.TypeInfo (0 ms)
+[ RUN      ] MatrixReflection.TryResize
+[       OK ] MatrixReflection.TryResize (0 ms)
+[ RUN      ] MatrixReflection.Serialization
+[       OK ] MatrixReflection.Serialization (0 ms)
+[ RUN      ] MatrixReflection.Factory
+[       OK ] MatrixReflection.Factory (0 ms)
+[----------] 4 tests from MatrixReflection (0 ms total)
+
+[----------] 5 tests from MatrixTransformRT
+[ RUN      ] MatrixTransformRT.TransformPoint
+[       OK ] MatrixTransformRT.TransformPoint (0 ms)
+[ RUN      ] MatrixTransformRT.TransformDirection
+[       OK ] MatrixTransformRT.TransformDirection (0 ms)
+[ RUN      ] MatrixTransformRT.MulTransform
+[       OK ] MatrixTransformRT.MulTransform (0 ms)
+[ RUN      ] MatrixTransformRT.ToVMatrix4x4
+[       OK ] MatrixTransformRT.ToVMatrix4x4 (0 ms)
+[ RUN      ] MatrixTransformRT.Invert
+[       OK ] MatrixTransformRT.Invert (0 ms)
+[----------] 5 tests from MatrixTransformRT (0 ms total)
+
+[----------] 38 tests from MatrixUtils
+[ RUN      ] MatrixUtils.NearEqual
+[       OK ] MatrixUtils.NearEqual (0 ms)
+[ RUN      ] MatrixUtils.Transpose
+[       OK ] MatrixUtils.Transpose (0 ms)
+[ RUN      ] MatrixUtils.Dot
+[       OK ] MatrixUtils.Dot (0 ms)
+[ RUN      ] MatrixUtils.DotVecMat
+[       OK ] MatrixUtils.DotVecMat (0 ms)
+[ RUN      ] MatrixUtils.Norm
+[       OK ] MatrixUtils.Norm (0 ms)
+[ RUN      ] MatrixUtils.Norm3x3
+[       OK ] MatrixUtils.Norm3x3 (0 ms)
+[ RUN      ] MatrixUtils.DotMatVec
+[       OK ] MatrixUtils.DotMatVec (0 ms)
+[ RUN      ] MatrixUtils.DotMatVecDynamic
+[       OK ] MatrixUtils.DotMatVecDynamic (0 ms)
+[ RUN      ] MatrixUtils.Invert
+[       OK ] MatrixUtils.Invert (0 ms)
+[ RUN      ] MatrixUtils.Det2x2
+[       OK ] MatrixUtils.Det2x2 (0 ms)
+[ RUN      ] MatrixUtils.Invert2x2
+[       OK ] MatrixUtils.Invert2x2 (0 ms)
+[ RUN      ] MatrixUtils.InvertTransformation
+[       OK ] MatrixUtils.InvertTransformation (0 ms)
+[ RUN      ] MatrixUtils.Det
+[       OK ] MatrixUtils.Det (0 ms)
+[ RUN      ] MatrixUtils.Det3x3
+[       OK ] MatrixUtils.Det3x3 (0 ms)
+[ RUN      ] MatrixUtils.Cofactor
+[       OK ] MatrixUtils.Cofactor (0 ms)
+[ RUN      ] MatrixUtils.Outer
+[       OK ] MatrixUtils.Outer (0 ms)
+[ RUN      ] MatrixUtils.Outer3
+[       OK ] MatrixUtils.Outer3 (0 ms)
+[ RUN      ] MatrixUtils.Colon
+[       OK ] MatrixUtils.Colon (0 ms)
+[ RUN      ] MatrixUtils.ColonSym2x2
+[       OK ] MatrixUtils.ColonSym2x2 (0 ms)
+[ RUN      ] MatrixUtils.Colon3x3
+[       OK ] MatrixUtils.Colon3x3 (0 ms)
+[ RUN      ] MatrixUtils.Sym2x2Components
+[       OK ] MatrixUtils.Sym2x2Components (0 ms)
+[ RUN      ] MatrixUtils.SymMatrix2x2
+[       OK ] MatrixUtils.SymMatrix2x2 (0 ms)
+[ RUN      ] MatrixUtils.Sym3x3
+[       OK ] MatrixUtils.Sym3x3 (0 ms)
+[ RUN      ] MatrixUtils.Skew
+[       OK ] MatrixUtils.Skew (0 ms)
+[ RUN      ] MatrixUtils.Trace
+[       OK ] MatrixUtils.Trace (0 ms)
+[ RUN      ] MatrixUtils.Trace3x3
+[       OK ] MatrixUtils.Trace3x3 (0 ms)
+[ RUN      ] MatrixUtils.Trace2x2
+[       OK ] MatrixUtils.Trace2x2 (0 ms)
+[ RUN      ] MatrixUtils.DiagonalMatrix
+[       OK ] MatrixUtils.DiagonalMatrix (0 ms)
+[ RUN      ] MatrixUtils.DiagonalMatrixArray
+[       OK ] MatrixUtils.DiagonalMatrixArray (0 ms)
+[ RUN      ] MatrixUtils.Eye
+[       OK ] MatrixUtils.Eye (0 ms)
+[ RUN      ] MatrixUtils.Outer1st2nd
+[       OK ] MatrixUtils.Outer1st2nd (0 ms)
+[ RUN      ] MatrixUtils.Outer2nd2nd
+[       OK ] MatrixUtils.Outer2nd2nd (0 ms)
+[ RUN      ] MatrixUtils.Outer1st3rd
+[       OK ] MatrixUtils.Outer1st3rd (0 ms)
+[ RUN      ] MatrixUtils.Outer3MatrixVector
+[       OK ] MatrixUtils.Outer3MatrixVector (0 ms)
+[ RUN      ] MatrixUtils.VDSkew3Antisymmetry
+[       OK ] MatrixUtils.VDSkew3Antisymmetry (0 ms)
+[ RUN      ] MatrixUtils.DNormalize
+[       OK ] MatrixUtils.DNormalize (0 ms)
+[ RUN      ] MatrixUtils.DNormalize3
+[       OK ] MatrixUtils.DNormalize3 (0 ms)
+[ RUN      ] MatrixUtils.LargestRow
+[       OK ] MatrixUtils.LargestRow (0 ms)
+[----------] 38 tests from MatrixUtils (0 ms total)
+
+[----------] 5 tests from MatTraits
+[ RUN      ] MatTraits.kRows
+[       OK ] MatTraits.kRows (0 ms)
+[ RUN      ] MatTraits.kCols
+[       OK ] MatTraits.kCols (0 ms)
+[ RUN      ] MatTraits.kMajorDir
+[       OK ] MatTraits.kMajorDir (0 ms)
+[ RUN      ] MatTraits.kLeadDim
+[       OK ] MatTraits.kLeadDim (0 ms)
+[ RUN      ] MatTraits.kCuda
+[       OK ] MatTraits.kCuda (0 ms)
+[----------] 5 tests from MatTraits (0 ms total)
+
+[----------] 5 tests from NetMessageClient
+[ RUN      ] NetMessageClient.StatusCallback
+[       OK ] NetMessageClient.StatusCallback (0 ms)
+[ RUN      ] NetMessageClient.ClientSend
+[       OK ] NetMessageClient.ClientSend (0 ms)
+[ RUN      ] NetMessageClient.DropsMalformedPayload
+[       OK ] NetMessageClient.DropsMalformedPayload (0 ms)
+[ RUN      ] NetMessageClient.DropsUnregisteredMessage
+[       OK ] NetMessageClient.DropsUnregisteredMessage (0 ms)
+[ RUN      ] NetMessageClient.CalcProtocolVersionHash
+[       OK ] NetMessageClient.CalcProtocolVersionHash (0 ms)
+[----------] 5 tests from NetMessageClient (0 ms total)
+
+[----------] 6 tests from NetMessageServer
+[ RUN      ] NetMessageServer.ServerSendTo
+[       OK ] NetMessageServer.ServerSendTo (0 ms)
+[ RUN      ] NetMessageServer.Broadcast
+[       OK ] NetMessageServer.Broadcast (0 ms)
+[ RUN      ] NetMessageServer.DropsMalformedPayload
+[       OK ] NetMessageServer.DropsMalformedPayload (0 ms)
+[ RUN      ] NetMessageServer.DropsUnregisteredMessage
+[       OK ] NetMessageServer.DropsUnregisteredMessage (0 ms)
+[ RUN      ] NetMessageServer.ClientVersionMismatch
+[       OK ] NetMessageServer.ClientVersionMismatch (0 ms)
+[ RUN      ] NetMessageServer.CalcProtocolVersionHash
+[       OK ] NetMessageServer.CalcProtocolVersionHash (0 ms)
+[----------] 6 tests from NetMessageServer (0 ms total)
+
+[----------] 8 tests from NetMessageClient_RequestReply
+[ RUN      ] NetMessageClient_RequestReply.BasicRoundTrip
+[       OK ] NetMessageClient_RequestReply.BasicRoundTrip (0 ms)
+[ RUN      ] NetMessageClient_RequestReply.Timeout
+[       OK ] NetMessageClient_RequestReply.Timeout (1 ms)
+[ RUN      ] NetMessageClient_RequestReply.ClientDisconnectCancels
+[       OK ] NetMessageClient_RequestReply.ClientDisconnectCancels (1 ms)
+[ RUN      ] NetMessageClient_RequestReply.ServerDisconnectCancels
+[       OK ] NetMessageClient_RequestReply.ServerDisconnectCancels (1 ms)
+[ RUN      ] NetMessageClient_RequestReply.NotConnected
+[       OK ] NetMessageClient_RequestReply.NotConnected (0 ms)
+[ RUN      ] NetMessageClient_RequestReply.OutOfOrder
+[       OK ] NetMessageClient_RequestReply.OutOfOrder (1 ms)
+[ RUN      ] NetMessageClient_RequestReply.ReceiveReplyTwoWays
+[       OK ] NetMessageClient_RequestReply.ReceiveReplyTwoWays (0 ms)
+[ RUN      ] NetMessageClient_RequestReply.Stress
+[       OK ] NetMessageClient_RequestReply.Stress (7 ms)
+[----------] 8 tests from NetMessageClient_RequestReply (12 ms total)
+
+[----------] 6 tests from NetMessageDispatcher
+[ RUN      ] NetMessageDispatcher.Register
+[       OK ] NetMessageDispatcher.Register (0 ms)
+[ RUN      ] NetMessageDispatcher.Dispatch
+[       OK ] NetMessageDispatcher.Dispatch (0 ms)
+[ RUN      ] NetMessageDispatcher.RegisterWithoutCallback
+[       OK ] NetMessageDispatcher.RegisterWithoutCallback (0 ms)
+[ RUN      ] NetMessageDispatcher.CalcProtocolVersionHash
+[       OK ] NetMessageDispatcher.CalcProtocolVersionHash (0 ms)
+[ RUN      ] NetMessageDispatcher.MoveSemantics
+[       OK ] NetMessageDispatcher.MoveSemantics (0 ms)
+[ RUN      ] NetMessageDispatcher.ExtraArgs
+[       OK ] NetMessageDispatcher.ExtraArgs (0 ms)
+[----------] 6 tests from NetMessageDispatcher (0 ms total)
+
+[----------] 4 tests from NetMessageSerialization
+[ RUN      ] NetMessageSerialization.SerializeMessage
+[       OK ] NetMessageSerialization.SerializeMessage (0 ms)
+[ RUN      ] NetMessageSerialization.RoundTrip
+[       OK ] NetMessageSerialization.RoundTrip (0 ms)
+[ RUN      ] NetMessageSerialization.DeserializeMessage_FailsOnIncorrectBufferSize
+[       OK ] NetMessageSerialization.DeserializeMessage_FailsOnIncorrectBufferSize (0 ms)
+[ RUN      ] NetMessageSerialization.DeserializeMessage_FailsIfTypeInfoNotFound
+[       OK ] NetMessageSerialization.DeserializeMessage_FailsIfTypeInfoNotFound (0 ms)
+[----------] 4 tests from NetMessageSerialization (0 ms total)
+
+[----------] 6 tests from MlpActivation
+[ RUN      ] MlpActivation.Identity
+[       OK ] MlpActivation.Identity (0 ms)
+[ RUN      ] MlpActivation.ELU
+[       OK ] MlpActivation.ELU (0 ms)
+[ RUN      ] MlpActivation.ReLU
+[       OK ] MlpActivation.ReLU (0 ms)
+[ RUN      ] MlpActivation.SiLU
+[       OK ] MlpActivation.SiLU (0 ms)
+[ RUN      ] MlpActivation.SiLUSaturation
+[       OK ] MlpActivation.SiLUSaturation (0 ms)
+[ RUN      ] MlpActivation.SiLUSimdSaturation
+[       OK ] MlpActivation.SiLUSimdSaturation (0 ms)
+[----------] 6 tests from MlpActivation (0 ms total)
+
+[----------] 2 tests from MlpLayer
+[ RUN      ] MlpLayer.DefaultConstructor
+[       OK ] MlpLayer.DefaultConstructor (0 ms)
+[ RUN      ] MlpLayer.ConstructorFromData
+[       OK ] MlpLayer.ConstructorFromData (0 ms)
+[----------] 2 tests from MlpLayer (0 ms total)
+
+[----------] 3 tests from MlpLayerTester
+[ RUN      ] MlpLayerTester.WithIdentityActivation
+[       OK ] MlpLayerTester.WithIdentityActivation (0 ms)
+[ RUN      ] MlpLayerTester.WithELUActivation
+[       OK ] MlpLayerTester.WithELUActivation (0 ms)
+[ RUN      ] MlpLayerTester.WithReLUActivation
+[       OK ] MlpLayerTester.WithReLUActivation (0 ms)
+[----------] 3 tests from MlpLayerTester (0 ms total)
+
+[----------] 7 tests from Mlp
+[ RUN      ] Mlp.MlpTwoLayersIdentityActivation
+[       OK ] Mlp.MlpTwoLayersIdentityActivation (2 ms)
+[ RUN      ] Mlp.MlpTwoLayersELUActivation
+[       OK ] Mlp.MlpTwoLayersELUActivation (2 ms)
+[ RUN      ] Mlp.MlpTwoLayersReLUActivation
+[       OK ] Mlp.MlpTwoLayersReLUActivation (2 ms)
+[ RUN      ] Mlp.MlpThreeLayersIdentityActivation
+[       OK ] Mlp.MlpThreeLayersIdentityActivation (30 ms)
+[ RUN      ] Mlp.MlpThreeLayersELUActivation
+[       OK ] Mlp.MlpThreeLayersELUActivation (30 ms)
+[ RUN      ] Mlp.MlpThreeLayersReLUActivation
+[       OK ] Mlp.MlpThreeLayersReLUActivation (29 ms)
+[ RUN      ] Mlp.MlpTwoLayersTrivial
+[       OK ] Mlp.MlpTwoLayersTrivial (0 ms)
+[----------] 7 tests from Mlp (98 ms total)
+
+[----------] 1 test from MochiCoreApiChecks
+[ RUN      ] MochiCoreApiChecks.DefaultValuesMatchDsl
+[       OK ] MochiCoreApiChecks.DefaultValuesMatchDsl (0 ms)
+[----------] 1 test from MochiCoreApiChecks (0 ms total)
+
+[----------] 22 tests from ModelUtilsMeshIoTest
+[ RUN      ] ModelUtilsMeshIoTest.LoadObjFile
+[       OK ] ModelUtilsMeshIoTest.LoadObjFile (0 ms)
+[ RUN      ] ModelUtilsMeshIoTest.LoadOffFile
+[       OK ] ModelUtilsMeshIoTest.LoadOffFile (0 ms)
+[ RUN      ] ModelUtilsMeshIoTest.LoadPlyAsciiFile
+[       OK ] ModelUtilsMeshIoTest.LoadPlyAsciiFile (0 ms)
+[ RUN      ] ModelUtilsMeshIoTest.LoadPlyBinaryFile
+[       OK ] ModelUtilsMeshIoTest.LoadPlyBinaryFile (0 ms)
+[ RUN      ] ModelUtilsMeshIoTest.LoadStlAsciiFile
+[       OK ] ModelUtilsMeshIoTest.LoadStlAsciiFile (0 ms)
+[ RUN      ] ModelUtilsMeshIoTest.LoadStlBinaryFile
+[       OK ] ModelUtilsMeshIoTest.LoadStlBinaryFile (0 ms)
+[ RUN      ] ModelUtilsMeshIoTest.LoadNonexistentFile
+[       OK ] ModelUtilsMeshIoTest.LoadNonexistentFile (0 ms)
+[ RUN      ] ModelUtilsMeshIoTest.LoadObjQuadIsTriangulated
+[       OK ] ModelUtilsMeshIoTest.LoadObjQuadIsTriangulated (0 ms)
+[ RUN      ] ModelUtilsMeshIoTest.LoadObjOutOfRangeIndexFails
+[       OK ] ModelUtilsMeshIoTest.LoadObjOutOfRangeIndexFails (0 ms)
+[ RUN      ] ModelUtilsMeshIoTest.LoadObjNoVerticesFails
+[       OK ] ModelUtilsMeshIoTest.LoadObjNoVerticesFails (0 ms)
+[ RUN      ] ModelUtilsMeshIoTest.LoadStlDropsDegenerateTriangle
+[       OK ] ModelUtilsMeshIoTest.LoadStlDropsDegenerateTriangle (0 ms)
+[ RUN      ] ModelUtilsMeshIoTest.LoadStlSolidNameContainingVertex
+[       OK ] ModelUtilsMeshIoTest.LoadStlSolidNameContainingVertex (0 ms)
+[ RUN      ] ModelUtilsMeshIoTest.LoadObjBytes
+[       OK ] ModelUtilsMeshIoTest.LoadObjBytes (0 ms)
+[ RUN      ] ModelUtilsMeshIoTest.LoadOffBytes
+[       OK ] ModelUtilsMeshIoTest.LoadOffBytes (0 ms)
+[ RUN      ] ModelUtilsMeshIoTest.LoadPlyAsciiBytes
+[       OK ] ModelUtilsMeshIoTest.LoadPlyAsciiBytes (0 ms)
+[ RUN      ] ModelUtilsMeshIoTest.LoadPlyBinaryBytes
+[       OK ] ModelUtilsMeshIoTest.LoadPlyBinaryBytes (0 ms)
+[ RUN      ] ModelUtilsMeshIoTest.LoadStlAsciiBytes
+[       OK ] ModelUtilsMeshIoTest.LoadStlAsciiBytes (0 ms)
+[ RUN      ] ModelUtilsMeshIoTest.LoadStlBinaryBytes
+[       OK ] ModelUtilsMeshIoTest.LoadStlBinaryBytes (0 ms)
+[ RUN      ] ModelUtilsMeshIoTest.LoadPlyDuplicatedWeldsFromFile
+[       OK ] ModelUtilsMeshIoTest.LoadPlyDuplicatedWeldsFromFile (0 ms)
+[ RUN      ] ModelUtilsMeshIoTest.LoadPlyDuplicatedWeldsFromBytes
+[       OK ] ModelUtilsMeshIoTest.LoadPlyDuplicatedWeldsFromBytes (0 ms)
+[ RUN      ] ModelUtilsMeshIoTest.LoadPlyQuadIsTriangulated
+[       OK ] ModelUtilsMeshIoTest.LoadPlyQuadIsTriangulated (0 ms)
+[ RUN      ] ModelUtilsMeshIoTest.LoadPlyOutOfRangeIndexFails
+[       OK ] ModelUtilsMeshIoTest.LoadPlyOutOfRangeIndexFails (0 ms)
+[----------] 22 tests from ModelUtilsMeshIoTest (1 ms total)
+
+[----------] 4 tests from GenerateMissingPolylineFrameAxes
+[ RUN      ] GenerateMissingPolylineFrameAxes.GeneratesOpenAndClosedFrames
+[       OK ] GenerateMissingPolylineFrameAxes.GeneratesOpenAndClosedFrames (0 ms)
+[ RUN      ] GenerateMissingPolylineFrameAxes.PreservesExistingAxesAndOtherModels
+[       OK ] GenerateMissingPolylineFrameAxes.PreservesExistingAxesAndOtherModels (0 ms)
+[ RUN      ] GenerateMissingPolylineFrameAxes.RejectsInvalidModelsWithoutMutation
+[       OK ] GenerateMissingPolylineFrameAxes.RejectsInvalidModelsWithoutMutation (0 ms)
+[ RUN      ] GenerateMissingPolylineFrameAxes.PreservesExistingErrorWithoutMutation
+[       OK ] GenerateMissingPolylineFrameAxes.PreservesExistingErrorWithoutMutation (0 ms)
+[----------] 4 tests from GenerateMissingPolylineFrameAxes (0 ms total)
+
+[----------] 1 test from GenerateDiscreteBishopFrameTest
+[ RUN      ] GenerateDiscreteBishopFrameTest.RandomPolylinesValidityAndMinimalRotation
+[       OK ] GenerateDiscreteBishopFrameTest.RandomPolylinesValidityAndMinimalRotation (0 ms)
+[----------] 1 test from GenerateDiscreteBishopFrameTest (0 ms total)
+
+[----------] 1 test from GenerateDiscreteBishopFrameClosedLoop
+[ RUN      ] GenerateDiscreteBishopFrameClosedLoop.NonzeroHolonomy
+[       OK ] GenerateDiscreteBishopFrameClosedLoop.NonzeroHolonomy (0 ms)
+[----------] 1 test from GenerateDiscreteBishopFrameClosedLoop (0 ms total)
+
+[----------] 6 tests from GenerateTubularSkinMesh
+[ RUN      ] GenerateTubularSkinMesh.OpenPolyline
+[       OK ] GenerateTubularSkinMesh.OpenPolyline (0 ms)
+[ RUN      ] GenerateTubularSkinMesh.SingleElement
+[       OK ] GenerateTubularSkinMesh.SingleElement (0 ms)
+[ RUN      ] GenerateTubularSkinMesh.ClosedLoop
+[       OK ] GenerateTubularSkinMesh.ClosedLoop (0 ms)
+[ RUN      ] GenerateTubularSkinMesh.InvalidInputsError
+[       OK ] GenerateTubularSkinMesh.InvalidInputsError (0 ms)
+[ RUN      ] GenerateTubularSkinMesh.OversizedMeshError
+[       OK ] GenerateTubularSkinMesh.OversizedMeshError (0 ms)
+[ RUN      ] GenerateTubularSkinMesh.NonFiniteGeneratedCoordinatesError
+[       OK ] GenerateTubularSkinMesh.NonFiniteGeneratedCoordinatesError (0 ms)
+[----------] 6 tests from GenerateTubularSkinMesh (0 ms total)
+
+[----------] 2 tests from ValidatePolylineGeometry
+[ RUN      ] ValidatePolylineGeometry.NonFiniteNodesError
+[       OK ] ValidatePolylineGeometry.NonFiniteNodesError (0 ms)
+[ RUN      ] ValidatePolylineGeometry.UnrepresentableEdgeLengthsError
+[       OK ] ValidatePolylineGeometry.UnrepresentableEdgeLengthsError (0 ms)
+[----------] 2 tests from ValidatePolylineGeometry (0 ms total)
+
+[----------] 14 tests from ComputePolylineSkinning
+[ RUN      ] ComputePolylineSkinning.StraightPolylineWeightsIgnoreDistanceFromAxis
+[       OK ] ComputePolylineSkinning.StraightPolylineWeightsIgnoreDistanceFromAxis (0 ms)
+[ RUN      ] ComputePolylineSkinning.UniformStraightPolylineOwnsMidpointsAndSplitsJoints
+[       OK ] ComputePolylineSkinning.UniformStraightPolylineOwnsMidpointsAndSplitsJoints (0 ms)
+[ RUN      ] ComputePolylineSkinning.NonuniformElementLengthsSplitJointsEvenly
+[       OK ] ComputePolylineSkinning.NonuniformElementLengthsSplitJointsEvenly (0 ms)
+[ RUN      ] ComputePolylineSkinning.ClosedLoopSplitsWrapAroundJoint
+[       OK ] ComputePolylineSkinning.ClosedLoopSplitsWrapAroundJoint (0 ms)
+[ RUN      ] ComputePolylineSkinning.WeightsAreContinuousAroundBentPolyline
+[       OK ] ComputePolylineSkinning.WeightsAreContinuousAroundBentPolyline (2 ms)
+[ RUN      ] ComputePolylineSkinning.ConcaveSideOfJointIsContinuousAcrossBisector
+[       OK ] ComputePolylineSkinning.ConcaveSideOfJointIsContinuousAcrossBisector (0 ms)
+[ RUN      ] ComputePolylineSkinning.ExactTieFallsBackToEqualWeights
+[       OK ] ComputePolylineSkinning.ExactTieFallsBackToEqualWeights (0 ms)
+[ RUN      ] ComputePolylineSkinning.NearTieOnCircularArcAxisIsValid
+[       OK ] ComputePolylineSkinning.NearTieOnCircularArcAxisIsValid (0 ms)
+[ RUN      ] ComputePolylineSkinning.NearCenterOfTightBendWidensThenCapsBlend
+[       OK ] ComputePolylineSkinning.NearCenterOfTightBendWidensThenCapsBlend (0 ms)
+[ RUN      ] ComputePolylineSkinning.FewerElementsThanNominalBlendAll
+[       OK ] ComputePolylineSkinning.FewerElementsThanNominalBlendAll (0 ms)
+[ RUN      ] ComputePolylineSkinning.NonFiniteDistancesPreserveExistingSkinning
+[       OK ] ComputePolylineSkinning.NonFiniteDistancesPreserveExistingSkinning (0 ms)
+[ RUN      ] ComputePolylineSkinning.CoiledPolylineWarnsOfSelfProximity
+[       OK ] ComputePolylineSkinning.CoiledPolylineWarnsOfSelfProximity (0 ms)
+[ RUN      ] ComputePolylineSkinning.ValidatesAsPolylineAuxiliaryMeshes
+[       OK ] ComputePolylineSkinning.ValidatesAsPolylineAuxiliaryMeshes (0 ms)
+[ RUN      ] ComputePolylineSkinning.InvalidInputsError
+[       OK ] ComputePolylineSkinning.InvalidInputsError (0 ms)
+[----------] 14 tests from ComputePolylineSkinning (3 ms total)
+
+[----------] 70 tests from ModelUtils
+[ RUN      ] ModelUtils.SaveLoad_TetMesh
+[       OK ] ModelUtils.SaveLoad_TetMesh (3 ms)
+[ RUN      ] ModelUtils.SaveLoad_TriMesh
+[       OK ] ModelUtils.SaveLoad_TriMesh (2 ms)
+[ RUN      ] ModelUtils.SaveLoad_PolylineMesh
+[       OK ] ModelUtils.SaveLoad_PolylineMesh (8 ms)
+[ RUN      ] ModelUtils.SaveLoad_ClosedLoopPolylineMesh
+[       OK ] ModelUtils.SaveLoad_ClosedLoopPolylineMesh (6 ms)
+[ RUN      ] ModelUtils.Validate_Mesh_Coordinates
+[       OK ] ModelUtils.Validate_Mesh_Coordinates (0 ms)
+[ RUN      ] ModelUtils.Validate_PolylineMesh_Coordinates
+[       OK ] ModelUtils.Validate_PolylineMesh_Coordinates (0 ms)
+[ RUN      ] ModelUtils.Validate_Mesh_Connectivity
+[       OK ] ModelUtils.Validate_Mesh_Connectivity (0 ms)
+[ RUN      ] ModelUtils.Validate_PolylineMesh_Connectivity
+[       OK ] ModelUtils.Validate_PolylineMesh_Connectivity (0 ms)
+[ RUN      ] ModelUtils.Validate_ClosedLoopPolylineMesh_Coordinates
+[       OK ] ModelUtils.Validate_ClosedLoopPolylineMesh_Coordinates (0 ms)
+[ RUN      ] ModelUtils.Validate_ClosedLoopPolylineMesh_Connectivity
+[       OK ] ModelUtils.Validate_ClosedLoopPolylineMesh_Connectivity (0 ms)
+[ RUN      ] ModelUtils.Validate_Mesh_Skinning
+[       OK ] ModelUtils.Validate_Mesh_Skinning (0 ms)
+[ RUN      ] ModelUtils.ValidateSkinningSourceCount
+[       OK ] ModelUtils.ValidateSkinningSourceCount (0 ms)
+[ RUN      ] ModelUtils.AutoCorrect_Mesh_Skinning
+[       OK ] ModelUtils.AutoCorrect_Mesh_Skinning (0 ms)
+[ RUN      ] ModelUtils.SaveLoad_BlendingData
+[       OK ] ModelUtils.SaveLoad_BlendingData (3 ms)
+[ RUN      ] ModelUtils.Validate_BlendingData
+[       OK ] ModelUtils.Validate_BlendingData (0 ms)
+[ RUN      ] ModelUtils.Validate_ConstrainedNodes
+[       OK ] ModelUtils.Validate_ConstrainedNodes (0 ms)
+[ RUN      ] ModelUtils.AutoCorrect_ConstrainedNodes
+[       OK ] ModelUtils.AutoCorrect_ConstrainedNodes (0 ms)
+[ RUN      ] ModelUtils.Validate_ElementFrameAxes
+[       OK ] ModelUtils.Validate_ElementFrameAxes (0 ms)
+[ RUN      ] ModelUtils.AutoCorrect_ElementFrameAxes
+[       OK ] ModelUtils.AutoCorrect_ElementFrameAxes (0 ms)
+[ RUN      ] ModelUtils.SaveLoad_Box
+[       OK ] ModelUtils.SaveLoad_Box (2 ms)
+[ RUN      ] ModelUtils.Validate_Box
+[       OK ] ModelUtils.Validate_Box (0 ms)
+[ RUN      ] ModelUtils.AutoCorrect_Box
+[       OK ] ModelUtils.AutoCorrect_Box (0 ms)
+[ RUN      ] ModelUtils.SaveLoad_Plane
+[       OK ] ModelUtils.SaveLoad_Plane (2 ms)
+[ RUN      ] ModelUtils.Validate_Plane
+[       OK ] ModelUtils.Validate_Plane (0 ms)
+[ RUN      ] ModelUtils.AutoCorrect_Plane
+[       OK ] ModelUtils.AutoCorrect_Plane (0 ms)
+[ RUN      ] ModelUtils.SaveLoad_Sphere
+[       OK ] ModelUtils.SaveLoad_Sphere (2 ms)
+[ RUN      ] ModelUtils.Validate_Sphere
+[       OK ] ModelUtils.Validate_Sphere (0 ms)
+[ RUN      ] ModelUtils.FlipWindingOrder_PolylineMesh
+[       OK ] ModelUtils.FlipWindingOrder_PolylineMesh (0 ms)
+[ RUN      ] ModelUtils.FlipWindingOrder_TriMesh
+[       OK ] ModelUtils.FlipWindingOrder_TriMesh (0 ms)
+[ RUN      ] ModelUtils.FlipWindingOrder_TetMesh
+[       OK ] ModelUtils.FlipWindingOrder_TetMesh (0 ms)
+[ RUN      ] ModelUtils.BakeTransform_ElementFrameAxes
+[       OK ] ModelUtils.BakeTransform_ElementFrameAxes (0 ms)
+[ RUN      ] ModelUtils.BakeTransform_Box
+[       OK ] ModelUtils.BakeTransform_Box (0 ms)
+[ RUN      ] ModelUtils.BakeTransform
+[       OK ] ModelUtils.BakeTransform (0 ms)
+[ RUN      ] ModelUtils.BakeSdf
+[       OK ] ModelUtils.BakeSdf (9 ms)
+[ RUN      ] ModelUtils.BakeTransform_Sdf
+[       OK ] ModelUtils.BakeTransform_Sdf (75 ms)
+[ RUN      ] ModelUtils.BakeTransform_Plane
+[       OK ] ModelUtils.BakeTransform_Plane (0 ms)
+[ RUN      ] ModelUtils.BakeCoordinateSpaceTransform_Model
+[       OK ] ModelUtils.BakeCoordinateSpaceTransform_Model (1 ms)
+[ RUN      ] ModelUtils.BakeCoordinateSpaceTransform_FlipsHandedness
+[       OK ] ModelUtils.BakeCoordinateSpaceTransform_FlipsHandedness (1 ms)
+[ RUN      ] ModelUtils.BakeCoordinateSpaceTransform_LosslessRoundTrip
+[       OK ] ModelUtils.BakeCoordinateSpaceTransform_LosslessRoundTrip (3 ms)
+[ RUN      ] ModelUtils.BakeCoordinateSpaceTransform_ElementFrameAxes
+[       OK ] ModelUtils.BakeCoordinateSpaceTransform_ElementFrameAxes (0 ms)
+[ RUN      ] ModelUtils.BakeCoordinateSpaceTransform_NoOpAndValidation
+[       OK ] ModelUtils.BakeCoordinateSpaceTransform_NoOpAndValidation (0 ms)
+[ RUN      ] ModelUtils.Validate_Sdf
+[       OK ] ModelUtils.Validate_Sdf (2 ms)
+[ RUN      ] ModelUtils.AutoCorrect_Sdf
+[       OK ] ModelUtils.AutoCorrect_Sdf (0 ms)
+[ RUN      ] ModelUtils.Serialize_MaterialData
+[       OK ] ModelUtils.Serialize_MaterialData (4 ms)
+[ RUN      ] ModelUtils.Validate_MaterialData
+[       OK ] ModelUtils.Validate_MaterialData (0 ms)
+[ RUN      ] ModelUtils.SaveLoad_AuxiliaryMeshes
+[       OK ] ModelUtils.SaveLoad_AuxiliaryMeshes (30 ms)
+[ RUN      ] ModelUtils.SaveLoad_VisualMeshOnTriangleMesh
+[       OK ] ModelUtils.SaveLoad_VisualMeshOnTriangleMesh (11 ms)
+[ RUN      ] ModelUtils.AutoCorrect_AuxiliaryMeshes
+[       OK ] ModelUtils.AutoCorrect_AuxiliaryMeshes (0 ms)
+[ RUN      ] ModelUtils.Validate_AuxiliaryMeshes
+[       OK ] ModelUtils.Validate_AuxiliaryMeshes (0 ms)
+[ RUN      ] ModelUtils.Validate_VisualMeshSkinning
+[       OK ] ModelUtils.Validate_VisualMeshSkinning (0 ms)
+[ RUN      ] ModelUtils.Validate_ContactSkin
+[       OK ] ModelUtils.Validate_ContactSkin (0 ms)
+[ RUN      ] ModelUtils.Validate_ContactSkinUnreferencedNodes
+[       OK ] ModelUtils.Validate_ContactSkinUnreferencedNodes (0 ms)
+[ RUN      ] ModelUtils.Validate_ContactSkinPolylineSkinningIndicesReferenceElements
+[       OK ] ModelUtils.Validate_ContactSkinPolylineSkinningIndicesReferenceElements (0 ms)
+[ RUN      ] ModelUtils.SaveLoad_VisualMeshAndContactSkin
+[       OK ] ModelUtils.SaveLoad_VisualMeshAndContactSkin (4 ms)
+[ RUN      ] ModelUtils.BakeTransformAndFlipWinding_AuxiliaryMeshes
+[       OK ] ModelUtils.BakeTransformAndFlipWinding_AuxiliaryMeshes (0 ms)
+[ RUN      ] ModelUtils.EmbedInTetrahedralMesh_InteriorReconstruction
+[       OK ] ModelUtils.EmbedInTetrahedralMesh_InteriorReconstruction (0 ms)
+[ RUN      ] ModelUtils.EmbedInTetrahedralMesh_VertexCoincidence
+[       OK ] ModelUtils.EmbedInTetrahedralMesh_VertexCoincidence (0 ms)
+[ RUN      ] ModelUtils.EmbedInTetrahedralMesh_ExteriorExtrapolation
+[       OK ] ModelUtils.EmbedInTetrahedralMesh_ExteriorExtrapolation (0 ms)
+[ RUN      ] ModelUtils.EmbedInTetrahedralMesh_Preconditions
+[       OK ] ModelUtils.EmbedInTetrahedralMesh_Preconditions (0 ms)
+[ RUN      ] ModelUtils.EmbedInTetrahedralMesh_Shape
+[       OK ] ModelUtils.EmbedInTetrahedralMesh_Shape (0 ms)
+[ RUN      ] ModelUtils.EmbedInTetrahedralMesh_AutoCorrectValidate
+[       OK ] ModelUtils.EmbedInTetrahedralMesh_AutoCorrectValidate (0 ms)
+[ RUN      ] ModelUtils.EmbedInTetrahedralMesh_ParallelReconstruction
+[       OK ] ModelUtils.EmbedInTetrahedralMesh_ParallelReconstruction (1 ms)
+[ RUN      ] ModelUtils.EmbedInTetrahedralMesh_ReplacesStaleSkinning
+[       OK ] ModelUtils.EmbedInTetrahedralMesh_ReplacesStaleSkinning (0 ms)
+[ RUN      ] ModelUtils.MaxAuxiliaryMeshExtrapolation_Value
+[       OK ] ModelUtils.MaxAuxiliaryMeshExtrapolation_Value (0 ms)
+[ RUN      ] ModelUtils.MaxAuxiliaryMeshExtrapolation_Empty
+[       OK ] ModelUtils.MaxAuxiliaryMeshExtrapolation_Empty (0 ms)
+[ RUN      ] ModelUtils.MaxAuxiliaryMeshExtrapolation_FromEmbedding
+[       OK ] ModelUtils.MaxAuxiliaryMeshExtrapolation_FromEmbedding (0 ms)
+[ RUN      ] ModelUtils.EmbedInTetrahedralMesh_WarnsOnGrossExtrapolation
+[       OK ] ModelUtils.EmbedInTetrahedralMesh_WarnsOnGrossExtrapolation (0 ms)
+[ RUN      ] ModelUtils.ReorderForLocality_Invariants
+[       OK ] ModelUtils.ReorderForLocality_Invariants (0 ms)
+[ RUN      ] ModelUtils.ReorderForLocality_ExactOrders
+[       OK ] ModelUtils.ReorderForLocality_ExactOrders (0 ms)
+[ RUN      ] ModelUtils.ReorderForLocality_LeavesPolylinesAndInvalidMeshesUnchanged
+[       OK ] ModelUtils.ReorderForLocality_LeavesPolylinesAndInvalidMeshesUnchanged (0 ms)
+[----------] 70 tests from ModelUtils (182 ms total)
+
+[----------] 4 tests from MonadicTest
+[ RUN      ] MonadicTest.AndThenOptional
+[       OK ] MonadicTest.AndThenOptional (0 ms)
+[ RUN      ] MonadicTest.AndThenPointer
+[       OK ] MonadicTest.AndThenPointer (0 ms)
+[ RUN      ] MonadicTest.TransformOptional
+[       OK ] MonadicTest.TransformOptional (0 ms)
+[ RUN      ] MonadicTest.TransformPointer
+[       OK ] MonadicTest.TransformPointer (0 ms)
+[----------] 4 tests from MonadicTest (0 ms total)
+
+[----------] 3 tests from MonotonicAllocator
+[ RUN      ] MonotonicAllocator.BasicUsage
+[       OK ] MonotonicAllocator.BasicUsage (0 ms)
+[ RUN      ] MonotonicAllocator.OutOfMemory
+[       OK ] MonotonicAllocator.OutOfMemory (0 ms)
+[ RUN      ] MonotonicAllocator.Equality
+[       OK ] MonotonicAllocator.Equality (0 ms)
+[----------] 3 tests from MonotonicAllocator (0 ms total)
+
+[----------] 2 tests from MultifrontalNumerical
+[ RUN      ] MultifrontalNumerical.FullFactor
+[       OK ] MultifrontalNumerical.FullFactor (17 ms)
+[ RUN      ] MultifrontalNumerical.LFactor
+[       OK ] MultifrontalNumerical.LFactor (0 ms)
+[----------] 2 tests from MultifrontalNumerical (18 ms total)
+
+[----------] 6 tests from MultifrontalStructure
+[ RUN      ] MultifrontalStructure.LShape
+[       OK ] MultifrontalStructure.LShape (0 ms)
+[ RUN      ] MultifrontalStructure.Sizes
+[       OK ] MultifrontalStructure.Sizes (0 ms)
+[ RUN      ] MultifrontalStructure.PickBranches
+[       OK ] MultifrontalStructure.PickBranches (0 ms)
+[ RUN      ] MultifrontalStructure.RangesInParent
+[       OK ] MultifrontalStructure.RangesInParent (0 ms)
+[ RUN      ] MultifrontalStructure.Layout
+[       OK ] MultifrontalStructure.Layout (0 ms)
+[ RUN      ] MultifrontalStructure.StairNodalIterator
+[       OK ] MultifrontalStructure.StairNodalIterator (0 ms)
+[----------] 6 tests from MultifrontalStructure (0 ms total)
+
+[----------] 9 tests from TrunkWorkCASTest
+[ RUN      ] TrunkWorkCASTest.EnterWorkReturnsFalseWhenFewerPanelsThanWorkers
+[       OK ] TrunkWorkCASTest.EnterWorkReturnsFalseWhenFewerPanelsThanWorkers (0 ms)
+[ RUN      ] TrunkWorkCASTest.EnterWorkReturnsFalseWhenPanelsEqualWorkers
+[       OK ] TrunkWorkCASTest.EnterWorkReturnsFalseWhenPanelsEqualWorkers (0 ms)
+[ RUN      ] TrunkWorkCASTest.EnterWorkReturnsTrueAndIncrementsWhenPanelsExceedWorkers
+[       OK ] TrunkWorkCASTest.EnterWorkReturnsTrueAndIncrementsWhenPanelsExceedWorkers (0 ms)
+[ RUN      ] TrunkWorkCASTest.LeaveWorkReturnsTrueWhenWorkersExceedPendingPanels
+[       OK ] TrunkWorkCASTest.LeaveWorkReturnsTrueWhenWorkersExceedPendingPanels (0 ms)
+[ RUN      ] TrunkWorkCASTest.LeaveWorkReturnsFalseWhenPendingPanelsExceedWorkers
+[       OK ] TrunkWorkCASTest.LeaveWorkReturnsFalseWhenPendingPanelsExceedWorkers (0 ms)
+[ RUN      ] TrunkWorkCASTest.LeaveWorkReturnsFalseWhenPendingPanelsEqualWorkers
+[       OK ] TrunkWorkCASTest.LeaveWorkReturnsFalseWhenPendingPanelsEqualWorkers (0 ms)
+[ RUN      ] TrunkWorkCASTest.SequentialEnterWorkIncrementsUpToLimit
+[       OK ] TrunkWorkCASTest.SequentialEnterWorkIncrementsUpToLimit (0 ms)
+[ RUN      ] TrunkWorkCASTest.SequentialLeaveWorkDecrementsCorrectly
+[       OK ] TrunkWorkCASTest.SequentialLeaveWorkDecrementsCorrectly (0 ms)
+[ RUN      ] TrunkWorkCASTest.MixedEnterLeaveWithChangingCompletedPanels
+[       OK ] TrunkWorkCASTest.MixedEnterLeaveWithChangingCompletedPanels (0 ms)
+[----------] 9 tests from TrunkWorkCASTest (0 ms total)
+
+[----------] 3 tests from TrunkWorkCASConcurrencyTest
+[ RUN      ] TrunkWorkCASConcurrencyTest.ConcurrentEnterWorkRespectsLimit
+[       OK ] TrunkWorkCASConcurrencyTest.ConcurrentEnterWorkRespectsLimit (0 ms)
+[ RUN      ] TrunkWorkCASConcurrencyTest.ConcurrentEnterAndLeaveWorkBalances
+[       OK ] TrunkWorkCASConcurrencyTest.ConcurrentEnterAndLeaveWorkBalances (0 ms)
+[ RUN      ] TrunkWorkCASConcurrencyTest.ConcurrentWorkersDecreaseAsWorkCompletes
+[       OK ] TrunkWorkCASConcurrencyTest.ConcurrentWorkersDecreaseAsWorkCompletes (11 ms)
+[----------] 3 tests from TrunkWorkCASConcurrencyTest (12 ms total)
+
+[----------] 2 tests from NdArray
+[ RUN      ] NdArray.Reflection
+[       OK ] NdArray.Reflection (0 ms)
+[ RUN      ] NdArray.ScalarType
+[       OK ] NdArray.ScalarType (0 ms)
+[----------] 2 tests from NdArray (0 ms total)
+
+[----------] 2 tests from NdArrayUtils
+[ RUN      ] NdArrayUtils.StaticCast
+[       OK ] NdArrayUtils.StaticCast (0 ms)
+[ RUN      ] NdArrayUtils.Sign
+[       OK ] NdArrayUtils.Sign (0 ms)
+[----------] 2 tests from NdArrayUtils (0 ms total)
+
+[----------] 35 tests from Net
+[ RUN      ] Net.ClientServerRoundTrip
+[       OK ] Net.ClientServerRoundTrip (0 ms)
+[ RUN      ] Net.MultipleClients
+[       OK ] Net.MultipleClients (0 ms)
+[ RUN      ] Net.Broadcast
+[       OK ] Net.Broadcast (0 ms)
+[ RUN      ] Net.LargeMessageRoundTrip
+[       OK ] Net.LargeMessageRoundTrip (0 ms)
+[ RUN      ] Net.ZeroLengthMessage
+[       OK ] Net.ZeroLengthMessage (0 ms)
+[ RUN      ] Net.ServerToClientZeroLengthMessage
+[       OK ] Net.ServerToClientZeroLengthMessage (0 ms)
+[ RUN      ] Net.NoSpuriousMessages
+[       OK ] Net.NoSpuriousMessages (101 ms)
+[ RUN      ] Net.ServerReceivesMessageCrossThread
+[       OK ] Net.ServerReceivesMessageCrossThread (1 ms)
+[ RUN      ] Net.ClientSendsFromStatusCallback
+[       OK ] Net.ClientSendsFromStatusCallback (0 ms)
+[ RUN      ] Net.MultipleSendsFromCallbackPreserveFifoOrder
+[       OK ] Net.MultipleSendsFromCallbackPreserveFifoOrder (0 ms)
+[ RUN      ] Net.ClientSendsFromReceiveCallbackWithoutReentry
+[       OK ] Net.ClientSendsFromReceiveCallbackWithoutReentry (0 ms)
+[ RUN      ] Net.ServerSendsToFromReceiveCallbackWithoutReentry
+[       OK ] Net.ServerSendsToFromReceiveCallbackWithoutReentry (0 ms)
+[ RUN      ] Net.ServerBroadcastsFromReceiveCallbackWithoutReentry
+[       OK ] Net.ServerBroadcastsFromReceiveCallbackWithoutReentry (0 ms)
+[ RUN      ] Net.ServerSendsFromClientEventCallback
+[       OK ] Net.ServerSendsFromClientEventCallback (0 ms)
+[ RUN      ] Net.StatusTransitions
+[       OK ] Net.StatusTransitions (0 ms)
+[ RUN      ] Net.StatusCallback
+[       OK ] Net.StatusCallback (0 ms)
+[ RUN      ] Net.ClientEventCallback
+[       OK ] Net.ClientEventCallback (0 ms)
+[ RUN      ] Net.ServerFiresDisconnectOnServerStop
+[       OK ] Net.ServerFiresDisconnectOnServerStop (0 ms)
+[ RUN      ] Net.ClientObservesLostOnServerStop
+[       OK ] Net.ClientObservesLostOnServerStop (0 ms)
+[ RUN      ] Net.ServerReceiveIdentifiesSender
+[       OK ] Net.ServerReceiveIdentifiesSender (0 ms)
+[ RUN      ] Net.SendToIsolatedToTargetClient
+[       OK ] Net.SendToIsolatedToTargetClient (100 ms)
+[ RUN      ] Net.TwoServersRouting
+[       OK ] Net.TwoServersRouting (0 ms)
+[ RUN      ] Net.GetClientsShrinksOnClientDisconnect
+[       OK ] Net.GetClientsShrinksOnClientDisconnect (0 ms)
+[ RUN      ] Net.StopAndDisconnectIdempotent
+[       OK ] Net.StopAndDisconnectIdempotent (0 ms)
+[ RUN      ] Net.SendWhileNotConnectedIsNoOp
+[       OK ] Net.SendWhileNotConnectedIsNoOp (100 ms)
+[ RUN      ] Net.SendToMissingClientReturnsFalseAndBroadcastNoRecipientsDrops
+[       OK ] Net.SendToMissingClientReturnsFalseAndBroadcastNoRecipientsDrops (100 ms)
+[ RUN      ] Net.DestroyServerWhileClientConnected
+[       OK ] Net.DestroyServerWhileClientConnected (0 ms)
+[ RUN      ] Net.ReconnectAfterDisconnect
+[       OK ] Net.ReconnectAfterDisconnect (0 ms)
+[ RUN      ] Net.MaxClientsEnforced
+[       OK ] Net.MaxClientsEnforced (0 ms)
+[ RUN      ] Net.ConcurrentSendToSameClient
+[       OK ] Net.ConcurrentSendToSameClient (0 ms)
+[ RUN      ] Net.ConcurrentDisconnectAndServerStop
+[       OK ] Net.ConcurrentDisconnectAndServerStop (3 ms)
+[ RUN      ] Net.VersionMatchConnects
+[       OK ] Net.VersionMatchConnects (0 ms)
+[ RUN      ] Net.VersionMismatchRejected
+[       OK ] Net.VersionMismatchRejected (0 ms)
+[ RUN      ] Net.VersionClientNonZeroServerDefaultRejected
+[       OK ] Net.VersionClientNonZeroServerDefaultRejected (0 ms)
+[ RUN      ] Net.ServerInfoJsonRoundTrip
+[       OK ] Net.ServerInfoJsonRoundTrip (0 ms)
+[----------] 35 tests from Net (407 ms total)
+
+[----------] 22 tests from NewtonSolver
+[ RUN      ] NewtonSolver.ExcludesRetriedLinearSolves
+[       OK ] NewtonSolver.ExcludesRetriedLinearSolves (0 ms)
+[ RUN      ] NewtonSolver.KeepsWorstLinearConvergence
+[       OK ] NewtonSolver.KeepsWorstLinearConvergence (0 ms)
+[ RUN      ] NewtonSolver.SmoothLocalMinimum
+[       OK ] NewtonSolver.SmoothLocalMinimum (0 ms)
+[ RUN      ] NewtonSolver.UphillStepWarning
+[       OK ] NewtonSolver.UphillStepWarning (0 ms)
+[ RUN      ] NewtonSolver.QuasiNewton
+[       OK ] NewtonSolver.QuasiNewton (0 ms)
+[ RUN      ] NewtonSolver.LinearToleranceStrategy
+[       OK ] NewtonSolver.LinearToleranceStrategy (0 ms)
+[ RUN      ] NewtonSolver.LinearToleranceStrategy2
+[       OK ] NewtonSolver.LinearToleranceStrategy2 (0 ms)
+[ RUN      ] NewtonSolver.PerActorWeighted_AbsTolAndRelTol
+[       OK ] NewtonSolver.PerActorWeighted_AbsTolAndRelTol (0 ms)
+[ RUN      ] NewtonSolver.PerActorWeighted_SortsWeightsWithResiduals
+[       OK ] NewtonSolver.PerActorWeighted_SortsWeightsWithResiduals (0 ms)
+[ RUN      ] NewtonSolver.PerActorWeighted_OneActorFails
+[       OK ] NewtonSolver.PerActorWeighted_OneActorFails (0 ms)
+[ RUN      ] NewtonSolver.PerActorWeighted_FallbackToGlobal
+[       OK ] NewtonSolver.PerActorWeighted_FallbackToGlobal (0 ms)
+[ RUN      ] NewtonSolver.ForcingTermNorms
+[       OK ] NewtonSolver.ForcingTermNorms (0 ms)
+[ RUN      ] NewtonSolver.PerActorWeighted_ZeroAbsTol
+[       OK ] NewtonSolver.PerActorWeighted_ZeroAbsTol (0 ms)
+[ RUN      ] NewtonSolver.SelectedLinearAbsTol
+[       OK ] NewtonSolver.SelectedLinearAbsTol (0 ms)
+[ RUN      ] NewtonSolver.LineSearchRejectsNonFiniteValues
+[       OK ] NewtonSolver.LineSearchRejectsNonFiniteValues (0 ms)
+[ RUN      ] NewtonSolver.LineSearchRejectsTrialsPastDivergenceLimit
+[       OK ] NewtonSolver.LineSearchRejectsTrialsPastDivergenceLimit (0 ms)
+[ RUN      ] NewtonSolver.MeritLineSearches
+[       OK ] NewtonSolver.MeritLineSearches (0 ms)
+[ RUN      ] NewtonSolver.RegularizationLatch_PersistsAndResetsBetweenSolves
+[       OK ] NewtonSolver.RegularizationLatch_PersistsAndResetsBetweenSolves (0 ms)
+[ RUN      ] NewtonSolver.RegularizationLatch_AcceptedBacktrackingDoesNotLatch
+[       OK ] NewtonSolver.RegularizationLatch_AcceptedBacktrackingDoesNotLatch (0 ms)
+[ RUN      ] NewtonSolver.LineSearchesLimitTheStepByTheTrustMargin
+[       OK ] NewtonSolver.LineSearchesLimitTheStepByTheTrustMargin (0 ms)
+[ RUN      ] NewtonSolver.TrustMarginEscapesToFittedCurvature
+[       OK ] NewtonSolver.TrustMarginEscapesToFittedCurvature (0 ms)
+[ RUN      ] NewtonSolver.LinearSolveTimeIsPartOfSolveTimeIfMeasured
+[       OK ] NewtonSolver.LinearSolveTimeIsPartOfSolveTimeIfMeasured (0 ms)
+[----------] 22 tests from NewtonSolver (3 ms total)
+
+[----------] 1 test from SnleProblem
+[ RUN      ] SnleProblem.TrustMarginIsReportedWithExactHessians
+[       OK ] SnleProblem.TrustMarginIsReportedWithExactHessians (0 ms)
+[----------] 1 test from SnleProblem (0 ms total)
+
+[----------] 1 test from WeightedGraph
+[ RUN      ] WeightedGraph.MakeWeightedGraph_UniformWeight
+[       OK ] WeightedGraph.MakeWeightedGraph_UniformWeight (0 ms)
+[----------] 1 test from WeightedGraph (0 ms total)
+
+[----------] 4 tests from HeavyEdgeMatch
+[ RUN      ] HeavyEdgeMatch.SimpleGraph
+[       OK ] HeavyEdgeMatch.SimpleGraph (0 ms)
+[ RUN      ] HeavyEdgeMatch.AllVerticesMatched
+[       OK ] HeavyEdgeMatch.AllVerticesMatched (0 ms)
+[ RUN      ] HeavyEdgeMatch.MatchedInConsistency
+[       OK ] HeavyEdgeMatch.MatchedInConsistency (0 ms)
+[ RUN      ] HeavyEdgeMatch.SingleVertex
+[       OK ] HeavyEdgeMatch.SingleVertex (0 ms)
+[----------] 4 tests from HeavyEdgeMatch (0 ms total)
+
+[----------] 5 tests from BuildCoarsenedGraph
+[ RUN      ] BuildCoarsenedGraph.SizeReduction
+[       OK ] BuildCoarsenedGraph.SizeReduction (0 ms)
+[ RUN      ] BuildCoarsenedGraph.WeightAccumulation
+[       OK ] BuildCoarsenedGraph.WeightAccumulation (0 ms)
+[ RUN      ] BuildCoarsenedGraph.SelfLoopAccumulation
+[       OK ] BuildCoarsenedGraph.SelfLoopAccumulation (0 ms)
+[ RUN      ] BuildCoarsenedGraph.CoarseMassAccumulation
+[       OK ] BuildCoarsenedGraph.CoarseMassAccumulation (0 ms)
+[ RUN      ] BuildCoarsenedGraph.SymmetryPreservation
+[       OK ] BuildCoarsenedGraph.SymmetryPreservation (0 ms)
+[----------] 5 tests from BuildCoarsenedGraph (0 ms total)
+
+[----------] 4 tests from GraphCoarsening
+[ RUN      ] GraphCoarsening.2DGridGraph
+[       OK ] GraphCoarsening.2DGridGraph (0 ms)
+[ RUN      ] GraphCoarsening.CoarsenToLargeGrid_ReachesTarget
+[       OK ] GraphCoarsening.CoarsenToLargeGrid_ReachesTarget (1 ms)
+[ RUN      ] GraphCoarsening.CoarsenTo_StallsOnStarGraph
+[       OK ] GraphCoarsening.CoarsenTo_StallsOnStarGraph (0 ms)
+[ RUN      ] GraphCoarsening.CoarsenToGraphAlreadySmallEnough
+[       OK ] GraphCoarsening.CoarsenToGraphAlreadySmallEnough (0 ms)
+[----------] 4 tests from GraphCoarsening (1 ms total)
+
+[----------] 1 test from ProjectSide
+[ RUN      ] ProjectSide.AssignsSideToEachFineVertex
+[       OK ] ProjectSide.AssignsSideToEachFineVertex (0 ms)
+[----------] 1 test from ProjectSide (0 ms total)
+
+[----------] 2 tests from ParallelMatrixVectorProductPool
+[ RUN      ] ParallelMatrixVectorProductPool.SingleThreadedSolve
+[       OK ] ParallelMatrixVectorProductPool.SingleThreadedSolve (44 ms)
+[ RUN      ] ParallelMatrixVectorProductPool.MultiThreadedSolve
+[       OK ] ParallelMatrixVectorProductPool.MultiThreadedSolve (44 ms)
+[----------] 2 tests from ParallelMatrixVectorProductPool (89 ms total)
+
+[----------] 6 tests from ParallelPcgTest
+[ RUN      ] ParallelPcgTest.KeepsConfiguredDotInstancesDistinct
+[       OK ] ParallelPcgTest.KeepsConfiguredDotInstancesDistinct (0 ms)
+[ RUN      ] ParallelPcgTest.ConvergesImmediatelyFromExactInitialGuess
+[       OK ] ParallelPcgTest.ConvergesImmediatelyFromExactInitialGuess (0 ms)
+[ RUN      ] ParallelPcgTest.ConvergesImmediatelyForZeroSystemWithPreconditionedResidual
+[       OK ] ParallelPcgTest.ConvergesImmediatelyForZeroSystemWithPreconditionedResidual (0 ms)
+[ RUN      ] ParallelPcgTest.ReportsSingularPreconditionerBreakdown
+[       OK ] ParallelPcgTest.ReportsSingularPreconditionerBreakdown (0 ms)
+[ RUN      ] ParallelPcgTest.StopsAtIterationLimit
+[       OK ] ParallelPcgTest.StopsAtIterationLimit (0 ms)
+[ RUN      ] ParallelPcgTest.SolvesWithMixedModePerActorPreconditioner
+[       OK ] ParallelPcgTest.SolvesWithMixedModePerActorPreconditioner (25 ms)
+[----------] 6 tests from ParallelPcgTest (26 ms total)
+
+[----------] 1 test from ParallelPcg
+[ RUN      ] ParallelPcg.FallsBackWhenWorkIsInsufficient
+[       OK ] ParallelPcg.FallsBackWhenWorkIsInsufficient (0 ms)
+[----------] 1 test from ParallelPcg (0 ms total)
+
+[----------] 5 tests from Path
+[ RUN      ] Path.EnsureTrailingSlash
+[       OK ] Path.EnsureTrailingSlash (0 ms)
+[ RUN      ] Path.IsAbsolute
+[       OK ] Path.IsAbsolute (0 ms)
+[ RUN      ] Path.GetFullPath
+[       OK ] Path.GetFullPath (0 ms)
+[ RUN      ] Path.GetRelativePath
+[       OK ] Path.GetRelativePath (0 ms)
+[ RUN      ] Path.ScanDirectoryForFiles
+[       OK ] Path.ScanDirectoryForFiles (0 ms)
+[----------] 5 tests from Path (0 ms total)
+
+[----------] 26 tests from PerActorPreconditioner
+[ RUN      ] PerActorPreconditioner.ReuseMatVecRangesCoverRowsWithoutFinalSynchronization
+[       OK ] PerActorPreconditioner.ReuseMatVecRangesCoverRowsWithoutFinalSynchronization (0 ms)
+[ RUN      ] PerActorPreconditioner.ReuseMatVecRangesWinsCostTie
+[       OK ] PerActorPreconditioner.ReuseMatVecRangesWinsCostTie (0 ms)
+[ RUN      ] PerActorPreconditioner.BroadWinsWhenReuseMatVecRangesIsSlower
+[       OK ] PerActorPreconditioner.BroadWinsWhenReuseMatVecRangesIsSlower (0 ms)
+[ RUN      ] PerActorPreconditioner.IndependentRowsHonorsMaxUsefulWorkers
+[       OK ] PerActorPreconditioner.IndependentRowsHonorsMaxUsefulWorkers (0 ms)
+[ RUN      ] PerActorPreconditioner.IndependentRowsAvoidsAlreadyLoadedWorker
+[       OK ] PerActorPreconditioner.IndependentRowsAvoidsAlreadyLoadedWorker (0 ms)
+[ RUN      ] PerActorPreconditioner.IndependentRowsPlanningDoesNotScaleWithRowCount
+[       OK ] PerActorPreconditioner.IndependentRowsPlanningDoesNotScaleWithRowCount (0 ms)
+[ RUN      ] PerActorPreconditioner.OneWorkerHandlesEveryExecutionMode
+[       OK ] PerActorPreconditioner.OneWorkerHandlesEveryExecutionMode (0 ms)
+[ RUN      ] PerActorPreconditioner.SingleWorkerUsesLocalityToBreakLoadTies
+[       OK ] PerActorPreconditioner.SingleWorkerUsesLocalityToBreakLoadTies (0 ms)
+[ RUN      ] PerActorPreconditioner.SingleWorkerPrefersMidpointOwnerForUnevenRanges
+[       OK ] PerActorPreconditioner.SingleWorkerPrefersMidpointOwnerForUnevenRanges (0 ms)
+[ RUN      ] PerActorPreconditioner.NonlocalWritesCompleteBeforeWorkersReturn
+[       OK ] PerActorPreconditioner.NonlocalWritesCompleteBeforeWorkersReturn (0 ms)
+[ RUN      ] PerActorPreconditioner.SynchronizedTeamUsesDenseIdsAndReusableBarrier
+[       OK ] PerActorPreconditioner.SynchronizedTeamUsesDenseIdsAndReusableBarrier (0 ms)
+[ RUN      ] PerActorPreconditioner.OverlappingSynchronizedTeamsCompleteWithoutDeadlock
+[       OK ] PerActorPreconditioner.OverlappingSynchronizedTeamsCompleteWithoutDeadlock (0 ms)
+[ RUN      ] PerActorPreconditioner.MixedModesMatchSerialSolve
+[       OK ] PerActorPreconditioner.MixedModesMatchSerialSolve (0 ms)
+[ RUN      ] PerActorPreconditioner.RepreparesForDifferentWorkerCount
+[       OK ] PerActorPreconditioner.RepreparesForDifferentWorkerCount (0 ms)
+[ RUN      ] PerActorPreconditioner.EqualSynchronizedActorsUseSingleWorkerTeams
+[       OK ] PerActorPreconditioner.EqualSynchronizedActorsUseSingleWorkerTeams (0 ms)
+[ RUN      ] PerActorPreconditioner.IdleWorkersJoinRemainingSynchronizedActor
+[       OK ] PerActorPreconditioner.IdleWorkersJoinRemainingSynchronizedActor (0 ms)
+[ RUN      ] PerActorPreconditioner.TeamLeavesWorkersForLaterActorsWhenFaster
+[       OK ] PerActorPreconditioner.TeamLeavesWorkersForLaterActorsWhenFaster (0 ms)
+[ RUN      ] PerActorPreconditioner.IndependentRowsKeepRaisedCapWhenTeamsAreHeld
+[       OK ] PerActorPreconditioner.IndependentRowsKeepRaisedCapWhenTeamsAreHeld (0 ms)
+[ RUN      ] PerActorPreconditioner.SynchronizedBarrierCostLimitsTeamWidth
+[       OK ] PerActorPreconditioner.SynchronizedBarrierCostLimitsTeamWidth (0 ms)
+[ RUN      ] PerActorPreconditioner.ShortActorLeavesSpareWorkerToSynchronizedActorWhenFaster
+[       OK ] PerActorPreconditioner.ShortActorLeavesSpareWorkerToSynchronizedActorWhenFaster (0 ms)
+[ RUN      ] PerActorPreconditioner.ShortActorsHoldingMoreThanHalfAWorkerKeepIt
+[       OK ] PerActorPreconditioner.ShortActorsHoldingMoreThanHalfAWorkerKeepIt (0 ms)
+[ RUN      ] PerActorPreconditioner.SpareWorkerDoesNotOverrideReuseMatVecRanges
+[       OK ] PerActorPreconditioner.SpareWorkerDoesNotOverrideReuseMatVecRanges (0 ms)
+[ RUN      ] PerActorPreconditioner.SpareWorkerAppliesWhenReuseMatVecRangesIsInvalidOrSlower
+[       OK ] PerActorPreconditioner.SpareWorkerAppliesWhenReuseMatVecRangesIsInvalidOrSlower (0 ms)
+[ RUN      ] PerActorPreconditioner.BuiltInCostsAreValidAndRepresentativeModesMatchSerialExecution
+[       OK ] PerActorPreconditioner.BuiltInCostsAreValidAndRepresentativeModesMatchSerialExecution (0 ms)
+[ RUN      ] PerActorPreconditioner.SolveSplitsActorsAcrossThreads
+[       OK ] PerActorPreconditioner.SolveSplitsActorsAcrossThreads (8 ms)
+[ RUN      ] PerActorPreconditioner.UpdateRecreatesOnlyActorPreconditionersWhoseTypeChanged
+[       OK ] PerActorPreconditioner.UpdateRecreatesOnlyActorPreconditionersWhoseTypeChanged (0 ms)
+[----------] 26 tests from PerActorPreconditioner (12 ms total)
+
+[----------] 2 tests from PoseStabilizer
+[ RUN      ] PoseStabilizer.LastValid
+[       OK ] PoseStabilizer.LastValid (0 ms)
+[ RUN      ] PoseStabilizer.LinearInterpolation
+[       OK ] PoseStabilizer.LinearInterpolation (0 ms)
+[----------] 2 tests from PoseStabilizer (0 ms total)
+
+[----------] 1 test from Preconditioner
+[ RUN      ] Preconditioner.Type
+[       OK ] Preconditioner.Type (0 ms)
+[----------] 1 test from Preconditioner (0 ms total)
+
+[----------] 2 tests from PreconditionerUtils
+[ RUN      ] PreconditionerUtils.StoresInputView
+[       OK ] PreconditionerUtils.StoresInputView (0 ms)
+[ RUN      ] PreconditionerUtils.IsReusable
+[       OK ] PreconditionerUtils.IsReusable (0 ms)
+[----------] 2 tests from PreconditionerUtils (0 ms total)
+
+[----------] 1 test from PreconditionerRecyclingManager
+[ RUN      ] PreconditionerRecyclingManager.ResizeToIncompatibleBlockSize
+[       OK ] PreconditionerRecyclingManager.ResizeToIncompatibleBlockSize (0 ms)
+[----------] 1 test from PreconditionerRecyclingManager (0 ms total)
+
+[----------] 4 tests from QP
+[ RUN      ] QP.Infeasible
+[       OK ] QP.Infeasible (12 ms)
+[ RUN      ] QP.NoConstraint
+[       OK ] QP.NoConstraint (0 ms)
+[ RUN      ] QP.ClosestInBox
+[       OK ] QP.ClosestInBox (1 ms)
+[ RUN      ] QP.ClosestInOctagon
+[       OK ] QP.ClosestInOctagon (1 ms)
+[----------] 4 tests from QP (15 ms total)
+
+[----------] 1 test from ThinQR
+[ RUN      ] ThinQR.ThinQR
+[       OK ] ThinQR.ThinQR (31 ms)
+[----------] 1 test from ThinQR (31 ms total)
+
+[----------] 13 tests from Quaternion
+[ RUN      ] Quaternion.Constructors
+[       OK ] Quaternion.Constructors (0 ms)
+[ RUN      ] Quaternion.FactoryFunctions
+[       OK ] Quaternion.FactoryFunctions (0 ms)
+[ RUN      ] Quaternion.Negation
+[       OK ] Quaternion.Negation (0 ms)
+[ RUN      ] Quaternion.Multiplication
+[       OK ] Quaternion.Multiplication (0 ms)
+[ RUN      ] Quaternion.GetConjugate
+[       OK ] Quaternion.GetConjugate (0 ms)
+[ RUN      ] Quaternion.AxisAngle
+[       OK ] Quaternion.AxisAngle (0 ms)
+[ RUN      ] Quaternion.ToAxisAngleVec4r
+[       OK ] Quaternion.ToAxisAngleVec4r (0 ms)
+[ RUN      ] Quaternion.GetAngle
+[       OK ] Quaternion.GetAngle (0 ms)
+[ RUN      ] Quaternion.FromRotationVector
+[       OK ] Quaternion.FromRotationVector (0 ms)
+[ RUN      ] Quaternion.ToRotationVector
+[       OK ] Quaternion.ToRotationVector (0 ms)
+[ RUN      ] Quaternion.AdditionSubtraction
+[       OK ] Quaternion.AdditionSubtraction (0 ms)
+[ RUN      ] Quaternion.EqualityOperators
+[       OK ] Quaternion.EqualityOperators (0 ms)
+[ RUN      ] Quaternion.Reflection
+[       OK ] Quaternion.Reflection (0 ms)
+[----------] 13 tests from Quaternion (0 ms total)
+
+[----------] 14 tests from QuaternionUtils
+[ RUN      ] QuaternionUtils.NearEqual
+[       OK ] QuaternionUtils.NearEqual (0 ms)
+[ RUN      ] QuaternionUtils.EquivalentRotation
+[       OK ] QuaternionUtils.EquivalentRotation (0 ms)
+[ RUN      ] QuaternionUtils.Lerp
+[       OK ] QuaternionUtils.Lerp (0 ms)
+[ RUN      ] QuaternionUtils.Slerp
+[       OK ] QuaternionUtils.Slerp (0 ms)
+[ RUN      ] QuaternionUtils.Norm
+[       OK ] QuaternionUtils.Norm (0 ms)
+[ RUN      ] QuaternionUtils.Normalize
+[       OK ] QuaternionUtils.Normalize (0 ms)
+[ RUN      ] QuaternionUtils.IsFinite
+[       OK ] QuaternionUtils.IsFinite (0 ms)
+[ RUN      ] QuaternionUtils.ScalarMath
+[       OK ] QuaternionUtils.ScalarMath (0 ms)
+[ RUN      ] QuaternionUtils.NormSqr
+[       OK ] QuaternionUtils.NormSqr (0 ms)
+[ RUN      ] QuaternionUtils.Conjugate
+[       OK ] QuaternionUtils.Conjugate (0 ms)
+[ RUN      ] QuaternionUtils.FromMatrix
+[       OK ] QuaternionUtils.FromMatrix (0 ms)
+[ RUN      ] QuaternionUtils.ToVMatrix3x3Roundtrip
+[       OK ] QuaternionUtils.ToVMatrix3x3Roundtrip (0 ms)
+[ RUN      ] QuaternionUtils.NearEqualQuaternionOverload
+[       OK ] QuaternionUtils.NearEqualQuaternionOverload (0 ms)
+[ RUN      ] QuaternionUtils.EquivalentRotationVec4rEpsilon
+[       OK ] QuaternionUtils.EquivalentRotationVec4rEpsilon (0 ms)
+[----------] 14 tests from QuaternionUtils (0 ms total)
+
+[----------] 5 tests from RandUtils
+[ RUN      ] RandUtils.DefaultGenerator
+[       OK ] RandUtils.DefaultGenerator (0 ms)
+[ RUN      ] RandUtils.XorShift32Generator
+[       OK ] RandUtils.XorShift32Generator (0 ms)
+[ RUN      ] RandUtils.RandomUniformValue_int
+[       OK ] RandUtils.RandomUniformValue_int (0 ms)
+[ RUN      ] RandUtils.RandomUniformValue_real
+[       OK ] RandUtils.RandomUniformValue_real (0 ms)
+[ RUN      ] RandUtils.SetRandom
+[       OK ] RandUtils.SetRandom (0 ms)
+[----------] 5 tests from RandUtils (0 ms total)
+
+[----------] 5 tests from Ray
+[ RUN      ] Ray.RayTriangleIntersection
+[       OK ] Ray.RayTriangleIntersection (0 ms)
+[ RUN      ] Ray.BarycentricCoordinates
+[       OK ] Ray.BarycentricCoordinates (0 ms)
+[ RUN      ] Ray.RayBoxIntersection
+[       OK ] Ray.RayBoxIntersection (0 ms)
+[ RUN      ] Ray.RayTriangleSoupIntersection
+[       OK ] Ray.RayTriangleSoupIntersection (0 ms)
+[ RUN      ] Ray.RayBvhIntersection
+[       OK ] Ray.RayBvhIntersection (0 ms)
+[----------] 5 tests from Ray (0 ms total)
+
+[----------] 1 test from Rcm
+[ RUN      ] Rcm.NumbersComponentsFromPseudoPeripheralVertices
+[       OK ] Rcm.NumbersComponentsFromPseudoPeripheralVertices (0 ms)
+[----------] 1 test from Rcm (0 ms total)
+
+[----------] 5 tests from ReferenceMaterialStiffness
+[ RUN      ] ReferenceMaterialStiffness.HomogeneousBuildGather
+[       OK ] ReferenceMaterialStiffness.HomogeneousBuildGather (0 ms)
+[ RUN      ] ReferenceMaterialStiffness.HeterogeneousBuildGather
+[       OK ] ReferenceMaterialStiffness.HeterogeneousBuildGather (0 ms)
+[ RUN      ] ReferenceMaterialStiffness.RestStressStripped
+[       OK ] ReferenceMaterialStiffness.RestStressStripped (0 ms)
+[ RUN      ] ReferenceMaterialStiffness.OptInMaterialsAreIsotropic
+[       OK ] ReferenceMaterialStiffness.OptInMaterialsAreIsotropic (0 ms)
+[ RUN      ] ReferenceMaterialStiffness.StoreFlagMatchesTrait
+[       OK ] ReferenceMaterialStiffness.StoreFlagMatchesTrait (0 ms)
+[----------] 5 tests from ReferenceMaterialStiffness (0 ms total)
+
+[----------] 4 tests from ReflectionMacros
+[ RUN      ] ReflectionMacros.RegistersLikeSrMacros
+[       OK ] ReflectionMacros.RegistersLikeSrMacros (0 ms)
+[ RUN      ] ReflectionMacros.SetterWithError
+[       OK ] ReflectionMacros.SetterWithError (0 ms)
+[ RUN      ] ReflectionMacros.GettersWithError
+[       OK ] ReflectionMacros.GettersWithError (0 ms)
+[ RUN      ] ReflectionMacros.MethodWithError
+[       OK ] ReflectionMacros.MethodWithError (0 ms)
+[----------] 4 tests from ReflectionMacros (0 ms total)
+
+[----------] 6 tests from RelaxedILUPrec
+[ RUN      ] RelaxedILUPrec.Example1
+[       OK ] RelaxedILUPrec.Example1 (0 ms)
+[ RUN      ] RelaxedILUPrec.Example4
+[       OK ] RelaxedILUPrec.Example4 (0 ms)
+[ RUN      ] RelaxedILUPrec.BlockSparseMatrix
+[       OK ] RelaxedILUPrec.BlockSparseMatrix (0 ms)
+[ RUN      ] RelaxedILUPrec.Matrix
+[       OK ] RelaxedILUPrec.Matrix (0 ms)
+[ RUN      ] RelaxedILUPrec.SparseMatrix
+[       OK ] RelaxedILUPrec.SparseMatrix (0 ms)
+[ RUN      ] RelaxedILUPrec.Update
+[       OK ] RelaxedILUPrec.Update (0 ms)
+[ DISABLED ] RelaxedILUPrec.DISABLED_ConcurrentSolve
+[----------] 6 tests from RelaxedILUPrec (1 ms total)
+
+[----------] 5 tests from RigidBodyAssembly
+[ RUN      ] RigidBodyAssembly.RigidBodyConstantForces
+[       OK ] RigidBodyAssembly.RigidBodyConstantForces (0 ms)
+[ RUN      ] RigidBodyAssembly.RigidBodyInertiaNewtonEuler
+[       OK ] RigidBodyAssembly.RigidBodyInertiaNewtonEuler (0 ms)
+[ RUN      ] RigidBodyAssembly.RigidInertiaFnPsdDRes
+[       OK ] RigidBodyAssembly.RigidInertiaFnPsdDRes (0 ms)
+[ RUN      ] RigidBodyAssembly.RigidBodyDampingCurrent
+[       OK ] RigidBodyAssembly.RigidBodyDampingCurrent (0 ms)
+[ RUN      ] RigidBodyAssembly.RigidBodyDampingPrevious
+[       OK ] RigidBodyAssembly.RigidBodyDampingPrevious (0 ms)
+[----------] 5 tests from RigidBodyAssembly (0 ms total)
+
+[----------] 5 tests from MultiBody
+[ RUN      ] MultiBody.RigidBodyInertiaFromMerit
+[       OK ] MultiBody.RigidBodyInertiaFromMerit (0 ms)
+[ RUN      ] MultiBody.RigidBodyInertiaFromMerit_GradPrevPose
+[       OK ] MultiBody.RigidBodyInertiaFromMerit_GradPrevPose (0 ms)
+[ RUN      ] MultiBody.RigidBodyInertiaFromMerit_GradPrevPoseIncrement
+[       OK ] MultiBody.RigidBodyInertiaFromMerit_GradPrevPoseIncrement (0 ms)
+[ RUN      ] MultiBody.RigidBodyInertiaFromMerit_HessMixedPrevPose
+[       OK ] MultiBody.RigidBodyInertiaFromMerit_HessMixedPrevPose (0 ms)
+[ RUN      ] MultiBody.RigidBodyInertiaFromMerit_HessMixedPrevPoseIncrement
+[       OK ] MultiBody.RigidBodyInertiaFromMerit_HessMixedPrevPoseIncrement (0 ms)
+[----------] 5 tests from MultiBody (0 ms total)
+
+[----------] 5 tests from RigidBody
+[ RUN      ] RigidBody.MomentOfInertia_Cube
+[       OK ] RigidBody.MomentOfInertia_Cube (1 ms)
+[ RUN      ] RigidBody.MomentOfInertia_Cuboid
+[       OK ] RigidBody.MomentOfInertia_Cuboid (1 ms)
+[ RUN      ] RigidBody.MomentOfInertia_Sphere
+/home/ubuntu/work/src-v110/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/test/mochi_test_helpers.h:89: Failure
+Value of: (_error).IsOK()
+  Actual: false
+Expected: true
+UNEXPECTED ERROR:
+/home/ubuntu/work/src-v110/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/path.h(60): Not found
+
+/home/ubuntu/work/src-v110/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/test/mochi_test_helpers.hpp:244: Failure
+Value of: std::filesystem::is_directory(fullPath)
+  Actual: false
+Expected: true
+Failed to find "assests" directory. Expected to find it at: 
+
+/home/ubuntu/work/src-v110/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/test/mochi_test_helpers.hpp:251: Failure
+Value of: std::filesystem::exists(fullPath)
+  Actual: false
+Expected: true
+File "sphere/icosphere_4subdiv.1.mochi.json" not found.
+
+/home/ubuntu/work/src-v110/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/test/mochi_test_helpers.h:89: Failure
+Value of: (_error).IsOK()
+  Actual: false
+Expected: true
+UNEXPECTED ERROR:
+/home/ubuntu/work/src-v110/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/json_utils.h(70): Unable to open file.
+
+
+
+60% tests passed, 2 tests failed out of 5
+
+Total Test time (real) =  57.56 sec
+
+The following tests FAILED:
+	  1 - mochi_core_test (SEGFAULT)
+	  2 - mochi_physics_test (ILLEGAL)
+Errors while running CTest

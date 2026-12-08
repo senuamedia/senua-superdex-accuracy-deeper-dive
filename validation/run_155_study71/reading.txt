@@ -1,0 +1,75 @@
+reg c101 be step 1/1: Z 0.0002409 (step 55) Q 0.0002409 (step 55) | applied column 0.0002409 | steps read Z 150 Q 150 | stopped Z 0 Q 0 diverged Z 0 Q 0
+reg c101 be step 1/16: Z 0.0043486 (step 800) Q 0.0043486 (step 800) | applied column 0.0043486 | steps read Z 2400 Q 2400 | stopped Z 0 Q 0 diverged Z 0 Q 0
+reg c101 bdf2 step 1/1: Z 0.1205837 (step 50) Q 0.1205837 (step 50) | applied column 0.1205837 | steps read Z 150 Q 150 | stopped Z 0 Q 0 diverged Z 0 Q 0
+reg c101 bdf2 step 1/16: Z 0.9676681 (step 800) Q 0.9676681 (step 800) | applied column 0.9676681 | steps read Z 2400 Q 2400 | stopped Z 0 Q 0 diverged Z 0 Q 0
+reg c101 bdf3 step 1/1: Z 0.6605285 (step 75) Q 0.6605285 (step 75) | applied column 0.6605285 | steps read Z 150 Q 150 | stopped Z 0 Q 0 diverged Z 0 Q 0
+reg c101 bdf3 step 1/16: Z 0.9838508 (step 800) Q 0.9838508 (step 800) | applied column 0.9838508 | steps read Z 2400 Q 2400 | stopped Z 0 Q 0 diverged Z 0 Q 0
+reg c101 dirk22 step 1/1: Z 1.0069898 (step 50) Q 0.0002454 (step 176) | applied column 1.0068346 | steps read Z 150 Q 150 | stopped Z 0 Q 0 diverged Z 0 Q 0
+reg c101 dirk22 step 1/16: Z 1.4081748 (step 800) Q 0.0032472 (step 801) | applied column 1.4081748 | steps read Z 2400 Q 2400 | stopped Z 0 Q 0 diverged Z 0 Q 0
+reg c101 dirk23 step 1/1: Z 1.7441289 (step 50) Q 0.0001424 (step 50) | applied column 0.1642920 | steps read Z 150 Q 150 | stopped Z 0 Q 0 diverged Z 0 Q 0
+reg c101 dirk23 step 1/16: Z 0.7840690 (step 806) Q 0.0002693 (step 804) | applied column 0.4926432 | steps read Z 2400 Q 2400 | stopped Z 0 Q 0 diverged Z 0 Q 0
+reg c101 dirk33 step 1/1: Z 0.9015294 (step 50) Q 0.0004956 (step 57) | applied column 0.9014990 | steps read Z 150 Q 150 | stopped Z 0 Q 0 diverged Z 0 Q 0
+reg c101 dirk33 step 1/16: Z 1.9797156 (step 800) Q 0.0022832 (step 801) | applied column 1.9797156 | steps read Z 2400 Q 2400 | stopped Z 0 Q 0 diverged Z 0 Q 0
+reg c101 sdirk12 step 1/1: Z 1.8684867 (step 50) Q 0.0002656 (step 50) | applied column 0.0002656 | steps read Z 150 Q 150 | stopped Z 0 Q 0 diverged Z 0 Q 0
+reg c101 sdirk12 step 1/16: Z 0.7839320 (step 806) Q 0.0004573 (step 804) | applied column 0.0004573 | steps read Z 2400 Q 2400 | stopped Z 0 Q 0 diverged Z 0 Q 0
+reg c101 sdirk22 step 1/1: Z 1.6513881 (step 50) Q 0.0002178 (step 50) | applied column 0.3705952 | steps read Z 150 Q 150 | stopped Z 0 Q 0 diverged Z 0 Q 0
+reg c101 sdirk22 step 1/16: Z 0.7840784 (step 806) Q 0.0014804 (step 800) | applied column 0.4859066 | steps read Z 2400 Q 2400 | stopped Z 0 Q 0 diverged Z 0 Q 0
+reg c105 be step 1/1: Z 0.0002765 (step 56) Q 0.0002765 (step 56) | applied column 0.0002765 | steps read Z 150 Q 150 | stopped Z 0 Q 0 diverged Z 0 Q 0
+reg c105 be step 1/16: Z 0.0033481 (step 800) Q 0.0033481 (step 800) | applied column 0.0033481 | steps read Z 2400 Q 2400 | stopped Z 0 Q 0 diverged Z 0 Q 0
+reg c105 bdf2 step 1/1: Z 0.1139803 (step 51) Q 0.1139803 (step 51) | applied column 0.1139803 | steps read Z 150 Q 150 | stopped Z 0 Q 0 diverged Z 0 Q 0
+reg c105 bdf2 step 1/16: Z 0.9589648 (step 800) Q 0.9589648 (step 800) | applied column 0.9589648 | steps read Z 2400 Q 2400 | stopped Z 0 Q 0 diverged Z 0 Q 0
+reg c105 bdf3 step 1/1: Z 0.2415034 (step 53) Q 0.2415034 (step 53) | applied column 0.2415034 | steps read Z 150 Q 150 | stopped Z 0 Q 0 diverged Z 0 Q 0
+reg c105 bdf3 step 1/16: Z 64.7516918 (step 1207) Q 64.7516918 (step 1207) | applied column 64.7516918 | steps read Z 2400 Q 2400 | stopped Z 0 Q 0 diverged Z 0 Q 0
+reg c105 dirk22 step 1/1: Z 1.0243985 (step 50) Q 0.0004907 (step 144) | applied column 1.0244495 | steps read Z 150 Q 150 | stopped Z 0 Q 0 diverged Z 0 Q 0
+reg c105 dirk22 step 1/16: Z 1.4089452 (step 800) Q 0.0031879 (step 1165) | applied column 1.4089816 | steps read Z 2400 Q 2400 | stopped Z 0 Q 0 diverged Z 0 Q 0
+reg c105 dirk23 step 1/1: Z 2.6788289 (step 50) Q 0.0000732 (step 50) | applied column 0.1356674 | steps read Z 150 Q 150 | stopped Z 0 Q 0 diverged Z 0 Q 0
+reg c105 dirk23 step 1/16: Z 0.7927045 (step 810) Q 0.0002210 (step 805) | applied column 0.4759019 | steps read Z 2400 Q 2400 | stopped Z 0 Q 0 diverged Z 0 Q 0
+reg c105 dirk33 step 1/1: Z 0.8630847 (step 50) Q 0.0004121 (step 67) | applied column 0.8630378 | steps read Z 150 Q 150 | stopped Z 0 Q 0 diverged Z 0 Q 0
+reg c105 dirk33 step 1/16: Z 1.9757562 (step 800) Q 0.0042128 (step 838) | applied column 1.9757562 | steps read Z 2400 Q 2400 | stopped Z 0 Q 0 diverged Z 0 Q 0
+reg c105 sdirk12 step 1/1: Z 2.9264387 (step 50) Q 0.0000962 (step 50) | applied column 0.0000962 | steps read Z 150 Q 150 | stopped Z 0 Q 0 diverged Z 0 Q 0
+reg c105 sdirk12 step 1/16: Z 0.7926603 (step 809) Q 0.0004840 (step 806) | applied column 0.0004840 | steps read Z 2400 Q 2400 | stopped Z 0 Q 0 diverged Z 0 Q 0
+reg c105 sdirk22 step 1/1: Z 2.3567453 (step 50) Q 0.0003375 (step 50) | applied column 0.3603166 | steps read Z 150 Q 150 | stopped Z 0 Q 0 diverged Z 0 Q 0
+reg c105 sdirk22 step 1/16: Z 0.7927279 (step 811) Q 0.0011324 (step 800) | applied column 0.4862148 | steps read Z 2400 Q 2400 | stopped Z 0 Q 0 diverged Z 0 Q 0
+tight c101 be step 1/1: Z 0.0000000 (step 160) Q 0.0000000 (step 160) | applied column 0.0000000 | steps read Z 150 Q 150 | stopped Z 0 Q 0 diverged Z 0 Q 0
+tight c101 be step 1/16: Z 0.0000004 (step 2777) Q 0.0000004 (step 2777) | applied column 0.0000004 | steps read Z 2400 Q 2400 | stopped Z 0 Q 0 diverged Z 0 Q 0
+tight c101 bdf2 step 1/1: Z 0.1203969 (step 50) Q 0.1203969 (step 50) | applied column 0.1203969 | steps read Z 150 Q 150 | stopped Z 0 Q 0 diverged Z 0 Q 0
+tight c101 bdf2 step 1/16: Z 0.9676655 (step 800) Q 0.9676655 (step 800) | applied column 0.9676655 | steps read Z 2400 Q 2400 | stopped Z 0 Q 0 diverged Z 0 Q 0
+tight c101 bdf3 step 1/1: Z 0.6579937 (step 75) Q 0.6579937 (step 75) | applied column 0.6579937 | steps read Z 150 Q 150 | stopped Z 0 Q 0 diverged Z 0 Q 0
+tight c101 bdf3 step 1/16: Z 0.9838506 (step 800) Q 0.9838506 (step 800) | applied column 0.9838506 | steps read Z 2400 Q 2400 | stopped Z 0 Q 0 diverged Z 0 Q 0
+tight c101 dirk22 step 1/1: Z 1.0070615 (step 50) Q 0.0000000 (step 160) | applied column 1.0069607 | steps read Z 150 Q 150 | stopped Z 0 Q 0 diverged Z 0 Q 0
+tight c101 dirk22 step 1/16: Z 1.4117220 (step 800) Q 0.0000006 (step 2531) | applied column 1.4117220 | steps read Z 2400 Q 2400 | stopped Z 0 Q 0 diverged Z 0 Q 0
+tight c101 dirk23 step 1/1: Z 1.7439403 (step 50) Q 0.0000000 (step 160) | applied column 0.1645617 | steps read Z 150 Q 150 | stopped Z 0 Q 0 diverged Z 0 Q 0
+tight c101 dirk23 step 1/16: Z 0.7840672 (step 806) Q 0.0000004 (step 837) | applied column 0.4926460 | steps read Z 2400 Q 2400 | stopped Z 0 Q 0 diverged Z 0 Q 0
+tight c101 dirk33 step 1/1: Z 0.9020269 (step 50) Q 0.0000000 (step 160) | applied column 0.9020276 | steps read Z 150 Q 150 | stopped Z 0 Q 0 diverged Z 0 Q 0
+tight c101 dirk33 step 1/16: Z 1.9790238 (step 800) Q 0.0000007 (step 1150) | applied column 1.9790238 | steps read Z 2400 Q 2400 | stopped Z 0 Q 0 diverged Z 0 Q 0
+tight c101 sdirk12 step 1/1: Z 1.8689174 (step 50) Q 0.0000000 (step 160) | applied column 0.0000000 | steps read Z 150 Q 150 | stopped Z 0 Q 0 diverged Z 0 Q 0
+tight c101 sdirk12 step 1/16: Z 0.7839305 (step 806) Q 0.0000000 (step 3113) | applied column 0.0000000 | steps read Z 2400 Q 2400 | stopped Z 0 Q 0 diverged Z 0 Q 0
+tight c101 sdirk22 step 1/1: Z 1.6517708 (step 50) Q 0.0000000 (step 160) | applied column 0.3709254 | steps read Z 150 Q 150 | stopped Z 0 Q 0 diverged Z 0 Q 0
+tight c101 sdirk22 step 1/16: Z 0.7840325 (step 806) Q 0.0000004 (step 1586) | applied column 0.4880906 | steps read Z 2400 Q 2400 | stopped Z 0 Q 0 diverged Z 0 Q 0
+tight c105 be step 1/1: Z 0.0000000 (step 160) Q 0.0000000 (step 160) | applied column 0.0000000 | steps read Z 150 Q 150 | stopped Z 0 Q 0 diverged Z 0 Q 0
+tight c105 be step 1/16: Z 0.0000002 (step 1210) Q 0.0000002 (step 1210) | applied column 0.0000002 | steps read Z 2400 Q 2400 | stopped Z 0 Q 0 diverged Z 0 Q 0
+tight c105 bdf2 step 1/1: Z 0.1141532 (step 51) Q 0.1141532 (step 51) | applied column 0.1141532 | steps read Z 150 Q 150 | stopped Z 0 Q 0 diverged Z 0 Q 0
+tight c105 bdf2 step 1/16: Z 0.9589618 (step 800) Q 0.9589618 (step 800) | applied column 0.9589618 | steps read Z 2400 Q 2400 | stopped Z 0 Q 0 diverged Z 0 Q 0
+tight c105 bdf3 step 1/1: Z 0.2420327 (step 53) Q 0.2420327 (step 53) | applied column 0.2420327 | steps read Z 150 Q 150 | stopped Z 0 Q 0 diverged Z 0 Q 0
+tight c105 bdf3 step 1/16: Z 130.8690176 (step 2941) Q 130.8690176 (step 2941) | applied column 130.8690176 | steps read Z 2400 Q 2400 | stopped Z 0 Q 0 diverged Z 0 Q 0
+tight c105 dirk22 step 1/1: Z 1.0245063 (step 50) Q 0.0000000 (step 160) | applied column 1.0246291 | steps read Z 150 Q 150 | stopped Z 0 Q 0 diverged Z 0 Q 0
+tight c105 dirk22 step 1/16: Z 1.4115502 (step 800) Q 0.0000056 (step 2883) | applied column 1.4115502 | steps read Z 2400 Q 2400 | stopped Z 0 Q 0 diverged Z 0 Q 0
+tight c105 dirk23 step 1/1: Z 2.6790803 (step 50) Q 0.0000000 (step 160) | applied column 0.1357538 | steps read Z 150 Q 150 | stopped Z 0 Q 0 diverged Z 0 Q 0
+tight c105 dirk23 step 1/16: Z 0.7927025 (step 810) Q 0.0000000 (step 3113) | applied column 0.4759071 | steps read Z 2400 Q 2400 | stopped Z 0 Q 0 diverged Z 0 Q 0
+tight c105 dirk33 step 1/1: Z 0.8633661 (step 50) Q 0.0000000 (step 160) | applied column 0.8633651 | steps read Z 150 Q 150 | stopped Z 0 Q 0 diverged Z 0 Q 0
+tight c105 dirk33 step 1/16: Z 1.9750896 (step 800) Q 0.0000006 (step 2193) | applied column 1.9751344 | steps read Z 2400 Q 2400 | stopped Z 0 Q 0 diverged Z 0 Q 0
+tight c105 sdirk12 step 1/1: Z 2.9266911 (step 50) Q 0.0000002 (step 171) | applied column 0.0000002 | steps read Z 150 Q 150 | stopped Z 0 Q 0 diverged Z 0 Q 0
+tight c105 sdirk12 step 1/16: Z 0.7926607 (step 809) Q 0.0000002 (step 958) | applied column 0.0000002 | steps read Z 2400 Q 2400 | stopped Z 0 Q 0 diverged Z 0 Q 0
+tight c105 sdirk22 step 1/1: Z 2.3573149 (step 50) Q 0.0000002 (step 86) | applied column 0.3607267 | steps read Z 150 Q 150 | stopped Z 0 Q 0 diverged Z 0 Q 0
+tight c105 sdirk22 step 1/16: Z 0.7927263 (step 810) Q 0.0000002 (step 964) | applied column 0.4878583 | steps read Z 2400 Q 2400 | stopped Z 0 Q 0 diverged Z 0 Q 0
+reported: at step 1/16 and the registered tolerance, backward Euler's exact reproduction is 0.0043486 off momentum (the solver tolerance's floor); Q's multistage plays there at most 0.0042128
+RULE R71_Z_some_multistage_report_more_than_1_in_10_off_momentum : HELD
+RULE K71a_Q_shipped_step_every_multistage_method_both_cubes_within_1_in_1000_of_momentum_from_0.5_s : HELD
+RULE K71b_Q_tight_tolerance_every_multistage_play_both_steps_within_1_in_10000_of_momentum : HELD
+S71a trajectories (.txt) Q against Z: plays 64 differ 0
+S71b be, bdf2, bdf3 (.txt and .out) Q against Z: plays 24 differ 0
+S71c Meta's tests, Q against Z: LOST 0 GAINED 0 COMPLETE yes; verdict lists identical (Z: LISTED 4941 GIVEN 4941, 4668 OK)
+RULE S71_no_trajectory_no_reproducible_method_no_Meta_verdict_changed : HELD
+reported: Z's registered-tolerance plays against runs 101's and 105's A plays (.txt): plays 12 differ 0
+DECISION C11 (second form, SUPERDEX_QUERY_STAGE_FORCES) : VALIDATED
+READ 2026-12-07T02:56:33Z

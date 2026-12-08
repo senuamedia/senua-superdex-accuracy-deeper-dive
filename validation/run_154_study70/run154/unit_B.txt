@@ -1,0 +1,10 @@
+/home/ubuntu/work/src-P154/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/linear_algebra/ldlt.h(401): [Mochi] [ERROR] Matrix is singular or needs pivoting.
+UNIT singular LDLT status Diverged iters 0 x 0,0,0 finite 1 bx 0
+UNIT singular LU status Diverged iters 0 x 1,1,0 finite 1 bx 2
+UNIT singular CG status Stopped iters 2 x 1.5,1.5,1.5 finite 1 bx 4.5
+UNIT indefinite LDLT status Converged iters 0 x 1,-2,0 finite 1 bx -3
+UNIT indefinite LU status Converged iters 0 x 1,-2,0 finite 1 bx -3
+UNIT indefinite CG status Stopped iters 1 x 1,2,0 finite 1 bx 5
+UNIT zero LDLT status Converged iters 0 x 1,-1 finite 1 bx 0
+UNIT zero LU status Converged iters 0 x 1,-1 finite 1 bx 0
+UNIT zero CG status Stopped iters 1 x 1,1 finite 1 bx 2

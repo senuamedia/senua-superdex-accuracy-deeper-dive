@@ -1,0 +1,8 @@
+P3 cart_pole: wall s A [ 0.61 0.61 0.62 0.62 0.62 ] B [ 0.65 0.64 0.65 0.63 0.65 ]; medians A 0.62 B 0.65, B faster by -0.0484; B slowest 0.65, A fastest 0.61
+P3 half_cheetah: wall s A [ 27.11 27.08 27.18 27.17 27.17 ] B [ 27.29 27.46 27.43 27.41 27.42 ]; medians A 27.17 B 27.42, B faster by -0.0092; B slowest 27.46, A fastest 27.08
+P3 ant: wall s A [ 8.54 8.56 8.57 8.56 8.55 ] B [ 8.65 8.64 8.62 8.64 8.66 ]; medians A 8.56 B 8.64, B faster by -0.0093; B slowest 8.66, A fastest 8.54
+P3 ant_rest: wall s A [ 7.03 7.06 7.06 7.02 7.06 ] B [ 7.01 6.97 7.01 6.97 7.05 ]; medians A 7.06 B 7.01, B faster by 0.0071; B slowest 7.05, A fastest 7.02
+RULE SAME_P3_B_encoders_as_A_every_play : HELD
+RULE K_P3_B_median_10_in_100_faster_and_slowest_below_A_fastest_on_at_least_one_play : FAILED
+RULE I_P3_A_as_L : HELD
+DECISION P3 : NOT VALIDATED (same physics held; K failed: the medians move by -4.8%, -0.9%, -0.9% and +0.7%, nowhere near 10 in 100). Recorded, not recommended.

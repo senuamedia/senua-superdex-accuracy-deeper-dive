@@ -1,0 +1,67 @@
+probe: case arm | analytic | fd at 1e-2 1e-3 1e-4 1e-5 | statistic (against 1e-4) | fd spread (1e-3 and 1e-5 against 1e-4) | forward steps not converged, largest Newton iterations | backward solve's largest iterations | s per backward step, of it the solve, s per forward step
+probe cube09 Z | 0.0146416335147 | 0.0146392269409 0.0146552940729 0.0146419884173 0.0146418396491 | 2.424e-05 | 9.087e-04 | 0 7 | 6 | 8.749713e-05 7.094626e-05 2.909527e-05
+probe cube15 Z | 4.88640412226 | 4.8771312789 4.88640444687 4.88640444211 4.88640482523 | 6.546e-08 | 7.841e-08 | 0 16 | 5 | 1.051637e-04 8.858852e-05 2.988022e-05
+probe box15 Z | 4.89129756785 | 4.89125279736 4.89129943747 4.8913001093 4.89130030417 | 5.196e-07 | 1.374e-07 | 0 12 | 10 | 2.746261e-04 2.504772e-04 6.903180e-05
+probe artic05 Z | 9.75161586309 | 9.79680390592 9.80529200255 9.75132581875 9.75161585968 | 2.974e-05 | 5.534e-03 | 0 6 | 7 | 2.509436e-04 2.235961e-04 5.187635e-05
+probe artic15 Z | 2.67524817407 | 2.67562161033 2.67526564615 2.6752620721 2.6752620347 | 5.195e-06 | 1.336e-06 | 0 7 | 6 | 2.115904e-04 1.851926e-04 6.098503e-05
+probe lever15 Z | 2.39118191512 | 2.38696304129 2.39118918867 2.39118126805 2.39118124822 | 2.706e-07 | 3.312e-06 | 0 4 | 5 | 1.577446e-04 1.308789e-04 5.003769e-05
+probe force09 Z | 28.995180804 | 28.9654204872 28.9948626558 28.9953209536 28.9952892487 | 4.834e-06 | 1.581e-05 | 0 7 | 8 | 1.164239e-04 9.913921e-05 2.914027e-05
+probe cube09 C | 0.0123793298369 | 0.0148115134654 0.0159184094232 0.0159187246057 0.0159187277665 | 2.223e-01 | 1.980e-05 | 80 30 | 26 | 1.166381e-04 9.930179e-05 3.872290e-04
+probe cube15 C | 4.86675496835 | 4.87943191326 4.88869993908 4.88876967857 4.88877032718 | 4.503e-03 | 1.427e-05 | 9 30 | 17 | 2.328806e-04 2.151102e-04 1.181933e-04
+probe box15 C | 4.85651669124 | 3.80700208901 -4.98200454639 4.76770027545 4.8861507193 | 1.863e-02 | 2.045e+00 | 104 30 | 21 | 4.826843e-04 4.572170e-04 8.337849e-04
+probe artic05 C | 8.99907591225 | 5.19669844981 5.12315062603 5.7854250419 17.618559955 | 5.555e-01 | 2.045e+00 | 148 30 | 21 | 4.821934e-04 4.538869e-04 1.197743e-03
+probe artic15 C | 2.33214342828 | 2.64812472554 3.24508535254 2.44108275159 2.43909716469 | 4.463e-02 | 3.294e-01 | 134 30 | 18 | 4.667964e-04 4.384214e-04 1.009386e-03
+probe lever15 C | 2.39112190902 | 2.38696768373 2.39119496595 2.39118686366 2.39118617798 | 2.716e-05 | 3.388e-06 | 2 30 | 6 | 1.560889e-04 1.293666e-04 1.208094e-04
+probe force09 C | 19.2541107695 | 31.4518449403 31.8381319153 32.0372500965 32.0372709972 | 3.990e-01 | 6.215e-03 | 80 30 | 30 | 2.342572e-04 2.156144e-04 5.379913e-04
+probe cube09 G | 0.0158919771926 | 0.0148115135051 0.0159184096077 0.0159187247051 0.0159187278609 | 1.680e-03 | 1.979e-05 | 8 30 | 6 | 1.355618e-04 1.187431e-04 8.797223e-05
+probe cube15 G | 4.88769218269 | 4.87943378112 4.88869924398 4.88876967857 4.8887763535 | 2.204e-04 | 1.441e-05 | 9 30 | 5 | 1.377689e-04 1.202184e-04 1.196057e-04
+probe box15 G | 4.89139986718 | 4.89146918975 4.89154816399 4.89157704386 4.8915766754 | 3.622e-05 | 5.904e-06 | 49 30 | 8 | 5.053553e-04 4.790537e-04 2.754886e-04
+probe artic05 G | 9.75510793975 | 9.81096701487 9.82850964078 9.75689802098 9.75650375443 | 1.835e-04 | 7.340e-03 | 31 30 | 6 | 2.699134e-04 2.425372e-04 2.119949e-04
+probe artic15 G | 2.67635888289 | 2.67678435037 2.67638105669 2.67637711572 2.67637708653 | 6.813e-06 | 1.473e-06 | 0 25 | 6 | 2.667183e-04 2.396775e-04 1.685439e-04
+probe lever15 G | 2.39118010171 | 2.38696768354 2.39119498362 2.39118682466 2.39118682373 | 2.812e-06 | 3.412e-06 | 2 30 | 5 | 2.793803e-04 2.507129e-04 1.255574e-04
+probe force09 G | 32.2174118255 | 31.584741724 32.3214068502 32.3215294343 32.3215722752 | 3.221e-03 | 3.793e-06 | 8 30 | 6 | 1.415175e-04 1.222707e-04 1.123033e-04
+probe cube09 GT | 0.0158921098194 | 0.014770489462 0.0158918044255 0.0158917400694 0.0158917394272 | 2.327e-05 | 4.050e-06 | 0 13 | 6 | 1.348488e-04 1.181339e-04 3.629491e-05
+probe cube15 GT | 4.88769200213 | 4.87855652536 4.88769224732 4.8876922291 4.88769246485 | 4.644e-08 | 4.823e-08 | 0 14 | 5 | 1.386612e-04 1.213730e-04 4.202829e-05
+probe box15 GT | 4.89139563737 | 4.89132719015 4.891409975 4.89141559976 4.89141555455 | 4.081e-06 | 1.150e-06 | 0 13 | 8 | 5.198085e-04 4.929934e-04 1.045889e-04
+probe artic05 GT | 9.75644754342 | 9.81010709299 9.82800662949 9.75632984603 9.75595923861 | 1.206e-05 | 7.347e-03 | 0 15 | 6 | 2.761340e-04 2.475899e-04 9.956300e-05
+probe artic15 GT | 2.67636021844 | 2.67678432881 2.67638107076 2.67637702028 2.67637699243 | 6.278e-06 | 1.513e-06 | 0 12 | 6 | 2.792465e-04 2.510348e-04 1.028208e-04
+probe lever15 GT | 2.39118096438 | 2.38696302941 2.39118918297 2.3911812401 2.39118088136 | 1.153e-07 | 3.322e-06 | 0 6 | 5 | 2.802605e-04 2.517434e-04 5.361549e-05
+probe force09 GT | 32.2133222811 | 31.6069223757 32.3063364866 32.3064350855 32.3064217088 | 2.882e-03 | 3.052e-06 | 0 13 | 6 | 1.434653e-04 1.241749e-04 4.028279e-05
+RULE R74a_C_some_FrictionAnchorGradient_test_fails : HELD (18 of 30 FAILED)
+RULE R74b_C_some_probe_case_more_than_2_in_100_off_central_differences : HELD (largest 5.555e-01, artic05)
+RULE R74 : HELD
+RULE K74a_G_all_30_FrictionAnchorGradient_tests_pass : HELD (30 of 30 OK)
+RULE K74b_GT_probe_within_1_in_1000_of_central_differences_cube09_cube15_box15_artic05_artic15_lever15 : HELD (largest 2.327e-05, cube09)
+RULE S74a_switch_alone_with_C1_off_changes_no_verdict_and_no_play : HELD (LOST 0 GAINED 0 COMPLETE yes; verdict files identical: yes; plays: files 13 differ 0)
+RULE S74b_G_gains_exactly_the_18_fixed_loses_none_and_changes_no_play : HELD (18 verdicts changed, 18 registered; LOST 0 GAINED 18 COMPLETE yes; plays: files 13 differ 0)
+RULE S74 : HELD
+reported: Z (v1.1.0's code) statistic cube09 2.424e-05
+reported: Z (v1.1.0's code) statistic cube15 6.546e-08
+reported: Z (v1.1.0's code) statistic box15 5.196e-07
+reported: Z (v1.1.0's code) statistic artic05 2.974e-05
+reported: Z (v1.1.0's code) statistic artic15 5.195e-06
+reported: Z (v1.1.0's code) statistic lever15 2.706e-07
+reported: Z (v1.1.0's code) statistic force09 4.834e-06
+reported: GT force09 (ContactForceLossAfterRelease's scene, 3 rest steps) statistic 2.882e-03; G force09 3.221e-03
+reported: long rest (force, 50 rest steps) Z backward step 1e-6: analytic -1.26952126466 fd(1e-4) -0.0147662349648 statistic 8.497e+01
+reported: long rest (force, 50 rest steps) Z backward step 1e-7: analytic -0.0185459160437 fd(1e-4) -0.0147662349648 statistic 2.560e-01
+reported: long rest (force, 50 rest steps) Z backward step 1e-8: analytic -0.0152650347529 fd(1e-4) -0.0147662349648 statistic 3.378e-02
+reported: long rest (force, 50 rest steps) GT backward step 1e-6: analytic -514.313018807 fd(1e-4) -0.0149642561875 statistic 3.437e+04
+reported: long rest (force, 50 rest steps) GT backward step 1e-7: analytic -4.09441178436 fd(1e-4) -0.0149642561875 statistic 2.726e+02
+reported: long rest (force, 50 rest steps) GT backward step 1e-8: analytic -0.0553320620976 fd(1e-4) -0.0149642561875 statistic 2.698e+00
+reported: articulated scene (artic05) Z: 2.509436e-04 s per backward step (solve 2.235961e-04), 5.187635e-05 s per forward step, backward solve at most 7 iterations
+reported: articulated scene (artic05) C: 4.821934e-04 s per backward step (solve 4.538869e-04), 1.197743e-03 s per forward step, backward solve at most 21 iterations
+reported: articulated scene (artic05) G: 2.699134e-04 s per backward step (solve 2.425372e-04), 2.119949e-04 s per forward step, backward solve at most 6 iterations
+reported: articulated scene (artic05) GT: 2.761340e-04 s per backward step (solve 2.475899e-04), 9.956300e-05 s per forward step, backward solve at most 6 iterations
+reported: Z cases whose forward rollout converged at every step: 7 of 7
+reported: C cases whose forward rollout converged at every step: 0 of 7
+reported: G cases whose forward rollout converged at every step: 1 of 7
+reported: GT cases whose forward rollout converged at every step: 7 of 7
+reported: G to GT verdict FAILED -> OK mochi_physics_test/FrictionVariations/MochiArticulatedArticulatedContact.ContactAssembly/CoulombPreload
+reported: suite Z: LISTED 4943 GIVEN 4943, 4668 OK, 0 FAILED
+reported: suite Zg: LISTED 4943 GIVEN 4943, 4668 OK, 0 FAILED
+reported: suite C: LISTED 4943 GIVEN 4943, 4611 OK, 57 FAILED
+reported: suite G: LISTED 4943 GIVEN 4943, 4629 OK, 39 FAILED
+reported: suite GT: LISTED 4943 GIVEN 4943, 4630 OK, 38 FAILED
+DECISION C1's gradients (SUPERDEX_C1_GRADIENTS) : VALIDATED
+READ 2026-12-07T04:35:33Z

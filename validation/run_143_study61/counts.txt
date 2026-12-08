@@ -1,0 +1,112 @@
+=== half_cheetah, the twenty-third registration's commands: the recommended configuration (o1 .. o16)
+TIME half_cheetah o1 against o2 readings 0 to 5 summed_difference 2546 more_than_1_count 433 largest 13
+TIME half_cheetah o1 against o2 readings 5 to 10 summed_difference 3438 more_than_1_count 462 largest 26
+TIME half_cheetah o1 against o2 readings 10 to 20 summed_difference 16148 more_than_1_count 1014 largest 65
+TIME half_cheetah o1 against o2 readings 20 to 40 summed_difference 46897 more_than_1_count 2061 largest 99
+TIME half_cheetah o1 against o2 readings 40 to 80 summed_difference 111209 more_than_1_count 4153 largest 248
+TIME half_cheetah o1 against o2 readings 80 to 120 summed_difference 129324 more_than_1_count 4177 largest 296
+TIME half_cheetah o1 against o2 readings 120 to 160 summed_difference 132339 more_than_1_count 4182 largest 206
+TIME half_cheetah o1 against o2 readings 160 to 200 summed_difference 122315 more_than_1_count 4174 largest 170
+PARTING half_cheetah o1 against o2 summed_difference 564216 episodes 108 never_part 0 earliest 0 quarter 0 median 0 three_quarters 1 latest 6
+TIME half_cheetah o2 against o4 readings 0 to 5 summed_difference 1412 more_than_1_count 362 largest 7
+TIME half_cheetah o2 against o4 readings 5 to 10 summed_difference 1826 more_than_1_count 398 largest 14
+TIME half_cheetah o2 against o4 readings 10 to 20 summed_difference 8510 more_than_1_count 966 largest 33
+TIME half_cheetah o2 against o4 readings 20 to 40 summed_difference 26845 more_than_1_count 1970 largest 54
+TIME half_cheetah o2 against o4 readings 40 to 80 summed_difference 63905 more_than_1_count 4046 largest 117
+TIME half_cheetah o2 against o4 readings 80 to 120 summed_difference 73946 more_than_1_count 4052 largest 154
+TIME half_cheetah o2 against o4 readings 120 to 160 summed_difference 74412 more_than_1_count 4067 largest 118
+TIME half_cheetah o2 against o4 readings 160 to 200 summed_difference 72337 more_than_1_count 4068 largest 169
+PARTING half_cheetah o2 against o4 summed_difference 323193 episodes 108 never_part 0 earliest 0 quarter 0 median 1 three_quarters 3 latest 9
+TIME half_cheetah o4 against o8 readings 0 to 5 summed_difference 720 more_than_1_count 219 largest 4
+TIME half_cheetah o4 against o8 readings 5 to 10 summed_difference 951 more_than_1_count 270 largest 7
+TIME half_cheetah o4 against o8 readings 10 to 20 summed_difference 4308 more_than_1_count 844 largest 17
+TIME half_cheetah o4 against o8 readings 20 to 40 summed_difference 14499 more_than_1_count 1802 largest 29
+TIME half_cheetah o4 against o8 readings 40 to 80 summed_difference 34735 more_than_1_count 3849 largest 43
+TIME half_cheetah o4 against o8 readings 80 to 120 summed_difference 41550 more_than_1_count 3870 largest 71
+TIME half_cheetah o4 against o8 readings 120 to 160 summed_difference 42862 more_than_1_count 3891 largest 92
+TIME half_cheetah o4 against o8 readings 160 to 200 summed_difference 41131 more_than_1_count 3821 largest 133
+PARTING half_cheetah o4 against o8 summed_difference 180756 episodes 108 never_part 0 earliest 0 quarter 1 median 3 three_quarters 6 latest 16
+TIME half_cheetah o8 against o16 readings 0 to 5 summed_difference 387 more_than_1_count 55 largest 2
+TIME half_cheetah o8 against o16 readings 5 to 10 summed_difference 485 more_than_1_count 98 largest 4
+TIME half_cheetah o8 against o16 readings 10 to 20 summed_difference 2142 more_than_1_count 600 largest 9
+TIME half_cheetah o8 against o16 readings 20 to 40 summed_difference 7625 more_than_1_count 1528 largest 15
+TIME half_cheetah o8 against o16 readings 40 to 80 summed_difference 18188 more_than_1_count 3410 largest 21
+TIME half_cheetah o8 against o16 readings 80 to 120 summed_difference 21365 more_than_1_count 3429 largest 63
+TIME half_cheetah o8 against o16 readings 120 to 160 summed_difference 22938 more_than_1_count 3454 largest 67
+TIME half_cheetah o8 against o16 readings 160 to 200 summed_difference 20772 more_than_1_count 3437 largest 52
+PARTING half_cheetah o8 against o16 summed_difference 93902 episodes 108 never_part 0 earliest 1 quarter 4 median 8 three_quarters 12 latest 31
+CELL half_cheetah O fold 0
+  gap o1 against o2 ; plain 2747689
+  gap o2 against o4 ; plain 1573417
+  gap o4 against o8 ; plain 883360
+  gap o8 against o16 ; plain 485287
+  plain_in_order 1
+CELL half_cheetah O fold 1
+  gap o1 against o2 ; plain 2813884
+  gap o2 against o4 ; plain 1616931
+  gap o4 against o8 ; plain 1003543
+  gap o8 against o16 ; plain 527000
+  plain_in_order 1
+CELL half_cheetah O fold 2
+  gap o1 against o2 ; plain 3129794
+  gap o2 against o4 ; plain 1743612
+  gap o4 against o8 ; plain 952297
+  gap o8 against o16 ; plain 479492
+  plain_in_order 1
+PLAIN half_cheetah O folds_in_order 3
+=== ant, the twenty-third registration's commands: the recommended configuration (o1 .. o16)
+TIME ant o1 against o2 readings 0 to 5 summed_difference 7005 more_than_1_count 489 largest 45
+TIME ant o1 against o2 readings 5 to 10 summed_difference 11992 more_than_1_count 510 largest 65
+TIME ant o1 against o2 readings 10 to 20 summed_difference 17359 more_than_1_count 1029 largest 65
+TIME ant o1 against o2 readings 20 to 40 summed_difference 52640 more_than_1_count 2038 largest 164
+TIME ant o1 against o2 readings 40 to 80 summed_difference 241145 more_than_1_count 4098 largest 596
+TIME ant o1 against o2 readings 80 to 120 summed_difference 425668 more_than_1_count 4158 largest 1092
+TIME ant o1 against o2 readings 120 to 160 summed_difference 368919 more_than_1_count 4157 largest 1462
+TIME ant o1 against o2 readings 160 to 200 summed_difference 488157 more_than_1_count 4148 largest 2332
+PARTING ant o1 against o2 summed_difference 1612885 episodes 108 never_part 0 earliest 0 quarter 0 median 0 three_quarters 0 latest 8
+TIME ant o2 against o4 readings 0 to 5 summed_difference 3512 more_than_1_count 438 largest 23
+TIME ant o2 against o4 readings 5 to 10 summed_difference 6114 more_than_1_count 489 largest 33
+TIME ant o2 against o4 readings 10 to 20 summed_difference 9217 more_than_1_count 969 largest 33
+TIME ant o2 against o4 readings 20 to 40 summed_difference 30077 more_than_1_count 1935 largest 95
+TIME ant o2 against o4 readings 40 to 80 summed_difference 141699 more_than_1_count 3957 largest 343
+TIME ant o2 against o4 readings 80 to 120 summed_difference 279496 more_than_1_count 4069 largest 1084
+TIME ant o2 against o4 readings 120 to 160 summed_difference 267461 more_than_1_count 4073 largest 1201
+TIME ant o2 against o4 readings 160 to 200 summed_difference 287613 more_than_1_count 4054 largest 759
+PARTING ant o2 against o4 summed_difference 1025189 episodes 108 never_part 0 earliest 0 quarter 0 median 0 three_quarters 1 latest 12
+TIME ant o4 against o8 readings 0 to 5 summed_difference 1767 more_than_1_count 351 largest 12
+TIME ant o4 against o8 readings 5 to 10 summed_difference 3090 more_than_1_count 437 largest 17
+TIME ant o4 against o8 readings 10 to 20 summed_difference 4785 more_than_1_count 862 largest 17
+TIME ant o4 against o8 readings 20 to 40 summed_difference 15874 more_than_1_count 1745 largest 48
+TIME ant o4 against o8 readings 40 to 80 summed_difference 81189 more_than_1_count 3728 largest 348
+TIME ant o4 against o8 readings 80 to 120 summed_difference 183274 more_than_1_count 3890 largest 1094
+TIME ant o4 against o8 readings 120 to 160 summed_difference 171122 more_than_1_count 3895 largest 1126
+TIME ant o4 against o8 readings 160 to 200 summed_difference 217751 more_than_1_count 3871 largest 1218
+PARTING ant o4 against o8 summed_difference 678852 episodes 108 never_part 0 earliest 0 quarter 0 median 1 three_quarters 3 latest 13
+TIME ant o8 against o16 readings 0 to 5 summed_difference 887 more_than_1_count 225 largest 6
+TIME ant o8 against o16 readings 5 to 10 summed_difference 1594 more_than_1_count 373 largest 9
+TIME ant o8 against o16 readings 10 to 20 summed_difference 2443 more_than_1_count 660 largest 9
+TIME ant o8 against o16 readings 20 to 40 summed_difference 8287 more_than_1_count 1433 largest 25
+TIME ant o8 against o16 readings 40 to 80 summed_difference 43403 more_than_1_count 3314 largest 191
+TIME ant o8 against o16 readings 80 to 120 summed_difference 101946 more_than_1_count 3546 largest 533
+TIME ant o8 against o16 readings 120 to 160 summed_difference 104305 more_than_1_count 3539 largest 524
+TIME ant o8 against o16 readings 160 to 200 summed_difference 122275 more_than_1_count 3587 largest 998
+PARTING ant o8 against o16 summed_difference 385140 episodes 108 never_part 0 earliest 0 quarter 1 median 3 three_quarters 6 latest 19
+CELL ant O fold 0
+  gap o1 against o2 ; plain 10218317
+  gap o2 against o4 ; plain 6246692
+  gap o4 against o8 ; plain 3298728
+  gap o8 against o16 ; plain 1739011
+  plain_in_order 1
+CELL ant O fold 1
+  gap o1 against o2 ; plain 12646431
+  gap o2 against o4 ; plain 8503128
+  gap o4 against o8 ; plain 6499629
+  gap o8 against o16 ; plain 3683899
+  plain_in_order 1
+CELL ant O fold 2
+  gap o1 against o2 ; plain 10287708
+  gap o2 against o4 ; plain 6252855
+  gap o4 against o8 ; plain 4200276
+  gap o8 against o16 ; plain 2446547
+  plain_in_order 1
+PLAIN ant O folds_in_order 3

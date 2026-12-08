@@ -1,0 +1,168 @@
+diff --git a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/contact/contact_utils.h b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/contact/contact_utils.h
+index 6766b44d..0128e699 100644
+--- a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/contact/contact_utils.h
++++ b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/contact/contact_utils.h
+@@ -489,8 +489,10 @@ struct ContactDetectionResult {
+    * @brief C6 (Senua, SUPERDEX_CLOUD_FRICTION_AGGREGATE): the factor each contact's Coulomb and viscous normal force
+    * is scaled by, so that a colliding sample touching several collider points takes one friction law on its net
+    * normal force: |sum of w F| over the sum of w |F| across the sample's contacts (w the collider weight, F the
+-   * penalty force), 1 for a sample with one contact. Empty unless the switch is on and some sample has
+-   * more than one contact (point-cloud contact); filled after each collision detection pass at TimeStep::Current.
++   * penalty force), 1 for a sample with one contact. A sample pinched between layers of the collider (contacts more
++   * than 90 degrees apart) takes one law per layer (see FillSenuaCloudFrictionScale). Empty unless the switch is on
++   * and some sample has more than one contact (point-cloud contact); filled after each collision detection pass at
++   * TimeStep::Current.
+    */
+   DynamicArray<real> senuaFrictionScale = {};
+ 
+@@ -1440,6 +1442,11 @@ MOCHI_FORCE_INLINE void ComputeBatchContactDissipationForceDForce(
+           // C7: the energy takes the factor its force takes (C1's energyFriction has it through fFriction)
+           energyFactor = energyFactor * StaticCast<Vd>(gradScale);
+         }
++        if (frictionScale && !stepNormalFriction) {
++          // C6: the energy takes the factor its force takes, with C7's when both are on (C1's energyFriction has it
++          // through fFriction)
++          energyFactor = energyFactor * StaticCast<Vd>(*frictionScale);
++        }
+         if (stickRate > 0_r) {
+           // the damped stick: the energy loses the factor its derivative gains
+           double const stickScale = 1.0 / (1.0 + static_cast<double>(stickRate));
+@@ -1554,6 +1561,9 @@ MOCHI_FORCE_INLINE void ComputeBatchContactDissipationForceDForce(
+             if (sdfGradScaled && !stepNormalFriction) {
+               dEnergyFactor = gradScale * dEnergyFactor; // C7, as the energy factor
+             }
++            if (frictionScale && !stepNormalFriction) {
++              dEnergyFactor = *frictionScale * dEnergyFactor; // C6, as the energy factor
++            }
+             // C1G (C1GradientsOn): C1's Coulomb friction takes the step's normal force, not the stage-start
+             // one, so the stage-start load's derivative (dFPenalty times this factor, below) is no part of
+             // its GradTarget::Previous derivative; its energy factor is energyFriction, already out of the
+@@ -1624,6 +1634,9 @@ MOCHI_FORCE_INLINE void ComputeBatchContactDissipationForceDForce(
+         if (sdfGradScaled) {
+           viscousEnergy = viscousEnergy * StaticCast<Vd>(gradScale); // C7: as its force (fViscous)
+         }
++        if (frictionScale) {
++          viscousEnergy = viscousEnergy * StaticCast<Vd>(*frictionScale); // C6: as its force (fViscous)
++        }
+         energyFactor += viscousEnergy;
+       } else {
+         energyFactor +=
+@@ -1668,6 +1681,9 @@ MOCHI_FORCE_INLINE void ComputeBatchContactDissipationForceDForce(
+             if (sdfGradScaled) {
+               dViscous = gradScale * dViscous; // C7, as the viscous energy
+             }
++            if (frictionScale) {
++              dViscous = *frictionScale * dViscous; // C6, as the viscous energy
++            }
+             dEnergyFactor += dViscous;
+           } else {
+             dEnergyFactor += viscousCoefficient * pRelT;
+diff --git a/superdex_physics/libraries/mochi/mochi_core/src/contact/contact_utils.cpp b/superdex_physics/libraries/mochi/mochi_core/src/contact/contact_utils.cpp
+index a12338a5..2835e638 100644
+--- a/superdex_physics/libraries/mochi/mochi_core/src/contact/contact_utils.cpp
++++ b/superdex_physics/libraries/mochi/mochi_core/src/contact/contact_utils.cpp
+@@ -1951,32 +1951,85 @@ void mochi::FillSenuaCloudFrictionScale(
+       contactQuery, penaltyOnly, config, 1_r, /*assemEnergy*/ false, /*assemForce*/ true,
+       /*assemDForce*/ false, /*assemDForceAnchor*/ false, response);
+ 
+-  // Per colliding sample: the net force, the sum of the forces' sizes, and the number of contacts.
++  // The contacts of each colliding sample, in order (a counting sort on the sample index).
+   int numSamples = 0;
+   for (int const s : contactQuery.sampleIndices) {
+     numSamples = Max(numSamples, s + 1);
+   }
+-  std::vector<double> netX(numSamples, 0.0), netY(numSamples, 0.0), netZ(numSamples, 0.0);
+-  std::vector<double> sumSize(numSamples, 0.0);
+-  std::vector<int> count(numSamples, 0);
+-  for (int c = 0; c < numContacts; ++c) {
+-    int const s = contactQuery.sampleIndices[c];
+-    double const fx = response.force[c][0], fy = response.force[c][1], fz = response.force[c][2];
+-    netX[s] += fx;
+-    netY[s] += fy;
+-    netZ[s] += fz;
+-    sumSize[s] += std::sqrt(fx * fx + fy * fy + fz * fz);
+-    ++count[s];
++  std::vector<int> first(static_cast<size_t>(numSamples) + 1, 0);
++  for (int const s : contactQuery.sampleIndices) {
++    ++first[static_cast<size_t>(s) + 1];
++  }
++  for (int s = 0; s < numSamples; ++s) {
++    first[static_cast<size_t>(s) + 1] += first[static_cast<size_t>(s)];
+   }
++  std::vector<int> order(static_cast<size_t>(numContacts));
++  {
++    std::vector<int> next(first.begin(), first.end() - 1);
++    for (int c = 0; c < numContacts; ++c) {
++      order[static_cast<size_t>(next[static_cast<size_t>(contactQuery.sampleIndices[c])]++)] = c;
++    }
++  }
++  auto const size = [&](int c) {
++    double const fx = response.force[c][0], fy = response.force[c][1], fz = response.force[c][2];
++    return std::sqrt(fx * fx + fy * fy + fz * fz);
++  };
++
++  // C6, third form (the deeper dive's Study 72): one friction law per layer of the collider a sample touches. The
++  // points of one layer of a surface (or of a rod's line) within range of a sample all lie on one side of it, seen
++  // from the sample within 90 degrees of the nearest (its strongest contact), so a layer's contacts are the strongest
++  // contact not yet taken and every other untaken contact of the sample whose normal is within 90 degrees of its
++  // normal; each layer's contacts take the scale |sum of F| / sum of |F| over that layer. A sample touching one layer
++  // (every sample on a sheet or a rod) gets one scale over all its contacts, as in the first form; a sample pinched
++  // between two layers of one collider (a folded sheet) gets one per layer, where the first form summed the two
++  // layers' opposing forces and so took nearly all friction away (Coulomb's law takes each layer's normal force).
+   contactQuery.senuaFrictionScale.resize(numContacts);
+-  for (int c = 0; c < numContacts; ++c) {
+-    int const s = contactQuery.sampleIndices[c];
+-    real scale = 1_r; // exactly 1 for a sample with one contact, or no force
+-    if (count[s] > 1 && sumSize[s] > 0.0) {
+-      double const net = std::sqrt(netX[s] * netX[s] + netY[s] * netY[s] + netZ[s] * netZ[s]);
+-      scale = static_cast<real>(Min(1.0, net / sumSize[s]));
++  std::fill(contactQuery.senuaFrictionScale.begin(), contactQuery.senuaFrictionScale.end(), 1_r);
++  std::vector<char> taken(static_cast<size_t>(numContacts), 0);
++  std::vector<int> layer;
++  for (int s = 0; s < numSamples; ++s) {
++    int const begin = first[static_cast<size_t>(s)], end = first[static_cast<size_t>(s) + 1];
++    if (end - begin < 2) {
++      continue; // exactly 1 for a sample with one contact
++    }
++    for (;;) {
++      int lead = -1;
++      double leadSize = -1.0;
++      for (int k = begin; k < end; ++k) {
++        int const c = order[static_cast<size_t>(k)];
++        if (!taken[static_cast<size_t>(c)] && size(c) > leadSize) {
++          lead = c;
++          leadSize = size(c);
++        }
++      }
++      if (lead < 0) {
++        break;
++      }
++      Real3 const& leadNormal = contactQuery.sdfInfo.grad[lead];
++      layer.clear();
++      double netX = 0.0, netY = 0.0, netZ = 0.0, sumSize = 0.0;
++      for (int k = begin; k < end; ++k) {
++        int const c = order[static_cast<size_t>(k)];
++        Real3 const& normal = contactQuery.sdfInfo.grad[c];
++        if (taken[static_cast<size_t>(c)] ||
++            (c != lead &&
++             normal[0] * leadNormal[0] + normal[1] * leadNormal[1] + normal[2] * leadNormal[2] <= 0_r)) {
++          continue;
++        }
++        taken[static_cast<size_t>(c)] = 1;
++        layer.push_back(c);
++        netX += response.force[c][0];
++        netY += response.force[c][1];
++        netZ += response.force[c][2];
++        sumSize += size(c);
++      }
++      if (isize(layer) > 1 && sumSize > 0.0) { // else exactly 1: one contact, or no force
++        real const scale = static_cast<real>(Min(1.0, std::sqrt(netX * netX + netY * netY + netZ * netZ) / sumSize));
++        for (int const c : layer) {
++          contactQuery.senuaFrictionScale[static_cast<size_t>(c)] = scale;
++        }
++      }
+     }
+-    contactQuery.senuaFrictionScale[c] = scale;
+   }
+ }
+ 

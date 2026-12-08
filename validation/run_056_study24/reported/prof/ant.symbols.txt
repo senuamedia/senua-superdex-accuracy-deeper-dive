@@ -1,0 +1,56 @@
+    10.30%  [.] CalcBoundingSphereWelzl(mochi::Span<mochi::NdArray<float, 3ul> const, unsigned long>, unsigned long, std::array<mochi::Simd<float, 4, mochi::SimdConcept>, 4ul>&, unsigned long, mochi::
+     7.98%  [.] std::set<int, std::less<int>, std::allocator<int> >::set<int const*>(int const*, int const*)                                                                                            
+     6.89%  [.] mochi::TetrahedralMesh::TetrahedralMesh(mochi::Span<mochi::NdArray<float, 3ul> const, unsigned long> const&, mochi::Span<mochi::NdArray<int, 4ul> const, unsigned long> const&)         
+     4.62%  [.] mochi::FindAllEdges(mochi::Span<int const, unsigned long>, int)                                                                                                                         
+     3.84%  [.] mochi::SimplicialMesh::BuildSimplicialMeshAdjacency(unsigned long, mochi::Span<int const, unsigned long>, int)                                                                          
+     3.57%  [.] mochi::TriangularMesh::TriangularMesh(mochi::Span<mochi::NdArray<float, 3ul> const, unsigned long>, mochi::Span<mochi::NdArray<int, 3ul> const, unsigned long>)                         
+     2.81%  [.] __gnu_cxx::__normal_iterator<mochi::NdArray<int, 2ul>*, std::vector<mochi::NdArray<int, 2ul>, std::allocator<mochi::NdArray<int, 2ul> > > > std::__unguarded_partition_pivot<__gnu_cxx::
+     2.24%  [.] int* std::__stable_partition_adaptive<int*, int*, __gnu_cxx::__ops::_Iter_pred<PartitionPow2<8>(mochi::Span<mochi::NdArray<float, 3ul> const, unsigned long>, mochi::Span<int, unsigned 
+     1.74%  [.] mochi::RigidContactSums mochi::ComputeRigidContactSums<(mochi::GradTarget)0>(mochi::Interval<int>, mochi::ContactDetectionResult const&, mochi::ContactParams const&, mochi::ContactEval
+     1.74%  [.] malloc                                                                                                                                                                                  
+     1.45%  [.] void std::vector<int, std::allocator<int> >::_M_range_insert<std::__detail::_Node_const_iterator<int, true, false> >(__gnu_cxx::__normal_iterator<int*, std::vector<int, std::allocator<
+     1.20%  [.] CalcBoundingSphereBestInPlace(mochi::Span<mochi::NdArray<float, 3ul>, unsigned long>)                                                                                                   
+     1.11%  [.] std::_Rb_tree_decrement(std::_Rb_tree_node_base*)                                                                                                                                       
+     1.08%  [.] mochi::CollisionDetectionPipeline<(mochi::TimeStep)1>(entt::basic_registry<entt::entity>&, mochi::CIslandDescendants const&)::{lambda(entt::entity)#1}::operator()(entt::entity) const  
+     1.08%  [.] void std::__final_insertion_sort<__gnu_cxx::__normal_iterator<mochi::NdArray<int, 2ul>*, std::vector<mochi::NdArray<int, 2ul>, std::allocator<mochi::NdArray<int, 2ul> > > >, __gnu_cxx:
+     0.97%  [.] void std::__final_insertion_sort<__gnu_cxx::__normal_iterator<int*, std::vector<int, std::allocator<int> > >, __gnu_cxx::__ops::_Iter_less_iter>(__gnu_cxx::__normal_iterator<int*, std:
+     0.95%  [.] mochi::articulated::compound::EntityAssemble(mochi::AssemblyParams const&, entt::get_t<mochi::TagArticulatedActor>, mochi::ecs::PartialRegistryRead<mochi::CActorSnle const, mochi::CDof
+     0.84%  [.] 0x00000000000a9bbd                                                                                                                                                                      
+     0.83%  [.] cfree                                                                                                                                                                                   
+     0.72%  [.] mochi::CollisionDetectionPipeline<(mochi::TimeStep)1>(entt::basic_registry<entt::entity>&, mochi::CIslandDescendants const&)::{lambda(entt::entity)#2}::operator()(entt::entity) const  
+     0.62%  [.] mochi::CalcAabbWithSortedIndices(mochi::Span<mochi::NdArray<float, 3ul> const, unsigned long>, mochi::Span<int const, unsigned long>)                                                   
+     0.62%  [.] std::_Hashtable<int, int, std::allocator<int>, std::__detail::_Identity, std::equal_to<int>, std::hash<int>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std
+     0.60%  [.] 0x00000000000a9cc6                                                                                                                                                                      
+     0.59%  [.] std::_Hashtable<int, int, std::allocator<int>, std::__detail::_Identity, std::equal_to<int>, std::hash<int>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std
+     0.59%  [.] InitRigidActor_Dynamic(entt::basic_registry<entt::entity>&, entt::entity, mochi::RigidActorParams const&, bool, mochi::Shape const*, mochi::Error&)                                     
+     0.58%  [.] _ZNK5mochi3ecs18ForEachInvokerImplIN4entt9type_listIJEEEJSt17reference_wrapperIKNS_14AssemblyParamsEEEE24InvokeForEachEntityInSetIPFvRS7_NS2_6entityERNS_10CActorSnleENS2_5get_tIJNS_13T
+     0.58%  [.] std::_Rb_tree_insert_and_rebalance(bool, std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node_base&)                                                                  
+     0.56%  [.] std::_Hashtable<mochi::NdArray<int, 2ul>, mochi::NdArray<int, 2ul>, std::allocator<mochi::NdArray<int, 2ul> >, std::__detail::_Identity, std::equal_to<mochi::NdArray<int, 2ul> >, mochi
+     0.55%  [.] mochi::solver::AssembleIslandPipeline(entt::basic_registry<entt::entity>&, entt::entity, mochi::AssemblyParams const&, mochi::SnleProblem<float>&)                                      
+     0.54%  [.] 0x00000000001a1efa                                                                                                                                                                      
+     0.53%  [.] mochi::rigid::EntityAssemble(mochi::AssemblyParams const&, entt::entity, mochi::CActorSnle&, entt::get_t<mochi::TagRigidActor>, mochi::ecs::PartialRegistryRead<mochi::CContactPairParam
+     0.52%  [.] void mochi::SphereTree<8>::FindIntersectingSamplesFn<mochi::SphereTree<8>::FindIntersectingSamples<mochi::Plane>(mochi::Plane const&, mochi::DynamicArray<int>&) const::{lambda(auto:1 c
+     0.51%  [.] mochi::ArticulatedJacobian::Update(mochi::Span<mochi::NdArray<float, 3ul> const, unsigned long>, mochi::Span<mochi::ArticulatedRestTransform const, unsigned long>, mochi::TransformRT c
+     0.51%  [.] void mochi::AddRigidBodyInertiaFromMerit<(mochi::GradTarget)0, true, mochi::NdArray<mochi::Simd<float, 4, mochi::SimdConcept>, 3ul> >(float, mochi::NdArray<mochi::Simd<float, 4, mochi:
+     0.47%  [.] mochi::SimplicialMesh::SimplicialMesh(mochi::Span<mochi::NdArray<float, 3ul> const, unsigned long> const&, mochi::Span<int const, unsigned long> const&, int)                           
+     0.47%  [.] void DetectCollisionsWithSingleCollider<(mochi::TimeStep)1, false>(entt::basic_registry<entt::entity> const&, entt::entity, mochi::ContactSamples const&, std::variant<mochi::Sphere, mo
+     0.47%  [.] mochi::ContactJacobiansPipeline(entt::basic_registry<entt::entity>&, mochi::GradTarget, mochi::CIslandDescendants const&, mochi::TaskSemaphore const&)                                  
+     0.47%  [.] mochi::FillFrictionAnchorOffsets(mochi::CFrictionAnchorIndex<(mochi::AnchorSet)0> const&, mochi::Span<mochi::FrictionAnchor const, unsigned long>, mochi::ActiveCollision&, int&)       
+     0.45%  [.] void std::__introsort_loop<__gnu_cxx::__normal_iterator<int*, std::vector<int, std::allocator<int> > >, long, __gnu_cxx::__ops::_Iter_less_iter>(__gnu_cxx::__normal_iterator<int*, std:
+     0.45%  [.] void mochi::AddRigidBodyInertiaFromMerit<(mochi::GradTarget)0, false, mochi::NdArray<mochi::Simd<float, 4, mochi::SimdConcept>, 3ul> >(float, mochi::NdArray<mochi::Simd<float, 4, mochi
+     0.45%  [.] std::__detail::_Prime_rehash_policy::_M_need_rehash(unsigned long, unsigned long, unsigned long) const                                                                                  
+     0.44%  [.] std::_Hashtable<mochi::NdArray<int, 2ul>, mochi::NdArray<int, 2ul>, std::allocator<mochi::NdArray<int, 2ul> >, std::__detail::_Identity, std::equal_to<mochi::NdArray<int, 2ul> >, mochi
+     0.39%  [.] mochi::SphereTree<8>::FromPoints(mochi::Span<mochi::NdArray<float, 3ul> const, unsigned long>, int)                                                                                     
+     0.38%  [.] operator new(unsigned long)                                                                                                                                                             
+     0.38%  [.] _ZN5mochi18FindPointContactsTITkNS_25FindPointContactsColliderENS_5PlaneEEEvNS_4SpanIKNS_7NdArrayIfLm3EJEEEmEEPKT_RKNS_22ContactDetectionParamsERKNS_11TransformRTERNS_12DynamicArrayIiE
+     0.38%  [.] void mochi::rigid::SetupActiveCollisionNormals<false>(entt::get_t<mochi::TagRigidActor>, mochi::ecs::CtxGlobal<mochi::CSimulationParams const>, mochi::CContactSamples<(mochi::TimeStep)
+     0.37%  [.] mochi::articulated::ComputeTransformsFromReducedPose(mochi::Span<mochi::ArticulatedJointType const, unsigned long>, mochi::Span<mochi::NdArray<float, 3ul> const, unsigned long>, mochi:
+     0.37%  [.] void std::__introsort_loop<__gnu_cxx::__normal_iterator<mochi::TetrahedralMesh::BoundaryFaceInfo*, std::vector<mochi::TetrahedralMesh::BoundaryFaceInfo, std::allocator<mochi::Tetrahedr
+     0.36%  [.] void mochi::AssembleConstraint<(mochi::GradTarget)0>(entt::basic_registry<entt::entity>&, entt::entity, mochi::AssemblyParams const&, mochi::CCompoundConstraintSnle&)                  
+     0.33%  [.] 0x00000000000a9ba9                                                                                                                                                                      
+     0.33%  [.] mochi::TaskSemaphore::TaskSemaphore(int)                                                                                                                                                
+     0.31%  [.] void EvalConstraintImpl<(mochi::TimeStep)1>(mochi::ecs::PartialRegistryRead<mochi::CArticulatedReducedPose<(mochi::TimeStep)1> const, mochi::CArticulatedReducedPose<(mochi::TimeStep)0>
+     0.30%  [.] 0x00000000000ab895                                                                                                                                                                      
+     0.30%  [.] void mochi::AppendActorRowsToGlobalSparseMatrix<float>(int, mochi::SparseMatrixViewType_<float const, int, int>::type, mochi::SparseMatrixViewType_<float const, int, int>::type, mochi:
+
+

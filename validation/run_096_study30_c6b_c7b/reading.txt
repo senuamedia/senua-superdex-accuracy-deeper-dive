@@ -1,0 +1,44 @@
+C6 cloud step 1/1 L landing 26986 slide 0
+C6 cloud step 1/1 A landing 23253 slide 0
+C6 cloud step 1/1 B landing 23253 slide 0
+C6 cloud step 1/4 L landing 17222 slide -7
+C6 cloud step 1/4 A landing 16407 slide 670
+C6 cloud step 1/4 B landing 16407 slide 670
+RULE R_C6b_A_landing_friction_above_1.01_mu_at_either_step : HELD
+RULE K_C6b_B_landing_and_slide_within_1_in_100_of_mu_both_steps : FAILED
+S C6b_B_plane_as_A plays 4 differ 0 : HELD
+C7 cloud grid 1/4 step 1/1 L landing 12978 slide 0
+C7 cloud grid 1/4 step 1/1 A landing 10736 slide 0
+C7 cloud grid 1/4 step 1/1 B landing 10712 slide 0
+C7 cloud grid 1/4 step 1/4 L landing 6292 slide 1711
+C7 cloud grid 1/4 step 1/4 A landing 6649 slide 1982
+C7 cloud grid 1/4 step 1/4 B landing 6580 slide 2025
+C7 cloud grid 1/16 step 1/1 L landing 13843 slide 0
+C7 cloud grid 1/16 step 1/1 A landing 12067 slide 0
+C7 cloud grid 1/16 step 1/1 B landing 12064 slide 0
+C7 cloud grid 1/16 step 1/4 L landing 9833 slide 0
+C7 cloud grid 1/16 step 1/4 A landing 9815 slide 0
+C7 cloud grid 1/16 step 1/4 B landing 9896 slide 0
+RULE R_C7b_A_coarse_grid_friction_above_1.01_mu : HELD
+RULE K_C7b_B_within_1_in_100_of_mu_both_grids_and_steps : FAILED
+S C7b_B_plane_as_A plays 8 differ 0 : HELD
+I P21_A_as_run059_L s1 plays 78 differ 0 : HELD
+I P21_A_as_run059_L s2 plays 56 differ 0 : HELD
+I P21_A_as_run059_L items plays 8 differ 0 : HELD
+I P21_A_as_run059_L arm_stock plays 9 differ 0 : HELD
+I P21_A_as_run059_L arm_final plays 9 differ 0 : HELD
+I P21_A_as_run059_L chain_off plays 6 differ 0 : HELD
+I P21_A_as_run059_L chain_final plays 6 differ 0 : HELD
+I P21_A_as_run059_L chain_tight plays 3 differ 0 : HELD
+I P21_A_as_run059_L joints_stock plays 5 differ 0 : HELD
+I P21_A_as_run059_L joints_final plays 18 differ 0 : HELD
+I P21_A_as_run059_L limits_final plays 10 differ 0 : HELD
+I P21_A_as_run059_L cloud_stock plays 7 differ 0 : HELD
+I P21_A_as_run059_L cloud_final plays 7 differ 0 : HELD
+I P21_A_as_run059_L deform_stock plays 24 differ 0 : HELD
+I P21_A_as_run059_L deform_final plays 12 differ 0 : HELD
+I P21_A_as_run059_L grip_stock plays 4 differ 0 : HELD
+I P21_A_as_run059_L grip_final plays 4 differ 0 : HELD
+DECISION C6 (second form, amendment 4) : NOT VALIDATED (K failed: B byte for byte A on every cloth play; the fix does not act because no sample on the cloth floor has more than one contact, validation/trace_cloud_contact). R held on A (landing 23,253 and 16,407 per 10,000 against 4,580), but on another cause: tilted normal forces from the point cloud's sphere-centre normals (the same trace), not C6's mechanism.
+DECISION C7 (amendment 3, with C6 on) : NOT READ (C6 not validated, as amendment 3 sets). For the record: C7's switch moves the cloth readings by under 1.1% (10,736 to 10,712; 6,649 to 6,580; 9,815 to 9,896), and the excess it was meant to read is the tilted normals, not the grid gradient.
+CORRECTION (same day, validation/trace_c6_detection): the cloth floor's contacts are cloth nodes against the cube's distance field; no point-cloud collider takes part, so C6 cannot act there; the excess is the cube's edges meeting held cloth nodes, not point-cloud normals.

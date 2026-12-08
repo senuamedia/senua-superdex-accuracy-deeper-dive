@@ -1,0 +1,2 @@
+STATS stop_reasons iteration_limit 0 step_floor 0 failed_linear_solve 0 no_improvement 0 elapsed_time 0 unnamed 0 of_stopped 0
+STATS contact dt 0.01 h0 0.081 vx0 2.45 mu 0.385 lock 1 mass 1.4 radius 0.0405 steps 30 converged 30 stopped 0 diverged 0 most_iterations 8 real_bits 64 extra floor=cloud pcquad=q6

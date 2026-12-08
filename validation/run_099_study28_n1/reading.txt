@@ -1,0 +1,45 @@
+N1 hold dirk23 step 1/1: L 10558 A 10558 B 0 um/s
+N1 hold dirk23 step 1/16: L 10558 A 10558 B 16 um/s
+N1 hold sdirk12 step 1/1: L 10557 A 10557 B -49 um/s
+N1 hold sdirk12 step 1/16: L 10557 A 10557 B 18 um/s
+N1 hold sdirk22 step 1/1: L 10557 A 10557 B 6 um/s
+N1 hold sdirk22 step 1/16: L 10558 A 10558 B 10 um/s
+RULE R_N1_L_some_hold_moves_more_than_1000_um_s : HELD
+RULE K_N1_B_all_six_holds_at_most_10_um_s : FAILED
+S N1_B_be_bdf2_dirk22_holds_as_A plays 6 differ 0 : HELD
+I P23_A_as_run059_L s1 plays 78 differ 0 : HELD
+S N1_B_as_A s1 plays 78 differ 0 : HELD
+I P23_A_as_run059_L s2 plays 56 differ 0 : HELD
+S N1_B_as_A s2 plays 56 differ 0 : HELD
+I P23_A_as_run059_L items plays 8 differ 0 : HELD
+S N1_B_as_A items plays 8 differ 0 : HELD
+I P23_A_as_run059_L arm_stock plays 9 differ 0 : HELD
+S N1_B_as_A arm_stock plays 9 differ 0 : HELD
+I P23_A_as_run059_L arm_final plays 9 differ 0 : HELD
+S N1_B_as_A arm_final plays 9 differ 0 : HELD
+I P23_A_as_run059_L chain_off plays 6 differ 0 : HELD
+S N1_B_as_A chain_off plays 6 differ 0 : HELD
+I P23_A_as_run059_L chain_final plays 6 differ 0 : HELD
+S N1_B_as_A chain_final plays 6 differ 0 : HELD
+I P23_A_as_run059_L chain_tight plays 3 differ 0 : HELD
+S N1_B_as_A chain_tight plays 3 differ 0 : HELD
+I P23_A_as_run059_L joints_stock plays 5 differ 0 : HELD
+S N1_B_as_A joints_stock plays 5 differ 0 : HELD
+I P23_A_as_run059_L joints_final plays 18 differ 0 : HELD
+S N1_B_as_A joints_final plays 18 differ 0 : HELD
+I P23_A_as_run059_L limits_final plays 10 differ 0 : HELD
+S N1_B_as_A limits_final plays 10 differ 0 : HELD
+I P23_A_as_run059_L cloud_stock plays 7 differ 0 : HELD
+S N1_B_as_A cloud_stock plays 7 differ 0 : HELD
+I P23_A_as_run059_L cloud_final plays 7 differ 0 : HELD
+S N1_B_as_A cloud_final plays 7 differ 0 : HELD
+I P23_A_as_run059_L deform_stock plays 24 differ 0 : HELD
+S N1_B_as_A deform_stock plays 24 differ 0 : HELD
+I P23_A_as_run059_L deform_final plays 12 differ 0 : HELD
+S N1_B_as_A deform_final plays 12 differ 0 : HELD
+I P23_A_as_run059_L grip_stock plays 4 differ 0 : HELD
+S N1_B_as_A grip_stock plays 4 differ 0 : HELD
+I P23_A_as_run059_L grip_final plays 4 differ 0 : HELD
+S N1_B_as_A grip_final plays 4 differ 0 : HELD
+Sideways speed on B (um/s at 1.0, 1.25, 1.5, 1.75, 2.0 s): dirk23 1/1 0 0 0 0 0; sdirk12 1/1 -6077 1803 8279 5899 -4486; sdirk22 1/1 1296 -8004 -3138 8538 2864; dirk23 1/16 -597 426 2187 4419 6571; sdirk12 1/16 -4041 -5660 -6942 -7879 -8492. On L: 10558 at every sample (a steady creep).
+DECISION N1 : NOT VALIDATED (K failed: 16, 49 and 18 um/s against 10). N1 removes the creep (10,558 um/s on v1.1.0 at every method and step; on B the mean is within 49 um/s of 0 and DIRK23 at the shipped step holds exactly), but under the methods that conserve energy the held cube oscillates on its friction anchors at up to 8.5 mm/s, undamped, and the 1 s to 2 s mean catches that oscillation mid-cycle. S held (be, bdf2, dirk22 byte for byte; P23's 17 parts with N1 on byte for byte A's), and I held.

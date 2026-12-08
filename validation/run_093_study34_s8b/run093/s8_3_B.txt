@@ -1,0 +1,1 @@
+CONTACT dt_ns 10000000 h0_nm 350000000 vx0_ums 730000 mu_ppm 0 mass_g 2237 steps 100

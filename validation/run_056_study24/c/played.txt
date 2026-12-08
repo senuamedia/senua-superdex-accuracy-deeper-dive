@@ -1,0 +1,8 @@
+PLAYED arm
+PLAYED joints
+PLAYED cloud
+deform stock played on tools/sdx_deform64_stock
+PLAYED deform
+grip stock played on tools/sdx_grip64_stock
+PLAYED grip
+PLAYED bench

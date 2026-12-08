@@ -1,0 +1,56 @@
+premise ldlt A steps 20 conv 0 stop 20 div 0 stop_r3 20 stop_r2 0 nonfinite 0 nonfinite_stopped 0
+premise ldlt B steps 20 conv 0 stop 0 div 20 stop_r3 0 stop_r2 0 nonfinite 0 nonfinite_stopped 0
+premise lu A steps 20 conv 0 stop 20 div 0 stop_r3 0 stop_r2 20 nonfinite 0 nonfinite_stopped 0
+premise lu B steps 20 conv 0 stop 0 div 20 stop_r3 0 stop_r2 0 nonfinite 0 nonfinite_stopped 0
+premise cg A steps 20 conv 0 stop 20 div 0 stop_r3 0 stop_r2 20 nonfinite 0 nonfinite_stopped 0
+premise cg B steps 20 conv 0 stop 0 div 20 stop_r3 0 stop_r2 0 nonfinite 0 nonfinite_stopped 0
+premise cgnone A steps 20 conv 0 stop 20 div 0 stop_r3 18 stop_r2 2 nonfinite 0 nonfinite_stopped 0
+premise cgnone B steps 20 conv 0 stop 0 div 20 stop_r3 0 stop_r2 0 nonfinite 0 nonfinite_stopped 0
+premise nan A steps 20 conv 0 stop 20 div 0 stop_r3 20 stop_r2 0 nonfinite 20 nonfinite_stopped 20
+premise nan B steps 20 conv 0 stop 20 div 0 stop_r3 0 stop_r2 0 nonfinite 0 nonfinite_stopped 0
+premise nanex A steps 20 conv 0 stop 0 div 20 stop_r3 0 stop_r2 0 nonfinite 0 nonfinite_stopped 0
+premise nanex B steps 20 conv 0 stop 20 div 0 stop_r3 0 stop_r2 0 nonfinite 0 nonfinite_stopped 0
+premise eps A steps 20 conv 0 stop 20 div 0 stop_r3 0 stop_r2 0 nonfinite 0 nonfinite_stopped 0
+premise eps B steps 20 conv 0 stop 20 div 0 stop_r3 0 stop_r2 0 nonfinite 0 nonfinite_stopped 0
+premise soft A steps 30 conv 0 stop 30 div 0 stop_r3 0 stop_r2 0 nonfinite 0 nonfinite_stopped 0
+premise soft B steps 30 conv 27 stop 3 div 0 stop_r3 0 stop_r2 0 nonfinite 0 nonfinite_stopped 0
+premise soft200 A steps 30 conv 27 stop 3 div 0 stop_r3 0 stop_r2 0 nonfinite 0 nonfinite_stopped 0
+premise soft200 B steps 30 conv 30 stop 0 div 0 stop_r3 0 stop_r2 0 nonfinite 0 nonfinite_stopped 0
+premise soft1 A steps 30 conv 0 stop 30 div 0 stop_r3 0 stop_r2 0 nonfinite 0 nonfinite_stopped 0
+premise soft1 B steps 30 conv 0 stop 30 div 0 stop_r3 0 stop_r2 0 nonfinite 0 nonfinite_stopped 0
+unit A UNIT singular LDLT status Diverged iters 0 x 0,0,0 finite 1 bx 0
+unit A UNIT singular LU status Converged iters 0 x 1,1,0 finite 1 bx 2
+unit A UNIT singular CG status Diverged iters 2 x -nan,-nan,inf finite 0 bx -nan
+unit A UNIT indefinite LDLT status Converged iters 0 x 1,-2,0 finite 1 bx -3
+unit A UNIT indefinite LU status Converged iters 0 x 1,-2,0 finite 1 bx -3
+unit A UNIT indefinite CG status Converged iters 2 x 1.0000000000000004,-1.9999999999999996,0 finite 1 bx -2.9999999999999987
+unit A UNIT zero LDLT status Converged iters 0 x 1,-1 finite 1 bx 0
+unit A UNIT zero LU status Converged iters 0 x 1,-1 finite 1 bx 0
+unit A UNIT zero CG status Diverged iters 1 x inf,inf finite 0 bx inf
+unit B UNIT singular LDLT status Diverged iters 0 x 0,0,0 finite 1 bx 0
+unit B UNIT singular LU status Diverged iters 0 x 1,1,0 finite 1 bx 2
+unit B UNIT singular CG status Stopped iters 2 x 1.5,1.5,1.5 finite 1 bx 4.5
+unit B UNIT indefinite LDLT status Converged iters 0 x 1,-2,0 finite 1 bx -3
+unit B UNIT indefinite LU status Converged iters 0 x 1,-2,0 finite 1 bx -3
+unit B UNIT indefinite CG status Stopped iters 1 x 1,2,0 finite 1 bx 5
+unit B UNIT zero LDLT status Converged iters 0 x 1,-1 finite 1 bx 0
+unit B UNIT zero LU status Converged iters 0 x 1,-1 finite 1 bx 0
+unit B UNIT zero CG status Stopped iters 1 x 1,1 finite 1 bx 2
+RULE R70a_ldlt_failed_factorization_reported_Stopped_20_of_20 : HELD
+RULE R70b_lu_singular_system_reported_Stopped_20_of_20 : HELD
+RULE R70c_cg_failed_preconditioner_reported_Stopped_20_of_20 : HELD
+RULE R70d_nan_nonfinite_state_applied_and_reported_Stopped_20_of_20 : HELD
+RULE R70e_soft_cg_through_negative_curvature_0_of_30_converged : HELD
+RULE R70f_unit_LU_singular_Converged_CG_nonfinite_or_uphill : HELD
+RULE R70 : HELD
+RULE K70a_every_step_whose_linear_solve_fails_Diverged_20_of_20_ldlt_lu_cg_cgnone : HELD
+RULE K70b_no_step_Stopped_on_a_failed_linear_solve_any_premise_play : HELD
+RULE K70c_no_nonfinite_state_any_premise_play : HELD
+RULE K70d_unit_known_answers_exact : HELD
+RULE K70e_inverted_soft_cube_maxiter_200_converged_30_of_30 : HELD
+RULE K70 : HELD
+RULE S70a_well_posed_plays_B_byte_for_byte_A : HELD (plays 58 files 106 differ 0)
+RULE S70b_Meta_suites_same_verdicts_B_and_A : HELD (LOST 0 GAINED 0 COMPLETE yes; A: 4668 OK, LISTED 4941 GIVEN 4941; verdict files identical: yes)
+RULE S70 : HELD
+DECISION S6 : VALIDATED
+READ 2026-12-07T03:28:06Z

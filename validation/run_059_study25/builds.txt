@@ -1,0 +1,12 @@
+== L
+d0a7c2b519bf8b25b0b8400f4fcd2071b61a19509814b62be9d72952e5bf8d51  b-L/bin/libmochi_physics_double.so
+CXX_FLAGS = -O3 -DNDEBUG -std=gnu++20 -fPIC -fvisibility=hidden -ffunction-sections -fdata-sections -fstack-protector-strong -Wno-attributes -fsized-deallocation -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffp-contract=fast -fno-trapping-math -mbmi2 -mlzcnt -mpclmul -mfma -mf16c -mavx2 -fPIC -fdebug-types-section -ftrivial-auto-var-init=zero -fno-semantic-interposition
+== N
+4756a84734e3a9b7154f41aacf73f245c855abf836e848d5410ae43294dccba5  b-N/bin/libmochi_physics_double.so
+CXX_FLAGS = -O3 -DNDEBUG -std=gnu++20 -fPIC -fvisibility=hidden -ffunction-sections -fdata-sections -fstack-protector-strong -Wno-attributes -fsized-deallocation -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffp-contract=off -fno-trapping-math -mbmi2 -mlzcnt -mpclmul -mfma -mf16c -mavx2 -fPIC -fdebug-types-section -ftrivial-auto-var-init=zero -fno-semantic-interposition
+== O
+a66d5b89781ff06816713e759796e8379607c0e966e02ca9bcb7293dfb0ebfa9  b-O/bin/libmochi_physics_double.so
+CXX_FLAGS = -O2 -DNDEBUG -std=gnu++20 -fPIC -fvisibility=hidden -ffunction-sections -fdata-sections -fstack-protector-strong -Wno-attributes -fsized-deallocation -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffp-contract=fast -fno-trapping-math -mbmi2 -mlzcnt -mpclmul -mfma -mf16c -mavx2 -fPIC -fdebug-types-section -ftrivial-auto-var-init=zero -fno-semantic-interposition
+== P
+e5875e92145d0d910bf1dffdcab4dcd1e5c87d2a81426568ae009ca093d52199  b-P/bin/libmochi_physics_double.so
+CXX_FLAGS = -O3 -DNDEBUG -std=gnu++20 -fPIC -fvisibility=hidden -ffunction-sections -fdata-sections -fstack-protector-strong -Wno-attributes -fsized-deallocation -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffp-contract=fast -fno-trapping-math -mbmi2 -mlzcnt -mpclmul -mfma -mf16c -mavx2 -fPIC -fdebug-types-section -ftrivial-auto-var-init=zero -fno-semantic-interposition

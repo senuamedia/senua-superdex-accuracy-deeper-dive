@@ -1,0 +1,13 @@
+diff --git a/superdex_physics/libraries/mochi/cmake/settings.cmake b/superdex_physics/libraries/mochi/cmake/settings.cmake
+index a7c4a5e6..919badf2 100644
+--- a/superdex_physics/libraries/mochi/cmake/settings.cmake
++++ b/superdex_physics/libraries/mochi/cmake/settings.cmake
+@@ -131,7 +131,7 @@ if ((_mochi_compiler_clang AND NOT _mochi_compiler_clang_cl) OR _mochi_compiler_
+     # Floating-point
+     list(APPEND MOCHI_COMPILE_OPTIONS
+         $<$<CONFIG:Debug>:-ffp-contract=on>
+-        $<$<NOT:$<CONFIG:Debug>>:-ffp-contract=fast>
++        $<$<NOT:$<CONFIG:Debug>>:-ffp-contract=off>
+ 
+         "$<$<CONFIG:Debug>:-ftrapping-math>"
+         "$<$<NOT:$<CONFIG:Debug>>:-fno-trapping-math>"

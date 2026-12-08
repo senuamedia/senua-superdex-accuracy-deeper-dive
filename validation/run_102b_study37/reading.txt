@@ -1,0 +1,51 @@
+K on B: STUDY37 rule lines held 109 failed 9 ; patch F's (F1 to F6) held 13 failed 1 ; patch G's (G1 to G9) held 30 failed 0 ; values missing 1 ; measuring complete 1
+K on A: STUDY37 rule lines held 74 failed 44 ; patch F's (F1 to F6) held 10 failed 4 ; patch G's (G1 to G9) held 15 failed 15 ; values missing 1 ; measuring complete 1
+K on L: STUDY37 rule lines held 74 failed 44 ; patch F's (F1 to F6) held 10 failed 4 ; patch G's (G1 to G9) held 15 failed 15 ; values missing 1 ; measuring complete 1
+RULE K_study37_every_rule_on_B : FAILED
+  B failed | E0_F0_G0_parts_played | on A: FAILED | on L: FAILED
+  B failed | F3_K2_second_suite_all_seven | on A: FAILED | on L: FAILED
+  B failed | P2_slide_friction_within_1_in_100 | on A: FAILED | on L: FAILED
+  B failed | V2_arm_4.21_within_1_in_10000 | on A: FAILED | on L: FAILED
+  B failed | V2_arm_5.78_within_1_in_10000 | on A: FAILED | on L: FAILED
+  B failed | D5_stock_creeps_as_its_law_says | on A: FAILED | on L: FAILED
+  B failed | D6_stock_drifts | on A: FAILED | on L: FAILED
+  B failed | D8_no_step_stops_or_diverges | on A: HELD | on L: HELD
+  B failed | GR3_stock_lets_it_creep | on A: FAILED | on L: FAILED
+  B holds, A failed | F2_T05_within_1_in_100_of_the_law
+  B holds, A failed | F2_T10_passes
+  B holds, A failed | F3_K1_first_suite_all_ten
+  B holds, A failed | G2_one_arm_keeps_its_speed_1.75
+  B holds, A failed | G2_one_arm_keeps_its_speed_4.21
+  B holds, A failed | G2_one_arm_keeps_its_speed_5.78
+  B holds, A failed | G4_momentum_kept_solver_converged
+  B holds, A failed | G4_energy_drift_shipped_step
+  B holds, A failed | G4_energy_drift_quarter_step
+  B holds, A failed | G4_energy_drift_sixteenth_step
+  B holds, A failed | G5_energy
+  B holds, A failed | G5_momentum
+  B holds, A failed | G6_loss_under_gravity_1/1
+  B holds, A failed | G6_loss_under_gravity_1/4
+  B holds, A failed | G6_loss_under_gravity_1/16
+  B holds, A failed | G8_JT1_a_free_arm_keeps_its_speed
+  B holds, A failed | G8_J2_a_driven_arm
+  B holds, A failed | G8_J4_slip_at_its_right_answer
+  B holds, A failed | J1_a_free_arm_keeps_999_in_1000
+  B holds, A failed | L2_release_speed_damping_1
+  B holds, A failed | L2_release_speed_damping_2
+  B holds, A failed | L2_released_at_the_coarser_steps
+  B holds, A failed | L2_moving_at_the_end_damping_2
+  B holds, A failed | L3_lifted_off_the_limit
+  B holds, A failed | P2_slip_reaches_95_in_100
+  B holds, A failed | P2_friction_at_the_impact_within_1_in_25
+  B holds, A failed | P2_no_step_stops_at_the_iteration_limit
+  B holds, A failed | V2_arm_1.75_within_1_in_10000
+  B holds, A failed | V2_free_chain_energy
+  B holds, A failed | V2_free_chain_momentum
+  B holds, A failed | V4_cantilever_1_64_128_within_1_in_1000
+  B holds, A failed | V4_cantilever_1_32_within_1_in_200
+  B holds, A failed | V4_cantilever_2_64_128_within_1_in_1000
+  B holds, A failed | V4_cantilever_2_32_within_1_in_200
+  B holds, A failed | V4_cantilever_3_64_128_within_1_in_1000
+  B holds, A failed | V4_cantilever_3_32_within_1_in_200
+D8 traced (validation/run_102b_study37/d8trace: play_37.sh's deform part on P25 with every switch, with every switch but D4's, and with D4's alone): the shell slide and hold stop on 8 of 150 steps (dt 0.01) and 37 of 1,500 (dt 0.001) with every switch, on none without D4, and on 8 and 33 with D4 alone. D8's failure is D4's (SUPERDEX_OWN_SIDE_THICKNESS): validated on the cloth at rest (Study 30), it leaves a sliding or held cloth's solve stopping on some steps.
+DECISION Study 37 : NOT VALIDATED END TO END (K failed: 109 of 118 rules on B, against 74 on L and A). Of B's nine failures eight fail on L and A as well: E0 (the identity part replays the first record's v1.0.0 plays against files this repository does not carry; not played), F3_K2, P2's slide friction, V2's arm at 4.21 and 5.78 (1 in 10,000), and D5, D6, GR3 (rules on v1.0.0's stock defects, which v1.1.0's stock no longer shows). One is new with the fixes: D8, traced to D4. Thirty-five rules hold on B that fail on L. I held (every part of A byte for byte L's, 13 parts across runs 102 and 102b).

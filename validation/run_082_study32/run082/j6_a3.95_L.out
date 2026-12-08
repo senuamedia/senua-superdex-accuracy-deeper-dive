@@ -1,0 +1,2 @@
+J6TRIP set 3.95 from_links -2.33318531 direct 3.95 links 2
+STATS joint dt 0.01 mass 2.056 radius 0.0407 arm 0.371 angle0 3.95 gravity 0 dofs 1 steps 1 converged 1 stopped 0 diverged 0 most_iterations 0 real_bits 64 extra j6trip=1

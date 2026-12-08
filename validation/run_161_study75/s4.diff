@@ -1,0 +1,1262 @@
+diff --git a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/contact/contact_utils.h b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/contact/contact_utils.h
+index e63f196..88eca8c 100644
+--- a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/contact/contact_utils.h
++++ b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/contact/contact_utils.h
+@@ -511,6 +511,26 @@ struct ContactDetectionResult {
+   DynamicArray<int> senuaHoldSamples = {};
+   DynamicArray<real> senuaHoldLoads = {};
+ 
++  /**
++   * @brief S4 (Senua, SUPERDEX_FLOATING_ORIGIN): each contact's displacement since the stage start, in the collider's
++   * local space, formed from the differences of the colliding and collider poses (see FloatingOriginOn). Empty
++   * unless the switch is on and the collider is rigid (not mapped, not a point cloud); filled after each collision
++   * detection pass at TimeStep::Current. When filled, the collision response is given it as the relative motion in
++   * place of posColliding - posCollidingStageStart, its value in exact arithmetic.
++   */
++  DynamicArray<Real3> senuaDisplacement = {};
++
++  /**
++   * @brief S4 (Senua, SUPERDEX_FLOATING_ORIGIN): each contact's lever arm from the colliding rigid actor's centre of
++   * mass, in the collider's local space, Rc^T R (p - c) with R the colliding rotation, p the sample and c the centre of
++   * mass in the colliding actor's local space. Empty unless the switch is on, the colliding actor is rigid and the
++   * collider static; filled with senuaDisplacement. When filled, ComputeRigidContactSums (whose origin for such a pair
++   * is that centre of mass in the collider's space) takes it in place of posColliding - origin, its value in exact
++   * arithmetic, which far from the collider's origin is the difference of two positions rounded to the spacing
++   * there.
++   */
++  DynamicArray<Real3> senuaLeverArm = {};
++
+   void CheckSizes() const {
+ #define MOCHI_ASSERT_FULL(var) MOCHI_ASSERT_VERBOSE((var).size() == sampleIndices.size())
+ #define MOCHI_ASSERT_EMPTY_OR_FULL(var) \
+@@ -533,6 +553,8 @@ struct ContactDetectionResult {
+     MOCHI_ASSERT_EMPTY_OR_FULL(keepsAnchor);
+     MOCHI_ASSERT_EMPTY_OR_FULL(senuaFrictionScale);
+     MOCHI_ASSERT_EMPTY_OR_FULL(senuaHeldLoad);
++    MOCHI_ASSERT_EMPTY_OR_FULL(senuaDisplacement);
++    MOCHI_ASSERT_EMPTY_OR_FULL(senuaLeverArm);
+ #undef MOCHI_ASSERT_FULL
+ #undef MOCHI_ASSERT_EMPTY_OR_FULL
+ #undef MOCHI_ASSERT_EMPTY_ONE_OR_FULL
+@@ -558,6 +580,8 @@ struct ContactDetectionResult {
+     keepsAnchor.clear();
+     senuaFrictionScale.clear();
+     senuaHeldLoad.clear(); // C1G: the hold itself (senuaHoldSamples, senuaHoldLoads) is kept
++    senuaDisplacement.clear();
++    senuaLeverArm.clear();
+     isSdfGradUnitary = true;
+     isNormalCollidingUnitary = true;
+   }
+@@ -1197,6 +1221,22 @@ MOCHI_FORCE_INLINE BatchReal<kBatchSize> SdfGradFrictionScale(BatchReal3<kBatchS
+ }
+ 
+ 
++/**
++ * @brief S4: 32-bit precision away from the origin (SUPERDEX_FLOATING_ORIGIN).
++ * @details A float32 position 5 km out has a spacing of 0.49 mm, and contact and friction are formed from
++ * differences of such positions. With this on, an island of rigid bodies is solved about a floating origin near its
++ * bodies (mochi_solve.cpp, SenuaShiftIslandOrigin); friction and damping take each contact's displacement since the
++ * stage start, and a rigid body's contact torques their lever arms, as formed from the differences of the poses
++ * (ContactDetectionResult::senuaDisplacement and senuaLeverArm), not as differences of two collider-frame positions,
++ * which round to the spacing at the contact's distance from the collider's origin (a ground plane's origin is
++ * anywhere on it); and a plane is queried about its point under the colliding body (QueryBasicShape). The contact
++ * kernel itself is not changed: it is given the displacement in place of the two positions it subtracts.
++ */
++inline bool FloatingOriginOn() {
++  static bool const kOn = SenuaSwitchOn("SUPERDEX_FLOATING_ORIGIN");
++  return kOn;
++}
++
+ /** Whether any Senua contact correction is on; when none is, the shipped kernel runs. */
+ inline bool SenuaContactPatchOn() {
+   static bool const kOn = ContactDampingUnilateral() || FrictionOnFullNormalForce() ||
+diff --git a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/integration/integration_utils.h b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/integration/integration_utils.h
+index e25d67e..1d94ce6 100644
+--- a/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/integration/integration_utils.h
++++ b/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/integration/integration_utils.h
+@@ -161,6 +161,10 @@ struct TimeIntegratorState {
+   RowVector<real> aTilde = {}; // aTilde = A.Block(currentStage, 0, 1, currentStage) *
+                                //          Ainv.Block(0, 0, currentStage, currentStage)
+   RowVector<real> bTilde = {}; // bTilde = b * Inverse(A).
++  // S4 (Senua, SUPERDEX_FLOATING_ORIGIN): while the actor's island is solved about a floating origin, the origin's
++  // world position, by which static colliders are read (GetStaticColliderTransform). Not set otherwise.
++  bool senuaShifted = false;
++  real senuaOrigin[3] = {0, 0, 0};
+ };
+ 
+ [[nodiscard]] inline TimeIntegratorParams CreateTimeIntegratorParams(
+diff --git a/superdex_physics/libraries/mochi/mochi_core/src/contact/contact_utils.cpp b/superdex_physics/libraries/mochi/mochi_core/src/contact/contact_utils.cpp
+index 93fc71c..1b6d460 100644
+--- a/superdex_physics/libraries/mochi/mochi_core/src/contact/contact_utils.cpp
++++ b/superdex_physics/libraries/mochi/mochi_core/src/contact/contact_utils.cpp
+@@ -32,6 +32,30 @@
+ 
+ using namespace mochi;
+ 
++// S4 (SUPERDEX_FLOATING_ORIGIN): the contact kernel forms the relative motion as posColliding minus
++// posCollidingStageStart and uses the two for nothing else. A contact with a displacement formed
++// from the poses (ContactDetectionResult::senuaDisplacement) is given it and these zeros in their
++// place, so the kernel's difference is that displacement exactly and the kernel is unchanged.
++static Real3 const kSenuaZeroPositions[kCollResponseMaxBatchSize] = {};
++
++[[nodiscard]] static Span<Real3 const> SenuaRelativeMotionCurrent(
++    ContactDetectionResult const& contactQuery,
++    int first,
++    int count) {
++  return contactQuery.senuaDisplacement.empty()
++      ? MakeConstSpan(contactQuery.posColliding).subspan(first, count)
++      : MakeConstSpan(contactQuery.senuaDisplacement).subspan(first, count);
++}
++
++[[nodiscard]] static Span<Real3 const> SenuaRelativeMotionStageStart(
++    ContactDetectionResult const& contactQuery,
++    int first,
++    int count) {
++  return contactQuery.senuaDisplacement.empty()
++      ? MakeConstSpan(contactQuery.posCollidingStageStart).subspan(first, count)
++      : Span<Real3 const>(kSenuaZeroPositions, static_cast<size_t>(count));
++}
++
+ // Number of contact points whose collision response is computed together.
+ constexpr int kCollResponseBatchSize = Min(2 * Simd<real>::kSize, kCollResponseMaxBatchSize);
+ 
+@@ -136,8 +160,8 @@ void mochi::ComputeCollisionResponseRange(
+                                  : Span<Real3 const>{},                                            \
+           config.validCollidingNormals ? MakeConstSpan(contactQuery.normalColliding).subspan(s, N) \
+                                        : Span<Real3 const>{},                                      \
+-          MakeConstSpan(contactQuery.posColliding).subspan(s, N),                                  \
+-          MakeConstSpan(contactQuery.posCollidingStageStart).subspan(s, N),                        \
++          SenuaRelativeMotionCurrent(contactQuery, s, N),    /* S4: posColliding unless */      \
++          SenuaRelativeMotionStageStart(contactQuery, s, N), /* senuaDisplacement is set */     \
+           config.elastoPlasticFriction ? MakeConstSpan(contactQuery.anchorOffset).subspan(s, N)    \
+                                        : Span<Real3 const>{},                                      \
+           params,                                                                                  \
+@@ -247,8 +271,8 @@ static void ForEachAnchorAdvanceBatch(
+                                : Span<Real3 const>{},
+         config.validCollidingNormals ? MakeConstSpan(contactQuery.normalColliding).subspan(s, N)
+                                      : Span<Real3 const>{},
+-        MakeConstSpan(contactQuery.posColliding).subspan(s, N),
+-        MakeConstSpan(contactQuery.posCollidingStageStart).subspan(s, N),
++        SenuaRelativeMotionCurrent(contactQuery, s, N), // S4: posColliding unless
++        SenuaRelativeMotionStageStart(contactQuery, s, N), // senuaDisplacement is set
+         params,
+         config,
+         contactQuery.isSdfGradUnitary,
+@@ -374,7 +398,7 @@ MOCHI_FORCE_INLINE BatchReal3x3<kBatchSize> TimesSkew(
+ // and if outTrustMargin is not null, lower it to the minimum trust margin of the contact points.
+ // Z1 (superdex-evolved, speed; the same arithmetic in every configuration): with kSenua = false this is v1.1.0's
+ // prologue, the shipped kernel called directly on the shipped positions; the caller chooses it only when no Senua
+-// contact correction or forward K is on (SenuaRigidSumsPatchOn), when the Senua inputs it would
++// contact correction, floating origin or forward K is on (SenuaRigidSumsPatchOn), when the Senua inputs it would
+ // otherwise read are empty and the kernel's own dispatch would choose the shipped kernel.
+ template <int kBatchSize, GradTarget kGradTarget, bool kSenua = true>
+ MOCHI_FORCE_INLINE void ComputeBatchSumsPrologue(
+@@ -445,8 +469,8 @@ MOCHI_FORCE_INLINE void ComputeBatchSumsPrologue(
+       config.validCollidingNormals
+           ? MakeConstSpan(contactQuery.normalColliding).subspan(first, kBatchSize)
+           : Span<Real3 const>{},
+-      MakeConstSpan(contactQuery.posColliding).subspan(first, kBatchSize),
+-      MakeConstSpan(contactQuery.posCollidingStageStart).subspan(first, kBatchSize),
++      SenuaRelativeMotionCurrent(contactQuery, first, kBatchSize), // S4: posColliding unless
++      SenuaRelativeMotionStageStart(contactQuery, first, kBatchSize), // senuaDisplacement is set
+       config.elastoPlasticFriction
+           ? MakeConstSpan(contactQuery.anchorOffset).subspan(first, kBatchSize)
+           : Span<Real3 const>{},
+@@ -484,6 +508,11 @@ MOCHI_FORCE_INLINE void ComputeBatchSumsPrologue(
+         : contactQuery.posCollidingStageStart;
+     LoadTransposed<kBatchSize>(&positions[first][0], outLeverArms);
+     outLeverArms -= Broadcast3<V>(origin);
++    if (kSenua && kGradTarget == GradTarget::Current && !contactQuery.senuaLeverArm.empty())
++      MOCHI_UNLIKELY {
++        // S4: the lever arms formed from the colliding pose (ContactDetectionResult::senuaLeverArm)
++        LoadTransposed<kBatchSize>(&contactQuery.senuaLeverArm[first][0], outLeverArms);
++      }
+   }
+ }
+ 
+@@ -641,11 +670,12 @@ static void AddBatchRigidContactSums(
+ }
+ 
+ // Z1 (superdex-evolved, speed; the same arithmetic in every configuration): whether a Senua correction reaches the rigid
+-// contact sums: a contact correction (the kernel's own dispatch, SenuaContactPatchOn) or the K1 probe's forward K.
+-// With none, the sums run v1.1.0's code, which the patched code reduces to then (the kernel's dispatch picks the
+-// shipped kernel and every Senua input is empty), without the per-batch checks and the patched lane sums.
++// contact sums: a contact correction (the kernel's own dispatch, SenuaContactPatchOn), S4's floating origin (its
++// displacements and lever arms) or the K1 probe's forward K. With none, the sums run v1.1.0's code, which the patched
++// code reduces to then (the kernel's dispatch picks the shipped kernel and every Senua input is empty), without the
++// per-batch checks and the patched lane sums.
+ static bool SenuaRigidSumsPatchOn() {
+-  static bool const kOn = SenuaContactPatchOn() || SenuaC1ForwardKOn();
++  static bool const kOn = SenuaContactPatchOn() || FloatingOriginOn() || SenuaC1ForwardKOn();
+   return kOn;
+ }
+ 
+@@ -2144,8 +2174,8 @@ static void RecordSenuaC1HoldBatch(
+                              : Span<Real3 const>{},
+       config.validCollidingNormals ? MakeConstSpan(contactQuery.normalColliding).subspan(first, kBatchSize)
+                                    : Span<Real3 const>{},
+-      MakeConstSpan(contactQuery.posColliding).subspan(first, kBatchSize),
+-      MakeConstSpan(contactQuery.posCollidingStageStart).subspan(first, kBatchSize),
++      SenuaRelativeMotionCurrent(contactQuery, first, kBatchSize), // S4: posColliding unless
++      SenuaRelativeMotionStageStart(contactQuery, first, kBatchSize), // senuaDisplacement is set
+       config.elastoPlasticFriction ? MakeConstSpan(contactQuery.anchorOffset).subspan(first, kBatchSize)
+                                    : Span<Real3 const>{},
+       params,
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_common_components.cpp b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_common_components.cpp
+index 1e780ee..264a77c 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_common_components.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_common_components.cpp
+@@ -16,6 +16,8 @@
+ 
+ #include "mochi_common_components.h"
+ 
++#include <mochi_core/contact/contact_utils.h> // S4: FloatingOriginOn
++
+ namespace mochi::common_components {
+ void InitializeOnce(entt::registry& reg) {
+   // ECS Component Types:
+@@ -48,6 +50,9 @@ void InitializeOnce(entt::registry& reg) {
+   ecs::RegisterComponent<CRecenteringParams>(reg);
+   ecs::RegisterComponent<CRecenteringPivotNode>(reg);
+   ecs::RegisterComponent<CRootTransform>(reg);
++  if (FloatingOriginOn()) { // S4: only with the switch on, so that the captured state is v1.1.0's without it
++    ecs::RegisterComponent<CSenuaKeptPositions>(reg);
++  }
+   ecs::RegisterComponent<CSceneGravity>(reg);
+   ecs::RegisterComponent<CSceneTime>(reg);
+   ecs::RegisterComponent<CSceneStepCounter>(reg);
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_common_components.h b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_common_components.h
+index e5f84e1..511cfb8 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_common_components.h
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_common_components.h
+@@ -32,6 +32,7 @@
+ #include <type_traits>
+ #include <utility>
+ #include <variant>
++#include <vector>
+ 
+ namespace mochi {
+ 
+@@ -169,6 +170,25 @@ struct CRootTransform : public NoCopy {
+   MOCHI_STRUCT_END();
+ };
+ 
++// S4 (Senua, SUPERDEX_FLOATING_ORIGIN): a free rigid body's positions as its island's last solve found them, about the
++// floating origin it was solved about, and the world values they were stored as: its current and previous poses and
++// its previous steps, x, y and z each (see SenuaShiftIslandOrigin in mochi_solve.cpp). The next solve resumes from them
++// while the stored values are unchanged, so a body's position is carried as origin plus offset, finer than the world
++// float it is stored as, which the history of a multistep method and its friction anchors need. Registered, emplaced
++// and captured only with the switch on, so that capture and restore reproduce a run.
++struct CSenuaKeptPositions : NoCopy {
++  Real3 origin = {};
++  std::vector<real> local;
++  std::vector<real> world;
++
++  MOCHI_STRUCT_BEGIN(mochi::CSenuaKeptPositions);
++  MOCHI_ATTRIBUTE(CaptureState);
++  MOCHI_FIELD(origin);
++  MOCHI_FIELD(local);
++  MOCHI_FIELD(world);
++  MOCHI_STRUCT_END();
++};
++
+ // Contains the inertia information of a dynamic rigid body.
+ // Defined in this file because it is accessed in contact assembly.
+ struct CRigidBodyInertia : public NoCopy, RigidBodyInertia {
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact.cpp b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact.cpp
+index b16b565..b082683 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact.cpp
+@@ -22,6 +22,7 @@
+ #include "mochi_contact_anchors.h"
+ #include "mochi_contact_filter.h"
+ #include "mochi_deformable.h"
++#include "mochi_differentiable.h" // superdex-evolved S4: TagDifferentiableScene
+ #include "mochi_ecs_utils.h"
+ #include "mochi_group.h"
+ #include "mochi_hyper_reduction.h"
+@@ -503,6 +504,36 @@ static void QueryBasicShape(
+     DynamicArray<ColliderJacDofs>* /* outDofsJac */) {
+   // Run the query.
+   auto const colliderShape = reg.get<T const>(collider).shape;
++  if constexpr (std::is_same_v<T, CPlaneCollider>) {
++    if (FloatingOriginOn()) MOCHI_UNLIKELY {
++        // S4 (SUPERDEX_FLOATING_ORIGIN): a plane is the same plane about any origin on it. As
++        // shipped it is moved into the colliding frame through the colliding origin's position in
++        // the plane's frame, which far from the plane's origin (a ground plane's is anywhere on it)
++        // is large: its distance comes out as a difference of large rotated terms, wrong by the
++        // spacing of floats there times the body's tilt. Here the query is made about the point of
++        // the plane under the colliding origin, o, taken along each local axis the plane's normal
++        // has no part in, so the plane is not moved; the contacts come back about the plane's origin.
++        TransformRT colliderFromColliding = Invert(worldFromCollider) * worldFromColliding;
++        Real3 const q = colliderFromColliding.GetTranslation();
++        Real3 const n = colliderShape.GetNormal();
++        Real3 const o{
++            n[0] == 0_r ? q[0] : 0_r, n[1] == 0_r ? q[1] : 0_r, n[2] == 0_r ? q[2] : 0_r};
++        colliderFromColliding.SetTranslation(q - o);
++        FindPointContactsParallel(
++            positionsInColliding,
++            &colliderShape,
++            params,
++            Invert(colliderFromColliding),
++            outIndices,
++            outContacts,
++            outSdf,
++            outIsSdfGradUnitary);
++        for (auto& contact : outContacts) {
++          contact = contact + o;
++        }
++        return;
++      }
++  }
+   auto const collidingFromCollider = Invert(worldFromColliding) * worldFromCollider;
+   FindPointContactsParallel(
+       positionsInColliding,
+@@ -1026,6 +1057,12 @@ static void DistributeContactDetectionResultToPartitions(
+         if constexpr (kTimeStep == TimeStep::Current) {
+           sourceResult.posCollidingStageStart[firstPartitionCount] =
+               sourceResult.posCollidingStageStart[i];
++          if (!sourceResult.senuaDisplacement.empty()) { // S4
++            sourceResult.senuaDisplacement[firstPartitionCount] = sourceResult.senuaDisplacement[i];
++          }
++          if (!sourceResult.senuaLeverArm.empty()) { // S4
++            sourceResult.senuaLeverArm[firstPartitionCount] = sourceResult.senuaLeverArm[i];
++          }
+           if (explicitNormals) {
+             sourceResult.sdfInfoStageStart.grad[firstPartitionCount] =
+                 sourceResult.sdfInfoStageStart.grad[i];
+@@ -1048,6 +1085,12 @@ static void DistributeContactDetectionResultToPartitions(
+     targetPartition->sdfInfo.val.push_back(sourceResult.sdfInfo.val[i]);
+     if constexpr (kTimeStep == TimeStep::Current) {
+       targetPartition->posCollidingStageStart.push_back(sourceResult.posCollidingStageStart[i]);
++      if (!sourceResult.senuaDisplacement.empty()) { // S4
++        targetPartition->senuaDisplacement.push_back(sourceResult.senuaDisplacement[i]);
++      }
++      if (!sourceResult.senuaLeverArm.empty()) { // S4
++        targetPartition->senuaLeverArm.push_back(sourceResult.senuaLeverArm[i]);
++      }
+       if (explicitNormals) {
+         targetPartition->sdfInfoStageStart.push_back(
+             sourceResult.sdfInfoStageStart.val[i], sourceResult.sdfInfoStageStart.grad[i]);
+@@ -1060,6 +1103,12 @@ static void DistributeContactDetectionResultToPartitions(
+   sourceResult.sdfInfo.resize(firstPartitionCount);
+   if constexpr (kTimeStep == TimeStep::Current) {
+     sourceResult.posCollidingStageStart.resize(firstPartitionCount);
++    if (!sourceResult.senuaDisplacement.empty()) { // S4
++      sourceResult.senuaDisplacement.resize(firstPartitionCount);
++    }
++    if (!sourceResult.senuaLeverArm.empty()) { // S4
++      sourceResult.senuaLeverArm.resize(firstPartitionCount);
++    }
+     if (explicitNormals) {
+       sourceResult.sdfInfoStageStart.resize(firstPartitionCount);
+     }
+@@ -1328,6 +1377,57 @@ static void DetectCollisionsWithSingleCollider(
+   }
+ }
+ 
++// S4 (SUPERDEX_FLOATING_ORIGIN): each contact's displacement since the stage start in a rigid
++// collider's local space, Inv(C) X(p) - Inv(C0) X0(p0) with X = [R t] the colliding pose, C = [Rc tc]
++// the collider's and p the sample, formed from the differences of the poses:
++//   Rc^T [(R p - R0 p0) + (t - t0) - (tc - tc0)] + (Rc^T - Rc0^T) (X0(p0) - tc0).
++// As shipped, friction takes the difference of the two collider-frame positions, A p - A0 p0 with A =
++// Inv(C) X, each rounded to the spacing of floats at the contact's distance from the collider's
++// origin (0.49 mm at 5 km in 32-bit): the cancellation that, far out, leaves friction a step that is
++// either zero or that spacing. The last term is zero unless the collider turns over the stage.
++// With comLocal (a rigid colliding actor against a static collider), also each contact's lever arm
++// from the colliding centre of mass c, Rc^T R (p - c), which the rigid contact sums otherwise form as
++// the difference of the two collider-frame positions A p and A c.
++static void FillSenuaDisplacement(
++    TransformRT const& worldFromColliding,
++    TransformRT const& worldFromCollidingStageStart,
++    TransformRT const& worldFromCollider,
++    TransformRT const& worldFromColliderStageStart,
++    Span<Real3 const> samples,
++    Span<Real3 const> samplesStageStart,
++    Real3 const* comLocal,
++    ContactDetectionResult& outResult) {
++  int const numContacts = isize(outResult.sampleIndices);
++  outResult.senuaDisplacement.resize_noinit(numContacts);
++  if (comLocal != nullptr) {
++    outResult.senuaLeverArm.resize_noinit(numContacts);
++  }
++  Real3 const moved =
++      (worldFromColliding.GetTranslation() - worldFromCollidingStageStart.GetTranslation()) -
++      (worldFromCollider.GetTranslation() - worldFromColliderStageStart.GetTranslation());
++  bool const colliderTurns =
++      worldFromCollider.GetRotation() != worldFromColliderStageStart.GetRotation();
++  for (int i = 0; i < numContacts; ++i) {
++    int const sampleIdx = outResult.sampleIndices[i];
++    Real3 const world = (worldFromColliding.TransformDirection(samples[sampleIdx]) -
++                         worldFromCollidingStageStart.TransformDirection(samplesStageStart[sampleIdx])) +
++        moved;
++    Real3 displacement = worldFromCollider.TransformDirectionInverse(world);
++    if (colliderTurns) {
++      Real3 const lever = worldFromCollidingStageStart.TransformPoint(samplesStageStart[sampleIdx]) -
++          worldFromColliderStageStart.GetTranslation();
++      displacement = displacement +
++          (worldFromCollider.TransformDirectionInverse(lever) -
++           worldFromColliderStageStart.TransformDirectionInverse(lever));
++    }
++    outResult.senuaDisplacement[i] = displacement;
++    if (comLocal != nullptr) {
++      outResult.senuaLeverArm[i] = worldFromCollider.TransformDirectionInverse(
++          worldFromColliding.TransformDirection(samples[sampleIdx] - *comLocal));
++    }
++  }
++}
++
+ static void EvalStageStartContactWithSingleCollider(
+     entt::registry const& reg,
+     entt::entity colliding,
+@@ -1472,6 +1572,32 @@ static void EvalStageStartContactWithSingleCollider(
+   }
+   outResult.culledIndicesBuffer.clear(); // = outIndices
+   outResult.culledPositionsBuffer.clear(); // = positionsInColliding
++
++  // S4: for a rigid collider (one that is neither mapped nor a point cloud), each contact's
++  // displacement since the stage start, formed from the differences of the poses.
++  // For a rigid colliding actor against a static collider, also the lever arms from its centre of
++  // mass.
++  if (FloatingOriginOn()) MOCHI_UNLIKELY {
++      outResult.senuaDisplacement.clear();
++      outResult.senuaLeverArm.clear();
++      if (reg.get<CColliderInfo const>(collider).type != ColliderType::PointCloud &&
++          !reg.try_get<CSdfMapping<TimeStep::StageStart> const>(collider) &&
++          isize(outResult.posCollidingStageStart) == isize(outResult.sampleIndices)) {
++        auto const* inertia = reg.try_get<CRigidBodyInertia const>(colliding);
++        bool const leverArms = inertia != nullptr && reg.all_of<TagRigidActor>(colliding) &&
++            reg.all_of<TagStaticActor>(collider);
++        Real3 const comLocal = leverArms ? ToReal3(inertia->GetCenterOfMassLocal()) : Real3{};
++        FillSenuaDisplacement(
++            worldFromColliding,
++            worldFromCollidingStageStart,
++            worldFromCollider,
++            worldFromColliderStageStart,
++            contactSamples.positions,
++            contactSamplesStageStart.positions,
++            leverArms ? &comLocal : nullptr,
++            outResult);
++      }
++    }
+ }
+ 
+ /**
+@@ -5494,6 +5620,9 @@ void InitializeOnce(entt::registry& reg) {
+   ecs::RegisterComponent<CFrictionAnchorIndex<AnchorSet::Active>>(reg);
+   ecs::RegisterComponent<CFrictionAnchorIndex<AnchorSet::Pending>>(reg);
+   ecs::RegisterComponent<CFrictionAnchorClearRequests>(reg);
++  if (FloatingOriginOn()) {
++    ecs::RegisterComponent<CSenuaAnchorOffsets>(reg); // S4
++  }
+   ecs::RegisterComponent<CContactSkinningData>(reg);
+   ecs::RegisterComponent<CLinearContactSkinElementMap>(reg);
+   ecs::RegisterComponent<CDeformedContactSkinNodes>(reg);
+@@ -5864,6 +5993,136 @@ static void FillActorFrictionAnchorOffsets(
+   }
+ }
+ 
++// S4 (SUPERDEX_FLOATING_ORIGIN): whether the friction anchor offsets of a colliding actor on a collider are kept
++// (see SenuaFillActorFrictionAnchorOffsets): a rigid colliding actor and a static or rigid collider, neither of them
++// an articulated link (whose previous poses the articulated body keeps, not their rigid states), outside a
++// differentiable scene (whose back-propagation forms the offsets from the anchors as shipped).
++[[nodiscard]] static bool SenuaKeepsAnchorOffsetsColliding(entt::registry const& reg, entt::entity colliding) {
++  return FloatingOriginOn() && reg.try_ctx<TagDifferentiableScene>() == nullptr &&
++      reg.all_of<TagRigidActor>(colliding) && !reg.any_of<TagStaticActor, TagArticulatedLinkActor>(colliding);
++}
++[[nodiscard]] static bool
++SenuaKeepsAnchorOffsets(entt::registry const& reg, entt::entity colliding, entt::entity collider) {
++  return SenuaKeepsAnchorOffsetsColliding(reg, colliding) && reg.any_of<TagStaticActor, TagRigidActor>(collider) &&
++      !reg.all_of<TagArticulatedLinkActor>(collider);
++}
++
++// S4: the change of a contact point's position in a collider's local space between two poses of the colliding body
++// and of the collider, Inv(C) X(p) - Inv(C0) X0(p) for a rigid body's sample p, formed from the differences of the
++// poses as FillSenuaDisplacement forms it; exactly zero when both poses are unchanged.
++[[nodiscard]] static Real3 SenuaContactPointShift(
++    TransformRT const& worldFromColliding,
++    TransformRT const& worldFromColliding0,
++    TransformRT const& worldFromCollider,
++    TransformRT const& worldFromCollider0,
++    Real3 const& sample) {
++  if (worldFromColliding == worldFromColliding0 && worldFromCollider == worldFromCollider0) {
++    return Real3{0_r, 0_r, 0_r};
++  }
++  Real3 const moved =
++      (worldFromColliding.GetTranslation() - worldFromColliding0.GetTranslation()) -
++      (worldFromCollider.GetTranslation() - worldFromCollider0.GetTranslation());
++  Real3 const world =
++      (worldFromColliding.TransformDirection(sample) - worldFromColliding0.TransformDirection(sample)) + moved;
++  Real3 shift = worldFromCollider.TransformDirectionInverse(world);
++  if (worldFromCollider.GetRotation() != worldFromCollider0.GetRotation()) {
++    Real3 const lever = worldFromColliding0.TransformPoint(sample) - worldFromCollider0.GetTranslation();
++    shift = shift +
++        (worldFromCollider.TransformDirectionInverse(lever) - worldFromCollider0.TransformDirectionInverse(lever));
++  }
++  return shift;
++}
++
++// S4 (SUPERDEX_FLOATING_ORIGIN): FillActorFrictionAnchorOffsets for the anchors whose offsets are kept. As shipped an
++// anchor is a point of the collider in its local space and a contact's offset is its stage-start position less that
++// point: far from the collider's origin both are large and round to the spacing of floats there (0.49 mm at 5 km in
++// 32-bit, above the presliding displacement), so a contact that sticks is held by an offset that is either zero or
++// that spacing. With the switch on, each anchor's offset at the end of the step it was built in, which the anchor
++// advance forms from the exact displacement (ContactDetectionResult::senuaDisplacement), is kept beside it
++// (CSenuaAnchorOffsets, SenuaRecordFrictionAnchorOffsets), and a stage's offset is that offset plus the contact point's
++// change from the end of that step to the stage start, formed from the poses (SenuaContactPointShift): zero for a
++// stage that starts at the last step's end (backward Euler), the step's extrapolated start for a multistep method, and
++// an earlier stage's end for a multistage one. The anchors themselves are as shipped; an anchor with no kept offset
++// (one set, rebuilt or restored since) is read as shipped.
++template <bool kIsSync>
++static void SenuaFillActorFrictionAnchorOffsets(entt::registry& reg, entt::entity e) {
++  auto const* index = reg.try_get<CFrictionAnchorIndex<AnchorSet::Active> const>(e);
++  auto const* active = reg.try_get<CFrictionAnchors<AnchorSet::Active> const>(e);
++  auto* activeCollisions = reg.try_get<CActiveCollisions<kIsSync, TimeStep::Current>>(e);
++  if (index == nullptr || active == nullptr || activeCollisions == nullptr) {
++    return;
++  }
++  auto const* kept = reg.try_get<CSenuaAnchorOffsets const>(e);
++  auto const& intState = reg.get<CTimeIntegratorState const>(e);
++  auto const& root = reg.get<CRootTransform const>(e);
++  // The colliding body at the stage start and at the end of the last step (its previous state).
++  TransformRT const worldFromCollidingStageStart =
++      GetRootTransform<TimeStep::StageStart>(intState, reg, e, root);
++  TransformRT worldFromCollidingLastEnd;
++  rigid::RigidStateToRootTransform(
++      reg.get<CRigidBodyInertia const>(e).GetCenterOfMassLocal(),
++      reg.get<CRigidState<TimeStep::Previous> const>(e).value,
++      worldFromCollidingLastEnd);
++  auto const& samples = reg.get<CContactSamples<TimeStep::Current> const>(e).positions;
++  int hint = 0;
++  for (auto& collision : *activeCollisions) {
++    auto& result = collision.collisionResult;
++    entt::entity const collider = collision.colliderEntity;
++    if (result.Empty() || !UsesFrictionAnchors(reg, e, collider)) {
++      continue;
++    }
++    if (!SenuaKeepsAnchorOffsets(reg, e, collider)) {
++      FillFrictionAnchorOffsets(*index, MakeConstSpan(active->anchors), collision, hint);
++      continue;
++    }
++    // The collider at the stage start and at the end of the last step: a rigid one at its previous state; a static
++    // one at its pose at the step start, except under a velocity, whose frame stays (its pose at the step start is
++    // set behind; see ApplyStaticStepStart), each read in the island's frame as GetStaticColliderTransform reads it.
++    auto const& colliderRoot = reg.get<CRootTransform const>(collider);
++    TransformRT const worldFromColliderStageStart =
++        GetRootTransform<TimeStep::StageStart>(intState, reg, collider, colliderRoot);
++    TransformRT worldFromColliderLastEnd;
++    if (reg.all_of<TagStaticActor>(collider)) {
++      auto const* motion = reg.try_get<CStaticPrescribedMotion const>(collider);
++      worldFromColliderLastEnd = (motion != nullptr && motion->velocityStep) ? colliderRoot.worldFromLocal
++                                                                              : colliderRoot.worldFromLocalPrev;
++      if (intState.senuaShifted) {
++        Real3 const w = worldFromColliderLastEnd.GetTranslation();
++        worldFromColliderLastEnd.SetTranslation(Real3{
++            w[0] - intState.senuaOrigin[0], w[1] - intState.senuaOrigin[1], w[2] - intState.senuaOrigin[2]});
++      }
++    } else {
++      rigid::RigidStateToRootTransform(
++          reg.get<CRigidBodyInertia const>(collider).GetCenterOfMassLocal(),
++          reg.get<CRigidState<TimeStep::Previous> const>(collider).value,
++          worldFromColliderLastEnd);
++    }
++    int const numContacts = isize(result.sampleIndices);
++    result.anchorOffset.resize_noinit(numContacts);
++    auto const colliderId = entt::to_integral(collider);
++    for (int c = 0; c < numContacts; ++c) {
++      int const sample = result.sampleIndices[c];
++      int const i = FindFrictionAnchorFromHint(*index, MakeConstSpan(active->anchors), sample, colliderId, hint);
++      if (i == kSentinelIndex) {
++        result.anchorOffset[c] = Real3{};
++        continue;
++      }
++      FrictionAnchor const& anchor = active->anchors[i];
++      SenuaAnchorOffset const* k = kept != nullptr && i < isize(kept->active) ? &kept->active[i] : nullptr;
++      result.anchorOffset[c] =
++          (k != nullptr && k->sample == anchor.sample && k->collider == anchor.collider && k->point == anchor.point)
++          ? k->offset +
++              SenuaContactPointShift(
++                  worldFromCollidingStageStart,
++                  worldFromCollidingLastEnd,
++                  worldFromColliderStageStart,
++                  worldFromColliderLastEnd,
++                  samples[sample])
++          : result.posCollidingStageStart[c] - anchor.point;
++    }
++  }
++}
++
+ // C6 (SUPERDEX_CLOUD_FRICTION_AGGREGATE): after a collision detection pass at TimeStep::Current, each collision of a
+ // colliding actor gets its per-contact friction scale (FillSenuaCloudFrictionScale), so a sample touching several
+ // collider points takes one Coulomb law on its net normal force. A result in which no sample has more than one contact
+@@ -6025,7 +6284,11 @@ void mochi::CollisionDetectionPipeline(entt::registry& reg, CIslandDescendants c
+       }
+       SetupActiveCollisionNormals</*kIsSync*/ false>(reg, e);
+       if (elastoPlasticFriction) {
+-        ecs::TryInvokeOnEntity(&FillActorFrictionAnchorOffsets</*kIsSync*/ false>, reg, e);
++        if (FloatingOriginOn() && SenuaKeepsAnchorOffsetsColliding(reg, e)) {
++          SenuaFillActorFrictionAnchorOffsets</*kIsSync*/ false>(reg, e); // S4
++        } else {
++          ecs::TryInvokeOnEntity(&FillActorFrictionAnchorOffsets</*kIsSync*/ false>, reg, e);
++        }
+       }
+       if (CloudFrictionAggregate()) { // C6, after the anchor offsets its evaluation reads
+         FillActorCloudFrictionScale</*kIsSync*/ false>(reg, e);
+@@ -6053,7 +6316,11 @@ void mochi::CollisionDetectionPipeline(entt::registry& reg, CIslandDescendants c
+       }
+       SetupActiveCollisionNormals</*kIsSync*/ true>(reg, e);
+       if (elastoPlasticFriction) {
+-        ecs::TryInvokeOnEntity(&FillActorFrictionAnchorOffsets</*kIsSync*/ true>, reg, e);
++        if (FloatingOriginOn() && SenuaKeepsAnchorOffsetsColliding(reg, e)) {
++          SenuaFillActorFrictionAnchorOffsets</*kIsSync*/ true>(reg, e); // S4
++        } else {
++          ecs::TryInvokeOnEntity(&FillActorFrictionAnchorOffsets</*kIsSync*/ true>, reg, e);
++        }
+       }
+       if (CloudFrictionAggregate()) { // C6, after the anchor offsets its evaluation reads
+         FillActorCloudFrictionScale</*kIsSync*/ true>(reg, e);
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact_anchors.cpp b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact_anchors.cpp
+index 5b6bfa9..5ecb9f5 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact_anchors.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact_anchors.cpp
+@@ -152,6 +152,71 @@ void mochi::UpdateFrictionAnchors(
+   }
+ }
+ 
++void mochi::SenuaRecordFrictionAnchorOffsets(
++    CConvergenceStatus const* convergence,
++    CActiveCollisions</*kIsSync*/ false, TimeStep::Current> const& asyncCollisions,
++    CActiveCollisions</*kIsSync*/ true, TimeStep::Current> const& syncCollisions,
++    CFrictionAnchors<AnchorSet::Pending> const& pending,
++    CSenuaAnchorOffsets& outOffsets) {
++  auto const& anchors = pending.anchors;
++  DynamicArray<SenuaAnchorOffset> kept(static_cast<size_t>(isize(anchors)));
++  if (anchors.empty()) {
++    outOffsets.pending.clear();
++    return;
++  }
++  // A sample's anchors are contiguous (UpdateFrictionAnchors groups them): the first of each sample's group.
++  int maxSample = 0;
++  for (FrictionAnchor const& anchor : anchors) {
++    maxSample = std::max(maxSample, anchor.sample);
++  }
++  DynamicArray<int> first(static_cast<size_t>(maxSample + 1));
++  std::fill(first.begin(), first.end(), -1);
++  for (int a = isize(anchors) - 1; a >= 0; --a) {
++    first[anchors[a].sample] = a;
++  }
++  auto const find = [&](int sample, uint32_t collider) {
++    if (sample < 0 || sample > maxSample || first[sample] < 0) {
++      return -1;
++    }
++    for (int a = first[sample]; a < isize(anchors) && anchors[a].sample == sample; ++a) {
++      if (anchors[a].collider == collider) {
++        return a;
++      }
++    }
++    return -1;
++  };
++  // A diverged step keeps no contact's anchor (C12 keeps the Active set, whose kept offsets go with it).
++  if (!(convergence && convergence->stepStatus == ConvergenceStatus::Diverged)) {
++    std::array<Span<ActiveCollision const>, 2> const allCollisions{
++        MakeConstSpan(asyncCollisions), MakeConstSpan(syncCollisions)};
++    for (auto const collisions : allCollisions) {
++      for (auto const& collision : collisions) {
++        auto const& result = collision.collisionResult;
++        auto const colliderId = entt::to_integral(collision.colliderEntity);
++        for (int i = 0; i < isize(result.keepsAnchor); ++i) {
++          int const a = result.keepsAnchor[i] ? find(result.sampleIndices[i], colliderId) : -1;
++          if (a >= 0) {
++            kept[a] = SenuaAnchorOffset{
++                .sample = anchors[a].sample,
++                .collider = colliderId,
++                .point = anchors[a].point,
++                .offset = result.anchorOffset[i]};
++          }
++        }
++      }
++    }
++  } else if (isize(outOffsets.active) == isize(anchors)) {
++    for (int a = 0; a < isize(anchors); ++a) {
++      SenuaAnchorOffset const& k = outOffsets.active[a];
++      if (k.sample == anchors[a].sample && k.collider == anchors[a].collider && k.point == anchors[a].point) {
++        kept[a] = k;
++      }
++    }
++  }
++  outOffsets.pending.clear();
++  outOffsets.pending.append(kept);
++}
++
+ void mochi::PromotePendingFrictionAnchors(
+     CFrictionAnchors<AnchorSet::Pending> const& pending,
+     CFrictionAnchors<AnchorSet::Active>& outActive) {
+@@ -295,10 +360,17 @@ void mochi::PrepareFrictionAnchors(entt::registry& reg, bool promotePending) {
+   entt::sparse_set const& actors = indices;
+   if (promotePending) {
+     auto const& pending = reg.storage<CFrictionAnchors<AnchorSet::Pending>>();
++    // S4 (SUPERDEX_FLOATING_ORIGIN): the kept offsets are promoted with the anchors.
++    auto* senua = FloatingOriginOn() ? &reg.storage<CSenuaAnchorOffsets>() : nullptr;
+     ParallelForEach(
+         "PromotePendingFrictionAnchors", actors, kMinActorsPerTask, [&](entt::entity e) {
+           if (indices.get(e).anchorsChanged) {
+             PromotePendingFrictionAnchors(pending.get(e), active.get(e));
++            if (senua != nullptr && senua->contains(e)) {
++              auto& offsets = senua->get(e);
++              offsets.active.clear();
++              offsets.active.append(offsets.pending);
++            }
+           }
+         });
+   }
+@@ -318,4 +390,7 @@ void mochi::EmplaceFrictionAnchors(entt::registry& reg, entt::entity e) {
+   reg.emplace<CFrictionAnchors<AnchorSet::Active>>(e);
+   reg.emplace<CFrictionAnchors<AnchorSet::Pending>>(e);
+   reg.emplace<CFrictionAnchorIndex<AnchorSet::Active>>(e);
++  if (FloatingOriginOn()) {
++    reg.emplace<CSenuaAnchorOffsets>(e); // S4
++  }
+ }
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact_anchors.h b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact_anchors.h
+index a2451df..04f2276 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact_anchors.h
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact_anchors.h
+@@ -116,6 +116,41 @@ struct CFrictionAnchors : NoCopy {
+   MOCHI_TEMPLATE_END();
+ };
+ 
++// S4 (SUPERDEX_FLOATING_ORIGIN): a contact's offset from its anchor at the end of the step the anchor was built in (its
++// position then less the anchor, in the collider's local space then), with the anchor as it was built (sample,
++// collider and point). An anchor's point is its position in the collider's local space, which far from the collider's
++// origin rounds to the spacing of floats there (0.49 mm at 5 km in 32-bit, above the presliding displacement); the
++// offset does not, and SenuaFillActorFrictionAnchorOffsets (mochi_contact.cpp) forms a stage's offset from it. An
++// anchor that is not, bit for bit, the one an offset was kept with (one set, rebuilt or restored since) is read as
++// shipped. sample -1: none.
++struct SenuaAnchorOffset {
++  int sample = -1;
++  uint32_t collider = 0;
++  Real3 point = {};
++  Real3 offset = {};
++
++  MOCHI_STRUCT_BEGIN(mochi::SenuaAnchorOffset);
++  MOCHI_FIELD(sample);
++  MOCHI_FIELD(collider);
++  MOCHI_FIELD(point);
++  MOCHI_FIELD(offset);
++  MOCHI_STRUCT_END();
++};
++
++// S4: the kept offsets of a colliding actor's anchors, one for each anchor of CFrictionAnchors<AnchorSet::Pending>
++// (pending) and of CFrictionAnchors<AnchorSet::Active> (active), in the same order; promoted with the anchors.
++// Registered, emplaced and captured only with the switch on, so that capture and restore reproduce a run.
++struct CSenuaAnchorOffsets : NoCopy {
++  DynamicArray<SenuaAnchorOffset> pending;
++  DynamicArray<SenuaAnchorOffset> active;
++
++  MOCHI_STRUCT_BEGIN(mochi::CSenuaAnchorOffsets);
++  MOCHI_ATTRIBUTE(CaptureState);
++  MOCHI_FIELD(pending);
++  MOCHI_FIELD(active);
++  MOCHI_STRUCT_END();
++};
++
+ /**
+  * @brief Index of the friction anchors CFrictionAnchors<kSet> of a colliding actor by colliding
+  * contact sample (see IndexFrictionAnchors). Not captured.
+@@ -252,6 +287,16 @@ void UpdateFrictionAnchors(
+     ecs::OptionalTag<TagRigidActor> isRigid = ecs::OptionalTag<TagRigidActor>{false},
+     CFrictionAnchors<AnchorSet::Active> const* active = nullptr);
+ 
++// S4 (SUPERDEX_FLOATING_ORIGIN; called only with the switch on): after UpdateFrictionAnchors, keeps each Pending
++// anchor's offset from the contact it was built from (CSenuaAnchorOffsets::pending); an anchor kept from the Active
++// set (a diverged step, C12) keeps its kept offset; any other has none.
++void SenuaRecordFrictionAnchorOffsets(
++    CConvergenceStatus const* convergence,
++    CActiveCollisions</*kIsSync*/ false, TimeStep::Current> const& asyncCollisions,
++    CActiveCollisions</*kIsSync*/ true, TimeStep::Current> const& syncCollisions,
++    CFrictionAnchors<AnchorSet::Pending> const& pending,
++    CSenuaAnchorOffsets& outOffsets);
++
+ // Requests dropping, at the start of the next step, the friction anchors of an actor, both as
+ // colliding and collider (see CFrictionAnchorClearRequests).
+ void RequestFrictionAnchorClear(entt::registry& reg, entt::entity e);
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rigid.cpp b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rigid.cpp
+index ff31769..bc9f7d7 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rigid.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rigid.cpp
+@@ -1665,6 +1665,9 @@ void mochi::InitRigidActor(
+     reg.emplace<CStaticPrescribedMotion>(e).pivotLocal = GetBoundingSphere(bv).GetCenter();
+   } else {
+     reg.emplace<TagRigidActor>(e); // currently implies dynamic
++    if (FloatingOriginOn()) { // S4: its solved positions (see CSenuaKeptPositions)
++      reg.emplace<CSenuaKeptPositions>(e);
++    }
+     InitRigidActor_Dynamic(reg, e, params, useContact, shapePtr.get(), error);
+   }
+ }
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rigid.h b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rigid.h
+index a53fa01..33fd5a2 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rigid.h
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rigid.h
+@@ -121,13 +121,40 @@ namespace details {
+   return details::InterpolateStaticColliderTransform(root, motion, fraction);
+ }
+ 
++template <TimeStep kTimeStep>
++[[nodiscard]] MOCHI_FORCE_INLINE TransformRT GetStaticColliderTransformInWorld(
++    TimeIntegratorState const& intState,
++    ecs::PartialRegistry<CStaticPrescribedMotion const> reg,
++    entt::entity collider,
++    CRootTransform const& root);
++
+ // Static contact uses the consuming island's stage references, without modifying shared poses.
++// S4 (SUPERDEX_FLOATING_ORIGIN): while the consuming island is solved about a floating origin, the
++// static collider is read in the island's frame, its translation less the origin; the shared pose
++// itself is not changed, so islands solved at the same time each read it in their own frame.
+ template <TimeStep kTimeStep>
+ [[nodiscard]] MOCHI_FORCE_INLINE TransformRT GetStaticColliderTransform(
+     TimeIntegratorState const& intState,
+     ecs::PartialRegistry<CStaticPrescribedMotion const> reg,
+     entt::entity collider,
+     CRootTransform const& root) {
++  if (intState.senuaShifted) MOCHI_UNLIKELY {
++      TransformRT t = GetStaticColliderTransformInWorld<kTimeStep>(intState, reg, collider, root);
++      Real3 const w = t.GetTranslation();
++      t.SetTranslation(Real3{
++          w[0] - intState.senuaOrigin[0], w[1] - intState.senuaOrigin[1], w[2] - intState.senuaOrigin[2]});
++      return t;
++    }
++  return GetStaticColliderTransformInWorld<kTimeStep>(intState, reg, collider, root);
++}
++
++// The static collider's world pose at the consuming island's stage references.
++template <TimeStep kTimeStep>
++[[nodiscard]] MOCHI_FORCE_INLINE TransformRT GetStaticColliderTransformInWorld(
++    TimeIntegratorState const& intState,
++    ecs::PartialRegistry<CStaticPrescribedMotion const> reg,
++    entt::entity collider,
++    CRootTransform const& root) {
+   real const fraction = GetStageFraction<kTimeStep>(intState);
+   if (fraction == 0_r) {
+     return root.worldFromLocalPrev;
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_solve.cpp b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_solve.cpp
+index d6eabee..a888a07 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_solve.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_solve.cpp
+@@ -23,6 +23,7 @@
+ #include "mochi_blended.h"
+ #include "mochi_common_components.h"
+ #include "mochi_compound.h"
++#include "mochi_constraint.h"  // S4: CConstraintInfo
+ #include "mochi_contact.h"
+ #include "mochi_contact_anchors.h"
+ #include "mochi_contact_filter.h"
+@@ -56,6 +57,8 @@
+ 
+ #include <algorithm>
+ #include <array>
++#include <cmath>
++#include <limits>
+ #include <functional>
+ #include <memory>
+ #include <type_traits>
+@@ -1089,6 +1092,9 @@ static void PostLastStageLocalPipeline(
+     ParallelForEach("UpdateFrictionAnchors", descendants.actors, 1, [&](entt::entity e) {
+       ecs::TryInvokeOnEntity(&AdvanceFrictionAnchorOffsets, reg, e);
+       ecs::TryInvokeOnEntity(&UpdateFrictionAnchors, reg, e);
++      if (FloatingOriginOn()) {
++        ecs::TryInvokeOnEntity(&SenuaRecordFrictionAnchorOffsets, reg, e); // S4: the anchors' kept offsets
++      }
+     });
+   }
+ 
+@@ -1307,6 +1313,328 @@ SnleProblem<real> mochi::solver::InitIslandAssembly(
+   return problem;
+ }
+ 
++/*
++  S4 (SUPERDEX_FLOATING_ORIGIN, off unless set): an island floating origin.
++
++  A rigid body's pose is stored as an absolute position, in 32 bits (SuperDex's default precision) a
++  float32 whose spacing is 0.49 mm at 5 km. The Newton iterate, the velocity formed from the change of
++  pose over the stage and the friction's relative motion all take that spacing: a cube sliding 5 km
++  out stops in two steps where Coulomb friction stops it in 31 (the deeper dive's trace_far32), and at
++  a 1 ms step even 0 to 10 m out the solver's residual has a rounding floor above absTol (run 075).
++  As large-world engines do (a floating origin: Thorne 2005; PhysX's PxScene::shiftOrigin; Jolt keeps
++  positions apart from a base offset and works in float about it), the island is re-expressed about
++  an origin at its first body before its solve and moved back after it, so the solve works on
++  positions near zero, where floats resolve the step. Static colliders are read in the island's frame
++  through GetStaticColliderTransform, without changing their shared poses.
++
++  The origin is the first body's centre of mass rounded, per axis, to a multiple of the largest float
++  spacing among the island's stored positions, so a stored position is shifted exactly (a difference
++  of floats on a common grid) and one the solve does not change comes back bit for bit; an axis on
++  which that does not hold is not shifted. The solved positions are finer than the world values they
++  are stored as, so each body keeps them with the world values they were stored as
++  (CSenuaKeptPositions, captured state): while a stored value is unchanged, the next solve resumes from
++  the kept position, so a body's position is carried as origin plus offset (the history of a
++  multistep method and the friction anchors need it), and a solve-free assembly of the step (Step(0),
++  which must reproduce the step's forces exactly) is made about the same origin from the same
++  positions. A stored value changed from outside (a new pose) no longer matches and is taken as stored.
++
++  Only islands whose world-referenced data are all among the poses shifted here move: free rigid
++  bodies, and compounds of them whose constraints are pivot rotations (a rotation target, the same in
++  any frame), with no boundary conditions and no differentiable scene. Other islands are solved as
++  shipped.
++*/
++namespace {
++struct SenuaIslandShift {
++  bool on = false;
++  Real3 pivot{0_r, 0_r, 0_r};
++};
++
++// Calls f(pose, kept) on every stored pose of a free rigid body: its states at the current, previous
++// and stage-start times, its integration history, and its root transforms. kept is the pose's place
++// among those whose solved positions are kept (0 current, 1 previous, 2 + i the i-th previous step),
++// -2 for the states formed within a step (the stage-start state and the integration's step start and stages), which
++// are not captured state: they are shifted with the others but do not choose the origin, so that a restored state is
++// shifted as the run it was captured from (see SenuaShiftIslandOrigin), or -1.
++template <typename F>
++void SenuaForEachRigidPose(entt::registry& reg, entt::entity e, F&& f) {
++  f(reg.get<CRigidState<TimeStep::Current>>(e).value, 0);
++  f(reg.get<CRigidState<TimeStep::Previous>>(e).value, 1);
++  f(reg.get<CRigidState<TimeStep::StageStart>>(e).value, -2);
++  auto& intPoses = reg.get<CIntegrationRigidStates>(e);
++  f(intPoses.stepStart.value, -2);
++  for (int i = 0; i < isize(intPoses.prevSteps); ++i) {
++    f(intPoses.prevSteps[i].value, 2 + i);
++  }
++  for (auto& s : intPoses.stages) {
++    f(s.value, -2);
++  }
++  auto& root = reg.get<CRootTransform>(e);
++  f(root.worldFromLocal, -1);
++  f(root.worldFromLocalPrev, -1);
++  f(root.worldFromLocalStageStart, -1);
++}
++
++[[nodiscard]] bool SenuaIslandCanShift(
++    entt::registry const& reg,
++    CIslandDescendants const& d,
++    bool solveFree) {
++  if (d.rigidActors.empty() || !d.articulatedLinkActors.empty() || !d.softActors.empty() ||
++      !d.shellActors.empty() || !d.rodActors.empty() || !d.nestedSoftActors.empty() ||
++      !d.blendedActors.empty()) {
++    return false;
++  }
++  // A solve shifts only outside a solve-free assembly, and a solve-free assembly (Step(0), which sets
++  // TagAssemblyPreserveHistory) only from it.
++  if (reg.try_ctx<TagDifferentiableScene>() != nullptr ||
++      (reg.try_ctx<TagAssemblyPreserveHistory>() != nullptr) != solveFree) {
++    return false;
++  }
++  for (auto e : d.actors) {
++    if (!reg.any_of<TagRigidActor, TagCompoundActor>(e) || reg.any_of<TagArticulatedActor>(e)) {
++      return false;
++    }
++  }
++  for (auto e : d.compoundActors) {
++    auto const* members = reg.try_get<CGroupMembers const>(e);
++    if (members == nullptr) {
++      return false;
++    }
++    for (auto a : members->actors) {
++      if (!reg.all_of<TagRigidActor>(a)) {
++        return false;
++      }
++    }
++    for (auto c : members->constraints) {
++      auto const* info = reg.try_get<CConstraintInfo const>(c);
++      if (info == nullptr || info->type != ConstraintType::RigidPivotRotation) {
++        return false;
++      }
++    }
++  }
++  for (auto e : d.rigidActors) {
++    if (reg.any_of<TagStaticActor>(e) ||
++        !reg.all_of<
++            CRigidState<TimeStep::Current>,
++            CRigidState<TimeStep::Previous>,
++            CRigidState<TimeStep::StageStart>,
++            CIntegrationRigidStates,
++            CRootTransform,
++            CRigidBodyInertia,
++            CTimeIntegratorState>(e)) {
++      return false;
++    }
++    auto const* dirichlet = reg.try_get<CDirichletBC<real> const>(e);
++    if (dirichlet != nullptr && !dirichlet->Empty()) {
++      return false;
++    }
++  }
++  return true;
++}
++
++void SenuaSetIslandOrigin(
++    entt::registry& reg,
++    CIslandDescendants const& d,
++    bool shifted,
++    Real3 const& origin) {
++  auto const set = [&](entt::entity e) {
++    if (auto* intState = reg.try_get<CTimeIntegratorState>(e)) {
++      intState->senuaShifted = shifted;
++      for (int k = 0; k < 3; ++k) {
++        intState->senuaOrigin[k] = shifted ? origin[k] : 0_r;
++      }
++    }
++  };
++  for (auto e : d.actors) {
++    set(e);
++  }
++  for (auto e : d.rigidActors) {
++    set(e);
++  }
++}
++
++// The kept solved position (about the kept origin) of a stored pose, or nullptr if there is none or
++// its stored value has changed since. A step has just copied the current pose into the previous one
++// (EntityIncrementStep), so a solve looks for the previous pose among the kept current ones first; a
++// solve-free assembly finds it as kept.
++[[nodiscard]] real const* SenuaKeptPosition(
++    CSenuaKeptPositions const* kp,
++    int kept,
++    Real3 const& world,
++    bool solveFree) {
++  if (kp == nullptr || kept < 0) {
++    return nullptr;
++  }
++  auto const matches = [&](int k) -> real const* {
++    if (3 * k + 2 >= isize(kp->world)) {
++      return nullptr;
++    }
++    for (int a = 0; a < 3; ++a) {
++      if (!(kp->world[static_cast<size_t>(3 * k + a)] == world[a])) {
++        return nullptr;
++      }
++    }
++    return &kp->local[static_cast<size_t>(3 * k)];
++  };
++  if (kept == 1 && !solveFree) {
++    if (real const* p = matches(0)) {
++      return p;
++    }
++  }
++  return matches(kept);
++}
++
++// Shifts the island to its floating origin, if it is one the shift covers (see above). A solve-free
++// assembly takes the origin its bodies' kept positions are about, and those positions, so it
++// assembles what the step's solve assembled.
++[[nodiscard]] SenuaIslandShift SenuaShiftIslandOrigin(
++    entt::registry& reg,
++    CIslandDescendants const& d,
++    bool solveFree) {
++  SenuaIslandShift shift;
++  if (!FloatingOriginOn() || !SenuaIslandCanShift(reg, d, solveFree)) {
++    return shift;
++  }
++  // The largest magnitude of each coordinate among the stored positions.
++  real maxAbs[3] = {0_r, 0_r, 0_r};
++  bool finite = true;
++  for (auto e : d.rigidActors) {
++    SenuaForEachRigidPose(reg, e, [&](TransformRT& t, int kept) {
++      if (kept == -2) {
++        return;
++      }
++      Real3 const x = t.GetTranslation();
++      for (int k = 0; k < 3; ++k) {
++        finite = finite && std::isfinite(x[k]);
++        maxAbs[k] = std::max(maxAbs[k], std::abs(x[k]));
++      }
++    });
++  }
++  if (!finite) {
++    return shift;
++  }
++  // The origin: for a solve-free assembly, the one the kept positions are about, if every body has
++  // them about the same; otherwise the first body's centre of mass on the grid of the largest
++  // spacing, per axis.
++  auto const* first = reg.try_get<CSenuaKeptPositions const>(d.rigidActors.front());
++  bool keptOrigin = solveFree && first != nullptr && !first->world.empty();
++  for (auto e : d.rigidActors) {
++    auto const* kp = reg.try_get<CSenuaKeptPositions const>(e);
++    for (int k = 0; k < 3; ++k) {
++      keptOrigin = keptOrigin && kp != nullptr && !kp->world.empty() && kp->origin[k] == first->origin[k];
++    }
++  }
++  Real3 const c =
++      reg.get<CRigidState<TimeStep::Current> const>(d.rigidActors.front()).value.GetTranslation();
++  for (int k = 0; k < 3; ++k) {
++    if (keptOrigin) {
++      shift.pivot[k] = first->origin[k];
++    } else if (maxAbs[k] > 0_r) {
++      real const spacing =
++          std::ldexp(1_r, std::ilogb(maxAbs[k]) - (std::numeric_limits<real>::digits - 1));
++      shift.pivot[k] = std::nearbyint(c[k] / spacing) * spacing;
++    }
++  }
++  // Every stored position must come back exactly from the shift. An axis on which one would not (its
++  // coordinates straddle zero at very different magnitudes, as a body near the origin's can) is not
++  // shifted: near zero it needs no shift.
++  bool exact[3] = {true, true, true};
++  for (auto e : d.rigidActors) {
++    SenuaForEachRigidPose(reg, e, [&](TransformRT& t, int kept) {
++      if (kept == -2) {
++        return;
++      }
++      Real3 const x = t.GetTranslation();
++      for (int k = 0; k < 3; ++k) {
++        real const local = x[k] - shift.pivot[k];
++        exact[k] = exact[k] && (local + shift.pivot[k] == x[k]);
++      }
++    });
++  }
++  bool any = false;
++  for (int k = 0; k < 3; ++k) {
++    if (!exact[k]) {
++      shift.pivot[k] = 0_r;
++    }
++    any = any || shift.pivot[k] != 0_r;
++  }
++  if (!any) {
++    return shift;
++  }
++  // Each position about the origin: its kept solved position where its stored value is unchanged,
++  // moved from the kept origin to this one, and otherwise its stored value less the origin.
++  for (auto e : d.rigidActors) {
++    auto const* kp = reg.try_get<CSenuaKeptPositions const>(e);
++    SenuaForEachRigidPose(reg, e, [&](TransformRT& t, int kept) {
++      Real3 const x = t.GetTranslation();
++      Real3 local{x[0] - shift.pivot[0], x[1] - shift.pivot[1], x[2] - shift.pivot[2]};
++      if (real const* p = SenuaKeptPosition(kp, kept, x, solveFree)) {
++        for (int k = 0; k < 3; ++k) {
++          // Both origins are on float grids a step apart, so their difference is exact; the sum
++          // rounds at the scale of the local position, far below the world's spacing.
++          local[k] = p[k] + (kp->origin[k] - shift.pivot[k]);
++        }
++      }
++      t.SetTranslation(local);
++    });
++    // The root transforms of the current and stage-start states from them, as the solve derives them.
++    auto const& inertia = reg.get<CRigidBodyInertia const>(e);
++    auto& root = reg.get<CRootTransform>(e);
++    rigid::RigidStateToRootTransform(
++        inertia.GetCenterOfMassLocal(),
++        reg.get<CRigidState<TimeStep::Current> const>(e).value,
++        root.worldFromLocal);
++    rigid::RigidStateToRootTransform(
++        inertia.GetCenterOfMassLocal(),
++        reg.get<CRigidState<TimeStep::StageStart> const>(e).value,
++        root.worldFromLocalStageStart);
++  }
++  SenuaSetIslandOrigin(reg, d, true, shift.pivot);
++  shift.on = true;
++  return shift;
++}
++
++// Moves the island back to the world frame. The root transforms of the current and stage-start
++// states are derived from them again, as the solve derives them. After a solve (keep), each body
++// keeps its solved positions and the world values they are stored as.
++void SenuaUnshiftIslandOrigin(
++    entt::registry& reg,
++    CIslandDescendants const& d,
++    SenuaIslandShift const& shift,
++    bool keep) {
++  for (auto e : d.rigidActors) {
++    auto* kp = keep ? reg.try_get<CSenuaKeptPositions>(e) : nullptr;
++    if (kp != nullptr) {
++      auto const n = static_cast<size_t>(3 * (2 + isize(reg.get<CIntegrationRigidStates const>(e).prevSteps)));
++      kp->local.assign(n, 0_r);
++      kp->world.assign(n, 0_r);
++      kp->origin = shift.pivot;
++    }
++    SenuaForEachRigidPose(reg, e, [&](TransformRT& t, int kept) {
++      Real3 const x = t.GetTranslation();
++      Real3 const world{x[0] + shift.pivot[0], x[1] + shift.pivot[1], x[2] + shift.pivot[2]};
++      if (kp != nullptr && kept >= 0) {
++        for (int k = 0; k < 3; ++k) {
++          kp->local[static_cast<size_t>(3 * kept + k)] = x[k];
++          kp->world[static_cast<size_t>(3 * kept + k)] = world[k];
++        }
++      }
++      t.SetTranslation(world);
++    });
++    auto const& inertia = reg.get<CRigidBodyInertia const>(e);
++    auto& root = reg.get<CRootTransform>(e);
++    rigid::RigidStateToRootTransform(
++        inertia.GetCenterOfMassLocal(),
++        reg.get<CRigidState<TimeStep::Current> const>(e).value,
++        root.worldFromLocal);
++    rigid::RigidStateToRootTransform(
++        inertia.GetCenterOfMassLocal(),
++        reg.get<CRigidState<TimeStep::StageStart> const>(e).value,
++        root.worldFromLocalStageStart);
++  }
++  SenuaSetIslandOrigin(reg, d, false, Real3{0_r, 0_r, 0_r});
++}
++} // namespace
++
+ void mochi::solver::AssembleIsland(
+     entt::registry& reg,
+     entt::entity island,
+@@ -1314,6 +1642,10 @@ void mochi::solver::AssembleIsland(
+     ColumnVectorView<real> outRes,
+     MatrixView<real> outDRes) {
+   MOCHI_PROFILE_SCOPE();
++  // S4: a solve-free assembly of the step (Step(0)) is made about the origin the step was solved
++  // about, from the positions it solved (SUPERDEX_FLOATING_ORIGIN; see above).
++  SenuaIslandShift const senuaShift = SenuaShiftIslandOrigin(reg, descendants, /*solveFree*/ true);
++
+   SnleProblem<real> problem =
+       InitIslandAssembly(reg, island, descendants, /*syncCurrentState*/ false);
+ 
+@@ -1332,6 +1664,10 @@ void mochi::solver::AssembleIsland(
+   if (!outDRes.empty()) {
+     outDRes = ToMatrix(problem.GetDResidual());
+   }
++
++  if (senuaShift.on) {
++    SenuaUnshiftIslandOrigin(reg, descendants, senuaShift, /*keep*/ false);
++  }
+ }
+ 
+ // S5 (superdex-evolved thesis S5; off unless SUPERDEX_NEWTON_PREDICT is set): the stage's first Newton iterate is the
+@@ -1402,6 +1738,9 @@ bool mochi::solver::StepIslandNewtonAsync(
+   MOCHI_PROFILE_SCOPE();
+   MOCHI_ASSERT(descendants.actors.size() > 0, "Empty islands should have been pruned");
+ 
++  // S4: the island is solved about its floating origin (SUPERDEX_FLOATING_ORIGIN; see above).
++  SenuaIslandShift const senuaShift = SenuaShiftIslandOrigin(reg, descendants, /*solveFree*/ false);
++
+   auto& islandSolverStats = reg.get<CIslandSolverStats>(island);
+   islandSolverStats.stages.clear();
+ 
+@@ -1486,6 +1825,12 @@ bool mochi::solver::StepIslandNewtonAsync(
+     }
+   }
+ 
++  // S4: back to the world frame before the queries, which users read in it; the bodies keep their
++  // solved positions for the next solve.
++  if (senuaShift.on) {
++    SenuaUnshiftIslandOrigin(reg, descendants, senuaShift, /*keep*/ true);
++  }
++
+   {
+     profiler::ScopedIslandTimer const timer(reg, island, &CIslandStats::queriesSec);
+     UpdateIslandContactQueries(reg, descendants, /*farSdfActors*/ false);
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_stage_start_contact.cpp b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_stage_start_contact.cpp
+index a02453e..698978d 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_stage_start_contact.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_stage_start_contact.cpp
+@@ -234,6 +234,11 @@ static void AddPerCollisionMissingStageStartContacts(
+     current.ndofs = stageStart.ndofs;
+   }
+ 
++  // S4: the appended contacts have no displacement or lever arm formed from the poses, so the
++  // collision falls back to the shipped ones for all its contacts.
++  current.senuaDisplacement.clear();
++  current.senuaLeverArm.clear();
++
+   // Append missing stage-start contacts.
+   // As the point is not colliding, use the distance tolerance and the stage-start gradient.
+   real const distanceTolerance = GetPairPenaltyThresholdDist(reg, colliding, collider);

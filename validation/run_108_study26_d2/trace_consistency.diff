@@ -1,0 +1,17 @@
+diff --git a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_solve.cpp b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_solve.cpp
+index a1ff9ecb..09c0a50e 100644
+--- a/superdex_physics/libraries/mochi/mochi_physics/src/mochi_solve.cpp
++++ b/superdex_physics/libraries/mochi/mochi_physics/src/mochi_solve.cpp
+@@ -1354,6 +1354,12 @@ bool mochi::solver::StepIslandNewtonAsync(
+   auto const& simParams = reg.ctx<CSimulationParams const>();
+   NewtonSolverParams newtonParams;
+   GetIslandNewtonParams(reg, island, newtonParams);
++  if (SenuaSwitchOn("SUPERDEX_TRACE_CONSISTENCY")) {  // TRACE ONLY (branch trace-d2)
++    newtonParams.consistencyResDRes = true;
++    newtonParams.consistencyResDResLogEntries = 12;
++    newtonParams.consistencyResDResStep = 1e-6_r;
++    newtonParams.verbosity = VerbosityLevel::Verbose;
++  }
+ 
+   auto& actorPreconditionerPolicy = reg.get<CIslandActorPreconditionerPolicy>(island);
+   ConfigureIslandActorPreconditionerPolicy(

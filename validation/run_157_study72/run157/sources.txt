@@ -1,0 +1,8 @@
+da529e673a09dc4610eaf18316c9e65582cdbd546909dcdeb6bc11883d382d47  dd157.tgz
+25c4672ce5854b8991f9d308de06bb8b143460c4a331138e0800dcc7d0783786  dd157/patches/v1.1.0/superdex_evolved.patch
+262e35a2964e7c337cf91794ee03bd0dadbbd9670c02cce027b7247d91a871bc  dd157/validation/run_157_study72/c6_third_form.diff
+v1.1.0: 785aa3205b7934f4bf8093fb5928f909453fb330
+Ubuntu clang version 18.1.3 (1ubuntu1)
+cmake version 3.28.3
+Linux 7.0.0-1021-aws x86_64
+cores 16, jobs 16

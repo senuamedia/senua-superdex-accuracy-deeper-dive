@@ -1,0 +1,5 @@
+ .../include/mochi_core/contact/contact_utils.h     | 316 +++++++++++++++++++--
+ .../mochi_physics/src/mochi_articulated_body.cpp   | 270 ++++++++++++++++++
+ .../mochi/mochi_physics/src/mochi_constraint.cpp   |  97 +++++++
+ .../mochi/mochi_physics/src/mochi_rigid.cpp        | 110 +++++++
+ 4 files changed, 777 insertions(+), 16 deletions(-)

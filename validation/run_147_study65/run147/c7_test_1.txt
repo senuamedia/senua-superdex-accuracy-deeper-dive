@@ -1,0 +1,19 @@
+Note: Google Test filter = ContactPenalties.SenuaC7*
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ContactPenalties
+[ RUN      ] ContactPenalties.SenuaC7FrictionOnTheNormalForceOfANonUnitGradient
+/home/ubuntu/work/src-P7/superdex_physics/libraries/mochi/mochi_core/test/contact_utils_test.cpp:684: Failure
+Expected: (fNormal) > (0.0), actual: 0 vs 0
+
+[  FAILED  ] ContactPenalties.SenuaC7FrictionOnTheNormalForceOfANonUnitGradient (0 ms)
+[----------] 1 test from ContactPenalties (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] ContactPenalties.SenuaC7FrictionOnTheNormalForceOfANonUnitGradient
+
+ 1 FAILED TEST
+rc 1

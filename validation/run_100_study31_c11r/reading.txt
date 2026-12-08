@@ -1,0 +1,7 @@
+C11 dirk23 step 1/1: 200 steps; largest |reported - applied| / |applied| in x after 0.5 s: 2.105718 at step 50
+C11 dirk23 step 1/16: 3200 steps; largest |reported - applied| / |applied| in x after 0.5 s: 0.783048 at step 810
+C11 sdirk12 step 1/1: 200 steps; largest |reported - applied| / |applied| in x after 0.5 s: 1.873666 at step 50
+C11 sdirk12 step 1/16: 3200 steps; largest |reported - applied| / |applied| in x after 0.5 s: 0.785144 at step 807
+RULE R_C11_L_reported_friction_off_by_more_than_1_in_100_in_some_step : HELD
+Example (dirk23, shipped step): from the push at step 50 the step applies -5.79 N of friction (the push: the cube is held) and the query reports -10.34 N, mu times the normal force (18.50 N x 0.559): the full Coulomb limit.
+DECISION C11 (R, amendment 4) : R HELD. C11's fix is written and played on fresh numbers (amendment 5, run 101).

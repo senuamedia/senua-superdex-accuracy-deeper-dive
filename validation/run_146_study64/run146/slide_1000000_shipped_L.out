@@ -1,0 +1,1 @@
+STATS contact dt 0.01 h0 0 vx0 1.5 mu 0.5 lock 1 mass 1.5 radius 0.04 steps 50 converged 50 stopped 0 diverged 0 most_iterations 14 real_bits 64 extra x0=1000000

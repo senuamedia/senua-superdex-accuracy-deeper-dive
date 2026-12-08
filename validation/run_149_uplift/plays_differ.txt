@@ -1,0 +1,4 @@
+DIFFERS: ./runs/s1/final/CONFIG
+DIFFERS: ./runs/s1/nof/CONFIG
+DIFFERS: ./runs/s2/final/CONFIG
+DIFFERS: ./runs/s2/nof/CONFIG

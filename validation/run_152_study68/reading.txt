@@ -1,0 +1,17 @@
+cant1 n32 textbook 3182552 B1_node0_registered 2987019 B1_node0_only 536128432 B2_node0_only 3186029 B1_across 3181315 B2_across 3181315
+cant1 n64 textbook 3182552 B1_node0_registered 3084164 B1_node0_only 535978719 B2_node0_only 3183703 B1_across 3182530 B2_across 3182530
+cant1 n128 textbook 3182552 B1_node0_registered 3133295 B1_node0_only 535941142 B2_node0_only 3183123 B1_across 3182831 B2_across 3182831
+cant2 n32 textbook 1622154 B1_node0_registered 1522354 B1_node0_only 398641191 B2_node0_only 1623808 B1_across 1621408 B2_across 1621408
+cant2 n64 textbook 1622154 B1_node0_registered 1571950 B1_node0_only 398580260 B2_node0_only 1622623 B1_across 1622026 B2_across 1622026
+cant2 n128 textbook 1622154 B1_node0_registered 1596993 B1_node0_only 398564984 B2_node0_only 1622327 B1_across 1622178 B2_across 1622178
+cant3 n32 textbook 1783259 B1_node0_registered 1673699 B1_node0_only 426187830 B2_node0_only 1785136 B1_across 1782497 B2_across 1782497
+cant3 n64 textbook 1783259 B1_node0_registered 1728128 B1_node0_only 426215145 B2_node0_only 1783833 B1_across 1783176 B2_across 1783176
+cant3 n128 textbook 1783259 B1_node0_registered 1755665 B1_node0_only 426221846 B2_node0_only 1783507 B1_across 1783344 B2_across 1783344
+n0_B2 most Newton iterations: 3
+RULE R_D2_B1_node0_at_64_at_most_0.99_textbook : HELD
+RULE K_D2_B2_node0_only_within_1_in_1000_at_64_128_and_1_in_200_at_32 : HELD
+RULE S_D2_B2_across_within_1_in_10000_of_B1 : HELD
+S D2_B2_deform_stock_shell_soft_as_A plays 20 differ 0 : HELD
+S D2_B2_deform_final_shell_soft_as_A plays 12 differ 0 : HELD
+RULE S_D2_no_Meta_test_lost : HELD (LOST 0 GAINED 0 COMPLETE yes)
+READ 2026-12-07T01:58:20Z

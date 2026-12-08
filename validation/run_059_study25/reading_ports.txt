@@ -1,0 +1,126 @@
+I P0_every_play_as_L plays 278 differ 0 : HELD
+I P_C1_arm_stock_as_L plays 9 differ 0 : HELD
+I P_C1_joints_stock_as_L plays 5 differ 0 : HELD
+I P_C1_cloud_stock_as_L plays 7 differ 0 : HELD
+I P_C1_deform_stock_as_L plays 24 differ 0 : HELD
+I P_C1_grip_stock_as_L plays 4 differ 0 : HELD
+I P_C1_bench_cart_pole_stock_as_L : HELD
+I P_C1_bench_half_cheetah_stock_as_L : HELD
+I P_C1_bench_ant_stock_as_L : HELD
+I P_C2_arm_stock_as_L plays 9 differ 0 : HELD
+I P_C2_joints_stock_as_L plays 5 differ 0 : HELD
+I P_C2_cloud_stock_as_L plays 7 differ 0 : HELD
+I P_C2_deform_stock_as_L plays 24 differ 0 : HELD
+I P_C2_grip_stock_as_L plays 4 differ 0 : HELD
+I P_C2_bench_cart_pole_stock_as_L : HELD
+I P_C2_bench_half_cheetah_stock_as_L : HELD
+I P_C2_bench_ant_stock_as_L : HELD
+I P_C5_arm_stock_as_L plays 9 differ 0 : HELD
+I P_C5_joints_stock_as_L plays 5 differ 0 : HELD
+I P_C5_cloud_stock_as_L plays 7 differ 0 : HELD
+I P_C5_deform_stock_as_L plays 24 differ 0 : HELD
+I P_C5_grip_stock_as_L plays 4 differ 0 : HELD
+I P_C5_bench_cart_pole_stock_as_L : HELD
+I P_C5_bench_half_cheetah_stock_as_L : HELD
+I P_C5_bench_ant_stock_as_L : HELD
+I P_J2_arm_stock_as_L plays 9 differ 0 : HELD
+I P_J2_joints_stock_as_L plays 5 differ 0 : HELD
+I P_J2_cloud_stock_as_L plays 7 differ 0 : HELD
+I P_J2_deform_stock_as_L plays 24 differ 0 : HELD
+I P_J2_grip_stock_as_L plays 4 differ 0 : HELD
+I P_J2_bench_cart_pole_stock_as_L : HELD
+I P_J2_bench_half_cheetah_stock_as_L : HELD
+I P_J2_bench_ant_stock_as_L : HELD
+I P_J1_arm_stock_as_L plays 9 differ 0 : HELD
+I P_J1_joints_stock_as_L plays 5 differ 0 : HELD
+I P_J1_cloud_stock_as_L plays 7 differ 0 : HELD
+I P_J1_deform_stock_as_L plays 24 differ 0 : HELD
+I P_J1_grip_stock_as_L plays 4 differ 0 : HELD
+I P_J1_bench_cart_pole_stock_as_L : HELD
+I P_J1_bench_half_cheetah_stock_as_L : HELD
+I P_J1_bench_ant_stock_as_L : HELD
+I P_all_arm_stock_as_L plays 9 differ 0 : HELD
+I P_all_joints_stock_as_L plays 5 differ 0 : HELD
+I P_all_cloud_stock_as_L plays 7 differ 0 : HELD
+I P_all_deform_stock_as_L plays 24 differ 0 : HELD
+I P_all_grip_stock_as_L plays 4 differ 0 : HELD
+I P_all_bench_cart_pole_stock_as_L : HELD
+I P_all_bench_half_cheetah_stock_as_L : HELD
+I P_all_bench_ant_stock_as_L : HELD
+K P_C1 RULE F2_T05_within_1_in_100_of_the_law all_within 4210 100 4209 4209 4210 4209 4209 4209 4209 : HELD
+  P0 RULE F2_T05_within_1_in_100_of_the_law all_within 4210 100 3327 3697 3100 1858 1916 1672 1437 : FAILED
+K P_C1 RULE F4_K3_no_suite_step_stops eq 0 0 : HELD
+  P0 RULE F4_K3_no_suite_step_stops eq 0 0 : HELD
+K P_C1 RULE F4_K3_no_suite_step_diverges eq 0 0 : HELD
+  P0 RULE F4_K3_no_suite_step_diverges eq 0 0 : HELD
+K P_C2 T09_ninth_digit_of_F3_K1 1 : HELD
+  P0 T09 0
+K P_C2 RULE P2_lift_never_pulls eq 0 0 : HELD
+  P0 RULE P2_lift_never_pulls eq 0 0 : HELD
+K P_J2 RULE L2_release_speed_damping_1 within 964910 971933 50 : HELD
+  P0 RULE L2_release_speed_damping_1 within 543902 971933 50 : FAILED
+K P_J2 RULE L2_release_speed_damping_2 within 290670 291789 50 : HELD
+  P0 RULE L2_release_speed_damping_2 within 0 291789 50 : FAILED
+K P_J2 RULE L2_released_at_the_coarser_steps all_ge -393000 -78594 50691 -293129 -273758 : HELD
+  P0 RULE L2_released_at_the_coarser_steps all_ge -393000 -229955 -151090 -394030 -394019 : FAILED
+K P_J2 RULE L3_lifted_off_the_limit all_ge -267503 -240546 -252193 : HELD
+  P0 RULE L3_lifted_off_the_limit all_ge -267503 -329340 -346911 : FAILED
+K P_J2 RULE L4_no_limit_step_stops_or_diverges all_eq 0 0 0 : HELD
+  P0 RULE L4_no_limit_step_stops_or_diverges all_eq 0 0 0 : HELD
+K P_J1 RULE G2_one_arm_keeps_its_speed_1.55 all_in 1548450 1551550 1550061 1550004 1550000 : HELD
+  P0 RULE G2_one_arm_keeps_its_speed_1.55 all_in 1548450 1551550 1514725 1540907 1547709 : FAILED
+K P_J1 RULE G2_one_arm_keeps_its_speed_3.75 all_in 3746250 3753750 3750818 3750054 3750003 : HELD
+  P0 RULE G2_one_arm_keeps_its_speed_3.75 all_in 3746250 3753750 3319992 3626470 3717900 : FAILED
+K P_J1 RULE G2_one_arm_keeps_its_speed_4.75 all_in 4745250 4754750 4751586 4750108 4750007 : HELD
+  P0 RULE G2_one_arm_keeps_its_speed_4.75 all_in 4745250 4754750 3954764 4506120 4685265 : FAILED
+K P_J1 RULE G4_momentum_kept_solver_converged all_in -100 100 1 0 0 : HELD
+  P0 RULE G4_momentum_kept_solver_converged all_in -100 100 -82049 -24144 -6373 : FAILED
+K P_J1 RULE G4_energy_drift_shipped_step le 551 5000 : HELD
+  P0 RULE G4_energy_drift_shipped_step le 223366 5000 : FAILED
+K P_J1 RULE G4_energy_drift_quarter_step le 34 1000 : HELD
+  P0 RULE G4_energy_drift_quarter_step le 79340 1000 : FAILED
+K P_J1 RULE G4_energy_drift_sixteenth_step le 3 500 : HELD
+  P0 RULE G4_energy_drift_sixteenth_step le 22463 500 : FAILED
+K P_J1 RULE G5_energy all_in 990000 1010000 1000094 1000013 1000012 : HELD
+  P0 RULE G5_energy all_in 990000 1010000 776632 920655 977536 : FAILED
+K P_J1 RULE G5_momentum all_in -5000 5000 3 1 2 : HELD
+  P0 RULE G5_momentum all_in -5000 5000 -82050 -24146 -6373 : FAILED
+K P_J1 RULE G6_loss_under_gravity_1/1 share 335808 816231 6 10 : HELD
+  P0 RULE G6_loss_under_gravity_1/1 share 814017 816231 6 10 : FAILED
+K P_J1 RULE G6_loss_under_gravity_1/4 share 93600 583925 6 10 : HELD
+  P0 RULE G6_loss_under_gravity_1/4 share 647386 583925 6 10 : FAILED
+K P_J1 RULE G6_loss_under_gravity_1/16 share 22592 186384 6 10 : HELD
+  P0 RULE G6_loss_under_gravity_1/16 share 189883 186384 6 10 : FAILED
+K P_J1 RULE G6_loss_falls_with_the_step falls 335808 93600 22592 : HELD
+  P0 RULE G6_loss_falls_with_the_step falls 814017 647386 189883 : HELD
+K P_J1 RULE G7_no_step_stops eq 0 0 : HELD
+  P0 RULE G7_no_step_stops eq 0 0 : HELD
+K P_J1 RULE G7_no_step_diverges eq 0 0 : HELD
+  P0 RULE G7_no_step_diverges eq 0 0 : HELD
+K P_J1 RULE G8_JT1_a_free_arm_keeps_its_speed ge 2400224 2376000 : HELD
+  P0 RULE G8_JT1_a_free_arm_keeps_its_speed ge 2274902 2376000 : FAILED
+K P_J1 RULE G8_J2_a_driven_arm within 3874204 3873258 100 : HELD
+  P0 RULE G8_J2_a_driven_arm within 3739205 3873258 100 : FAILED
+K P_J1 RULE G8_J4_slip_at_its_right_answer all_within 4483220 100 4484688 4493310 : HELD
+  P0 RULE G8_J4_slip_at_its_right_answer all_within 4483220 100 4279400 4479396 : FAILED
+K P_J1 RULE J1_a_free_arm_keeps_999_in_1000 ge 2400224 2397600 : HELD
+  P0 RULE J1_a_free_arm_keeps_999_in_1000 ge 2274902 2397600 : FAILED
+K P_J1 RULE J5_no_arm_step_stops_or_diverges all_eq 0 0 0 : HELD
+  P0 RULE J5_no_arm_step_stops_or_diverges all_eq 0 0 0 : HELD
+K P_J1 RULE B1_half_cheetah_final_no_step_diverges eq 0 0 : HELD
+  P0 RULE B1_half_cheetah_final_no_step_diverges eq 0 0 : HELD
+K P_J1 RULE B2_half_cheetah_final_stops_no_more_than_1_in_1000 share 0 21600 1 1000 : HELD
+  P0 RULE B2_half_cheetah_final_stops_no_more_than_1_in_1000 share 2 21600 1 1000 : HELD
+K P_J1 RULE B1_ant_final_no_step_diverges eq 0 0 : HELD
+  P0 RULE B1_ant_final_no_step_diverges eq 0 0 : HELD
+K P_J1 RULE B2_ant_final_stops_no_more_than_1_in_1000 share 9 21600 1 1000 : HELD
+  P0 RULE B2_ant_final_stops_no_more_than_1_in_1000 share 9 21600 1 1000 : HELD
+K P_J1 RULE B1_cart_pole_final_no_step_diverges eq 0 0 : HELD
+  P0 RULE B1_cart_pole_final_no_step_diverges eq 0 0 : HELD
+K P_J1 RULE B2_cart_pole_final_stops_no_more_than_1_in_1000 share 0 21600 1 1000 : HELD
+  P0 RULE B2_cart_pole_final_stops_no_more_than_1_in_1000 share 0 21600 1 1000 : HELD
+SUMMARY I held 49 failed 0
+SUMMARY K P_C1 held 3 failed 0
+SUMMARY K P_C2 held 2 failed 0
+SUMMARY K P_J2 held 5 failed 0
+SUMMARY K P_J1 held 26 failed 0

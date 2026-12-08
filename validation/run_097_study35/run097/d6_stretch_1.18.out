@@ -1,0 +1,1 @@
+sdx_deform: clamp: ~/work/src-P22/superdex_physics/libraries/mochi/mochi_physics/src/mochi_actor.cpp(2270): Displacement boundary conditions on rod actor nodes must specify all displacement components of constrained node in order

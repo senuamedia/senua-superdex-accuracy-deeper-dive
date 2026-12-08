@@ -1,0 +1,24 @@
+D3 soft cube on the tilt, L: mean down-slope speed over the last second, 1 ms 119.0 um/s, 0.25 ms 474.9 um/s
+RULE R_D3_L_creeps_more_than_100_um_s_at_1_ms : HELD
+D6 tip height, mean over the last 0.5 s (nm): stretched by 1.18 , unstretched with the tip held , plain cantilever -5759733
+D6 : MEASURED, NOT DECIDED (amendment 2)
+I P22_A_as_run059_L s1 plays 78 differ 0 : HELD
+I P22_A_as_run059_L s2 plays 56 differ 0 : HELD
+I P22_A_as_run059_L items plays 8 differ 0 : HELD
+I P22_A_as_run059_L arm_stock plays 9 differ 0 : HELD
+I P22_A_as_run059_L arm_final plays 9 differ 0 : HELD
+I P22_A_as_run059_L chain_off plays 6 differ 0 : HELD
+I P22_A_as_run059_L chain_final plays 6 differ 0 : HELD
+I P22_A_as_run059_L chain_tight plays 3 differ 0 : HELD
+I P22_A_as_run059_L joints_stock plays 5 differ 0 : HELD
+I P22_A_as_run059_L joints_final plays 18 differ 0 : HELD
+I P22_A_as_run059_L limits_final plays 10 differ 0 : HELD
+I P22_A_as_run059_L cloud_stock plays 7 differ 0 : HELD
+I P22_A_as_run059_L cloud_final plays 7 differ 0 : HELD
+I P22_A_as_run059_L deform_stock plays 24 differ 0 : HELD
+I P22_A_as_run059_L deform_final plays 12 differ 0 : HELD
+I P22_A_as_run059_L grip_stock plays 4 differ 0 : HELD
+I P22_A_as_run059_L grip_final plays 4 differ 0 : HELD
+D3 timelines (um down the slope every 0.25 s from 0.25 s): 1 ms 0 335 650 732 623 483 422 451 511 546 543; 0.25 ms 0 686 1140 1242 1139 842 651 674 864 1060 1127.
+DECISION D3 : NOT DECIDED. R held by its statistic (119.0 um/s at 1 ms), but the timeline is a slip after the sudden tilt and then ringing about a settled offset (about 0.5 mm at 1 ms, about 0.95 mm at 0.25 ms), as the trace on seed 3501 showed; the last-second window catches the ringing mid-cycle. No creep is shown, so no fix is written (amendment 2). Deciding D3 needs a statistic over whole ringing periods (or a ramped tilt).
+D6 : NOT MEASURED. The stretched plays failed at the clamp: v1.1.0's rod boundary conditions (with D1's switch) must give all of a node's displacement components ("Displacement boundary conditions on rod actor nodes must specify all displacement components of constrained node in order"), so the tip cannot be held on its axial position alone. The plain cantilever's tip height: -5,759,733 nm (the rig's other plays ran). D6 needs another way to stretch the rod (an axial load at the tip).

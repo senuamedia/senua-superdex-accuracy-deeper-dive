@@ -1,0 +1,23 @@
+the patch with a skin 7,000,000 nm below: rest L 489383 A 489383 B 7489435; B - A 7000052 nm
+RULE R_D5_L_rests_below_a_tenth_of_the_offset : HELD
+RULE K_D5_B_minus_A_within_1_in_20_of_the_offset : HELD
+RULE S_D5_B_patch_without_a_skin_as_A : HELD
+RULE I_D5_A_skin_as_L : HELD
+I P28_A_as_run059_L s1 plays 78 differ 0 : HELD
+I P28_A_as_run059_L s2 plays 56 differ 0 : HELD
+I P28_A_as_run059_L items plays 8 differ 0 : HELD
+I P28_A_as_run059_L arm_stock plays 9 differ 0 : HELD
+I P28_A_as_run059_L arm_final plays 9 differ 0 : HELD
+I P28_A_as_run059_L chain_off plays 6 differ 0 : HELD
+I P28_A_as_run059_L chain_final plays 6 differ 0 : HELD
+I P28_A_as_run059_L chain_tight plays 3 differ 0 : HELD
+I P28_A_as_run059_L joints_stock plays 5 differ 0 : HELD
+I P28_A_as_run059_L joints_final plays 18 differ 0 : HELD
+I P28_A_as_run059_L limits_final plays 10 differ 0 : HELD
+I P28_A_as_run059_L cloud_stock plays 7 differ 0 : HELD
+I P28_A_as_run059_L cloud_final plays 7 differ 0 : HELD
+I P28_A_as_run059_L deform_stock plays 24 differ 0 : HELD
+I P28_A_as_run059_L deform_final plays 12 differ 0 : HELD
+I P28_A_as_run059_L grip_stock plays 4 differ 0 : HELD
+I P28_A_as_run059_L grip_final plays 4 differ 0 : HELD
+DECISION D5 : VALIDATED (R, K, S, I held)

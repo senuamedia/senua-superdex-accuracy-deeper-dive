@@ -1,0 +1,1 @@
+STATS deform case soft_slide dt 0.005 steps 300 settle_steps 100 nodes 125 elements 320 clamped_dofs 0 mass 1 converged 300 stopped 0 diverged 0 most_iterations 13 real_bits 64 extra mu=0.385 v0=0.61

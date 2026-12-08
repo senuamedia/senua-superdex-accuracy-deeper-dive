@@ -1,0 +1,1 @@
+STATS deform case rod_cantilever dt 0.01 steps 400 settle_steps 0 nodes 65 elements 64 clamped_dofs 7 mass 0.0728088 converged 400 stopped 0 diverged 0 most_iterations 2 real_bits 64 extra n=64 len=0.560 lin=0.129 ei=2.7 ea=215 secs=4 clampmid=1 tipforce=0

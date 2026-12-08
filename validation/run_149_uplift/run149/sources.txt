@@ -1,0 +1,2 @@
+6850ff0f66e02ece77d9674b6cbb8c8cb29cf21c0e45faf2636e5cd459080e19  dd149.tgz
+ed5583c13240a4b7bbebe231a4b721142053354e1f55d8f5eb17efca99cff26b  dd149/patches/v1.1.0/superdex_evolved.patch

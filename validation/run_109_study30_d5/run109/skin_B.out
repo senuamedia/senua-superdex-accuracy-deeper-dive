@@ -1,0 +1,1 @@
+STATS deform case shell_rest dt 0.01 steps 100 settle_steps 0 nodes 81 elements 128 clamped_dofs 0 mass 0.04 converged 100 stopped 0 diverged 0 most_iterations 7 real_bits 64 extra skinoffset=0.007 h0=0.017 secs=1
